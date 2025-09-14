@@ -1,0 +1,42 @@
+class AppImages {
+  // 📌 Images
+  static const String customer = "assets/images/customer.png";
+  static const String employee = "assets/images/employee.png";
+  static const String manager = "assets/images/manager.png";
+
+  // 📌 Icons
+  static const String appleFilled = "assets/icons/apple_filled.png";
+  static const String apple = "assets/icons/apple.png";
+  static const String company = "assets/icons/company.png";
+  static const String email = "assets/icons/email.png";
+  static const String facebook = "assets/icons/facebook.png";
+  static const String gmailFilled = "assets/icons/gmail_filled.png";
+  static const String googleFilled = "assets/icons/google_filled.png";
+  static const String google = "assets/icons/google.png";
+  static const String location = "assets/icons/location.png";
+  static const String lock = "assets/icons/lock.png";
+  static const String name = "assets/icons/name.png";
+  static const String password = "assets/icons/password.png";
+  static const String search = "assets/icons/search.png";
+  static const String home = "assets/icons/home.png";
+  static const String order = "assets/icons/order.png";
+  static const String suppliers = "assets/icons/suppliers.png";
+  static const String supplies = "assets/icons/supplies.png";
+  static const String analysis = "assets/icons/analysis.png";
+  static const String upload = "assets/icons/upload.png";
+  static const String record = "assets/icons/record.png";
+  static const String lastSave = "assets/icons/last_save.png";
+  static const String factory = "assets/icons/factory.png";
+  static const String defected = "assets/icons/defected.png";
+  static const String eco = "assets/icons/eco.png";
+  static const String Facility = "assets/icons/facility.png";
+  static const String sector = "assets/icons/sector.png";
+  static const String sheet = "assets/icons/sheet.png";
+  static const String cancelled = "assets/icons/cancelled.png";
+  static const String pending = "assets/icons/pending.png";
+  static const String done = "assets/icons/done.png";
+   static const String notification = "assets/icons/notification.png";
+   static const String drawer = "assets/icons/drawer.png";
+
+
+}

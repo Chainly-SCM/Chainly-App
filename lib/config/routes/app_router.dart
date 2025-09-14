@@ -1,0 +1,221 @@
+import 'package:chainly/config/token_storage.dart';
+import 'package:chainly/core/helpers/exports.dart';
+
+import 'package:chainly/feature/Auth/auth_imports.dart';
+import 'package:chainly/feature/Auth/data/Repositiorys/forget_password_repo.dart';
+import 'package:chainly/feature/Auth/data/Repositiorys/login_repo.dart';
+import 'package:chainly/feature/Auth/data/Repositiorys/sign_up_repo.dart';
+import 'package:chainly/feature/Auth/data/Repositiorys/validate_otp_repo.dart';
+import 'package:chainly/feature/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.dart';
+import 'package:chainly/feature/Auth/logic/cubits/forget_password/forget_password_cubit.dart';
+import 'package:chainly/feature/Auth/logic/cubits/login/login_cubit.dart';
+import 'package:chainly/feature/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
+import 'package:chainly/feature/Auth/presentation/Forget_Password/verifyPasswordOtp.dart';
+import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
+import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
+import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
+import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/Supplies/presentation/screens/Supplies_screen.dart';
+import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
+import 'package:chainly/feature/analysis/data/repos/video_analysis_repo.dart';
+import 'package:chainly/feature/analysis/logic/cubit/product_line/product_line_cubit.dart';
+import 'package:chainly/feature/analysis/logic/cubit/report/report_cubit.dart';
+import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analysis_cubit.dart';
+import 'package:chainly/feature/analysis/presentation/screens/product_line_screen.dart';
+import 'package:chainly/feature/analysis/presentation/screens/analysis_feature_screen.dart';
+import 'package:chainly/feature/nav_bar/nav_bar.dart';
+
+import 'package:chainly/feature/onboarding/onboarding.dart';
+
+import 'package:chainly/feature/analysis/presentation/screens/allInsights.dart'
+    as new_insights;
+import 'package:chainly/feature/analysis/presentation/screens/Insights_screen.dart'
+    as new_insights_screen;
+
+class AppRouter {
+  Route<dynamic> generateRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case Routes.onboarding:
+        return MaterialPageRoute(builder: (_) => OnBoardingScreen());
+      case Routes.welcomeScreen:
+        return MaterialPageRoute(builder: (_) => WelcomeScreen());
+
+      case Routes.login:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => LoginCubit(
+              getIt<LoginRepo>(),
+              getIt<TokenStorage>(), // Add this
+            ),
+            child: LoginScreen(),
+          ),
+        );
+
+      case Routes.signUpRole:
+        return MaterialPageRoute(builder: (_) => SignUpRoleScreen());
+
+      case Routes.signUpPersonalInfo:
+        final args = settings.arguments as String?;
+        return MaterialPageRoute(
+          builder: (_) => SignUpPersonalInfoScreen(role: args ?? ''),
+        );
+      case Routes.signUpLocation:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => SignUpLocationScreen(
+            role: args?['role'] ?? '',
+            email: args?['email'] ?? '',
+            fullName: args?['fullName'] ?? '',
+            companyName: args?['companyName'] ?? '',
+          ),
+        );
+      case Routes.signUpPassword:
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => SignUpCubit(getIt<SignUpRepo>()),
+            child: Builder(
+              builder: (context) => SignUpPasswordScreen(
+                role: args?['role'] ?? '',
+                email: args?['email'] ?? '',
+                fullName: args?['fullName'] ?? '',
+                companyName: args?['companyName'] ?? '',
+                locationLatitude: args?['locationLatitude'] ?? 0.0,
+                locationLongitude: args?['locationLongitude'] ?? 0.0,
+              ),
+            ),
+          ),
+        );
+      case Routes.signUpConfirmation:
+        final email = settings.arguments as String? ?? '';
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => OtpCubit(getIt<OtpRepo>()),
+            child: SignUpEmailConfirmationScreen(email: email),
+          ),
+        );
+
+      case Routes.forgotPassword:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) =>
+                ForgetPasswordCubit(getIt<ForgretPasswordRepo>()),
+            child: ForgetPasswordScreen(),
+          ),
+        );
+      case Routes.verifyPasswordOtp:
+        final email = settings.arguments as String? ?? '';
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => OtpCubit(getIt<OtpRepo>()),
+            child: VerifyPasswordOtp(email: email),
+          ),
+        );
+      case Routes.navBar:
+        final email = settings.arguments as String? ?? '';
+        return MaterialPageRoute(builder: (_) => NavBarScreen());
+
+      //main app screens
+      case Routes.home:
+        return MaterialPageRoute(builder: (_) => HomeScreen());
+      case Routes.orders:
+        return MaterialPageRoute(builder: (_) => OrdersScreen());
+      case Routes.supplies:
+        return MaterialPageRoute(builder: (_) => SuppliesScreen());
+      case Routes.suppliers:
+      case Routes.analysisFeatureScreen:
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
+            ],
+            child: const AnalysisFeatureScreen(),
+          ),
+        );
+      // MultiBlocProvider(
+
+      //             providers: [
+      //               BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
+      //             ],
+      //             child: const AnalysisFeatureScreen(),
+      //           ),
+      // --- Video Analysis Routes ---
+     case Routes.videoAnalysis:
+  final args = settings.arguments as Map<String, dynamic>;
+  final productionLineId = args['productionLineId'] as int;
+  
+  return MaterialPageRoute(
+    builder: (_) => MultiBlocProvider(
+      providers: [
+        BlocProvider<ReportsCubit>(
+          create: (_) => getIt<ReportsCubit>(),
+        ),
+        BlocProvider<VideoAnalysisCubit>(
+          create: (_) => VideoAnalysisCubit(
+            getIt<VideoAnalysisRepository>(),
+            productionLineId: productionLineId, // 👈 pass here
+          ),
+        ),
+      ],
+      child: AnalysisScreen(productionLineId: productionLineId),
+    ),
+  );
+
+
+      case Routes.productLine:
+
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) =>
+                ProductionLineCubit(getIt<ProductionLineRepo>()),
+            child: const ProductionLineScreen(
+              
+            ),
+          ),
+        );
+      case Routes.allInsights:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ReportsCubit>(),
+            child: const new_insights.AllInsightsScreen(),
+          ),
+          settings: settings,
+        );
+
+      case Routes.insightDetails:
+        final reportId = settings.arguments as int?;
+        if (reportId == null) {
+          // Optional: handle missing id
+          return MaterialPageRoute(
+            builder: (_) => const Scaffold(
+              body: Center(child: Text('No report ID provided')),
+            ),
+          );
+        }
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ReportsCubit>(),
+            child: new_insights_screen.InsightsScreen(reportId: reportId),
+          ),
+          settings: settings,
+        );
+
+      // case Routes.videoRecorder:
+      //   final camera = settings.arguments as CameraDescription;
+      //   return MaterialPageRoute(
+      //     builder: (_) => VideoRecorderScreen(camera: camera),
+      //   );
+
+      default:
+        return MaterialPageRoute(
+          builder: (_) => Scaffold(
+            body: Center(child: Text('No route defined for ${settings.name}')),
+          ),
+        );
+    }
+    // This line ensures a Route is always returned
+    // (should never be reached, but required for non-nullable return)
+    // ignore: dead_code
+    // throw Exception('No route defined for ${settings.name}');
+  }
+}

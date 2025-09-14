@@ -1,0 +1,21 @@
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/feature/Auth/data/models/Signup/sign_up_request_model.dart';
+import 'package:chainly/feature/Auth/data/models/Signup/sign_up_response_model.dart';
+import 'package:dio/dio.dart';
+
+class SignUpRepo {
+  final ApiService apiService;
+  SignUpRepo(this.apiService);
+
+  Future<SignUpResponse> register(SignUpRequest request) async {
+    try {
+      final response = await apiService.post(
+        ApiConstants.register,
+        data: request.toJson(),
+      );
+      return SignUpResponse.fromJson(response.data);
+    } on DioException catch (e) {
+      throw Exception(e.response?.data['message'] ?? 'Registration failed');
+    }
+  }
+}

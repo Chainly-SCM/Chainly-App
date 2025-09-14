@@ -1,0 +1,40 @@
+class Routes {
+  static const String onboarding = '/onboarding';
+  static const String welcomeScreen = '/welcomeScreen';
+  static const String login = '/login';
+  static const String signUpRole = '/signUpRole';
+  static const String signUpPersonalInfo = '/signUpPersonalInfo';
+  static const String signUpLocation = '/signUpLocation';
+  static const String signUpPassword = '/signUpPassword';
+  static const String signUpConfirmation = '/signUpConfirmation';
+  static const String navBar = '/navBar';
+  // Main app screens
+  static const String home = '/home';
+  static const String orders = '/orders';
+  static const String supplies = '/supplies';
+  static const String suppliers = '/suppliers';
+  static const String analysis = '/analysis';
+
+  //Computer vision feature
+  static const String analysisFeatureScreen = '/analysisFeatureScreen';
+  static const String videoAnalysis = '/videoAnalysis';
+  static const String videoRecorder = '/videoRecorder';
+
+  //insights
+  static const String allInsights = '/allInsights';
+  static const String insightDetails = '/insightDetails';
+
+  //product line
+  static const String productLine = '/productLine';
+  static const String reports = '/reports';
+
+  // Additional screens
+  static const String forgotPassword = '/forgotPassword';
+  static const String verifyOtp = '/verifyOtp';
+  static const String verifyPasswordOtp = '/verifyPasswordOtp';
+  static const String resetPassword = '/resetPassword';
+  static const String settings = '/settings';
+  static const String notifications = '/notifications';
+  static const String theme = '/theme';
+  static const String profile = '/profile';
+}
