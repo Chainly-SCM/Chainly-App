@@ -22,7 +22,18 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    // تحميل أول 3 منتجات فقط عند بدء التشغيل
     context.read<ForecastingCubit>().getTopProducts(3);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // التأكد من إعادة تحميل أول 3 منتجات عند العودة إلى الشاشة
+    final route = ModalRoute.of(context);
+    if (route != null && route.isCurrent) {
+      context.read<ForecastingCubit>().getTopProducts(3);
+    }
   }
 
   Widget build(BuildContext context) {
@@ -91,17 +102,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                 Navigator.pushNamed(
                                   context,
                                   Routes.allrisingDemand,
-                                );
+                                ).then((_) {
+                                  // عند العودة، إعادة تحميل أول 3 منتجات
+                                  cubit.getTopProducts(3);
+                                });
                               },
                               child: const Text("See all"),
                             ),
                           ],
                         ),
                         const SizedBox(height: 12),
-                        ...products.map(
+                        ...products.take(3).map(
                           (p) => DemandItem(
                             title: p.name,
                             stock: "In-Stock: ${p.stock}",
+                            productId: p.id.toString(),
                             onTap: () =>
                                 cubit.predictOneProduct(p.id.toString()),
                           ),
