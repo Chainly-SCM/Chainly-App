@@ -1,4 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/utils/custom_text_field.dart';
+import 'package:chainly/core/utils/numbered_pagination.dart';
 import 'package:chainly/feature/home/data/models/product_model.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
@@ -29,7 +31,7 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
     if (reset) {
       currentPage = 1;
     }
-    
+
     context.read<ForecastingCubit>().getAllProducts(
       pageNumber: currentPage,
       pageSize: 10,
@@ -42,7 +44,7 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
         _scrollController.position.maxScrollExtent) {
       final cubit = context.read<ForecastingCubit>();
       final state = cubit.state;
-      
+
       if (state is PaginatedProductsLoaded &&
           currentPage < state.productsResponse.totalPages &&
           !_isLoadingMore) {
@@ -57,7 +59,6 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
   }
 
   void _onSearchChanged(String value) {
-    // إعادة تحميل المنتجات مع البحث بعد تأخير بسيط
     Future.delayed(const Duration(milliseconds: 500), () {
       _loadProducts(reset: true);
     });
@@ -67,24 +68,8 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: AppColors.white,
         title: const Text("Rising Demands"),
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(60),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: TextField(
-              controller: _searchController,
-              onChanged: _onSearchChanged,
-              decoration: InputDecoration(
-                hintText: "Search products...",
-                prefixIcon: const Icon(Icons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-            ),
-          ),
-        ),
       ),
       body: BlocBuilder<ForecastingCubit, ForecastingState>(
         builder: (context, state) {
@@ -96,39 +81,51 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
           }
 
           if (products.isEmpty) {
-            return const Center(child: Text("No demands available"));
+            return const Center(child: Text("No Products available"));
           }
 
-          return Column(
-            children: [
-              Expanded(
-                child: ListView.builder(
-                  controller: _scrollController,
-                  itemCount: products.length + 1,
-                  itemBuilder: (context, index) {
-                    if (index < products.length) {
-                      final product = products[index];
-                      return DemandItem(
-                        title: product.name,
-                        stock: "In-Stock: ${product.stock}",
-                        onTap: () =>
-                            cubit.predictOneProduct(product.id.toString()), productId: product.id.toString(),
-                      );
-                    } else if (_isLoadingMore) {
-                      return const Padding(
-                        padding: EdgeInsets.all(16.0),
-                        child: Center(child: CircularProgressIndicator()),
-                      );
-                    }
-                    return const SizedBox.shrink();
-                  },
+          return Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                CustomTextFormField(
+                  controller: _searchController,
+                  hintText: "Search products...",
+                  prefixIcon: "assets/icons/search.png",
+                  onChanged: _onSearchChanged,
                 ),
-              ),
-              
-              // Pagination Controls
-              if (state is PaginatedProductsLoaded)
-                _buildPaginationControls(state.productsResponse),
-            ],
+                const SizedBox(height: 12),
+
+                Expanded(
+                  child: ListView.builder(
+                    controller: _scrollController,
+                    itemCount: products.length + 1,
+                    itemBuilder: (context, index) {
+                      if (index < products.length) {
+                        final product = products[index];
+                        return DemandItem(
+                          title: product.name,
+                          stock: "In-Stock: ${product.stock}",
+                          onTap: () =>
+                              cubit.predictOneProduct(product.id.toString()),
+                          productId: product.id.toString(),
+                        );
+                      } else if (_isLoadingMore) {
+                        return const Padding(
+                          padding: EdgeInsets.all(16.0),
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                ),
+
+                // Pagination Controls
+                if (state is PaginatedProductsLoaded)
+                  _buildPaginationControls(state.productsResponse),
+              ],
+            ),
           );
         },
       ),
@@ -138,36 +135,18 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
   Widget _buildPaginationControls(ProductsResponse response) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          IconButton(
-            icon: const Icon(Icons.arrow_back),
-            onPressed: currentPage > 1
-                ? () {
-                    setState(() {
-                      currentPage--;
-                    });
-                    _loadProducts();
-                  }
-                : null,
-          ),
-          Text(
-            "Page $currentPage of ${response.totalPages}",
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-          IconButton(
-            icon: const Icon(Icons.arrow_forward),
-            onPressed: currentPage < response.totalPages
-                ? () {
-                    setState(() {
-                      currentPage++;
-                    });
-                    _loadProducts();
-                  }
-                : null,
-          ),
-        ],
+      child: NumberedPagination(
+        currentPage: currentPage,
+        totalPages: response.totalPages,
+        onPageChanged: (page) {
+          setState(() => currentPage = page);
+          _loadProducts();
+        },
+        // Optional custom styling:
+        maxVisiblePages: 3,
+        activeColor: AppColors.primary,
+        inactiveColor: Colors.grey,
+        borderColor: Colors.grey.shade300,
       ),
     );
   }

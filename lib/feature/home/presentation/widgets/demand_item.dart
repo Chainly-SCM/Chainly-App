@@ -62,11 +62,13 @@ class _DemandItemState extends State<DemandItem> {
               BlocConsumer<ForecastingCubit, ForecastingState>(
                 listener: (context, state) {
                   // عند استقبال حالة تنبؤ جديدة، التحقق إذا كانت لهذا المنتج المحدد
-                  if (state is PredictionLoaded && state.productId == widget.productId) {
+                  if (state is PredictionLoaded &&
+                      state.productId == widget.productId) {
                     setState(() {
                       _currentPrediction = state.prediction;
                     });
-                  } else if (state is PredictionError && state.productId == widget.productId) {
+                  } else if (state is PredictionError &&
+                      state.productId == widget.productId) {
                     setState(() {
                       _currentPrediction = null;
                     });
@@ -74,8 +76,8 @@ class _DemandItemState extends State<DemandItem> {
                 },
                 builder: (context, state) {
                   // التحقق إذا كانت حالة التحميل خاصة بهذا المنتج
-                  final bool isLoadingForThisProduct = 
-                      state is LoadingPrediction && 
+                  final bool isLoadingForThisProduct =
+                      state is LoadingPrediction &&
                       state.productId == widget.productId;
 
                   // إذا كان التحميل جارٍ لهذا المنتج، عرض مؤشر التحميل
@@ -93,7 +95,9 @@ class _DemandItemState extends State<DemandItem> {
 
                   // الحصول على التنبؤ من الـ Cubit لهذا المنتج المحدد
                   final cubit = context.read<ForecastingCubit>();
-                  final prediction = cubit.getPredictionForProduct(widget.productId) ?? _currentPrediction;
+                  final prediction =
+                      cubit.getPredictionForProduct(widget.productId) ??
+                      _currentPrediction;
 
                   if (prediction != null) {
                     return Container(
@@ -108,13 +112,16 @@ class _DemandItemState extends State<DemandItem> {
                             prediction.predicted_change_percentage > 0
                                 ? Icons.trending_up
                                 : prediction.predicted_change_percentage < 0
-                                    ? Icons.trending_down
-                                    : Icons.trending_flat,
-                            color: prediction.predicted_change_percentage.abs() > 15
+                                ? Icons.trending_down
+                                : Icons.trending_flat,
+                            color:
+                                prediction.predicted_change_percentage.abs() >
+                                    15
                                 ? Colors.red.shade400
-                                : prediction.predicted_change_percentage.abs() > 10
-                                    ? Colors.orange.shade400
-                                    : Colors.teal.shade300,
+                                : prediction.predicted_change_percentage.abs() >
+                                      10
+                                ? Colors.orange.shade400
+                                : Colors.teal.shade300,
                           ),
                           const SizedBox(width: 8),
                           Expanded(
@@ -131,7 +138,8 @@ class _DemandItemState extends State<DemandItem> {
                     );
                   }
 
-                  if (state is PredictionError && state.productId == widget.productId) {
+                  if (state is PredictionError &&
+                      state.productId == widget.productId) {
                     return Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
