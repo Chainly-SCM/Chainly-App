@@ -8,14 +8,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class DemandItem extends StatefulWidget {
   final String title;
   final String stock;
-  final String message;
   final VoidCallback? onTap;
 
   const DemandItem({
     super.key,
     required this.title,
     required this.stock,
-    required this.message,
     this.onTap,
   });
 
@@ -112,7 +110,9 @@ class _DemandItemState extends State<DemandItem> {
                           child: Text(
                             state is PredictionLoaded
                                 ? _formatPredictionMessage(state.prediction)
-                                : widget.message,
+                                : state is PredictionError
+                                ? "Failed to load prediction. Please try again.\n${state.message}"
+                                : "Loading prediction...", 
                             style: const TextStyle(
                               fontSize: 12,
                               color: Colors.black87,

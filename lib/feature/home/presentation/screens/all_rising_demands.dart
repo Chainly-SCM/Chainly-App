@@ -69,7 +69,6 @@ Widget build(BuildContext context) {
               return DemandItem(
                 title: product.name,
                 stock: "In-Stock: ${product.stock}",
-                message: "Tap to load prediction...",
                 onTap: () =>
                     cubit.predictOneProduct(product.id.toString()),
               );

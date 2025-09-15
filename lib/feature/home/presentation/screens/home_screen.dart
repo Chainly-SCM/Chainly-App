@@ -65,7 +65,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   final products = cubit.products;
 
                   if (state is LoadingProducts && products.isEmpty) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    );
                   }
 
                   if (products.isNotEmpty) {
@@ -98,7 +102,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           (p) => DemandItem(
                             title: p.name,
                             stock: "In-Stock: ${p.stock}",
-                            message: "Tap to load prediction...",
                             onTap: () =>
                                 cubit.predictOneProduct(p.id.toString()),
                           ),

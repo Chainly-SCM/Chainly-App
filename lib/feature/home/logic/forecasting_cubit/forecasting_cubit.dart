@@ -9,6 +9,7 @@ class ForecastingCubit extends Cubit<ForecastingState> {
 
   final ForecastingRepo repo;
   List<ProductModel> products = [];
+  
 
   Future<void> getTopProducts(int count) async {
     emit(LoadingProducts());
