@@ -31,7 +31,16 @@ class _NavBarScreenState extends State<NavBarScreen> {
   void _onItemTapped(int index) {
     if (_selectedIndex == index) {
       // Pop to first route of the current tab if already selected
-      _navigatorKeys[index].currentState!.popUntil((r) => r.isFirst);
+      final navigator = _navigatorKeys[index].currentState;
+      if (navigator != null && navigator.canPop()) {
+        navigator.popUntil((route) => route.isFirst);
+      } else {
+        // If we can't pop (i.e., we're at the root), rebuild the navigator
+        setState(() {
+          // This will trigger a rebuild of the current tab
+          _selectedIndex = index;
+        });
+      }
     } else {
       setState(() => _selectedIndex = index);
     }
@@ -42,6 +51,9 @@ class _NavBarScreenState extends State<NavBarScreen> {
       offstage: _selectedIndex != index,
       child: Navigator(
         key: _navigatorKeys[index],
+        onGenerateInitialRoutes: (_, initialRoute) {
+          return [AppRouter().generateRoute(RouteSettings(name: initialRoute))];
+        },
         initialRoute: _initialRoutes[index],
         onGenerateRoute: AppRouter().generateRoute,
       ),
@@ -52,8 +64,9 @@ class _NavBarScreenState extends State<NavBarScreen> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        final isFirstRouteInCurrentTab =
-            !await _navigatorKeys[_selectedIndex].currentState!.maybePop();
+        final isFirstRouteInCurrentTab = !await _navigatorKeys[_selectedIndex]
+            .currentState!
+            .maybePop();
         return isFirstRouteInCurrentTab;
       },
       child: Scaffold(

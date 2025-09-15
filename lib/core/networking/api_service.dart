@@ -10,8 +10,8 @@ class ApiService {
 
   ApiService(this.dio) {
     dio.options.baseUrl = ApiConstants.apiBaseUrl;
-    dio.options.connectTimeout = const Duration(seconds: 10); 
-    dio.options.receiveTimeout = const Duration(seconds: 30);
+    dio.options.connectTimeout = const Duration(minutes: 5); 
+    dio.options.receiveTimeout = const Duration(minutes: 5);
     
     dio.interceptors.add(
       InterceptorsWrapper(

@@ -1,3 +1,8 @@
+import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
+import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
+import 'package:chainly/feature/home/data/models/product_model.dart';
 import 'package:chainly/feature/home/presentation/screens/customdrawer.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
@@ -6,10 +11,20 @@ import 'package:chainly/feature/home/presentation/widgets/home_header.dart';
 import 'package:chainly/feature/home/presentation/widgets/insights_section.dart';
 import 'package:chainly/feature/home/presentation/widgets/demand_item.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<ForecastingCubit>().getTopProducts(3);
+  }
+
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
@@ -43,46 +58,61 @@ class HomeScreen extends StatelessWidget {
               const SizedBox(height: 24),
 
               /// Rising Demands
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    "Rising Demands",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const RisingDemandsScreen(),
-                        ),
-                      );
-                    },
-                    child: const Text(
-                      "see all",
-                      style: TextStyle(fontSize: 13, color: Colors.black54),
-                    ),
-                  ),
-                ],
-              ),
               const SizedBox(height: 12),
+              BlocBuilder<ForecastingCubit, ForecastingState>(
+                builder: (context, state) {
+                  final cubit = context.read<ForecastingCubit>();
+                  final products = cubit.products;
 
-              /// Demand Items
-              const DemandItem(
-                title: "Traveller Backpack",
-                stock: "In-Stock: 60",
-                message: "The demand is expected to increase by 15% tomorrow",
-              ),
-              const DemandItem(
-                title: "Traveller Backpack",
-                stock: "In-Stock: 60",
-                message: "The demand is expected to increase by 15% tomorrow",
-              ),
-              const DemandItem(
-                title: "Traveller Backpack",
-                stock: "In-Stock: 60",
-                message: "The demand is expected to increase by 15% tomorrow",
+                  if (state is LoadingProducts && products.isEmpty) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  if (products.isNotEmpty) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text(
+                              "Rising Demands",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () {
+                                Navigator.pushNamed(
+                                  context,
+                                  Routes.allrisingDemand,
+                                );
+                              },
+                              child: const Text("See all"),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        ...products.map(
+                          (p) => DemandItem(
+                            title: p.name,
+                            stock: "In-Stock: ${p.stock}",
+                            message: "Tap to load prediction...",
+                            onTap: () =>
+                                cubit.predictOneProduct(p.id.toString()),
+                          ),
+                        ),
+                      ],
+                    );
+                  }
+
+                  if (state is ProductsError) {
+                    return Center(child: Text(state.message));
+                  }
+
+                  return const SizedBox.shrink();
+                },
               ),
             ],
           ),

@@ -16,10 +16,27 @@ class ApiConstants {
   static const String getProductLines = "ProductionLines";
   static const String createProductLine = "ProductionLines";
   // store sessions id
-  static const String storeSessionId = "Reports/store-session/:id/production-line/:productionLineId";
-//Reports
+  static const String storeSessionId =
+      "Reports/store-session/:id/production-line/:productionLineId";
+  //Reports
   static const String getReportsWithId = "Reports/:reportId";
-  static const String getAllReports = "Reports?pageNumber=1&pageSize=10&startDate=&endDate=";
+  static const String getAllReports =
+      "Reports?pageNumber=1&pageSize=10&startDate=&endDate=";
   static const String getreportSummary = "Reports/summary";
+
+  //================================Forcasting Feature=============================//
+  //backend endpoints
+  static const String getProductByCount = "Products/top/";
+  static const String getAllProducts =
+      "Products";
+  //ai endpoints
+  static const String predictOneProduct =
+      "https://demandforecasting.ambitioussky-2e6e4c68.eastus.azurecontainerapps.io/predict";
+      //this take product id 
+
+  static const String predictMultipleProducts =
+      "https://demandforecasting.ambitioussky-2e6e4c68.eastus.azurecontainerapps.io/predict-batch";
+      //take list of ids
+
 
 }

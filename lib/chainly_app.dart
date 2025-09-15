@@ -11,7 +11,7 @@ class ChainlyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(scaffoldBackgroundColor: AppColors.background),
       onGenerateRoute: AppRouter().generateRoute,
-      initialRoute: Routes.navBar,
+      initialRoute: Routes.onboarding,
     );
   }
 }

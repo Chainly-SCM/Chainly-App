@@ -15,6 +15,8 @@ import 'package:chainly/feature/analysis/data/services/video_analysis_service.da
 import 'package:chainly/feature/analysis/logic/cubit/product_line/product_line_cubit.dart';
 import 'package:chainly/feature/analysis/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analysis_cubit.dart';
+import 'package:chainly/feature/home/data/repos/forecasting_repo.dart';
+import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -76,9 +78,18 @@ Future<void> setupGetIt() async {
     () => ReportsRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ReportsCubit(getIt<ReportsRepository>()));
+
+
+  //Forcasting feature 
+  getIt.registerLazySingleton<ForecastingRepo>(
+    () => ForecastingRepo(getIt<ApiService>()),
+  );
+  getIt.registerFactory(() => ForecastingCubit(getIt<ForecastingRepo>()));
+  
+
+
   print('GetIt initialized with:');
   print('- Dio: ${getIt.isRegistered<Dio>()}');
   print('- ApiService: ${getIt.isRegistered<ApiService>()}');
-  print('- SignUpRepo: ${getIt.isRegistered<SignUpRepo>()}');
-  print('- SignUpCubit: ${getIt.isRegistered<SignUpCubit>()}');
+  
 }

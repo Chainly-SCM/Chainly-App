@@ -28,6 +28,9 @@ class Routes {
   static const String productLine = '/productLine';
   static const String reports = '/reports';
 
+  //prediction feature
+  static const String allrisingDemand = 'allrisingDemand';
+
   // Additional screens
   static const String forgotPassword = '/forgotPassword';
   static const String verifyOtp = '/verifyOtp';
