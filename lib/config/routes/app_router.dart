@@ -15,8 +15,6 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
-import 'package:chainly/feature/Supplies/logic/materials_cubit/materials_cubit.dart';
-import 'package:chainly/feature/Supplies/logic/suppliers_details/material_detail_cubit.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/Supplies_screen.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/SupplyInfoScreen.dart';
 import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
@@ -32,7 +30,6 @@ import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.d
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
 
@@ -132,8 +129,8 @@ class AppRouter {
           create: (_) => InsightsCubit(getIt<InsightsRepo>()),
         ),
         BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
-        BlocProvider<MaterialsCubit>(create: (_) => getIt<MaterialsCubit>()),
-        BlocProvider<MaterialDetailCubit>(create: (_) => getIt<MaterialDetailCubit>()),
+        // BlocProvider<MaterialsCubit>(create: (_) => getIt<MaterialsCubit>()),
+        // BlocProvider<MaterialDetailCubit>(create: (_) => getIt<MaterialDetailCubit>()),
               // BlocProvider<OrdersCubit>(
               //   create: (_) => getIt<OrdersCubit>(),
               // ),
@@ -179,7 +176,7 @@ class AppRouter {
           );
         }
         return MaterialPageRoute(
-          builder: (_) => SupplyInfoScreen(materialId: materialId),
+          builder: (_) => SupplyInfoScreen(name: 'salna', carbon: '358'),
           settings: settings,
         );
       //Video Analysis
