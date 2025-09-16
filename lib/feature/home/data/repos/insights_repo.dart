@@ -1,0 +1,24 @@
+
+
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/feature/home/data/models/insights/insights_model.dart';
+import 'package:dio/dio.dart';
+
+class InsightsRepo {
+  final ApiService apiService;
+  InsightsRepo(this.apiService);
+
+  Future<InsightsModel> getAllInsights() async {
+    try {
+      final response = await apiService.get(
+        ApiConstants.getAllInsights,
+      );
+      return InsightsModel.fromJson(response.data);
+    } on DioError catch (e) {
+      throw Exception(
+        e.response?.data['message'] ?? 'Failed to fetch insights',
+      );
+    }
+  }
+} 

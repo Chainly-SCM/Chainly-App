@@ -24,7 +24,9 @@ import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analys
 import 'package:chainly/feature/analysis/presentation/screens/product_line_screen.dart';
 import 'package:chainly/feature/analysis/presentation/screens/analysis_feature_screen.dart';
 import 'package:chainly/feature/home/data/repos/forecasting_repo.dart';
+import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
+import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/config/routes/app_router.dart';
@@ -123,6 +125,10 @@ class AppRouter {
               BlocProvider<ForecastingCubit>(
                 create: (_) => ForecastingCubit(getIt<ForecastingRepo>()),
               ),
+                BlocProvider<InsightsCubit>(
+          create: (_) => InsightsCubit(getIt<InsightsRepo>()),
+        ),
+        BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
               // BlocProvider<OrdersCubit>(
               //   create: (_) => getIt<OrdersCubit>(),
               // ),
@@ -139,7 +145,6 @@ class AppRouter {
         );
 
       //main app screens
-      // احذفي BlocProvider هنا
       case Routes.home:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
 

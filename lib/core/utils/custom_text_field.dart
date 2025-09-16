@@ -12,12 +12,14 @@ class CustomTextFormField extends StatelessWidget {
     this.labelText,
     this.isObsecureText,
     this.controller,
-
+     this.onChanged,
     this.validator,
     this.suffixIcon,
     this.hasSuffixIcon = false,
     this.hasPrefixIcon = true,
   });
+
+  final void Function(String value)? onChanged;
   double? radio;
   String? hintText;
   String? prefixIcon;
@@ -28,10 +30,12 @@ class CustomTextFormField extends StatelessWidget {
   String? Function(String?)? validator;
   bool hasSuffixIcon;
   bool hasPrefixIcon;
+  
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      onChanged: onChanged,
       validator: validator,
       controller: controller,
       obscureText: isObsecureText ?? false,

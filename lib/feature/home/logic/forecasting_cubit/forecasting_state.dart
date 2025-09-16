@@ -1,5 +1,5 @@
-import 'package:chainly/feature/home/data/models/prediction_model.dart';
-import 'package:chainly/feature/home/data/models/product_model.dart';
+import 'package:chainly/feature/home/data/models/prediction/prediction_model.dart';
+import 'package:chainly/feature/home/data/models/prediction/product_model.dart';
 
 abstract class ForecastingState {}
 
@@ -21,6 +21,18 @@ class PaginatedProductsLoaded extends ForecastingState {
   final ProductsResponse productsResponse;
   PaginatedProductsLoaded(this.productsResponse);
 }
+class LoadingMoreProducts extends ForecastingState {
+  final List<ProductModel> products;
+  final ProductsResponse? lastResponse;
+
+  LoadingMoreProducts({
+    required this.products,
+    this.lastResponse,
+  });
+
+  @override
+  List<Object?> get props => [products, lastResponse];
+}
 
 class PaginatedProductsError extends ForecastingState {
   final String message;
@@ -29,26 +41,44 @@ class PaginatedProductsError extends ForecastingState {
 
 class LoadingPrediction extends ForecastingState {
   final List<ProductModel>? products;
-  LoadingPrediction({this.products});
+  final String? productId; // معرف المنتج الذي يتم التنبؤ له
+  LoadingPrediction({this.products, this.productId});
 }
 
+
+
+
+// إضافة معلمات اختيارية لتحديد المنتج الذي تم التنبؤ له
 class PredictionLoaded extends ForecastingState {
-  final List<ProductModel>? products;
   final PredictionResponse prediction;
+  final List<ProductModel> products;
+  final String? productId; // معرف المنتج الذي تم التنبؤ له
+
   PredictionLoaded({
     required this.prediction,
-    this.products,
+    required this.products,
+    this.productId,
   });
+
+  @override
+  List<Object?> get props => [prediction, products, productId];
 }
 
 class PredictionError extends ForecastingState {
-  final List<ProductModel>? products;
   final String message;
+  final List<ProductModel> products;
+  final String? productId; // معرف المنتج الذي فشل التنبؤ له
+
   PredictionError({
     required this.message,
-    this.products,
+    required this.products,
+    this.productId,
   });
+
+  @override
+  List<Object?> get props => [message, products, productId];
 }
+
 
 class LoadingBatchPrediction extends ForecastingState {}
 

@@ -36,7 +36,7 @@ class CustomEndDrawer extends StatelessWidget {
 
           // 🔹 Items
           _drawerItem(Icons.smart_toy_outlined, "Chatbot", onTap: () {
-            Navigator.pop(context); // يقفل الدراور
+            Navigator.pop(context); 
             // TODO: navigation to chatbot
           }),
           _drawerItem(Icons.qr_code_scanner, "Scanner", onTap: () {
@@ -50,10 +50,10 @@ class CustomEndDrawer extends StatelessWidget {
 
           const Spacer(),
 
-          // 🔹 Logout
           _drawerItem(Icons.logout, "Logout", onTap: () {
             Navigator.pop(context);
-            // TODO: handle logout
+             
+
           }),
           const SizedBox(height: 20),
         ],
