@@ -15,6 +15,7 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/Supplies/logic/all_materials_cubit/all_materials_cubit.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/Supplies_screen.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/SupplyInfoScreen.dart';
 import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
@@ -23,7 +24,7 @@ import 'package:chainly/feature/analysis/logic/cubit/product_line/product_line_c
 import 'package:chainly/feature/analysis/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/analysis/presentation/screens/product_line_screen.dart';
-import 'package:chainly/feature/analysis/presentation/screens/analysis_feature_screen.dart';
+import 'package:chainly/feature/analysis/presentation/screens/detection_screen.dart';
 import 'package:chainly/feature/home/data/repos/forecasting_repo.dart';
 import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
@@ -125,12 +126,14 @@ class AppRouter {
               BlocProvider<ForecastingCubit>(
                 create: (_) => ForecastingCubit(getIt<ForecastingRepo>()),
               ),
-                BlocProvider<InsightsCubit>(
-          create: (_) => InsightsCubit(getIt<InsightsRepo>()),
-        ),
-        BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
-        // BlocProvider<MaterialsCubit>(create: (_) => getIt<MaterialsCubit>()),
-        // BlocProvider<MaterialDetailCubit>(create: (_) => getIt<MaterialDetailCubit>()),
+              BlocProvider<InsightsCubit>(
+                create: (_) => InsightsCubit(getIt<InsightsRepo>()),
+              ),
+              BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
+              BlocProvider<AllMaterialsCubit>(
+                create: (_) => getIt<AllMaterialsCubit>(),
+              ),
+
               // BlocProvider<OrdersCubit>(
               //   create: (_) => getIt<OrdersCubit>(),
               // ),
@@ -152,11 +155,16 @@ class AppRouter {
       case Routes.orders:
         return MaterialPageRoute(builder: (_) => OrdersScreen());
       case Routes.supplies:
-        return MaterialPageRoute(builder: (_) => SuppliesScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<AllMaterialsCubit>(
+            create: (_) => getIt<AllMaterialsCubit>(),
+            child: const SuppliesScreen(),
+          ),
+        );
       case Routes.suppliers:
         return MaterialPageRoute(builder: (_) => SuppliersScreen());
-      case Routes.analysisFeatureScreen:
-        return MaterialPageRoute(builder: (_) => const AnalysisFeatureScreen());
+      case Routes.detection:
+        return MaterialPageRoute(builder: (_) => DetectionScreen());
 
       //===================features==============================//
       //demand forcasting at home screen
@@ -164,7 +172,7 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => const AllRisingDemandsScreen(),
         );
-//supplies feature
+      //supplies feature
       case Routes.supplyInfoScreen:
         final materialId = settings.arguments as int?;
         if (materialId == null) {
@@ -191,7 +199,7 @@ class AppRouter {
               BlocProvider<VideoAnalysisCubit>(
                 create: (_) => VideoAnalysisCubit(
                   getIt<VideoAnalysisRepository>(),
-                  productionLineId: productionLineId, // 
+                  productionLineId: productionLineId, //
                 ),
               ),
             ],
@@ -253,7 +261,6 @@ class AppRouter {
     // throw Exception('No route defined for ${settings.name}');
   }
 }
-
 
 //final forecastCubit = context.read<ForecastingCubit>();
 //final ordersCubit = context.watch<OrdersCubit>();
