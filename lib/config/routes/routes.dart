@@ -30,6 +30,12 @@ class Routes {
 
   //prediction feature
   static const String allrisingDemand = 'allrisingDemand';
+  //Suppliers feature
+  static const String supplyInfoScreen = '/supplyInfoScreen';
+
+
+
+
 
   // Additional screens
   static const String forgotPassword = '/forgotPassword';

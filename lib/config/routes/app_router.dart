@@ -15,7 +15,10 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/Supplies/logic/materials_cubit/materials_cubit.dart';
+import 'package:chainly/feature/Supplies/logic/suppliers_details/material_detail_cubit.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/Supplies_screen.dart';
+import 'package:chainly/feature/Supplies/presentation/screens/SupplyInfoScreen.dart';
 import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
 import 'package:chainly/feature/analysis/data/repos/video_analysis_repo.dart';
 import 'package:chainly/feature/analysis/logic/cubit/product_line/product_line_cubit.dart';
@@ -129,6 +132,8 @@ class AppRouter {
           create: (_) => InsightsCubit(getIt<InsightsRepo>()),
         ),
         BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
+        BlocProvider<MaterialsCubit>(create: (_) => getIt<MaterialsCubit>()),
+        BlocProvider<MaterialDetailCubit>(create: (_) => getIt<MaterialDetailCubit>()),
               // BlocProvider<OrdersCubit>(
               //   create: (_) => getIt<OrdersCubit>(),
               // ),
@@ -147,7 +152,6 @@ class AppRouter {
       //main app screens
       case Routes.home:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
-
       case Routes.orders:
         return MaterialPageRoute(builder: (_) => OrdersScreen());
       case Routes.supplies:
@@ -163,7 +167,21 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => const AllRisingDemandsScreen(),
         );
-
+//supplies feature
+      case Routes.supplyInfoScreen:
+        final materialId = settings.arguments as int?;
+        if (materialId == null) {
+          // Optional: handle missing id
+          return MaterialPageRoute(
+            builder: (_) => const Scaffold(
+              body: Center(child: Text('No material ID provided')),
+            ),
+          );
+        }
+        return MaterialPageRoute(
+          builder: (_) => SupplyInfoScreen(materialId: materialId),
+          settings: settings,
+        );
       //Video Analysis
       case Routes.videoAnalysis:
         final args = settings.arguments as Map<String, dynamic>;
