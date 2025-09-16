@@ -1,9 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/feature/home/data/models/insights/insights_model.dart';
 import 'package:chainly/feature/home/presentation/widgets/insight_card.dart';
+import 'package:flutter/material.dart';
 
 class InsightsSection extends StatelessWidget {
-  const InsightsSection({super.key});
+  final InsightsModel? insights;
+  
+  const InsightsSection({super.key, this.insights});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ class InsightsSection extends StatelessWidget {
                 child: InsightCard(
                   color: Colors.blue.shade100,
                   imagePath: AppImages.done,
-                  value: "120",
+                  value: insights?.deliveredOrders.toString() ?? "0",
                   label: "Delivered Orders",
                 ),
               ),
@@ -33,7 +36,7 @@ class InsightsSection extends StatelessWidget {
                 child: InsightCard(
                   color: Colors.purple.shade100,
                   imagePath: AppImages.cancelled,
-                  value: "100",
+                  value: insights?.cancelledOrders.toString() ?? "0",
                   label: "Cancelled",
                 ),
               ),
@@ -47,7 +50,7 @@ class InsightsSection extends StatelessWidget {
                 child: InsightCard(
                   color: Colors.orange.shade100,
                   imagePath: AppImages.pending,
-                  value: "20",
+                  value: insights?.pendingOrders.toString() ?? "0",
                   label: "Pending orders",
                 ),
               ),
@@ -57,7 +60,7 @@ class InsightsSection extends StatelessWidget {
                 child: InsightCard(
                   color: Colors.pink.shade100,
                   imagePath: AppImages.order,
-                  value: "120",
+                  value: insights?.totalPlacedOrders.toString() ?? "0",
                   label: "Total placed orders",
                 ),
               ),

@@ -23,6 +23,9 @@ class ApiConstants {
   static const String getAllReports =
       "Reports?pageNumber=1&pageSize=10&startDate=&endDate=";
   static const String getreportSummary = "Reports/summary";
+ //================================Get Insights in home =============================//
+static const String getAllInsights =
+      "Orders/summary";
 
   //================================Forcasting Feature=============================//
   //backend endpoints

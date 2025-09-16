@@ -747,8 +747,8 @@
     }
   ],
   "generator": "pub",
-  "generatorVersion": "3.9.0",
+  "generatorVersion": "3.9.2",
   "flutterRoot": "file:///C:/src/flutter",
-  "flutterVersion": "3.35.2",
+  "flutterVersion": "3.35.3",
   "pubCache": "file:///C:/Users/FUTURE/AppData/Local/Pub/Cache"
 }

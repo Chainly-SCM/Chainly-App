@@ -1,5 +1,5 @@
-import 'package:chainly/feature/home/data/models/prediction_model.dart';
-import 'package:chainly/feature/home/data/models/product_model.dart';
+import 'package:chainly/feature/home/data/models/prediction/prediction_model.dart';
+import 'package:chainly/feature/home/data/models/prediction/product_model.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/feature/home/data/repos/forecasting_repo.dart';
@@ -10,7 +10,6 @@ class ForecastingCubit extends Cubit<ForecastingState> {
   final ForecastingRepo repo;
   List<ProductModel> products = [];
   ProductsResponse? _lastResponse;
-  // تخزين التنبؤات لكل منتج
   final Map<String, PredictionResponse> _predictions = {};
 
   Future<void> getTopProducts(int count) async {

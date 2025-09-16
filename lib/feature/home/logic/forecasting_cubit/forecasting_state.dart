@@ -1,5 +1,5 @@
-import 'package:chainly/feature/home/data/models/prediction_model.dart';
-import 'package:chainly/feature/home/data/models/product_model.dart';
+import 'package:chainly/feature/home/data/models/prediction/prediction_model.dart';
+import 'package:chainly/feature/home/data/models/prediction/product_model.dart';
 
 abstract class ForecastingState {}
 

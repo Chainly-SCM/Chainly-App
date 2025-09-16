@@ -1,7 +1,7 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:chainly/core/utils/numbered_pagination.dart';
-import 'package:chainly/feature/home/data/models/product_model.dart';
+import 'package:chainly/feature/home/data/models/prediction/product_model.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/feature/home/presentation/widgets/demand_item.dart';

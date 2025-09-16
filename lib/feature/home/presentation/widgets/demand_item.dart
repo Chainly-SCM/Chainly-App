@@ -1,5 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/feature/home/data/models/prediction_model.dart';
+import 'package:chainly/feature/home/data/models/prediction/prediction_model.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:flutter/material.dart';

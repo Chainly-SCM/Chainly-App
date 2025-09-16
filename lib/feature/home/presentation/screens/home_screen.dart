@@ -1,8 +1,10 @@
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
-import 'package:chainly/feature/home/data/models/product_model.dart';
+import 'package:chainly/feature/home/data/models/prediction/product_model.dart';
+import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/customdrawer.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
@@ -22,8 +24,9 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    // تحميل أول 3 منتجات فقط عند بدء التشغيل
+        context.read<InsightsCubit>().getAllInsights();
     context.read<ForecastingCubit>().getTopProducts(3);
+    
   }
 
   @override
@@ -65,7 +68,22 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 12),
-              const InsightsSection(),
+                BlocBuilder<InsightsCubit, InsightsState>(
+                builder: (context, state) {
+                  if (state is InsightsLoading) {
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    );
+                  } else if (state is InsightsSuccess) {
+                    return InsightsSection(insights: state.insights);
+                  } else if (state is InsightsFailure) {
+                    return Center(child: Text(state.errorMessage));
+                  }
+                  return InsightsSection(insights: null);
+                },
+              ),
               const SizedBox(height: 24),
 
               /// Rising Demands
@@ -112,15 +130,17 @@ class _HomeScreenState extends State<HomeScreen> {
                           ],
                         ),
                         const SizedBox(height: 12),
-                        ...products.take(3).map(
-                          (p) => DemandItem(
-                            title: p.name,
-                            stock: "In-Stock: ${p.stock}",
-                            productId: p.id.toString(),
-                            onTap: () =>
-                                cubit.predictOneProduct(p.id.toString()),
-                          ),
-                        ),
+                        ...products
+                            .take(3)
+                            .map(
+                              (p) => DemandItem(
+                                title: p.name,
+                                stock: "In-Stock: ${p.stock}",
+                                productId: p.id.toString(),
+                                onTap: () =>
+                                    cubit.predictOneProduct(p.id.toString()),
+                              ),
+                            ),
                       ],
                     );
                   }
