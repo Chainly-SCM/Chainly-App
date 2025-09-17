@@ -15,7 +15,9 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/logic/all_materials_cubit/all_materials_cubit.dart';
+import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/Supplies_screen.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/SupplyInfoScreen.dart';
 import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
@@ -133,6 +135,9 @@ class AppRouter {
               BlocProvider<AllMaterialsCubit>(
                 create: (_) => getIt<AllMaterialsCubit>(),
               ),
+              BlocProvider<SuppliersCubit>(
+                create: (_) => SuppliersCubit(getIt<SuppliersRepository>()),
+              ),
 
               // BlocProvider<OrdersCubit>(
               //   create: (_) => getIt<OrdersCubit>(),
@@ -172,21 +177,25 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => const AllRisingDemandsScreen(),
         );
-      //supplies feature
-      case Routes.supplyInfoScreen:
-        final materialId = settings.arguments as int?;
-        if (materialId == null) {
-          // Optional: handle missing id
-          return MaterialPageRoute(
-            builder: (_) => const Scaffold(
-              body: Center(child: Text('No material ID provided')),
-            ),
-          );
-        }
+      //===================Supplies==============================//
+      case Routes.supplyInfo:
+        final args = settings.arguments as Map<String, dynamic>;
+        final int materialId = args['materialId'] as int;
+        final String name = args['name'] as String;
+        final String carbon = args['carbon'] as String;
+
         return MaterialPageRoute(
-          builder: (_) => SupplyInfoScreen(name: 'salna', carbon: '358'),
-          settings: settings,
+          builder: (_) => BlocProvider<SuppliersCubit>(
+            create: (context) => SuppliersCubit(getIt<SuppliersRepository>()),
+            child: SupplyInfoScreen(
+              materialId: materialId,
+              name: name,
+              carbon: carbon,
+            ),
+          ),
         );
+
+      //===================Detection ==============================//
       //Video Analysis
       case Routes.videoAnalysis:
         final args = settings.arguments as Map<String, dynamic>;

@@ -1,6 +1,6 @@
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
-import 'package:chainly/feature/Supplies/data/models/material_response.dart';
+import 'package:chainly/feature/Supplies/data/models/materials/material_response.dart';
 import 'package:dio/dio.dart';
 
 class MaterialsRepository {
@@ -15,7 +15,7 @@ class MaterialsRepository {
     String search = '',
   }) async {
     final response = await apiService.get(
-      ApiConstants.getAllMaterials,
+      ApiConstants.getAllMaterials ,
       queryParameters: {
         'pageNumber': pageNumber,
         'pageSize': pageSize,

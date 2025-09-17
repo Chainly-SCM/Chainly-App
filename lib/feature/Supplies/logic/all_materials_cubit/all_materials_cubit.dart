@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
-import 'package:chainly/feature/Supplies/data/models/material_item.dart';
+import 'package:chainly/feature/Supplies/data/models/materials/material_item.dart';
 import 'package:chainly/feature/Supplies/data/repos/materials_repository.dart';
 
 part 'all_materials_state.dart';

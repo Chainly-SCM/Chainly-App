@@ -9,7 +9,9 @@ import 'package:chainly/feature/Auth/logic/cubits/forget_password/forget_passwor
 import 'package:chainly/feature/Auth/logic/cubits/login/login_cubit.dart';
 import 'package:chainly/feature/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
 import 'package:chainly/feature/Supplies/data/repos/materials_repository.dart';
+import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/logic/all_materials_cubit/all_materials_cubit.dart';
+import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
 import 'package:chainly/feature/analysis/data/repos/reports_repo.dart';
 import 'package:chainly/feature/analysis/data/repos/video_analysis_repo.dart';
@@ -99,6 +101,11 @@ Future<void> setupGetIt() async {
     () => MaterialsRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(() => AllMaterialsCubit(getIt<MaterialsRepository>()));
+ 
+ getIt.registerLazySingleton<SuppliersRepository>(
+    () => SuppliersRepository(getIt<ApiService>()),
+  );
+  getIt.registerFactory(() => SuppliersCubit(getIt<SuppliersRepository>()));
 
   print('GetIt initialized with:');
   print('- Dio: ${getIt.isRegistered<Dio>()}');

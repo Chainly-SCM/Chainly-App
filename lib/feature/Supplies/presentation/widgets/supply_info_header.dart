@@ -13,9 +13,8 @@ class SupplyInfoHeader extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
           icon: Container(
             decoration: const BoxDecoration(
-              color: Color(
-                0xffF2F2F2,
-              ),  shape: BoxShape.circle,
+              color: Color(0xffF2F2F2),
+              shape: BoxShape.circle,
             ),
             padding: const EdgeInsets.all(8),
             child: const Icon(Icons.arrow_back, color: Colors.black, size: 22),
@@ -23,8 +22,24 @@ class SupplyInfoHeader extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         Text(
-          title,
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          title.length > 20 ? '${title.substring(0, 20)}...' : title,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        const Spacer(),
+        IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: Container(
+            decoration: const BoxDecoration(
+              color: Color(0xffF2F2F2),
+              shape: BoxShape.circle,
+            ),
+            padding: const EdgeInsets.all(8),
+            child: const Icon(Icons.search, color: Colors.black, size: 22),
+          ),
         ),
       ],
     );

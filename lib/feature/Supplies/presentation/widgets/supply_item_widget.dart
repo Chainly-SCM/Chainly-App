@@ -1,7 +1,10 @@
+import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
+import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/SupplyInfoScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/feature/Supplies/data/models/material_item.dart';
+import 'package:chainly/feature/Supplies/data/models/materials/material_item.dart';
 
 class SupplyItemWidget extends StatelessWidget {
   final MaterialItem item;
@@ -15,14 +18,17 @@ class SupplyItemWidget extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(8),
       onTap: () {
-        Navigator.push(
+        Navigator.pushNamed(
           context,
-          MaterialPageRoute(
-            builder: (_) =>
-                SupplyInfoScreen(name: item.name, carbon: item.carbonFootprint),
-          ),
+          Routes.supplyInfo,
+          arguments: {
+            'materialId': item.id ?? 0,
+            'name': item.name ?? 'Unknown',
+            'carbon': item.carbonFootprint ?? '—',
+          },
         );
       },
+
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8.0),
         child: Row(
@@ -31,7 +37,9 @@ class SupplyItemWidget extends StatelessWidget {
             // Name
             Expanded(
               child: Text(
-                item.name ?? 'Unknown',
+                (item.name ?? 'Unknown').length > 20
+                    ? '${(item.name ?? 'Unknown').substring(0, 20)}...'
+                    : (item.name ?? 'Unknown'),
                 style: textTheme.bodyMedium?.copyWith(fontSize: 14),
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,

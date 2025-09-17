@@ -32,6 +32,7 @@ class Routes {
   static const String allrisingDemand = 'allrisingDemand';
   //Suppliers feature
   static const String supplyInfoScreen = '/supplyInfoScreen';
+   static const String supplyInfo = '/supplyInfo';
 
 
 

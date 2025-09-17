@@ -1,4 +1,4 @@
-import 'package:chainly/feature/Supplies/data/models/material_item.dart';
+import 'package:chainly/feature/Supplies/data/models/materials/material_item.dart';
 
 class MaterialsResponse {
   final int totalCount;

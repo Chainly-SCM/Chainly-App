@@ -41,7 +41,7 @@ class ApiConstants {
   //================================Supplies Feature=============================//
   static const String getAllMaterials =
       "Materials";
-  static const String getMaterialById = "Materials/"; //+id
+  static const String getMaterialById = "Materials/"; 
 
 
 

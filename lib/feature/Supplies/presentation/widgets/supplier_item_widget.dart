@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart';
 
-class SupplierItem extends StatelessWidget {
+class SupplierItemWidget extends StatelessWidget {
   final int index;
   final String name;
   final String carbon;
 
-  const SupplierItem({
+  const SupplierItemWidget({
     super.key,
     required this.index,
     required this.name,
@@ -25,7 +25,15 @@ class SupplierItem extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text("$index. $name"),
+          Text("$index. "),
+          Text(
+            (name ?? 'Unknown').length > 20
+                ? '${(name ?? 'Unknown').substring(0, 20)}...'
+                : (name ?? 'Unknown'),
+            style: const TextStyle(fontSize: 14),
+            overflow: TextOverflow.ellipsis,
+          ),
+
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
@@ -43,10 +51,7 @@ class SupplierItem extends StatelessWidget {
                 const SizedBox(width: 4),
                 Text(
                   carbon,
-                  style: const TextStyle(
-                    color: Colors.teal,
-                    fontSize: 13,
-                  ),
+                  style: const TextStyle(color: Colors.teal, fontSize: 13),
                 ),
               ],
             ),
