@@ -14,6 +14,8 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
+import 'package:chainly/feature/Insights/logic/cubit/reports_summary_cubit.dart';
 import 'package:chainly/feature/Insights/presentation/screens/insights_screen.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
@@ -137,6 +139,11 @@ class AppRouter {
               BlocProvider<SuppliersCubit>(
                 create: (_) => SuppliersCubit(getIt<SuppliersRepository>()),
               ),
+              BlocProvider(
+                create: (context) =>
+                    ReportSummaryCubit(getIt<ReportSummaryRepo>()),
+                child: const InsightsScreen(),
+              ),
 
               // BlocProvider<OrdersCubit>(
               //   create: (_) => getIt<OrdersCubit>(),
@@ -195,7 +202,12 @@ class AppRouter {
         );
       //===================Insights==============================//
       case Routes.insights:
-        return MaterialPageRoute(builder: (_) => const InsightsScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => ReportSummaryCubit(getIt<ReportSummaryRepo>()),
+            child: const InsightsScreen(),
+          ),
+        );
 
       //===================Detection ==============================//
       //Video Analysis
