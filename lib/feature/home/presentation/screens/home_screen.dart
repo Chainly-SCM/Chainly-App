@@ -1,14 +1,11 @@
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
-import 'package:chainly/feature/home/data/models/prediction/product_model.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/customdrawer.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
-import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dart';
 import 'package:chainly/feature/home/presentation/widgets/home_header.dart';
 import 'package:chainly/feature/home/presentation/widgets/insights_section.dart';
 import 'package:chainly/feature/home/presentation/widgets/demand_item.dart';

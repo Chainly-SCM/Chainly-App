@@ -1,7 +1,6 @@
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
-import 'package:chainly/feature/analysis/presentation/screens/detection_screen.dart';
 import 'package:chainly/feature/nav_bar/nav_item.dart';
 import 'package:flutter/material.dart';
 

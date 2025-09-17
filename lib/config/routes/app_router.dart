@@ -15,7 +15,8 @@ import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
 import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
-import 'package:chainly/feature/Insights/logic/cubit/reports_summary_cubit.dart';
+import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
+import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/feature/Insights/presentation/screens/insights_screen.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
@@ -142,7 +143,11 @@ class AppRouter {
               BlocProvider(
                 create: (context) =>
                     ReportSummaryCubit(getIt<ReportSummaryRepo>()),
-                child: const InsightsScreen(),
+              ),
+              BlocProvider(
+                create: (context) => ProductionLinesCubit(
+                  ProductionLineRepo(context.read<ApiService>()),
+                ),
               ),
 
               // BlocProvider<OrdersCubit>(
@@ -202,10 +207,22 @@ class AppRouter {
         );
       //===================Insights==============================//
       case Routes.insights:
+        final args = settings.arguments as Map<String, dynamic>?;
+        final int? selectedLineId = args != null
+            ? args['productionLineId'] as int?
+            : null;
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => ReportSummaryCubit(getIt<ReportSummaryRepo>()),
-            child: const InsightsScreen(),
+          // Where you navigate to InsightsScreen
+          builder: (context) => BlocProvider(
+            create: (context) => ProductionLinesCubit(
+              ProductionLineRepo(context.read<ApiService>()),
+            ),
+            child: BlocProvider(
+              create: (context) => ReportSummaryCubit(
+                ReportSummaryRepo(context.read<ApiService>()),
+              ),
+              child: InsightsScreen(productionLineId: selectedLineId),
+            ),
           ),
         );
 
