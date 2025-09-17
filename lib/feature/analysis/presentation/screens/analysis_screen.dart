@@ -2,17 +2,14 @@ import 'dart:io';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analysis_state.dart';
-import 'package:chainly/feature/analysis/logic/cubit/report/report_cubit.dart';
-import 'package:chainly/feature/analysis/data/repos/reports_repo.dart';
-import 'package:chainly/core/networking/api_service.dart';
+
 import 'package:dio/dio.dart';
 import 'package:chainly/feature/analysis/presentation/widgets/video_player.dart';
-import 'package:chainly/feature/analysis/presentation/screens/insights_screen.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AnalysisScreen extends StatelessWidget {
-   final int productionLineId;
+  final int productionLineId;
   const AnalysisScreen({super.key, required this.productionLineId});
 
   Future<void> _pickAndUploadVideo(BuildContext context) async {
@@ -34,7 +31,7 @@ class AnalysisScreen extends StatelessWidget {
             children: [
               // Upload Button
               ElevatedButton.icon(
-                icon: const Icon(Icons.upload_file,color: AppColors.primary),
+                icon: const Icon(Icons.upload_file, color: AppColors.primary),
                 label: const Text(
                   "Upload Video",
                   style: TextStyle(color: AppColors.primary),
@@ -58,7 +55,9 @@ class AnalysisScreen extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const CircularProgressIndicator(color:AppColors.primary),
+                            const CircularProgressIndicator(
+                              color: AppColors.primary,
+                            ),
                             const SizedBox(height: 16),
                             Text("Stage: ${state.status.currentStage}"),
                             Text(
@@ -79,24 +78,27 @@ class AnalysisScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 12),
                           ElevatedButton.icon(
-                            icon: const Icon(Icons.insights,color: AppColors.primary),
+                            icon: const Icon(
+                              Icons.insights,
+                              color: AppColors.primary,
+                            ),
                             label: const Text(
                               "View Insights",
                               style: TextStyle(color: AppColors.primary),
                             ),
                             onPressed: () {
-                              final apiService = ApiService(Dio());
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => BlocProvider(
-                                    create: (context) => ReportsCubit(
-                                      ReportsRepository(apiService),
-                                    ),
-                                    child: const InsightsScreen(reportId: 6),
-                                  ),
-                                ),
-                              );
+                              // final apiService = ApiService(Dio());
+                              // Navigator.push(
+                              //   context,
+                              //   MaterialPageRoute(
+                              //     builder: (context) => BlocProvider(
+                              //       create: (context) => ReportsCubit(
+                              //         ReportsRepository(apiService),
+                              //       ),
+                              //       child: const InsightsScreen(reportId: 6),
+                              //     ),
+                              //   ),
+                              // );
                             },
                           ),
                           const SizedBox(height: 12),
@@ -107,7 +109,6 @@ class AnalysisScreen extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                           
                             Text(
                               state.message,
                               style: const TextStyle(color: Colors.red),

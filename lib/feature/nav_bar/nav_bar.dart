@@ -20,7 +20,7 @@ class _NavBarScreenState extends State<NavBarScreen> {
     Routes.orders,
     Routes.supplies,
     Routes.suppliers,
-    Routes.analysisFeatureScreen,
+    Routes.detection,
   ];
 
   final List<GlobalKey<NavigatorState>> _navigatorKeys = List.generate(

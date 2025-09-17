@@ -42,7 +42,8 @@ class ApiConstants {
   static const String getAllMaterials =
       "Materials";
   static const String getMaterialById = "Materials/"; 
-
+  //================================Drawer Feature=============================//
+  static const String getReportSummary = "Reports/summary/";
 
 
 

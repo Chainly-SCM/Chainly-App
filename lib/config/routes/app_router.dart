@@ -1,6 +1,5 @@
 import 'package:chainly/config/token_storage.dart';
 import 'package:chainly/core/helpers/exports.dart';
-
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Auth/data/Repositiorys/forget_password_repo.dart';
 import 'package:chainly/feature/Auth/data/Repositiorys/login_repo.dart';
@@ -15,6 +14,7 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/Insights/presentation/screens/insights_screen.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
@@ -32,13 +32,12 @@ import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dart';
-import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
-
 import 'package:chainly/feature/analysis/presentation/screens/allInsights.dart'
     as new_insights;
-import 'package:chainly/feature/analysis/presentation/screens/Insights_screen.dart'
+import 'package:chainly/feature/analysis/presentation/screens/Insights__video_screen.dart'
     as new_insights_screen;
 
 class AppRouter {
@@ -194,6 +193,9 @@ class AppRouter {
             ),
           ),
         );
+      //===================Insights==============================//
+      case Routes.insights:
+        return MaterialPageRoute(builder: (_) => const InsightsScreen());
 
       //===================Detection ==============================//
       //Video Analysis
@@ -246,7 +248,7 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),
-            child: new_insights_screen.InsightsScreen(reportId: reportId),
+            child: new_insights_screen.InsightsVideoScreen(reportId: reportId),
           ),
           settings: settings,
         );
