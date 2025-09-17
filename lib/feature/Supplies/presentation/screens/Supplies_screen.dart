@@ -1,6 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/utils/custom_text_field.dart';
-import 'package:chainly/feature/Supplies/logic/all_materials_cubit/all_materials_cubit.dart';
+import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/pagination_widget.dart';
 import 'package:flutter/material.dart';
 import '../widgets/supplies_header_widget.dart';
@@ -49,7 +49,7 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
               const SizedBox(height: 20),
               CustomTextFormField(
                 controller: _searchCtrl,
-                hintText: 'Search materials...',
+                hintText: 'Search Supplies...',
                 prefixIcon:  AppImages.search,
                 onChanged: (value) {
                   // reload page 1 whenever query changes
@@ -83,7 +83,7 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                                 : [];
 
                     if (data.isEmpty) {
-                      return const Center(child: Text('No materials found'));
+                      return const Center(child: Text('No Supplies found'));
                     }
 
                     return ListView.separated(

@@ -16,7 +16,7 @@ import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
-import 'package:chainly/feature/Supplies/logic/all_materials_cubit/all_materials_cubit.dart';
+import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/Supplies_screen.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/SupplyInfoScreen.dart';

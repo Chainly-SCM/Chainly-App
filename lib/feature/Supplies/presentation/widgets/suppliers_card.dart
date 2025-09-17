@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart' hide SupplierItem;
 import 'package:chainly/feature/Supplies/data/models/suppliers/supplier_item.dart';
-import 'supplier_item_widget.dart';
 import 'suppliers_pagination.dart';
+import 'supplier_item_widget.dart';
 
 class SuppliersCard extends StatelessWidget {
   final List<SupplierItem> suppliers;
   final int currentPage;
   final int totalPages;
   final Function(int) onPageChanged;
+  final VoidCallback onSortToggle; 
+  final String sortOrder;          
 
   const SuppliersCard({
     super.key,
@@ -16,6 +18,8 @@ class SuppliersCard extends StatelessWidget {
     required this.currentPage,
     required this.totalPages,
     required this.onPageChanged,
+    required this.onSortToggle,
+    required this.sortOrder,
   });
 
   @override
@@ -28,6 +32,7 @@ class SuppliersCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // ---- Header with Sort ----
             Row(
               children: [
                 Image.asset(AppImages.suppliers, width: 24, height: 24),
@@ -37,11 +42,21 @@ class SuppliersCard extends StatelessWidget {
                   style: TextStyle(fontWeight: FontWeight.w500),
                 ),
                 const Spacer(),
-                const Icon(Icons.swap_vert, color: Colors.grey),
+                IconButton(
+                  onPressed: onSortToggle,
+                  icon: Icon(
+                    sortOrder == 'asc'
+                        ? Icons.arrow_upward
+                        : Icons.arrow_downward,
+                    color: Colors.grey,
+                  ),
+                  tooltip: 'Sort',
+                ),
               ],
             ),
             const SizedBox(height: 16),
 
+            // ---- Suppliers list ----
             Expanded(
               child: ListView.builder(
                 itemCount: suppliers.length,
@@ -56,7 +71,7 @@ class SuppliersCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-
+            // ---- Pagination ----
             SuppliersPagination(
               currentPage: currentPage,
               totalPages: totalPages,

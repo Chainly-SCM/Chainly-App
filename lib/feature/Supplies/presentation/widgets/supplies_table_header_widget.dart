@@ -1,4 +1,4 @@
-import 'package:chainly/feature/Supplies/logic/all_materials_cubit/all_materials_cubit.dart';
+import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

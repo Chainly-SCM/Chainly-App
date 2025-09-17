@@ -1,45 +1,52 @@
+import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:flutter/material.dart';
 
 class SupplyInfoHeader extends StatelessWidget {
   final String title;
+  final TextEditingController searchCtrl;
+  final ValueChanged<String> onSearchChanged;
+  final VoidCallback onSortToggle;
 
-  const SupplyInfoHeader({super.key, required this.title});
+  const SupplyInfoHeader({
+    super.key,
+    required this.title,
+    required this.searchCtrl,
+    required this.onSearchChanged,
+    required this.onSortToggle,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       children: [
-        IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Container(
-            decoration: const BoxDecoration(
-              color: Color(0xffF2F2F2),
-              shape: BoxShape.circle,
+        Row(
+          children: [
+            IconButton(
+              onPressed: () => Navigator.pop(context),
+              icon: Container(
+                decoration: const BoxDecoration(
+                  color: Color(0xffF2F2F2),
+                  shape: BoxShape.circle,
+                ),
+                padding: const EdgeInsets.all(8),
+                child: const Icon(
+                  Icons.arrow_back,
+                  color: Colors.black,
+                  size: 22,
+                ),
+              ),
             ),
-            padding: const EdgeInsets.all(8),
-            child: const Icon(Icons.arrow_back, color: Colors.black, size: 22),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Text(
-          title.length > 20 ? '${title.substring(0, 20)}...' : title,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-        const Spacer(),
-        IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Container(
-            decoration: const BoxDecoration(
-              color: Color(0xffF2F2F2),
-              shape: BoxShape.circle,
+            const SizedBox(width: 8),
+            Expanded(
+              child: CustomTextFormField(
+                controller: searchCtrl,
+                hintText: 'Search Suppliers...',
+                prefixIcon: AppImages.search,
+                onChanged: onSearchChanged,
+              ),
             ),
-            padding: const EdgeInsets.all(8),
-            child: const Icon(Icons.search, color: Colors.black, size: 22),
-          ),
+          ],
         ),
       ],
     );

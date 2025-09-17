@@ -25,7 +25,7 @@ class SupplierItemWidget extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text("$index. "),
+          // Text("$index. "),
           Text(
             (name ?? 'Unknown').length > 20
                 ? '${(name ?? 'Unknown').substring(0, 20)}...'

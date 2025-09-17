@@ -1,8 +1,10 @@
 import 'package:bloc/bloc.dart';
+import 'package:chainly/core/networking/dio_error_handler.dart';
 import 'package:meta/meta.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/data/models/suppliers/supplier_item.dart'; // ✅ correct model import
 
+import 'package:dio/dio.dart';
 part 'suppliers_state.dart';
 
 class SuppliersCubit extends Cubit<SuppliersState> {
@@ -18,11 +20,12 @@ class SuppliersCubit extends Cubit<SuppliersState> {
   List<SupplierItem> get suppliers => List.unmodifiable(_suppliers);
 
   Future<void> loadSuppliers({
-    required int materialId,
-    int page = 1,
-    String search = '',
-    String sortOrder = '',
-  }) async {
+  required int materialId,
+  int page = 1,
+  String search = '',
+  String sortOrder = '',
+}) async {
+  try {
     emit(SuppliersLoading(oldData: _suppliers));
 
     final res = await repo.fetchSuppliers(
@@ -44,5 +47,17 @@ class SuppliersCubit extends Cubit<SuppliersState> {
       materialName: res.name,
       materialCarbon: res.carbonFootprint,
     ));
+  } on DioException catch (dioErr) {
+    final message = handleDioError(dioErr, defaultMessage: 'Failed to load suppliers.');
+    emit(SuppliersError(
+      message: message,
+      oldData: List.unmodifiable(_suppliers),
+    ));
+  } catch (e) {
+    emit(SuppliersError(
+      message: 'Something went wrong. Please try again later.',
+      oldData: List.unmodifiable(_suppliers),
+    ));
   }
+}
 }
