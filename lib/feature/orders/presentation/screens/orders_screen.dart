@@ -1,3 +1,4 @@
+import 'package:chainly/feature/orders/presentation/widgets/add_order_button.dart';
 import 'package:flutter/material.dart';
 import '../../data/models/order_model.dart';
 import '../widgets/order_card.dart';
@@ -9,42 +10,15 @@ class OrdersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final orders = [
-      OrderModel(
-        id: "#345567",
-        date: "04 Sep. 2025",
-        status: "Delivered",
-        amount: "£1234",
-      ),
-      OrderModel(
-        id: "#345568",
-        date: "04 Sep. 2025",
-        status: "Cancelled",
-        amount: "£1778",
-      ),
-      OrderModel(
-        id: "#345569",
-        date: "04 Sep. 2025",
-        status: "Processing",
-        amount: "£889",
-      ),
-      OrderModel(
-        id: "#345570",
-        date: "04 Sep. 2025",
-        status: "Delivered",
-        amount: "£1234",
-      ),
-      OrderModel(
-        id: "#345571",
-        date: "04 Sep. 2025",
-        status: "Processing",
-        amount: "£889",
-      ),
+      OrderModel(id: "#345567", status: "Delivered"),
+      OrderModel(id: "#345568", status: "Cancelled"),
+      OrderModel(id: "#345569", status: "Pending"),
+      OrderModel(id: "#345570", status: "Delivered"),
+      OrderModel(id: "#345571", status: "InTransit"),
     ];
 
     return Scaffold(
       backgroundColor: Colors.white,
-
-      
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -54,7 +28,7 @@ class OrdersScreen extends StatelessWidget {
             const SizedBox(height: 20),
 
             const Text(
-              "Orders Tracking",
+              "Orders",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 12),
@@ -69,6 +43,7 @@ class OrdersScreen extends StatelessWidget {
           ],
         ),
       ),
+      floatingActionButton: const AddOrderButton(),
     );
   }
 }

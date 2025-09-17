@@ -20,9 +20,18 @@ class AddSupplierButton extends StatelessWidget {
           );
         } else if (value == 'import') {
           Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const ImportingSheetScreen()),
-          );
+  context,
+  MaterialPageRoute(
+    builder: (_) => ImportingSheetScreen(
+      title: "Import Suppliers Sheet",
+      buttonText: "Import Suppliers",
+      onPressed: () {
+        debugPrint("Suppliers Import tapped");
+      },
+    ),
+  ),
+);
+
         }
       },
       itemBuilder:

@@ -35,10 +35,10 @@ class AppImages {
   static const String cancelled = "assets/icons/cancelled.png";
   static const String pending = "assets/icons/pending.png";
   static const String done = "assets/icons/done.png";
-   static const String notification = "assets/icons/notification.png";
-   static const String drawer = "assets/icons/drawer.png";
-   static const String sorting = "assets/icons/sorting.png";
-
-
-
+  static const String notification = "assets/icons/notification.png";
+  static const String drawer = "assets/icons/drawer.png";
+  static const String sorting = "assets/icons/sorting.png";
+  static const String face = "assets/icons/face.png";
+  static const String notes = "assets/icons/notes.png";
+  static const String date = "assets/icons/date.png";
 }

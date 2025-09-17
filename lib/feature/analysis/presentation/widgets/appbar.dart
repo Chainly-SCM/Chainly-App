@@ -34,16 +34,10 @@ class appbar_analysis extends StatelessWidget {
           ],
         ),
         buildIconButton(
-          onTap:
-              () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder:
-                      (_) => const FilterScreen(
-                        showAmountAndStatus: false,
-                      ), // 👈 هنا التغيير
-                ),
-              ),
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const FilterScreen()),
+          ),
           icon: Icons.filter_list,
         ),
       ],
