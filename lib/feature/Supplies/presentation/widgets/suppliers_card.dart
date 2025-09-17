@@ -1,73 +1,77 @@
 import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart' hide SupplierItem;
-import 'supplier_item.dart';
+import 'package:chainly/feature/Supplies/data/models/suppliers/supplier_item.dart';
 import 'suppliers_pagination.dart';
+import 'supplier_item_widget.dart';
 
 class SuppliersCard extends StatelessWidget {
-  final List<Map<String, String>> currentItems;
-  final int startIndex;
+  final List<SupplierItem> suppliers;
   final int currentPage;
   final int totalPages;
   final Function(int) onPageChanged;
+  final VoidCallback onSortToggle; 
+  final String sortOrder;          
 
   const SuppliersCard({
     super.key,
-    required this.currentItems,
-    required this.startIndex,
+    required this.suppliers,
     required this.currentPage,
     required this.totalPages,
     required this.onPageChanged,
+    required this.onSortToggle,
+    required this.sortOrder,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
       color: const Color(0xffF6F6F6),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 16, 12, 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            /// العنوان
+            // ---- Header with Sort ----
             Row(
               children: [
-                Image.asset(
-                  AppImages.suppliers,
-                  width: 24,
-                  height: 24,
-                  fit: BoxFit.contain,
-                ),
+                Image.asset(AppImages.suppliers, width: 24, height: 24),
                 const SizedBox(width: 8),
                 const Text(
                   "Suppliers & Carbon Footprint",
                   style: TextStyle(fontWeight: FontWeight.w500),
                 ),
                 const Spacer(),
-                const Icon(Icons.swap_vert, color: Colors.grey),
+                IconButton(
+                  onPressed: onSortToggle,
+                  icon: Icon(
+                    sortOrder == 'asc'
+                        ? Icons.arrow_upward
+                        : Icons.arrow_downward,
+                    color: Colors.grey,
+                  ),
+                  tooltip: 'Sort',
+                ),
               ],
             ),
-
             const SizedBox(height: 16),
 
-            /// اللستة
-            ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: currentItems.length,
-              itemBuilder: (context, index) {
-                final item = currentItems[index];
-                return SupplierItem(
-                  index: index + 1 + startIndex,
-                  name: item["name"]!,
-                  carbon: item["carbon"]!,
-                );
-              },
+            // ---- Suppliers list ----
+            Expanded(
+              child: ListView.builder(
+                itemCount: suppliers.length,
+                itemBuilder: (context, index) {
+                  final s = suppliers[index];
+                  return SupplierItemWidget(
+                    index: index + 1,
+                    name: s.name,
+                    carbon: s.carbonFootprint,
+                  );
+                },
+              ),
             ),
-
-            /// الباجينيشن
+            const SizedBox(height: 16),
+            // ---- Pagination ----
             SuppliersPagination(
               currentPage: currentPage,
               totalPages: totalPages,

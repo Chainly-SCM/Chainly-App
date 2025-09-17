@@ -13,7 +13,7 @@ class Routes {
   static const String orders = '/orders';
   static const String supplies = '/supplies';
   static const String suppliers = '/suppliers';
-  static const String analysis = '/analysis';
+  static const String detection = '/detection';
 
   //Computer vision feature
   static const String analysisFeatureScreen = '/analysisFeatureScreen';
@@ -30,6 +30,13 @@ class Routes {
 
   //prediction feature
   static const String allrisingDemand = 'allrisingDemand';
+  //Suppliers feature
+  static const String supplyInfoScreen = '/supplyInfoScreen';
+   static const String supplyInfo = '/supplyInfo';
+
+
+
+
 
   // Additional screens
   static const String forgotPassword = '/forgotPassword';

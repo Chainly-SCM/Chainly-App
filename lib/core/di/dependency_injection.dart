@@ -8,6 +8,10 @@ import 'package:chainly/feature/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.da
 import 'package:chainly/feature/Auth/logic/cubits/forget_password/forget_password_cubit.dart';
 import 'package:chainly/feature/Auth/logic/cubits/login/login_cubit.dart';
 import 'package:chainly/feature/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
+import 'package:chainly/feature/Supplies/data/repos/materials_repository.dart';
+import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
+import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
+import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
 import 'package:chainly/feature/analysis/data/repos/reports_repo.dart';
 import 'package:chainly/feature/analysis/data/repos/video_analysis_repo.dart';
@@ -65,7 +69,7 @@ Future<void> setupGetIt() async {
   getIt.registerFactory(
     () => VideoAnalysisCubit(
       getIt<VideoAnalysisRepository>(),
-      productionLineId: 7, 
+      productionLineId: 7,
     ),
   );
 
@@ -81,19 +85,29 @@ Future<void> setupGetIt() async {
   );
   getIt.registerFactory(() => ReportsCubit(getIt<ReportsRepository>()));
 
-
-  //Forcasting feature 
+  //Forcasting feature
   getIt.registerLazySingleton<ForecastingRepo>(
     () => ForecastingRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ForecastingCubit(getIt<ForecastingRepo>()));
-  
-//insights at home 
-getIt.registerLazySingleton<InsightsRepo>(() => InsightsRepo(getIt<ApiService>()));
-getIt.registerFactory(() => InsightsCubit(getIt<InsightsRepo>()));
+
+  //insights at home
+  getIt.registerLazySingleton<InsightsRepo>(
+    () => InsightsRepo(getIt<ApiService>()),
+  );
+  getIt.registerFactory(() => InsightsCubit(getIt<InsightsRepo>()));
+  //supplies feature
+  getIt.registerLazySingleton<MaterialsRepository>(
+    () => MaterialsRepository(getIt<ApiService>()),
+  );
+  getIt.registerFactory(() => AllMaterialsCubit(getIt<MaterialsRepository>()));
+ 
+ getIt.registerLazySingleton<SuppliersRepository>(
+    () => SuppliersRepository(getIt<ApiService>()),
+  );
+  getIt.registerFactory(() => SuppliersCubit(getIt<SuppliersRepository>()));
 
   print('GetIt initialized with:');
   print('- Dio: ${getIt.isRegistered<Dio>()}');
   print('- ApiService: ${getIt.isRegistered<ApiService>()}');
-  
 }

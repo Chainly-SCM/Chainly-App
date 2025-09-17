@@ -4,14 +4,14 @@ import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/analysis/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/analysis/presentation/screens/product_line_screen.dart';
 
-class AnalysisFeatureScreen extends StatefulWidget {
-  const AnalysisFeatureScreen({super.key});
+class DetectionScreen extends StatefulWidget {
+  const DetectionScreen({super.key});
 
   @override
-  State<AnalysisFeatureScreen> createState() => _AnalysisFeatureScreenState();
+  State<DetectionScreen> createState() => _DetectionScreenState();
 }
 
-class _AnalysisFeatureScreenState extends State<AnalysisFeatureScreen> {
+class _DetectionScreenState extends State<DetectionScreen> {
   @override
   void initState() {
     super.initState();
@@ -32,7 +32,7 @@ class _AnalysisFeatureScreenState extends State<AnalysisFeatureScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-             Text("Analysis feature"),
+             Text("Detection feature"),
               const SizedBox(height: 20),
 
               // Upload / Record row

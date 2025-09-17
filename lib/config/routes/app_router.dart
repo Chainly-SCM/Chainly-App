@@ -15,21 +15,24 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
+import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
+import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/Supplies_screen.dart';
+import 'package:chainly/feature/Supplies/presentation/screens/SupplyInfoScreen.dart';
 import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
 import 'package:chainly/feature/analysis/data/repos/video_analysis_repo.dart';
 import 'package:chainly/feature/analysis/logic/cubit/product_line/product_line_cubit.dart';
 import 'package:chainly/feature/analysis/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/analysis/presentation/screens/product_line_screen.dart';
-import 'package:chainly/feature/analysis/presentation/screens/analysis_feature_screen.dart';
+import 'package:chainly/feature/analysis/presentation/screens/detection_screen.dart';
 import 'package:chainly/feature/home/data/repos/forecasting_repo.dart';
 import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
 
@@ -125,10 +128,17 @@ class AppRouter {
               BlocProvider<ForecastingCubit>(
                 create: (_) => ForecastingCubit(getIt<ForecastingRepo>()),
               ),
-                BlocProvider<InsightsCubit>(
-          create: (_) => InsightsCubit(getIt<InsightsRepo>()),
-        ),
-        BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
+              BlocProvider<InsightsCubit>(
+                create: (_) => InsightsCubit(getIt<InsightsRepo>()),
+              ),
+              BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
+              BlocProvider<AllMaterialsCubit>(
+                create: (_) => getIt<AllMaterialsCubit>(),
+              ),
+              BlocProvider<SuppliersCubit>(
+                create: (_) => SuppliersCubit(getIt<SuppliersRepository>()),
+              ),
+
               // BlocProvider<OrdersCubit>(
               //   create: (_) => getIt<OrdersCubit>(),
               // ),
@@ -147,15 +157,19 @@ class AppRouter {
       //main app screens
       case Routes.home:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
-
       case Routes.orders:
         return MaterialPageRoute(builder: (_) => OrdersScreen());
       case Routes.supplies:
-        return MaterialPageRoute(builder: (_) => SuppliesScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<AllMaterialsCubit>(
+            create: (_) => getIt<AllMaterialsCubit>(),
+            child: const SuppliesScreen(),
+          ),
+        );
       case Routes.suppliers:
         return MaterialPageRoute(builder: (_) => SuppliersScreen());
-      case Routes.analysisFeatureScreen:
-        return MaterialPageRoute(builder: (_) => const AnalysisFeatureScreen());
+      case Routes.detection:
+        return MaterialPageRoute(builder: (_) => DetectionScreen());
 
       //===================features==============================//
       //demand forcasting at home screen
@@ -163,7 +177,25 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => const AllRisingDemandsScreen(),
         );
+      //===================Supplies==============================//
+      case Routes.supplyInfo:
+        final args = settings.arguments as Map<String, dynamic>;
+        final int materialId = args['materialId'] as int;
+        final String name = args['name'] as String;
+        final String carbon = args['carbon'] as String;
 
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<SuppliersCubit>(
+            create: (context) => SuppliersCubit(getIt<SuppliersRepository>()),
+            child: SupplyInfoScreen(
+              materialId: materialId,
+              name: name,
+              carbon: carbon,
+            ),
+          ),
+        );
+
+      //===================Detection ==============================//
       //Video Analysis
       case Routes.videoAnalysis:
         final args = settings.arguments as Map<String, dynamic>;
@@ -176,7 +208,7 @@ class AppRouter {
               BlocProvider<VideoAnalysisCubit>(
                 create: (_) => VideoAnalysisCubit(
                   getIt<VideoAnalysisRepository>(),
-                  productionLineId: productionLineId, // 
+                  productionLineId: productionLineId, //
                 ),
               ),
             ],
@@ -238,7 +270,6 @@ class AppRouter {
     // throw Exception('No route defined for ${settings.name}');
   }
 }
-
 
 //final forecastCubit = context.read<ForecastingCubit>();
 //final ordersCubit = context.watch<OrdersCubit>();

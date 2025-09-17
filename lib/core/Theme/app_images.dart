@@ -22,7 +22,7 @@ class AppImages {
   static const String order = "assets/icons/order.png";
   static const String suppliers = "assets/icons/suppliers.png";
   static const String supplies = "assets/icons/supplies.png";
-  static const String analysis = "assets/icons/analysis.png";
+  static const String detection = "assets/icons/detection.png";
   static const String upload = "assets/icons/upload.png";
   static const String record = "assets/icons/record.png";
   static const String lastSave = "assets/icons/last_save.png";
@@ -37,6 +37,8 @@ class AppImages {
   static const String done = "assets/icons/done.png";
    static const String notification = "assets/icons/notification.png";
    static const String drawer = "assets/icons/drawer.png";
+   static const String sorting = "assets/icons/sorting.png";
+
 
 
 }

@@ -1,14 +1,14 @@
 class ApiConstants {
   //Base URL
   static const String apiBaseUrl = "https://chainly.azurewebsites.net/api/";
-  //Authentication
+  //================================Auth =============================//
   static const String login = "Authentication/login";
   static const String register = "Authentication/register";
   static const String forgotPassword = "Authentication/forget-password";
   static const String resetPassword = "Authentication/reset-password";
   static const String validateOtp = "Authentication/validate-otp";
 
-  //computer vision
+  //================================Video Prediction Feature =============================//
   static const String videoProcess = "http://20.51.117.96:8000/process-video/";
   static const String downloadVideoWithId =
       "http://20.51.117.96:8000/download-video";
@@ -23,23 +23,28 @@ class ApiConstants {
   static const String getAllReports =
       "Reports?pageNumber=1&pageSize=10&startDate=&endDate=";
   static const String getreportSummary = "Reports/summary";
- //================================Get Insights in home =============================//
-static const String getAllInsights =
-      "Orders/summary";
+  //================================Get Insights in home =============================//
+  static const String getAllInsights = "Orders/summary";
 
   //================================Forcasting Feature=============================//
   //backend endpoints
   static const String getProductByCount = "Products/top/";
-  static const String getAllProducts =
-      "Products";
+  static const String getAllProducts = "Products";
   //ai endpoints
   static const String predictOneProduct =
       "https://demandforecasting.ambitioussky-2e6e4c68.eastus.azurecontainerapps.io/predict";
-      //this take product id 
+  //this take product id
 
   static const String predictMultipleProducts =
       "https://demandforecasting.ambitioussky-2e6e4c68.eastus.azurecontainerapps.io/predict-batch";
-      //take list of ids
+
+  //================================Supplies Feature=============================//
+  static const String getAllMaterials =
+      "Materials";
+  static const String getMaterialById = "Materials/"; 
+
+
+
 
 
 }

@@ -1,4 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/utils/custom_text_field.dart';
+import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/pagination_widget.dart';
 import 'package:flutter/material.dart';
 import '../widgets/supplies_header_widget.dart';
@@ -14,35 +16,28 @@ class SuppliesScreen extends StatefulWidget {
 
 class _SuppliesScreenState extends State<SuppliesScreen> {
   int currentPage = 1;
-  final int itemsPerPage = 4;
+  String searchQuery = '';
+  final TextEditingController _searchCtrl = TextEditingController();
 
-  final List<Map<String, dynamic>> supplies = [
-    {"name": "Organic Cotton", "carbon": "2.5 CO₂e"},
-    {"name": "Egyptian Cotton", "carbon": "4.5 CO₂e"},
-    {"name": "Pima Cotton", "carbon": "4 CO₂e"},
-    {"name": "Transitional Cotton", "carbon": "2.5 CO₂e"},
-    {"name": "Organic Cotton", "carbon": "2.5 CO₂e"},
-    {"name": "N Cotton", "carbon": "4.5 CO₂e"},
-    {"name": "Pima Cotton", "carbon": "4 CO₂e"},
-    {"name": "Transitional Cotton", "carbon": "2.5 CO₂e"},
-    {"name": "Organic Cotton", "carbon": "2.5 CO₂e"},
-    {"name": "Egyptian Cotton", "carbon": "4.5 CO₂e"},
-    {"name": "Pima Cotton", "carbon": "4 CO₂e"},
-    {"name": "Transitional Cotton", "carbon": "2.5 CO₂e"},
-    {"name": "N Cotton", "carbon": "4.5 CO₂e"},
-    {"name": "Pima Cotton", "carbon": "4 CO₂e"},
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _fetchPage(); // initial load
+  }
+
+  void _fetchPage({int page = 1, String query = ''}) {
+    setState(() {
+      currentPage = page;
+      searchQuery = query;
+    });
+    context.read<AllMaterialsCubit>().loadMaterials(
+      pageNumber: page,
+      search: query,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    final totalPages = (supplies.length / itemsPerPage).ceil();
-    final startIndex = (currentPage - 1) * itemsPerPage;
-    final endIndex = (startIndex + itemsPerPage <= supplies.length)
-        ? startIndex + itemsPerPage
-        : supplies.length;
-
-    final paginated = supplies.sublist(startIndex, endIndex);
-
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -51,36 +46,84 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SearchBarWidget(),
+              const SizedBox(height: 20),
+              CustomTextFormField(
+                controller: _searchCtrl,
+                hintText: 'Search Supplies...',
+                prefixIcon:  AppImages.search,
+                onChanged: (value) {
+                  // reload page 1 whenever query changes
+                  _fetchPage(page: 1, query: value.trim());
+                },
+              ),
+
+            
               const SizedBox(height: 20),
               const SuppliesHeaderWidget(),
               const SizedBox(height: 30),
               const SuppliesTableHeaderWidget(),
               const Divider(thickness: 1, height: 20),
 
+              // ---------- Materials list ----------
               Expanded(
-                child: ListView.separated(
-                  itemCount: paginated.length,
-                  separatorBuilder: (_, __) => const Divider(
-                    thickness: 0.8,
-                    height: 20,
-                    color: Colors.grey,
-                  ),
-                  itemBuilder: (context, index) {
-                    final item = paginated[index];
-                    return SupplyItemWidget(item: item);
+                child: BlocBuilder<AllMaterialsCubit, MaterialsState>(
+                  builder: (context, state) {
+                    if (state is MaterialsLoading && state.oldData.isEmpty) {
+                      return const Center(
+                        child: CircularProgressIndicator(color: AppColors.primary),
+                      );
+                    }
+
+                    final data = (state is MaterialsLoaded)
+                        ? state.data
+                        : (state is MaterialsLoading)
+                            ? state.oldData
+                            : (state is MaterialsError)
+                                ? state.oldData
+                                : [];
+
+                    if (data.isEmpty) {
+                      return const Center(child: Text('No Supplies found'));
+                    }
+
+                    return ListView.separated(
+                      itemCount: data.length,
+                      separatorBuilder: (_, __) => const Divider(
+                        thickness: 0.8,
+                        height: 20,
+                        color: Colors.grey,
+                      ),
+                      itemBuilder: (context, index) {
+                        final item = data[index];
+                        return SupplyItemWidget(item: item);
+                      },
+                    );
                   },
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
 
-              PaginationWidget(
-                totalPages: totalPages,
-                currentPage: currentPage,
-                onPageChange: (page) {
-                  setState(() => currentPage = page);
-                },
-              ),
+              // ---------- Pagination ----------
+            BlocBuilder<AllMaterialsCubit, MaterialsState>(
+  builder: (context, state) {
+    int totalPages = 1;
+    int currentPage = 1;
+
+    if (state is MaterialsLoaded) {
+      totalPages = state.totalPages;
+      currentPage = context.read<AllMaterialsCubit>().currentPage;
+    }
+
+    return PaginationWidget(
+      totalPages: totalPages,
+      currentPage: currentPage,
+      onPageChange: (page) {
+        _fetchPage(page: page, query: searchQuery);
+      },
+    );
+  },
+),
+
             ],
           ),
         ),
