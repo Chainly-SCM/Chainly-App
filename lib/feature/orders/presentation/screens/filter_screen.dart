@@ -2,12 +2,7 @@ import '../../../../core/helpers/exports.dart';
 import '../widgets/custom_buttons.dart';
 
 class FilterScreen extends StatelessWidget {
-  final bool showAmountAndStatus; // 👈 باراميتر يتحكم في العرض
-
-  const FilterScreen({
-    super.key,
-    this.showAmountAndStatus = true, // 👈 الافتراضي يعرضهم
-  });
+  const FilterScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -37,25 +32,12 @@ class FilterScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const SectionTitle("Status"),
+            const SizedBox(height: 10),
 
-            /// 👇 هيظهر فقط لو showAmountAndStatus = true
-            if (showAmountAndStatus) ...[
-              const SectionTitle("Amount Range"),
-              const SizedBox(height: 10),
-              Row(
-                children: const [
-                  Expanded(child: InputBox(label: "Min")),
-                  SizedBox(width: 12),
-                  Text(":", style: TextStyle(fontSize: 18)),
-                  SizedBox(width: 12),
-                  Expanded(child: InputBox(label: "Max")),
-                ],
-              ),
-              const SizedBox(height: 24),
-
-              const SectionTitle("Status"),
-              const SizedBox(height: 10),
-              Row(
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
                 children: const [
                   StatusChip(
                     text: "Delivered",
@@ -70,27 +52,21 @@ class FilterScreen extends StatelessWidget {
                   ),
                   SizedBox(width: 10),
                   StatusChip(
-                    text: "Processing",
+                    text: "Pending",
                     selected: false,
                     color: Colors.purple,
                   ),
+                  SizedBox(width: 10),
+                  StatusChip(
+                    text: "InTransit",
+                    selected: false,
+                    color: Colors.blue,
+                  ),
                 ],
               ),
-              const SizedBox(height: 24),
-            ],
-
-            /// جزء التاريخ مش بيتأثر
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
-                SectionTitle("Date"),
-                SizedBox(height: 10),
-                DateField(label: "Start Date:"),
-                SizedBox(height: 14),
-                DateField(label: "End Date:"),
-              ],
             ),
-            const SizedBox(height: 50),
+
+            const SizedBox(height: 40),
 
             Row(
               children: [
