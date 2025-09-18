@@ -1,3 +1,4 @@
+import 'package:chainly/config/routes/routes.dart';
 import 'package:flutter/material.dart';
 
 class CustomEndDrawer extends StatelessWidget {
@@ -45,7 +46,7 @@ class CustomEndDrawer extends StatelessWidget {
           }),
           _drawerItem(Icons.analytics_outlined, "Insights", onTap: () {
             Navigator.pop(context);
-            // TODO: navigation to insights
+            Navigator.pushNamed(context, Routes.insights);
           }),
 
           const Spacer(),

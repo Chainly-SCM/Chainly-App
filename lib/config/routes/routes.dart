@@ -16,7 +16,6 @@ class Routes {
   static const String detection = '/detection';
 
   //Computer vision feature
-  static const String analysisFeatureScreen = '/analysisFeatureScreen';
   static const String videoAnalysis = '/videoAnalysis';
   static const String videoRecorder = '/videoRecorder';
 
@@ -33,7 +32,8 @@ class Routes {
   //Suppliers feature
   static const String supplyInfoScreen = '/supplyInfoScreen';
    static const String supplyInfo = '/supplyInfo';
-
+   //Insights feature
+   static const String insights = '/insights';
 
 
 

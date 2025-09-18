@@ -8,6 +8,9 @@ import 'package:chainly/feature/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.da
 import 'package:chainly/feature/Auth/logic/cubits/forget_password/forget_password_cubit.dart';
 import 'package:chainly/feature/Auth/logic/cubits/login/login_cubit.dart';
 import 'package:chainly/feature/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
+import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
+import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
+import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/feature/Supplies/data/repos/materials_repository.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
@@ -106,7 +109,17 @@ Future<void> setupGetIt() async {
     () => SuppliersRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(() => SuppliersCubit(getIt<SuppliersRepository>()));
-
+//insights at home
+  getIt.registerLazySingleton<ReportSummaryRepo>(
+    () => ReportSummaryRepo(getIt<ApiService>()),
+  );
+  getIt.registerFactory(() => ReportSummaryCubit(getIt<ReportSummaryRepo>()));
+ 
+ //for product line at insights screen
+  getIt.registerFactory(() => ProductionLinesCubit(getIt<ProductionLineRepo>()));
+  
+  
+  
   print('GetIt initialized with:');
   print('- Dio: ${getIt.isRegistered<Dio>()}');
   print('- ApiService: ${getIt.isRegistered<ApiService>()}');
