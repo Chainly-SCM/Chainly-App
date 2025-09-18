@@ -1,5 +1,8 @@
+import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
+import '../widgets/custom_tile.dart';
+import '../widgets/import_button.dart';
+import '../widgets/app_header.dart';
 
 class ImportingSheetScreen extends StatelessWidget {
   final String title;
@@ -21,12 +24,12 @@ class ImportingSheetScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           const SizedBox(height: 20),
-          AppHeader(title: title),
+          AppHeader(title: "Importing Sheet"),
           const SizedBox(height: 24),
 
-          _buildCustomTile(
+          const CustomTile(
             title: "General Instructions",
-            children: const [
+            children: [
               Text("The file must be an Excel file (xlsx/xls)."),
               SizedBox(height: 8),
               Text(
@@ -39,9 +42,9 @@ class ImportingSheetScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          _buildCustomTile(
+          const CustomTile(
             title: "Supplier sheet instructions",
-            children: const [
+            children: [
               Text("Required columns:"),
               Text("SupplierId"),
               Text("Name"),
@@ -53,9 +56,9 @@ class ImportingSheetScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          _buildCustomTile(
+          const CustomTile(
             title: "Materials sheet instructions",
-            children: const [
+            children: [
               Text("Required columns:"),
               Text("MaterialId"),
               Text("Name"),
@@ -64,9 +67,9 @@ class ImportingSheetScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          _buildCustomTile(
+          const CustomTile(
             title: "Supplier/Material sheet instructions",
-            children: const [
+            children: [
               Text("Defines the relationship between suppliers and materials."),
               Text("Required columns:"),
               Text("SupplierId"),
@@ -75,84 +78,8 @@ class ImportingSheetScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
 
-          // زرار ديناميكي
-          ElevatedButton.icon(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.teal,
-              minimumSize: const Size(double.infinity, 58),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-              ),
-            ),
-            onPressed: onPressed,
-            label: Text(
-              buttonText,
-              style: const TextStyle(color: Colors.white, fontSize: 16),
-            ),
-          ),
+          ImportButton(buttonText: buttonText, onPressed: onPressed),
         ],
-      ),
-    );
-  }
-
-  static Widget _buildCustomTile({
-    required String title,
-    required List<Widget> children,
-  }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xffF0F0F0),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Theme(
-        data: ThemeData().copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          collapsedIconColor: Colors.black,
-          iconColor: Colors.black,
-          title: Row(
-            children: [
-              Image.asset(
-                AppImages.sheet,
-                height: 20,
-                width: 20,
-                color: AppColors.darkGrey,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.darkGrey,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          children: [
-            Container(
-              width: double.infinity,
-              margin: const EdgeInsets.all(12),
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.1),
-                    blurRadius: 5,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: children,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

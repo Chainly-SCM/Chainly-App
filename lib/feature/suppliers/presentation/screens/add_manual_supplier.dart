@@ -1,6 +1,9 @@
+import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
+import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
-import 'package:flutter/material.dart';
+import '../widgets/outlined_image_button.dart';
+import '../widgets/section_card.dart';
 
 class NewSupplierScreen extends StatelessWidget {
   const NewSupplierScreen({super.key});
@@ -8,39 +11,31 @@ class NewSupplierScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black87),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: const Text(
-          "New Supplier",
-          style: TextStyle(color: Colors.black87, fontSize: 18),
-        ),
-        backgroundColor: Colors.white,
-        elevation: 0,
-        centerTitle: false,
-      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            AppHeader(title: 'Add New Supplier'),
+            const SizedBox(height: 20),
             Wrap(
               spacing: 10,
-              children: [
-                buildOutlinedButtonWithImage(
-                  AppImages.Facility,
-                  "Add Facility",
+              children: const [
+                OutlinedImageButton(
+                  imagePath: AppImages.Facility,
+                  label: "Weaving & dyeing plant",
                 ),
-                buildOutlinedButtonWithImage(AppImages.sector, "Add Sector"),
+                OutlinedImageButton(
+                  imagePath: AppImages.sector,
+                  label: "Textiles",
+                ),
               ],
             ),
-
             const SizedBox(height: 20),
 
-            _buildSectionCard(
+            SectionCard(
               title: "Personal Information",
+              icon: Icons.person_outline,
               child: Column(
                 children: [
                   TextField(
@@ -66,7 +61,6 @@ class NewSupplierScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   const SizedBox(height: 12),
                   ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
@@ -80,13 +74,12 @@ class NewSupplierScreen extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder:
-                              (context) => SignUpLocationScreen(
-                                role: "supplier",
-                                email: "test@example.com",
-                                fullName: "John Doe",
-                                companyName: "My Company",
-                              ),
+                          builder: (context) => SignUpLocationScreen(
+                            role: "supplier",
+                            email: "test@example.com",
+                            fullName: "John Doe",
+                            companyName: "My Company",
+                          ),
                         ),
                       );
                     },
@@ -99,12 +92,11 @@ class NewSupplierScreen extends StatelessWidget {
                 ],
               ),
             ),
-
             const SizedBox(height: 20),
 
-            // Supplies & Carbon Footprint
-            _buildSectionCard(
+            SectionCard(
               title: "Supplies & Carbon Footprint",
+              icon: Icons.inventory_2_outlined,
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.teal,
@@ -113,9 +105,7 @@ class NewSupplierScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                onPressed: () {
-                  debugPrint("Add supply tapped");
-                },
+                onPressed: () => debugPrint("Add supply tapped"),
                 icon: const Icon(Icons.add, color: Colors.white),
                 label: const Text(
                   "Add supply",
@@ -125,52 +115,6 @@ class NewSupplierScreen extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget buildOutlinedButtonWithImage(String imagePath, String label) {
-    return OutlinedButton.icon(
-      style: OutlinedButton.styleFrom(
-        backgroundColor: const Color(0xFFDAF1EE),
-        side: const BorderSide(color: Colors.teal),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
-      onPressed: () {
-        debugPrint("$label tapped");
-      },
-      icon: Image.asset(imagePath, height: 20, width: 20, fit: BoxFit.contain),
-      label: Text(label, style: const TextStyle(color: Colors.teal)),
-    );
-  }
-
-  Widget _buildSectionCard({required String title, required Widget child}) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.grey[100],
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.person_outline, size: 18, color: Colors.black54),
-              const SizedBox(width: 6),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          child,
-        ],
       ),
     );
   }
