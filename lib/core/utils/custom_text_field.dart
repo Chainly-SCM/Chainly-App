@@ -46,8 +46,8 @@ class CustomTextFormField extends StatelessWidget {
         fillColor: AppColors.textFieldBackground,
         hintText: hintText,
         labelText: labelText,
-        labelStyle: AppTextStyles.poppins14Regular(color: AppColors.grey),
-        hintStyle: AppTextStyles.poppins14Regular(color: AppColors.grey),
+        labelStyle: AppTextStyles.urbanist16Bold(color: AppColors.grey),
+        hintStyle: AppTextStyles.urbanist16Bold(color: AppColors.grey),
         prefixIcon:
             hasPrefixIcon && prefixIcon != null
                 ? Padding(

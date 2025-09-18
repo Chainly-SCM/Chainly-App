@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:chainly/feature/Auth/data/Repositiorys/sign_up_repo.dart';
-import 'package:chainly/feature/Auth/data/models/Signup/sign_up_response_model.dart';
 import 'package:dio/dio.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import '../../../data/models/Signup/sign_up_request_model.dart';
