@@ -9,6 +9,7 @@ import 'package:chainly/feature/Auth/logic/cubits/forget_password/forget_passwor
 import 'package:chainly/feature/Auth/logic/cubits/login/login_cubit.dart';
 import 'package:chainly/feature/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
 import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
+import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/feature/Supplies/data/repos/materials_repository.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
@@ -113,7 +114,10 @@ Future<void> setupGetIt() async {
     () => ReportSummaryRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ReportSummaryCubit(getIt<ReportSummaryRepo>()));
- // 
+ 
+ //for product line at insights screen
+  getIt.registerFactory(() => ProductionLinesCubit(getIt<ProductionLineRepo>()));
+  
   
   
   print('GetIt initialized with:');

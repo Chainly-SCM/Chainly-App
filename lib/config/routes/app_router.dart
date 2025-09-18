@@ -140,31 +140,16 @@ class AppRouter {
               BlocProvider<SuppliersCubit>(
                 create: (_) => SuppliersCubit(getIt<SuppliersRepository>()),
               ),
-              BlocProvider(
-                create: (context) =>
-                    ReportSummaryCubit(getIt<ReportSummaryRepo>()),
+              BlocProvider<ReportSummaryCubit>(
+                create: (_) => getIt<ReportSummaryCubit>(),
               ),
-              BlocProvider(
-                create: (context) => ProductionLinesCubit(
-                  ProductionLineRepo(context.read<ApiService>()),
-                ),
+              BlocProvider<ProductionLinesCubit>(
+                create: (_) => getIt<ProductionLinesCubit>(),
               ),
-
-              // BlocProvider<OrdersCubit>(
-              //   create: (_) => getIt<OrdersCubit>(),
-              // ),
-              // BlocProvider<SuppliesCubit>(
-              //   create: (_) => getIt<SuppliesCubit>(),
-              // ),
-              // BlocProvider<SuppliersCubit>(
-              //   create: (_) => getIt<SuppliersCubit>(),
-              // ),
-              BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
             ],
             child: NavBarScreen(),
           ),
         );
-
       //main app screens
       case Routes.home:
         return MaterialPageRoute(builder: (_) => const HomeScreen());
@@ -211,18 +196,18 @@ class AppRouter {
         final int? selectedLineId = args != null
             ? args['productionLineId'] as int?
             : null;
+
         return MaterialPageRoute(
-          // Where you navigate to InsightsScreen
-          builder: (context) => BlocProvider(
-            create: (context) => ProductionLinesCubit(
-              ProductionLineRepo(context.read<ApiService>()),
-            ),
-            child: BlocProvider(
-              create: (context) => ReportSummaryCubit(
-                ReportSummaryRepo(context.read<ApiService>()),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<ProductionLinesCubit>(
+                create: (_) => getIt<ProductionLinesCubit>(),
               ),
-              child: InsightsScreen(productionLineId: selectedLineId),
-            ),
+              BlocProvider<ReportSummaryCubit>(
+                create: (_) => getIt<ReportSummaryCubit>(),
+              ),
+            ],
+            child: InsightsScreen(productionLineId: selectedLineId),
           ),
         );
 
