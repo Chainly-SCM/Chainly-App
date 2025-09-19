@@ -31,6 +31,7 @@
         "flutter_secure_storage",
         "flutter_test",
         "get_it",
+        "mobile_scanner",
         "percent_indicator",
         "pretty_dio_logger",
         "shared_preferences",
@@ -1118,6 +1119,16 @@
       "name": "sprintf",
       "version": "7.0.0",
       "dependencies": []
+    },
+    {
+      "name": "mobile_scanner",
+      "version": "6.0.10",
+      "dependencies": [
+        "flutter",
+        "flutter_web_plugins",
+        "plugin_platform_interface",
+        "web"
+      ]
     }
   ],
   "configVersion": 1

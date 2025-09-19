@@ -19,9 +19,7 @@ class CustomEndDrawer extends StatelessWidget {
         children: [
           // 🔹 Header
           const DrawerHeader(
-            decoration: BoxDecoration(
-              color: Color(0xffD9F0EB),
-            ),
+            decoration: BoxDecoration(color: Color(0xffD9F0EB)),
             child: Align(
               alignment: Alignment.bottomLeft,
               child: Text(
@@ -36,26 +34,40 @@ class CustomEndDrawer extends StatelessWidget {
           ),
 
           // 🔹 Items
-          _drawerItem(Icons.smart_toy_outlined, "Chatbot", onTap: () {
-            Navigator.pop(context); 
-            // TODO: navigation to chatbot
-          }),
-          _drawerItem(Icons.qr_code_scanner, "Scanner", onTap: () {
-            Navigator.pop(context);
-            // TODO: navigation to scanner
-          }),
-          _drawerItem(Icons.analytics_outlined, "Insights", onTap: () {
-            Navigator.pop(context);
-            Navigator.pushNamed(context, Routes.insights);
-          }),
+          _drawerItem(
+            Icons.smart_toy_outlined,
+            "Chatbot",
+            onTap: () {
+              Navigator.pop(context);
+              // TODO: navigation to chatbot
+            },
+          ),
+          _drawerItem(
+            Icons.qr_code_scanner,
+            "Scanner",
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, Routes.scanner);
+            },
+          ),
+          _drawerItem(
+            Icons.analytics_outlined,
+            "Insights",
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, Routes.insights);
+            },
+          ),
 
           const Spacer(),
 
-          _drawerItem(Icons.logout, "Logout", onTap: () {
-            Navigator.pop(context);
-             
-
-          }),
+          _drawerItem(
+            Icons.logout,
+            "Logout",
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
           const SizedBox(height: 20),
         ],
       ),

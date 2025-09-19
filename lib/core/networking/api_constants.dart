@@ -39,13 +39,11 @@ class ApiConstants {
       "https://demandforecasting.ambitioussky-2e6e4c68.eastus.azurecontainerapps.io/predict-batch";
 
   //================================Supplies Feature=============================//
-  static const String getAllMaterials =
-      "Materials";
-  static const String getMaterialById = "Materials/"; 
+  static const String getAllMaterials = "Materials";
+  static const String getMaterialById = "Materials/";
   //================================Drawer Feature=============================//
   static const String getReportSummary = "Reports/summary/";
 
-
-
-
+  //================================ statuses =============================//
+  static const String getOrderStatuses = '/orders/statuses';
 }

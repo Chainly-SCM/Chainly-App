@@ -36,6 +36,7 @@ import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.d
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dart';
 import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/feature/home/presentation/screens/scanner_screen.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
 import 'package:chainly/feature/analysis/presentation/screens/allInsights.dart'
@@ -249,6 +250,8 @@ class AppRouter {
           settings: settings,
         );
 
+      case Routes.scanner:
+        return MaterialPageRoute(builder: (_) => const ScannerScreen());
       case Routes.insightDetails:
         final reportId = settings.arguments as int?;
         if (reportId == null) {
