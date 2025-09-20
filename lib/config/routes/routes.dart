@@ -35,6 +35,8 @@ class Routes {
    //Insights feature
    static const String insights = '/insights';
      static const String codeScanner = '/codeScanner';
+
+     //
    
   
 

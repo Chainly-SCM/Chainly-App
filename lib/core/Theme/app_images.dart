@@ -41,4 +41,5 @@ class AppImages {
   static const String face = "assets/icons/face.png";
   static const String notes = "assets/icons/notes.png";
   static const String date = "assets/icons/date.png";
+  static const String progress = "assets/icons/progress.png";
 }
