@@ -41,7 +41,7 @@ class FilterScreen extends StatelessWidget {
                 children: const [
                   StatusChip(
                     text: "Delivered",
-                    selected: true,
+                    selected: false,
                     color: AppColors.primary,
                   ),
                   SizedBox(width: 10),
@@ -61,6 +61,12 @@ class FilterScreen extends StatelessWidget {
                     text: "InTransit",
                     selected: false,
                     color: Colors.blue,
+                  ),
+                  SizedBox(width: 10),
+                  StatusChip(
+                    text: "Shipped",
+                    selected: false,
+                    color: Colors.orange,
                   ),
                 ],
               ),

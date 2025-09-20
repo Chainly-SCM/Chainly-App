@@ -5,12 +5,15 @@ class ExpandableLocation extends StatelessWidget {
   final String title;
   final String status;
   final List<Widget> fields;
-
+  final VoidCallback? onOpenMap;
+  final VoidCallback? onEdit;
   const ExpandableLocation({
     super.key,
     required this.title,
     required this.status,
     required this.fields,
+    this.onOpenMap,
+    this.onEdit,
   });
 
   @override
@@ -41,6 +44,11 @@ class ExpandableLocation extends StatelessWidget {
                 ),
               ),
               StatusBadge(status: status),
+              if (onEdit != null)
+                IconButton(
+                  icon: const Icon(Icons.edit, size: 18),
+                  onPressed: onEdit,
+                ),
             ],
           ),
           children: [
@@ -58,7 +66,27 @@ class ExpandableLocation extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Column(children: fields),
+              child: Column(
+                children: [
+                  ...fields,
+                  const SizedBox(height: 12),
+                  ElevatedButton.icon(
+                    onPressed: onOpenMap,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xff2E8B7D),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      minimumSize: const Size(double.infinity, 48),
+                    ),
+                    icon: const Icon(Icons.location_pin, color: Colors.white),
+                    label: const Text(
+                      'Open location in map',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

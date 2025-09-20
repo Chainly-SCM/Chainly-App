@@ -27,7 +27,6 @@ class OrderCard extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // Left info
             Row(
               children: [
                 Container(
@@ -38,21 +37,35 @@ class OrderCard extends StatelessWidget {
                     border: Border.all(color: Colors.grey.shade300, width: 1),
                   ),
                   child: Image.asset(
-                   AppImages.order,
+                    AppImages.order,
                     width: 24,
                     height: 24,
                     color: Colors.black54,
                   ),
                 ),
                 const SizedBox(width: 10),
-                Text(
-                  order.id,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      order.id,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      order.date, style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
 
-            // Right status badge
             _buildStatusBadge(order.status),
           ],
         ),
