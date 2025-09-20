@@ -18,6 +18,8 @@ import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/feature/Insights/presentation/screens/insights_screen.dart';
+import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
+import 'package:chainly/feature/Scanner/presentation/screens/scanner_screen.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
@@ -210,7 +212,15 @@ class AppRouter {
             child: InsightsScreen(productionLineId: selectedLineId),
           ),
         );
+              //===================Scanner ==============================//
 
+case Routes.codeScanner:
+  return MaterialPageRoute(
+    builder: (_) => BlocProvider(
+      create: (_) => getIt<ScannerCubit>(),
+      child:  ScannerScreen(),
+    ),
+  );
       //===================Detection ==============================//
       //Video Analysis
       case Routes.videoAnalysis:

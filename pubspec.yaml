@@ -55,6 +55,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   get_it: ^8.2.0
+  mobile_scanner: ^7.0.1
   percent_indicator: ^4.2.5
   pretty_dio_logger: ^1.4.0
   shared_preferences: ^2.5.3

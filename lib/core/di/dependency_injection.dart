@@ -11,6 +11,9 @@ import 'package:chainly/feature/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
 import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
+import 'package:chainly/feature/Scanner/data/Scanner_repo.dart';
+import 'package:chainly/feature/Scanner/data/repository/scanner_repo.dart';
+import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/feature/Supplies/data/repos/materials_repository.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
@@ -117,9 +120,8 @@ Future<void> setupGetIt() async {
  
  //for product line at insights screen
   getIt.registerFactory(() => ProductionLinesCubit(getIt<ProductionLineRepo>()));
-  
-  
-  
+  //Scanner feature
+ 
   print('GetIt initialized with:');
   print('- Dio: ${getIt.isRegistered<Dio>()}');
   print('- ApiService: ${getIt.isRegistered<ApiService>()}');
