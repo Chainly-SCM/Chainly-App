@@ -2,6 +2,7 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/analysis/logic/cubit/report/report_cubit.dart';
+import 'package:chainly/feature/analysis/presentation/screens/filter_screen.dart';
 import 'package:chainly/feature/analysis/presentation/screens/product_line_screen.dart';
 
 class DetectionScreen extends StatefulWidget {
@@ -26,13 +27,71 @@ class _DetectionScreenState extends State<DetectionScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-      
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-             Text("Detection feature"),
+              const SizedBox(height: 20),
+              Row(
+                children: [
+                  Text(
+                    "Defect Detection",
+                    style: TextStyle(
+                      fontSize: 20,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const Spacer(),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const FilterDataction(),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade200,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      padding: const EdgeInsets.all(8),
+                      child: const Icon(
+                        Icons.search,
+                        color: Colors.black,
+                        size: 22,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const FilterDataction(),
+                        ),
+                      );
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade200,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      padding: const EdgeInsets.all(8),
+                      child: const Icon(
+                        Icons.filter_list,
+                        color: Colors.black,
+                        size: 22,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 20),
 
               // Upload / Record row
@@ -177,8 +236,11 @@ class _DetectionScreenState extends State<DetectionScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.error_outline,
-                                color: Colors.red, size: 48),
+                            const Icon(
+                              Icons.error_outline,
+                              color: Colors.red,
+                              size: 48,
+                            ),
                             const SizedBox(height: 16),
                             Text(
                               'Error fetching reports',
@@ -194,9 +256,9 @@ class _DetectionScreenState extends State<DetectionScreen> {
                             ElevatedButton(
                               onPressed: () {
                                 context.read<ReportsCubit>().getAllReports(
-                                      pageNumber: 1,
-                                      pageSize: 6,
-                                    );
+                                  pageNumber: 1,
+                                  pageSize: 6,
+                                );
                               },
                               child: const Text("Try Again"),
                             ),
@@ -233,7 +295,12 @@ class _DetectionScreenState extends State<DetectionScreen> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Image.asset(image, width: 21, height: 21, fit: BoxFit.contain),
+            child: Image.asset(
+              image,
+              width: 21,
+              height: 21,
+              fit: BoxFit.contain,
+            ),
           ),
           const SizedBox(height: 12),
           Text(

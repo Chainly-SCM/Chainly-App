@@ -6,7 +6,6 @@
 // import 'package:path/path.dart' as path;
 // import 'package:path_provider/path_provider.dart';
 
-// import 'package:chainly/feature/analysis/logic/cubit/video_analysis_cubit.dart';
 
 // class VideoRecorderScreen extends StatefulWidget {
 //   final CameraDescription camera;

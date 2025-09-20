@@ -1,7 +1,12 @@
 import 'dart:io';
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/feature/Auth/auth_imports.dart';
+import 'package:chainly/feature/analysis/data/repos/reports_repo.dart';
+import 'package:chainly/feature/analysis/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analysis_state.dart';
+import 'package:chainly/feature/analysis/presentation/widgets/analysis_complete.dart';
+import 'package:chainly/feature/analysis/presentation/widgets/analysis_progress.dart';
 
 import 'package:dio/dio.dart';
 import 'package:chainly/feature/analysis/presentation/widgets/video_player.dart';
@@ -30,12 +35,8 @@ class AnalysisScreen extends StatelessWidget {
           child: Column(
             children: [
               // Upload Button
-              ElevatedButton.icon(
-                icon: const Icon(Icons.upload_file, color: AppColors.primary),
-                label: const Text(
-                  "Upload Video",
-                  style: TextStyle(color: AppColors.primary),
-                ),
+              CustomButton(
+                text: "Upload a video",
                 onPressed: () => _pickAndUploadVideo(context),
               ),
               const SizedBox(height: 16),
@@ -49,61 +50,18 @@ class AnalysisScreen extends StatelessWidget {
                         child: Text("Upload a video to start analysis."),
                       );
                     } else if (state is VideoAnalysisUploading) {
-                      return const Center(child: CircularProgressIndicator());
-                    } else if (state is VideoAnalysisProcessing) {
-                      return Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const CircularProgressIndicator(
-                              color: AppColors.primary,
-                            ),
-                            const SizedBox(height: 16),
-                            Text("Stage: ${state.status.currentStage}"),
-                            Text(
-                              "Progress: ${(state.status.progress).toStringAsFixed(0)}%",
-                            ),
-                          ],
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
                         ),
                       );
-                    } else if (state is VideoAnalysisCompleted) {
-                      return Column(
-                        children: [
-                          Flexible(
-                            child: Center(
-                              child: VideoPlayerWidget(
-                                videoUrl: state.localVideoPath,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          ElevatedButton.icon(
-                            icon: const Icon(
-                              Icons.insights,
-                              color: AppColors.primary,
-                            ),
-                            label: const Text(
-                              "View Insights",
-                              style: TextStyle(color: AppColors.primary),
-                            ),
-                            onPressed: () {
-                              // final apiService = ApiService(Dio());
-                              // Navigator.push(
-                              //   context,
-                              //   MaterialPageRoute(
-                              //     builder: (context) => BlocProvider(
-                              //       create: (context) => ReportsCubit(
-                              //         ReportsRepository(apiService),
-                              //       ),
-                              //       child: const InsightsScreen(reportId: 6),
-                              //     ),
-                              //   ),
-                              // );
-                            },
-                          ),
-                          const SizedBox(height: 12),
-                        ],
+                    } else if (state is VideoAnalysisProcessing) {
+                      return AnalysisProgress(
+                        progress: state.status.progress,
+                        stage: state.status.currentStage,
                       );
+                    } else if (state is VideoAnalysisCompleted) {
+                      return  AnalysisComplete(state: state);
                     } else if (state is VideoAnalysisError) {
                       return Center(
                         child: Column(

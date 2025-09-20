@@ -44,8 +44,10 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                 VideoPlayer(_controller),
                 VideoProgressIndicator(_controller, allowScrubbing: true),
                 Positioned(
-                  bottom: 20,
-                  right: 20,
+                  bottom:50 ,
+                  top:50,
+                  left:50,
+                  right: 50,
                   child: IconButton(
                     icon: Icon(
                       _controller.value.isPlaying
