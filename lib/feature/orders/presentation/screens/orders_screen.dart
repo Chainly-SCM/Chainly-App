@@ -10,12 +10,12 @@ class OrdersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final orders = [
-      OrderModel(id: "#345567", status: "Delivered"),
-      OrderModel(id: "#345568", status: "Cancelled"),
-      OrderModel(id: "#345569", status: "Pending"),
-      OrderModel(id: "#345570", status: "Delivered"),
-      OrderModel(id: "#345571", status: "InTransit"),
-    ];
+  OrderModel(id: "#345567", status: "Delivered", date: "2025-09-20"),
+  OrderModel(id: "#345568", status: "Cancelled", date: "2025-09-18"),
+  OrderModel(id: "#345569", status: "Pending", date: "2025-09-15"),
+  OrderModel(id: "#345570", status: "Delivered", date: "2025-09-14"),
+  OrderModel(id: "#345571", status: "InTransit", date: "2025-09-12"),
+];
 
     return Scaffold(
       backgroundColor: Colors.white,
