@@ -1,4 +1,5 @@
 // package:chainly/feature/scanner/presentation/pages/scanner_screen.dart
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_state.dart';
 import 'package:flutter/material.dart';
@@ -164,32 +165,24 @@ class _ScannerScreenState extends State<ScannerScreen> {
                 }
 
                 if (state is ScannerCreated) {
-                  showDialog(
-                    context: context,
-                    builder: (_) => AlertDialog(
-                      title: const Text('Success'),
-                      content: Text(state.message),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: const Text('OK'),
-                        ),
-                      ],
-                    ),
+                  showCustomDialog(
+                    context,
+                    title: 'Success',
+                    message: 'Order tracking created successfully.',
+                    isSuccess: true,
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
                   );
                 } else if (state is ScannerError) {
-                  showDialog(
-                    context: context,
-                    builder: (_) => AlertDialog(
-                      title: const Text('Error'),
-                      content: Text(state.message),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: const Text('OK'),
-                        ),
-                      ],
-                    ),
+                  showCustomDialog(
+                    context,
+                    title: 'Error',
+                    message: state.message.replaceAll('Exception:', ''),
+                    isSuccess: false,
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
                   );
                 }
               },

@@ -119,7 +119,7 @@ class _NavBarScreenState extends State<NavBarScreen> {
                   onTap: () => _onItemTapped(3),
                 ),
                 NavItem(
-                  imagePath: AppImages.detection,
+                  imagePath: AppImages.defected,
                   label: "Detection",
                   isSelected: _selectedIndex == 4,
                   onTap: () => _onItemTapped(4),

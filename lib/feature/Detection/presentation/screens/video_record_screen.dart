@@ -1,0 +1,172 @@
+import 'dart:io';
+import 'package:camera/camera.dart';
+import 'package:chainly/feature/Detection/presentation/widgets/video_player.dart';
+import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
+import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class VideoRecorderScreen extends StatefulWidget {
+  final CameraDescription camera;
+  final int productionLineId; // Add production line ID parameter
+  const VideoRecorderScreen({
+    super.key,
+    required this.camera,
+    required this.productionLineId,
+  });
+
+  @override
+  State<VideoRecorderScreen> createState() => _VideoRecorderScreenState();
+}
+
+class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
+  late CameraController _controller;
+  late Future<void> _initializeControllerFuture;
+  bool _isRecording = false;
+  File? _recordedFile;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = CameraController(widget.camera, ResolutionPreset.medium);
+    _initializeControllerFuture = _controller.initialize();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _startOrStopRecording() async {
+    if (_isRecording) {
+      final file = await _controller.stopVideoRecording();
+      setState(() {
+        _isRecording = false;
+        _recordedFile = File(file.path);
+      });
+
+      // إرسال الفيديو إلى Cubit لرفعه وتحليله
+      if (_recordedFile != null) {
+        context.read<VideoAnalysisCubit>().analyzeVideo(_recordedFile!);
+      }
+    } else {
+      await _initializeControllerFuture;
+      await _controller.startVideoRecording();
+      setState(() => _isRecording = true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<VideoAnalysisCubit, VideoAnalysisState>(
+      listener: (context, state) {
+        if (state is VideoAnalysisCompleted) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  VideoPlayerWidget(videoUrl: state.finalStatus.videoUrl),
+            ),
+          );
+        } else if (state is VideoAnalysisError) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Upload failed: ${state.message}')),
+          );
+        }
+      },
+      builder: (context, state) {
+        return Scaffold(
+          backgroundColor: Colors.black,
+          body: FutureBuilder<void>(
+            future: _initializeControllerFuture,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.done) {
+                return Stack(
+                  children: [
+                    Positioned.fill(child: CameraPreview(_controller)),
+
+                    Positioned(
+                      top: 40,
+                      left: 16,
+                      child: CircleAvatar(
+                        backgroundColor: Colors.white70,
+                        child: IconButton(
+                          icon: const Icon(
+                            Icons.arrow_back,
+                            color: Colors.black,
+                          ),
+                          onPressed: () => Navigator.pop(context),
+                        ),
+                      ),
+                    ),
+
+                    Center(
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(
+                          horizontal: 40,
+                          vertical: 80,
+                        ),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white70, width: 2),
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                    ),
+
+                    Positioned(
+                      bottom: 40,
+                      left: 0,
+                      right: 0,
+                      child: GestureDetector(
+                        onTap:
+                            (state is VideoAnalysisUploading ||
+                                state is VideoAnalysisProcessing)
+                            ? null
+                            : _startOrStopRecording,
+                        child: Container(
+                          width: 72,
+                          height: 72,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 4),
+                            color:
+                                (state is VideoAnalysisUploading ||
+                                    state is VideoAnalysisProcessing)
+                                ? Colors.grey
+                                : (_isRecording
+                                      ? Colors.redAccent
+                                      : Colors.white),
+                          ),
+                          child:
+                              (state is VideoAnalysisUploading ||
+                                  state is VideoAnalysisProcessing)
+                              ? const Padding(
+                                  padding: EdgeInsets.all(16.0),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 3,
+                                    color: Colors.black,
+                                  ),
+                                )
+                              : Icon(
+                                  _isRecording
+                                      ? Icons.stop
+                                      : Icons.fiber_manual_record,
+                                  color: Colors.black,
+                                  size: 28,
+                                ),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              } else {
+                return const Center(child: CircularProgressIndicator());
+              }
+            },
+          ),
+        );
+      },
+    );
+  }
+}

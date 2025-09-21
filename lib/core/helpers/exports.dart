@@ -18,7 +18,7 @@ export 'package:chainly/core/networking/api_constants.dart';
 
 export 'package:chainly/feature/home/presentation/screens/home_screen.dart';
 export 'package:chainly/feature/suppliers/presentation/screens/suppliers_screen.dart';
-export 'package:chainly/feature/analysis/presentation/screens/analysis_screen.dart';
+export 'package:chainly/feature/Detection/presentation/screens/video_analysis_screen.dart';
 
 export 'package:chainly/feature/orders/presentation/screens/orders_screen.dart';
 export 'package:chainly/feature/orders/presentation/screens/filter_screen.dart';

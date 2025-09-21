@@ -1,0 +1,48 @@
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:flutter/material.dart';
+
+class ScreenHeader extends StatelessWidget {
+  final String text;
+  final String? iconPath;
+  final Function()? ontap;
+  const ScreenHeader({
+    super.key,
+    required this.text,
+    this.iconPath,
+    this.ontap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Text(text, style: AppTextStyles.urbanist16Bold(fontSize: 20)),
+
+        if (iconPath != null && ontap != null) ...[
+          const Spacer(),
+          GestureDetector(
+            onTap: ontap,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.grey.shade200,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              padding: const EdgeInsets.all(8),
+              child: InkWell(
+                onTap: ontap,
+                child: Image.asset(
+                  iconPath!,
+                  width: 20,
+                  height: 20,
+                  color: Colors.black,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}

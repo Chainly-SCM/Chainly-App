@@ -38,7 +38,7 @@ class NavItem extends StatelessWidget {
               color:
                   isSelected
                       ? AppColors.iconSelected
-                      : AppColors.iconUnselected,
+                      : AppColors.black,
             ),
             const SizedBox(height: 4),
             Text(
