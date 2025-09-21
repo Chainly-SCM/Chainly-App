@@ -18,9 +18,12 @@ class LocationButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomButton(
-      text: latitude != null && longitude != null
-          ? 'Lat: $latitude, Lng: $longitude'
-          : "Choose Location",
+      text: "Choose Location",
+      
+      // text: latitude != null && longitude != null
+      //     ? 'Lat: $latitude, Lng: $longitude'
+      //     : "Choose Location",
+          
       imagePath: AppImages.location,
       onPressed: () async {
         final result = await Navigator.push<Map<String, double>?>(

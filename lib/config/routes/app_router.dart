@@ -18,7 +18,6 @@ import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/presentation/screens/Insights_video_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
-import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/feature/Insights/presentation/screens/insights_screen.dart';

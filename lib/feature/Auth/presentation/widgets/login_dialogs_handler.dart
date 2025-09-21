@@ -1,3 +1,4 @@
+import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/config/routes/app_router.dart';
@@ -10,7 +11,7 @@ class LoginDialogsHandler {
       showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (_) => const Center(child: CircularProgressIndicator()),
+        builder: (_) =>  Center(child: CircularProgressIndicator(color: AppColors.primary)),
       );
     } else if (state is LoginSuccess) {
       Navigator.of(context).pop(); // Close loading

@@ -1,3 +1,4 @@
+import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/personal_info_validator.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
@@ -9,12 +10,8 @@ import 'package:chainly/feature/Auth/logic/cubits/forget_password/forget_passwor
 import 'package:chainly/feature/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
 import 'package:chainly/feature/Auth/presentation/widgets/dialogs_handler.dart';
 import 'package:chainly/feature/Auth/presentation/widgets/forget_password_form.dart';
-import 'package:chainly/feature/Auth/presentation/widgets/password_filelds.dart';
 import 'package:chainly/feature/Auth/presentation/widgets/personal_info_fields.dart';
 import 'package:chainly/feature/Auth/presentation/widgets/summary_card.dart';
-import 'package:email_validator/email_validator.dart';
-import 'package:chainly/config/routes/app_router.dart';
-import 'package:chainly/config/routes/routes.dart';
 
 
 
