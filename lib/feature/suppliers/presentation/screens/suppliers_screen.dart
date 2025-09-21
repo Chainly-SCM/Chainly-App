@@ -1,3 +1,4 @@
+import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/feature/suppliers/presentation/screens/SupplierInfo.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/add_button.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/pagination_widget.dart';
@@ -23,7 +24,7 @@ class SuppliersScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SearchBarWidget(),
+              const SearchBarWidget(SearchOnText: "Search suppliers..."),
               const SizedBox(height: 36),
               const TitleWidget(),
               const SizedBox(height: 26),
@@ -47,36 +48,6 @@ class SuppliersScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: const AddSupplierButton(),
-    );
-  }
-}
-
-class SearchBarWidget extends StatelessWidget {
-  const SearchBarWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 44,
-      decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: const Row(
-        children: [
-          Icon(Icons.search, color: Colors.grey, size: 20),
-          SizedBox(width: 8),
-          Expanded(
-            child: TextField(
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                hintText: "Search suppliers...",
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -146,9 +117,8 @@ class SupplierList extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.separated(
       itemCount: suppliers.length,
-      separatorBuilder:
-          (_, __) =>
-              const Divider(thickness: 0.8, height: 28, color: Colors.grey),
+      separatorBuilder: (_, __) =>
+          const Divider(thickness: 0.8, height: 28, color: Colors.grey),
       itemBuilder: (context, index) {
         final item = suppliers[index];
         return SupplierItem(

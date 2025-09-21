@@ -1,5 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/utils/custom_text_field.dart';
+import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/pagination_widget.dart';
 import 'package:flutter/material.dart';
@@ -47,17 +48,14 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 20),
-              CustomTextFormField(
-                controller: _searchCtrl,
-                hintText: 'Search Supplies...',
-                prefixIcon:  AppImages.search,
-                onChanged: (value) {
+              SearchBarWidget(
+                SearchOnText: 'Search Supplies...',
+                onSearchChanged: (value) {
                   // reload page 1 whenever query changes
                   _fetchPage(page: 1, query: value.trim());
                 },
               ),
 
-            
               const SizedBox(height: 20),
               const SuppliesHeaderWidget(),
               const SizedBox(height: 30),
@@ -70,17 +68,19 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                   builder: (context, state) {
                     if (state is MaterialsLoading && state.oldData.isEmpty) {
                       return const Center(
-                        child: CircularProgressIndicator(color: AppColors.primary),
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
+                        ),
                       );
                     }
 
                     final data = (state is MaterialsLoaded)
                         ? state.data
                         : (state is MaterialsLoading)
-                            ? state.oldData
-                            : (state is MaterialsError)
-                                ? state.oldData
-                                : [];
+                        ? state.oldData
+                        : (state is MaterialsError)
+                        ? state.oldData
+                        : [];
 
                     if (data.isEmpty) {
                       return const Center(child: Text('No Supplies found'));
@@ -104,26 +104,25 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
               const SizedBox(height: 20),
 
               // ---------- Pagination ----------
-            BlocBuilder<AllMaterialsCubit, MaterialsState>(
-  builder: (context, state) {
-    int totalPages = 1;
-    int currentPage = 1;
+              BlocBuilder<AllMaterialsCubit, MaterialsState>(
+                builder: (context, state) {
+                  int totalPages = 1;
+                  int currentPage = 1;
 
-    if (state is MaterialsLoaded) {
-      totalPages = state.totalPages;
-      currentPage = context.read<AllMaterialsCubit>().currentPage;
-    }
+                  if (state is MaterialsLoaded) {
+                    totalPages = state.totalPages;
+                    currentPage = context.read<AllMaterialsCubit>().currentPage;
+                  }
 
-    return PaginationWidget(
-      totalPages: totalPages,
-      currentPage: currentPage,
-      onPageChange: (page) {
-        _fetchPage(page: page, query: searchQuery);
-      },
-    );
-  },
-),
-
+                  return PaginationWidget(
+                    totalPages: totalPages,
+                    currentPage: currentPage,
+                    onPageChange: (page) {
+                      _fetchPage(page: page, query: searchQuery);
+                    },
+                  );
+                },
+              ),
             ],
           ),
         ),

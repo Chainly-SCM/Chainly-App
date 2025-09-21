@@ -1,3 +1,4 @@
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/feature/orders/presentation/widgets/add_order_button.dart';
 import 'package:flutter/material.dart';
 import '../../data/models/order_model.dart';
@@ -10,12 +11,12 @@ class OrdersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final orders = [
-  OrderModel(id: "#345567", status: "Delivered", date: "2025-09-20"),
-  OrderModel(id: "#345568", status: "Cancelled", date: "2025-09-18"),
-  OrderModel(id: "#345569", status: "Pending", date: "2025-09-15"),
-  OrderModel(id: "#345570", status: "Delivered", date: "2025-09-14"),
-  OrderModel(id: "#345571", status: "InTransit", date: "2025-09-12"),
-];
+      OrderModel(id: "#345567", status: "Delivered", date: "2025-09-20"),
+      OrderModel(id: "#345568", status: "Cancelled", date: "2025-09-18"),
+      OrderModel(id: "#345569", status: "Pending", date: "2025-09-15"),
+      OrderModel(id: "#345570", status: "Delivered", date: "2025-09-14"),
+      OrderModel(id: "#345571", status: "InTransit", date: "2025-09-12"),
+    ];
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -24,6 +25,7 @@ class OrdersScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            verticalSpace(40),
             const SearchFilterRow(),
             const SizedBox(height: 20),
 
@@ -31,7 +33,6 @@ class OrdersScreen extends StatelessWidget {
               "Orders",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: 12),
 
             Expanded(
               child: ListView.separated(

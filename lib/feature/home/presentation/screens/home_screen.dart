@@ -1,5 +1,6 @@
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
@@ -18,12 +19,13 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  get userName => 'Nourhan';
+
   @override
   void initState() {
     super.initState();
-        context.read<InsightsCubit>().getAllInsights();
+    context.read<InsightsCubit>().getAllInsights();
     context.read<ForecastingCubit>().getTopProducts(3);
-    
   }
 
   @override
@@ -49,15 +51,15 @@ class _HomeScreenState extends State<HomeScreen> {
               /// Header
               const HomeHeader(),
 
-              const SizedBox(height: 24),
+              verticalSpace(15),
 
               /// Welcome Text
-              const Text("Welcome Nourhan", style: AppTextStyles.welcomeHome),
-              const Text(
+              Text("Welcome $userName", style: AppTextStyles.welcomeHome),
+              Text(
                 "Ready to manage smarter?",
                 style: AppTextStyles.welcomeHome,
               ),
-              const SizedBox(height: 24),
+              verticalSpace(20),
 
               /// Insights
               const Text(
@@ -65,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 12),
-                BlocBuilder<InsightsCubit, InsightsState>(
+              BlocBuilder<InsightsCubit, InsightsState>(
                 builder: (context, state) {
                   if (state is InsightsLoading) {
                     return const Center(
@@ -81,10 +83,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   return InsightsSection(insights: null);
                 },
               ),
-              const SizedBox(height: 24),
+              verticalSpace(20),
 
               /// Rising Demands
-              const SizedBox(height: 12),
               BlocBuilder<ForecastingCubit, ForecastingState>(
                 builder: (context, state) {
                   final cubit = context.read<ForecastingCubit>();
@@ -122,11 +123,21 @@ class _HomeScreenState extends State<HomeScreen> {
                                   cubit.getTopProducts(3);
                                 });
                               },
-                              child: const Text("See all"),
+                              child: Text(
+                                "See all",
+                                style:
+                                    AppTextStyles.urbanist16Bold(
+                                      color: AppColors.primary,
+                                    ).copyWith(
+                                      decoration: TextDecoration.underline,
+                                      decorationThickness: 2,
+                                      color: AppColors.primary,
+                                    ),
+                              ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 12),
+                        verticalSpace(10),
                         ...products
                             .take(3)
                             .map(

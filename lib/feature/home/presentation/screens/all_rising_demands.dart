@@ -1,6 +1,9 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:chainly/core/utils/numbered_pagination.dart';
+import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/feature/home/data/models/prediction/product_model.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
@@ -67,10 +70,6 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: AppColors.white,
-        title: const Text("Rising Demands"),
-      ),
       body: BlocBuilder<ForecastingCubit, ForecastingState>(
         builder: (context, state) {
           final cubit = context.read<ForecastingCubit>();
@@ -88,13 +87,14 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
             padding: const EdgeInsets.all(8.0),
             child: Column(
               children: [
-                CustomTextFormField(
-                  controller: _searchController,
-                  hintText: "Search products...",
-                  prefixIcon: "assets/icons/search.png",
-                  onChanged: _onSearchChanged,
+                verticalSpace(40),
+                BackScreenHeader(text: "Rising Demands"),
+                verticalSpace(15),
+                SearchBarWidget(
+                  SearchOnText: "Search products...",
+                  onSearchChanged: _onSearchChanged,
                 ),
-                const SizedBox(height: 12),
+                verticalSpace(2),
 
                 Expanded(
                   child: ListView.builder(
