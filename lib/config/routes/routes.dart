@@ -18,7 +18,7 @@ class Routes {
   //Computer vision feature
   static const String videoAnalysis = '/videoAnalysis';
   static const String videoRecorder = '/videoRecorder';
-  static const String AnalysisComplete='/AnalysisComplete';
+  static const String AnalysisComplete = '/AnalysisComplete';
 
   //insights
   static const String allInsights = '/allInsights';
@@ -32,17 +32,12 @@ class Routes {
   static const String allrisingDemand = 'allrisingDemand';
   //Suppliers feature
   static const String supplyInfoScreen = '/supplyInfoScreen';
-   static const String supplyInfo = '/supplyInfo';
-   //Insights feature
-   static const String insights = '/insights';
-     static const String codeScanner = '/codeScanner';
+  static const String supplyInfo = '/supplyInfo';
+  //Insights feature
+  static const String insights = '/insights';
+  static const String codeScanner = '/codeScanner';
 
-     //
-   
-  
-
-
-
+  //
 
   // Additional screens
   static const String forgotPassword = '/forgotPassword';

@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
@@ -9,8 +9,6 @@ import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analy
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_progress.dart';
-
-import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -34,6 +32,7 @@ class VideoAnalysisScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
+              verticalSpace(10),
               CustomButton(
                 text: "Upload a video",
                 onPressed: () => _pickAndUploadVideo(context),
@@ -55,34 +54,6 @@ class VideoAnalysisScreen extends StatelessWidget {
                         },
                       );
                     }
-                    if (state is VideoAnalysisCompleted) {
-                      // Handle completion in listener
-                      context
-                          .read<ReportsCubit>()
-                          .storeSessionId(state.sessionId, productionLineId)
-                          .then((_) {
-                            if (context.mounted) {
-                              Navigator.pushReplacementNamed(
-                                context,
-                                Routes.AnalysisComplete,
-                                arguments: {
-                                  'state': state,
-                                  'productionLineId': productionLineId,
-                                },
-                              );
-                            }
-                          })
-                          .catchError((error) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  'Failed to store session: $error',
-                                ),
-                                backgroundColor: Colors.red,
-                              ),
-                            );
-                          });
-                    }
                   },
                   builder: (context, state) {
                     if (state is VideoAnalysisInitial) {
@@ -95,10 +66,25 @@ class VideoAnalysisScreen extends StatelessWidget {
                           color: AppColors.primary,
                         ),
                       );
+                    } else if (state is VideoAnalysisUploading) {
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
+                        ),
+                      );
                     } else if (state is VideoAnalysisProcessing) {
                       return AnalysisProgress(
                         progress: state.status.progress,
                         stage: state.status.currentStage,
+                      );
+                    } else if (state is VideoAnalysisCompleted) {
+                      return BlocProvider(
+                        create: (context) =>
+                            ReportsCubit(getIt<ReportsRepository>()),
+                        child: AnalysisComplete(
+                          state: state,
+                          productionLineId: productionLineId,
+                        ),
                       );
                     } else if (state is VideoAnalysisError) {
                       return Center(

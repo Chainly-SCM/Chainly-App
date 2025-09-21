@@ -11,6 +11,7 @@ import 'package:chainly/feature/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
 import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
+import 'package:chainly/feature/Scanner/data/repos/orders_repository.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/feature/Supplies/data/repos/materials_repository.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
@@ -71,10 +72,7 @@ Future<void> setupGetIt() async {
     () => VideoAnalysisRepository(getIt<VideoAnalysisApiService>()),
   );
   getIt.registerFactory(
-    () => VideoAnalysisCubit(
-      getIt<VideoAnalysisRepository>(),
-      
-    ),
+    () => VideoAnalysisCubit(getIt<VideoAnalysisRepository>()),
   );
 
   //Production line feature
@@ -94,6 +92,12 @@ Future<void> setupGetIt() async {
     () => ForecastingRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ForecastingCubit(getIt<ForecastingRepo>()));
+  //=====================Drawer Feature============================
+  //Scanner feature
+  getIt.registerLazySingleton<ScannerRepository>(
+    () => ScannerRepository(getIt<ApiService>()),
+  );
+  getIt.registerFactory(() => ScannerCubit(getIt<ScannerRepository>()));
 
   //insights at home
   getIt.registerLazySingleton<InsightsRepo>(
@@ -105,21 +109,27 @@ Future<void> setupGetIt() async {
     () => MaterialsRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(() => AllMaterialsCubit(getIt<MaterialsRepository>()));
- 
- getIt.registerLazySingleton<SuppliersRepository>(
+
+  getIt.registerLazySingleton<SuppliersRepository>(
     () => SuppliersRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(() => SuppliersCubit(getIt<SuppliersRepository>()));
-//insights at home
+  //insights at home
   getIt.registerLazySingleton<ReportSummaryRepo>(
     () => ReportSummaryRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ReportSummaryCubit(getIt<ReportSummaryRepo>()));
- 
- //for product line at insights screen
-  getIt.registerFactory(() => ProductionLinesCubit(getIt<ProductionLineRepo>()));
+
+  //for product line at insights screen
+  getIt.registerFactory(
+    () => ProductionLinesCubit(getIt<ProductionLineRepo>()),
+  );
   //Scanner feature
- 
+  getIt.registerLazySingleton<ScannerRepository>(
+    () => ScannerRepository(getIt<ApiService>()),
+  );
+  getIt.registerFactory(() => ScannerCubit(getIt<ScannerRepository>()));
+
   print('GetIt initialized with:');
   print('- Dio: ${getIt.isRegistered<Dio>()}');
   print('- ApiService: ${getIt.isRegistered<ApiService>()}');

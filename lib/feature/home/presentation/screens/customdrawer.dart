@@ -48,10 +48,8 @@ class CustomEndDrawer extends StatelessWidget {
             "Scanner",
             onTap: () {
               Navigator.pop(context);
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(builder: (_) => const ScannerScreen()),
-              // );
+              Navigator.pushNamed(context, Routes.codeScanner);
+             
             },
           ),
           _drawerItem(

@@ -152,6 +152,7 @@ class AppRouter {
               BlocProvider<ProductionLinesCubit>(
                 create: (_) => getIt<ProductionLinesCubit>(),
               ),
+              BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
             ],
             child: NavBarScreen(),
           ),
