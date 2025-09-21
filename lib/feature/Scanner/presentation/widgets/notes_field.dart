@@ -1,0 +1,24 @@
+import 'package:chainly/core/Theme/app_images.dart';
+import 'package:flutter/material.dart';
+
+class NotesField extends StatelessWidget {
+  final Function(String) onChanged;
+
+  const NotesField({super.key, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      onChanged: onChanged,
+      decoration: InputDecoration(
+        hintText: "Any notes?",
+        prefixIcon: Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: Image.asset(AppImages.notes, width: 24, height: 24),
+        ),
+        contentPadding: const EdgeInsets.symmetric(vertical: 16),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    );
+  }
+}
