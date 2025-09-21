@@ -11,12 +11,20 @@ class CameraScanScreen extends StatefulWidget {
 
 class _CameraScanScreenState extends State<CameraScanScreen> {
   bool scanned = false;
+  MobileScannerController controller = MobileScannerController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Scan QR')),
       body: MobileScanner(
+        controller: controller,
         onDetect: (capture) {
           if (scanned) return;
           final List<Barcode> barcodes = capture.barcodes;
@@ -26,6 +34,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
 
           if (raw != null) {
             scanned = true;
+            controller.stop(); // Stop the camera
             // parse order id from raw string; adjust parsing according to your QR content
             final parsed = int.tryParse(raw) ?? _extractOrderIdFromText(raw);
             if (parsed != null) {
@@ -41,15 +50,19 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
                   actions: [
                     TextButton(
                       onPressed: () {
-                        Navigator.pop(context);
+                        Navigator.pop(context); // Close dialog
                         setState(() {
-                          scanned = false;
+                          scanned = false; // Reset scan state for retry
                         });
+                        controller.start(); // Restart the camera
                       },
                       child: const Text('Retry'),
                     ),
                     TextButton(
-                      onPressed: () => Navigator.pop(context),
+                      onPressed: () {
+                        Navigator.pop(context); // Close dialog
+                        Navigator.pop(context); // Close scan screen
+                      },
                       child: const Text('Cancel'),
                     ),
                   ],
