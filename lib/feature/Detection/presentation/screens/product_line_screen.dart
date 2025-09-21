@@ -1,0 +1,272 @@
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/config/routes/app_router.dart';
+import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/utils/screen_header.dart';
+import 'package:chainly/feature/Auth/auth_imports.dart';
+import 'package:chainly/feature/Detection/logic/cubit/product_line/product_line_cubit.dart';
+import 'package:chainly/feature/Detection/data/models/product_lines/product_line_model.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+// Choose production line, then go to video analysis (upload only)
+class ProductionLineScreen extends StatelessWidget {
+  final bool isUploadMode;
+
+  const ProductionLineScreen({super.key, this.isUploadMode = true});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => getIt<ProductionLineCubit>()..fetchProductionLines(),
+      child: _ProductionLineScreenContent(isUploadMode: isUploadMode),
+    );
+  }
+}
+
+class _ProductionLineScreenContent extends StatefulWidget {
+  final bool isUploadMode;
+  const _ProductionLineScreenContent({required this.isUploadMode});
+
+  @override
+  State<_ProductionLineScreenContent> createState() =>
+      _ProductionLineScreenContentState();
+}
+
+class _ProductionLineScreenContentState
+    extends State<_ProductionLineScreenContent> {
+  ProductLine? selectedProductLine;
+  bool isDropdownOpen = false;
+
+  Future<void> _goToVideoAnalysis() async {
+    if (selectedProductLine == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please select a production line first.")),
+      );
+      return;
+    }
+    Navigator.pushReplacementNamed(
+      context,
+      Routes.videoAnalysis,
+      arguments: {'productionLineId': selectedProductLine!.id},
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: BlocBuilder<ProductionLineCubit, ProductionLineState>(
+        builder: (context, state) {
+          return Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ScreenHeader(text: "Production Line"),
+
+
+                const Text(
+                  "Please select a production line before uploading",
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(height: 16),
+                _buildProductLineDropdown(state),
+                const SizedBox(height: 24),
+                CustomButton(
+                  text: "Upload Video",
+                  onPressed: _goToVideoAnalysis,
+                ),
+                const SizedBox(height: 16),
+                buildCreateProductLineButton(context),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildProductLineDropdown(ProductionLineState state) {
+    if (state is ProductionLineLoading) {
+      return _loadingDropdown();
+    }
+    if (state is ProductionLineError) {
+      return _errorDropdown(state);
+    }
+    if (state is ProductionLineLoaded) {
+      final productLines = state.response.items;
+      if (productLines.isEmpty) {
+        return _emptyDropdown();
+      }
+      return DropdownButtonHideUnderline(
+        child: DropdownButton2<ProductLine>(
+          isExpanded: true,
+          hint: const Text('Select a production line'),
+          value: selectedProductLine,
+          items: productLines
+              .map(
+                (p) => DropdownMenuItem<ProductLine>(
+                  value: p,
+                  child: Text(
+                    p.lineName,
+                    style: const TextStyle(fontWeight: FontWeight.w500),
+                  ),
+                ),
+              )
+              .toList(),
+          onChanged: (value) {
+            setState(() {
+              selectedProductLine = value;
+              isDropdownOpen = false;
+            });
+          },
+          onMenuStateChange: (isOpen) =>
+              setState(() => isDropdownOpen = isOpen),
+        ),
+      );
+    }
+    return _emptyDropdown();
+  }
+
+  Widget _loadingDropdown() => Container(
+    height: 50,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: Colors.grey.shade400),
+      color: Colors.white,
+    ),
+    child: const Center(child: CircularProgressIndicator()),
+  );
+
+  Widget _errorDropdown(ProductionLineError state) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        "Failed to load production lines",
+        style: TextStyle(color: Colors.red.shade600),
+      ),
+      TextButton(
+        onPressed: () =>
+            context.read<ProductionLineCubit>().fetchProductionLines(),
+        child: const Text("Retry"),
+      ),
+    ],
+  );
+
+  Widget _emptyDropdown() => Container(
+    height: 50,
+    padding: const EdgeInsets.symmetric(horizontal: 14),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: Colors.grey.shade400),
+      color: Colors.grey.shade50,
+    ),
+    child: const Row(
+      children: [
+        SizedBox(width: 4),
+        Icon(Icons.info_outline, color: AppColors.primary),
+        SizedBox(width: 8),
+        Text("No production lines"),
+      ],
+    ),
+  );
+
+  Widget buildCreateProductLineButton(BuildContext context) {
+    return BlocListener<ProductionLineCubit, ProductionLineState>(
+      listener: (context, state) {
+        if (state is ProductionLineCreated) {
+          showCustomDialog(
+            context,
+            title: "Success",
+            message: "Production line created successfully.",
+            isSuccess: true,
+            onPressed: () {
+              Navigator.of(context).pop(); // Close dialog
+              context
+                  .read<ProductionLineCubit>()
+                  .fetchProductionLines(); // Refresh list
+            },
+          );
+        }
+      },
+      child: Center(
+        child: OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+            side: const BorderSide(color: AppColors.primary),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+          onPressed: () => showCreateProductLineDialog(context),
+          icon: const Icon(Icons.add),
+          label: const Text("Create New Production Line"),
+        ),
+      ),
+    );
+  }
+
+  void showCreateProductLineDialog(BuildContext context) {
+    final lineNameController = TextEditingController();
+    final descriptionController = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: AppColors.white,
+        title: Text(
+          "Create Production Line",
+          style: AppTextStyles.urbanist14Medium(color: AppColors.primary),
+        ),
+        content: Form(
+          key: formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: lineNameController,
+                decoration: const InputDecoration(labelText: "Line Name"),
+                validator: (value) =>
+                    value == null || value.isEmpty ? "Required" : null,
+              ),
+              TextFormField(
+                controller: descriptionController,
+                decoration: const InputDecoration(labelText: "Description"),
+                validator: (value) =>
+                    value == null || value.isEmpty ? "Required" : null,
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(
+              "Cancel",
+              style: AppTextStyles.urbanist14Medium(color: AppColors.grey),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (formKey.currentState!.validate()) {
+                context.read<ProductionLineCubit>().createProductionLine(
+                  lineName: lineNameController.text.trim(),
+                  description: descriptionController.text.trim(),
+                );
+                Navigator.pop(context); // Close dialog
+              }
+            },
+            child: Text(
+              "Create",
+              style: AppTextStyles.urbanist14Medium(color: AppColors.primary),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

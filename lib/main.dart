@@ -3,6 +3,8 @@ import 'package:chainly/config/cache/cache_const.dart';
 import 'package:chainly/config/cache/cache_helper.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,6 +14,7 @@ void main() async {
   await CacheHelper.init();
   await checkLoginStatus();
   await setupGetIt();
+  await ScreenUtil.ensureScreenSize();
 
   runApp(const ChainlyApp());
 }

@@ -1,7 +1,7 @@
 // logic/cubit/production_lines_cubit.dart
 import 'package:bloc/bloc.dart';
-import 'package:chainly/feature/analysis/data/models/product_lines/product_line_model.dart';
-import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
+import 'package:chainly/feature/Detection/data/models/product_lines/product_line_model.dart';
+import 'package:chainly/feature/Detection/data/repos/product_line_repo.dart';
 import 'package:equatable/equatable.dart';
 
 part 'production_line_state.dart';

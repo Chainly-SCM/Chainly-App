@@ -14,6 +14,9 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
+import 'package:chainly/feature/Detection/presentation/screens/Insights_video_screen.dart';
+import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
 import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
@@ -25,13 +28,13 @@ import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_
 import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/Supplies_screen.dart';
 import 'package:chainly/feature/Supplies/presentation/screens/SupplyInfoScreen.dart';
-import 'package:chainly/feature/analysis/data/repos/product_line_repo.dart';
-import 'package:chainly/feature/analysis/data/repos/video_analysis_repo.dart';
-import 'package:chainly/feature/analysis/logic/cubit/product_line/product_line_cubit.dart';
-import 'package:chainly/feature/analysis/logic/cubit/report/report_cubit.dart';
-import 'package:chainly/feature/analysis/logic/cubit/video_analysis/video_analysis_cubit.dart';
-import 'package:chainly/feature/analysis/presentation/screens/product_line_screen.dart';
-import 'package:chainly/feature/analysis/presentation/screens/detection_screen.dart';
+import 'package:chainly/feature/Detection/data/repos/product_line_repo.dart';
+import 'package:chainly/feature/Detection/data/repos/video_analysis_repo.dart';
+import 'package:chainly/feature/Detection/logic/cubit/product_line/product_line_cubit.dart';
+import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
+import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
+import 'package:chainly/feature/Detection/presentation/screens/product_line_screen.dart';
+import 'package:chainly/feature/Detection/presentation/screens/detection_screen.dart';
 import 'package:chainly/feature/home/data/repos/forecasting_repo.dart';
 import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
@@ -40,9 +43,9 @@ import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dar
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
-import 'package:chainly/feature/analysis/presentation/screens/allInsights.dart'
+import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart'
     as new_insights;
-import 'package:chainly/feature/analysis/presentation/screens/Insights__video_screen.dart'
+import 'package:chainly/feature/Detection/presentation/screens/Insights_video_screen.dart'
     as new_insights_screen;
 
 class AppRouter {
@@ -212,15 +215,15 @@ class AppRouter {
             child: InsightsScreen(productionLineId: selectedLineId),
           ),
         );
-              //===================Scanner ==============================//
+      //===================Scanner ==============================//
 
-case Routes.codeScanner:
-  return MaterialPageRoute(
-    builder: (_) => BlocProvider(
-      create: (_) => getIt<ScannerCubit>(),
-      child:  ScannerScreen(),
-    ),
-  );
+      case Routes.codeScanner:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<ScannerCubit>(),
+            child: ScannerScreen(),
+          ),
+        );
       //===================Detection ==============================//
       //Video Analysis
       case Routes.videoAnalysis:
@@ -238,7 +241,7 @@ case Routes.codeScanner:
                 ),
               ),
             ],
-            child: AnalysisScreen(productionLineId: productionLineId),
+            child: VideoAnalysisScreen(productionLineId: productionLineId),
           ),
         );
 
@@ -250,6 +253,12 @@ case Routes.codeScanner:
             child: const ProductionLineScreen(),
           ),
         );
+      case Routes.AnalysisComplete:
+        final state = settings.arguments;
+        return MaterialPageRoute(
+          builder: (_) => AnalysisComplete(state: state),
+        );
+
       case Routes.allInsights:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
@@ -264,8 +273,9 @@ case Routes.codeScanner:
         if (reportId == null) {
           // Optional: handle missing id
           return MaterialPageRoute(
-            builder: (_) => const Scaffold(
-              body: Center(child: Text('No report ID provided')),
+            builder: (_) => BlocProvider(
+              create: (context) => ReportsCubit(getIt<ReportsRepository>()),
+              child: const InsightsVideoScreen(),
             ),
           );
         }

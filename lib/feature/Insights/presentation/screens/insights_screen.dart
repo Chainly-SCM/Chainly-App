@@ -7,7 +7,7 @@ import 'package:chainly/feature/Insights/presentation/widgets/defected_products_
 import 'package:chainly/feature/Insights/presentation/widgets/error_state.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/production_line_selector.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/progress_indicators.dart';
-import 'package:chainly/feature/analysis/data/models/product_lines/product_line_model.dart';
+import 'package:chainly/feature/Detection/data/models/product_lines/product_line_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

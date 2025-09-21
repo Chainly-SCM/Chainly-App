@@ -18,6 +18,7 @@ class Routes {
   //Computer vision feature
   static const String videoAnalysis = '/videoAnalysis';
   static const String videoRecorder = '/videoRecorder';
+  static const String AnalysisComplete='/AnalysisComplete';
 
   //insights
   static const String allInsights = '/allInsights';
