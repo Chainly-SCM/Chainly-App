@@ -29,6 +29,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
             // parse order id from raw string; adjust parsing according to your QR content
             final parsed = int.tryParse(raw) ?? _extractOrderIdFromText(raw);
             if (parsed != null) {
+              print('Scanned orderId: $parsed from QR: $raw');
               Navigator.pop(context, parsed);
             } else {
               // show error and allow retry

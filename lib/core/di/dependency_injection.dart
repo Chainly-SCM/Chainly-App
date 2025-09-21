@@ -124,11 +124,6 @@ Future<void> setupGetIt() async {
   getIt.registerFactory(
     () => ProductionLinesCubit(getIt<ProductionLineRepo>()),
   );
-  //Scanner feature
-  getIt.registerLazySingleton<ScannerRepository>(
-    () => ScannerRepository(getIt<ApiService>()),
-  );
-  getIt.registerFactory(() => ScannerCubit(getIt<ScannerRepository>()));
 
   print('GetIt initialized with:');
   print('- Dio: ${getIt.isRegistered<Dio>()}');

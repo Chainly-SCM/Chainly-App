@@ -1,13 +1,14 @@
-// package:chainly/feature/scanner/presentation/pages/scanner_screen.dart
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_state.dart';
+import 'package:chainly/feature/scanner/data/models/order_status_model.dart';
+import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:chainly/feature/scanner/data/models/order_status_model.dart';
-import 'package:chainly/feature/scanner/data/models/create_order_tracking_request.dart';
-import 'location_picker_screen.dart';
-import 'camera_scan_screen.dart';
+import '../widgets/location_button.dart';
+import '../widgets/notes_field.dart';
+import '../widgets/status_dropdown.dart';
+import '../widgets/start_scan_button.dart';
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});
@@ -25,127 +26,48 @@ class _ScannerScreenState extends State<ScannerScreen> {
   @override
   void initState() {
     super.initState();
-    // Load statuses
-    final cubit = context.read<ScannerCubit>();
-    cubit.fetchStatuses();
+    context.read<ScannerCubit>().fetchStatuses();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Scanner')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            // Location field (opens location picker)
-            ListTile(
-              leading: const Icon(Icons.place),
-              title: Text(
-                latitude != null
-                    ? 'Lat: $latitude, Lng: $longitude'
-                    : 'Add Location',
-              ),
-              trailing: ElevatedButton(
-                onPressed: () async {
-                  final result = await Navigator.push<Map<String, double>?>(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => const LocationPickerScreen(),
-                    ),
-                  );
-                  if (result != null) {
-                    setState(() {
-                      latitude = result['lat'];
-                      longitude = result['lng'];
-                    });
-                  }
-                },
-                child: const Text('Pick'),
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            // Notes
-            TextField(
-              decoration: const InputDecoration(labelText: 'Any notes?'),
-              onChanged: (v) => notes = v,
-            ),
-
-            const SizedBox(height: 12),
-
-            // Status dropdown
-            BlocBuilder<ScannerCubit, ScannerState>(
-              builder: (context, state) {
-                if (state is ScannerLoading) {
-                  return const Center(child: CircularProgressIndicator());
-                } else if (state is ScannerStatusesLoaded) {
-                  return DropdownButton<OrderStatus>(
-                    isExpanded: true,
-                    hint: const Text('Select status'),
-                    value: selectedStatus,
-                    items: state.statuses
-                        .map(
-                          (s) => DropdownMenuItem<OrderStatus>(
-                            value: s,
-                            child: Text(s.name),
-                          ),
-                        )
-                        .toList(),
-                    onChanged: (s) => setState(() => selectedStatus = s),
-                  );
-                } else if (state is ScannerError) {
-                  return Text('Error: ${state.message}');
-                }
-                return const SizedBox.shrink();
+            SizedBox(height: 20),
+            const AppHeader(title: "Scanner"),
+            const SizedBox(height: 30),
+            LocationButton(
+              latitude: latitude,
+              longitude: longitude,
+              onLocationPicked: (lat, lng) {
+                setState(() {
+                  latitude = lat;
+                  longitude = lng;
+                });
               },
+            ),
+            const SizedBox(height: 20),
+            NotesField(onChanged: (v) => notes = v),
+            const SizedBox(height: 12),
+            StatusDropdown(
+              selectedStatus: selectedStatus,
+              onChanged: (s) => setState(() => selectedStatus = s),
             ),
 
             const Spacer(),
 
-            // Start scanning button
-            ElevatedButton(
-              onPressed:
-                  (latitude != null &&
-                      longitude != null &&
-                      selectedStatus != null)
-                  ? () async {
-                      // Open camera scanner and await scanned orderId
-                      final scanned = await Navigator.push<int?>(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const CameraScanScreen(),
-                        ),
-                      );
-
-                      if (scanned != null) {
-                        // create request
-                        final request = CreateOrderTrackingRequest(
-                          orderId: scanned,
-                          latitude: latitude!,
-                          longitude: longitude!,
-                          status: selectedStatus!.id,
-                          notes: notes,
-                        );
-
-                        // call cubit to create
-                        context.read<ScannerCubit>().createOrderTracking(
-                          request,
-                        );
-
-                        // listen for result via BlocListener below (or use bloc listener)
-                      }
-                    }
-                  : null,
-              child: const Padding(
-                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 24),
-                child: Text('Start Scanning'),
-              ),
+            /// Start Scanning
+            StartScanButton(
+              latitude: latitude,
+              longitude: longitude,
+              notes: notes,
+              selectedStatus: selectedStatus,
             ),
 
             const SizedBox(height: 16),
-            // show create results
             BlocListener<ScannerCubit, ScannerState>(
               listener: (context, state) {
                 if (state is ScannerCreating) {
@@ -156,23 +78,20 @@ class _ScannerScreenState extends State<ScannerScreen> {
                         const Center(child: CircularProgressIndicator()),
                   );
                 } else {
-                  // dismiss any progress dialog
-                  if (Navigator.canPop(context))
+                  if (Navigator.canPop(context)) {
                     Navigator.popUntil(
                       context,
                       (route) => route.isFirst || route.settings.name == null,
                     );
+                  }
                 }
-
                 if (state is ScannerCreated) {
                   showCustomDialog(
                     context,
                     title: 'Success',
                     message: 'Order tracking created successfully.',
                     isSuccess: true,
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
+                    onPressed: () => Navigator.of(context).pop(),
                   );
                 } else if (state is ScannerError) {
                   showCustomDialog(
@@ -180,9 +99,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     title: 'Error',
                     message: state.message.replaceAll('Exception:', ''),
                     isSuccess: false,
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
+                    onPressed: () => Navigator.of(context).pop(),
                   );
                 }
               },
