@@ -16,6 +16,7 @@ import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/presentation/screens/Insights_video_screen.dart';
+import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
 import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
@@ -254,9 +255,14 @@ class AppRouter {
           ),
         );
       case Routes.AnalysisComplete:
-        final state = settings.arguments;
+        final args = settings.arguments as Map<String, dynamic>;
+        final state = args['state'];
+        final productionLineId = args['productionLineId'] as int?;
         return MaterialPageRoute(
-          builder: (_) => AnalysisComplete(state: state),
+          builder: (_) => AnalysisComplete(
+            state: state,
+            productionLineId: productionLineId,
+          ),
         );
 
       case Routes.allInsights:
@@ -287,11 +293,23 @@ class AppRouter {
           settings: settings,
         );
 
-      // case Routes.videoRecorder:
-      //   final camera = settings.arguments as CameraDescription;
-      //   return MaterialPageRoute(
-      //     builder: (_) => VideoRecorderScreen(camera: camera),
-      //   );
+      case Routes.videoRecorder:
+        final args = settings.arguments as Map<String, dynamic>;
+        final productionLineId = args['productionLineId'] as int;
+
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<VideoAnalysisCubit>(
+                create: (_) => VideoAnalysisCubit(
+                  getIt<VideoAnalysisRepository>(),
+                  productionLineId: productionLineId,
+                ),
+              ),
+            ],
+            child: CameraPermissionScreen(productionLineId: productionLineId),
+          ),
+        );
 
       default:
         return MaterialPageRoute(

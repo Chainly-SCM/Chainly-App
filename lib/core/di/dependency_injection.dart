@@ -73,7 +73,7 @@ Future<void> setupGetIt() async {
   getIt.registerFactory(
     () => VideoAnalysisCubit(
       getIt<VideoAnalysisRepository>(),
-      productionLineId: 7,
+      
     ),
   );
 

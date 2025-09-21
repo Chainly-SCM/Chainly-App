@@ -9,8 +9,9 @@ import 'video_analysis_cubit.dart';
 class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
   final VideoAnalysisRepository _repository;
   String? _currentSessionId;
+  final int? productionLineId;
 
-  VideoAnalysisCubit(this._repository, {required int productionLineId})
+  VideoAnalysisCubit(this._repository, {this.productionLineId})
     : super(VideoAnalysisInitial());
 
   String? get currentSessionId => _currentSessionId;
@@ -18,20 +19,38 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
   /// Start the complete video analysis workflow
   Future<void> analyzeVideo(File videoFile) async {
     try {
+      print('🎬 Starting video analysis for file: ${videoFile.path}');
       emit(VideoAnalysisUploading());
 
       // Step 1: Upload video
+      print('📤 Uploading video...');
       final uploadResponse = await _repository.uploadVideo(videoFile);
       _currentSessionId = uploadResponse.sessionId;
 
+      print('✅ Upload completed!');
+      print('🎯 Session ID from upload: "${uploadResponse.sessionId}"');
+      print('🎯 Upload status: "${uploadResponse.status}"');
+      print('🎯 Upload message: "${uploadResponse.message}"');
+      print('🎯 Session ID isEmpty: ${uploadResponse.sessionId.isEmpty}');
+      print('🎯 Stored currentSessionId: "$_currentSessionId"');
+
       if (uploadResponse.sessionId.isEmpty) {
-        emit(VideoAnalysisError('Upload failed: No session ID received'));
+        print('❌ Session ID is empty! Emitting error...');
+        emit(
+          VideoAnalysisError(
+            'Upload failed: No session ID received. Status: ${uploadResponse.status}, Message: ${uploadResponse.message}',
+          ),
+        );
         return;
       }
 
       // Step 2: Poll for processing status
+      print(
+        '🔄 Starting status polling with sessionId: "${uploadResponse.sessionId}"',
+      );
       await _pollProcessingStatus(uploadResponse.sessionId);
     } catch (e) {
+      print('💥 Error in analyzeVideo: $e');
       emit(VideoAnalysisError('Failed to start analysis: ${e.toString()}'));
     }
   }
@@ -39,20 +58,34 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
   /// Poll processing status until completion
   Future<void> _pollProcessingStatus(String sessionId) async {
     try {
+      print('🔄 _pollProcessingStatus started with sessionId: "$sessionId"');
+      int pollCount = 0;
+
       while (true) {
+        pollCount++;
+        print('🔍 Poll attempt #$pollCount for sessionId: "$sessionId"');
+
         final status = await _repository.getProcessingStatus(sessionId);
+        print(
+          '📊 Status received: ${status.status}, Stage: ${status.currentStage}, Progress: ${status.progress}%',
+        );
+
         if (status.hasError) {
+          print('❌ Processing failed with error: ${status.currentStage}');
           emit(VideoAnalysisError('Processing failed: ${status.currentStage}'));
           return;
         }
         if (status.isCompleted) {
+          print('✅ Processing completed! Moving to download phase...');
           // Step 3: Download processed video
           await _downloadProcessedVideo(sessionId, status);
           return;
         }
         // Emit processing status
+        print('⏳ Still processing... emitting status update');
         emit(VideoAnalysisProcessing(status));
         // Wait before polling again
+        print('⏰ Waiting 3 seconds before next poll...');
         await Future.delayed(const Duration(seconds: 3));
       }
     } catch (e) {
@@ -66,16 +99,26 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
     VideoProcessingStatus finalStatus,
   ) async {
     try {
+      print('📥 _downloadProcessedVideo started with sessionId: "$sessionId"');
+      print(
+        '📥 Final status: ${finalStatus.status}, VideoUrl: ${finalStatus.videoUrl}',
+      );
+
       emit(
         VideoAnalysisProcessing(
           finalStatus.copyWith(currentStage: 'Downloading processed video...'),
         ),
       );
 
+      print('⬇️ Starting video download...');
       final localVideoPath = await _repository.downloadProcessedVideo(
         sessionId,
       );
+      print('✅ Video downloaded to: $localVideoPath');
 
+      print(
+        '🎉 Analysis completed! Emitting final state with sessionId: "$sessionId"',
+      );
       emit(
         VideoAnalysisCompleted(
           localVideoPath: localVideoPath,
@@ -84,6 +127,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         ),
       );
     } catch (e) {
+      print('💥 Error in _downloadProcessedVideo: $e');
       emit(
         VideoAnalysisError(
           'Failed to download processed video: ${e.toString()}',

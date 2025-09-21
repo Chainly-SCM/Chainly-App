@@ -31,7 +31,6 @@ class VideoAnalysisCompleted extends VideoAnalysisState {
 
 class VideoAnalysisError extends VideoAnalysisState {
   final String message;
-  final String ? sessionId;
 
-  VideoAnalysisError(this.message, {this.sessionId});
+  VideoAnalysisError(this.message);
 }

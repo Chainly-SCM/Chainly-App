@@ -30,10 +30,9 @@ class Report {
       isDefected: json['isDefected'] ?? false,
       defectRate: (json['defectRate'] ?? 0.0).toDouble(),
       sessionId: json['sessionId'] ?? '',
-      productionLine:
-          json['productionLine'] != null
-              ? ProductLine.fromJson(json['productionLine'])
-              : ProductLine(id: 0, lineName: '', description: ''),
+      productionLine: json['productionLine'] != null
+          ? ProductLine.fromJson(json['productionLine'])
+          : ProductLine(id: 0, lineName: '', description: ''),
     );
   }
 }
@@ -80,10 +79,16 @@ class StoreSessionRequest {
 
 class StoreSessionResponse {
   final String message;
+  final Report? report; // Add report field to get the created report with ID
 
-  StoreSessionResponse({required this.message});
+  StoreSessionResponse({required this.message, this.report});
 
   factory StoreSessionResponse.fromJson(Map<String, dynamic> json) {
-    return StoreSessionResponse(message: json['message'] ?? '');
+    return StoreSessionResponse(
+      message: json['message'] ?? '',
+      report: json['report'] != null
+          ? Report.fromJson(json['report'] as Map<String, dynamic>)
+          : null,
+    );
   }
 }

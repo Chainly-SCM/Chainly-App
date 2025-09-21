@@ -1,5 +1,4 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
@@ -47,11 +46,22 @@ class _ProductionLineScreenContentState
       );
       return;
     }
-    Navigator.pushReplacementNamed(
-      context,
-      Routes.videoAnalysis,
-      arguments: {'productionLineId': selectedProductLine!.id},
-    );
+
+    if (widget.isUploadMode) {
+      // Go to video upload analysis screen
+      Navigator.pushReplacementNamed(
+        context,
+        Routes.videoAnalysis,
+        arguments: {'productionLineId': selectedProductLine!.id},
+      );
+    } else {
+      // Go to camera recording screen
+      Navigator.pushReplacementNamed(
+        context,
+        Routes.videoRecorder,
+        arguments: {'productionLineId': selectedProductLine!.id},
+      );
+    }
   }
 
   @override
@@ -65,17 +75,22 @@ class _ProductionLineScreenContentState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const SizedBox(height: 30),
                 BackScreenHeader(text: "Production Line"),
 
-                const Text(
-                  "Please select a production line before uploading",
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                Text(
+                  widget.isUploadMode
+                      ? "Please select a production line before uploading"
+                      : "Please select a production line before recording",
+                  style: AppTextStyles.urbanist14Regular(
+                    color: AppColors.black,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 _buildProductLineDropdown(state),
                 const SizedBox(height: 24),
                 CustomButton(
-                  text: "Upload Video",
+                  text: widget.isUploadMode ? "Upload Video" : "Record Video",
                   onPressed: _goToVideoAnalysis,
                 ),
                 const SizedBox(height: 16),
@@ -194,6 +209,7 @@ class _ProductionLineScreenContentState
       child: Center(
         child: OutlinedButton.icon(
           style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(50),
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
             side: const BorderSide(color: AppColors.primary),
             shape: RoundedRectangleBorder(
@@ -202,7 +218,10 @@ class _ProductionLineScreenContentState
           ),
           onPressed: () => showCreateProductLineDialog(context),
           icon: const Icon(Icons.add),
-          label: const Text("Create New Production Line"),
+          label: Text(
+            "Create New Production Line",
+            style: AppTextStyles.urbanist14Medium(color: AppColors.primary),
+          ),
         ),
       ),
     );
@@ -250,6 +269,10 @@ class _ProductionLineScreenContentState
             ),
           ),
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              elevation: 0,
+            ),
             onPressed: () {
               if (formKey.currentState!.validate()) {
                 context.read<ProductionLineCubit>().createProductionLine(
@@ -261,7 +284,7 @@ class _ProductionLineScreenContentState
             },
             child: Text(
               "Create",
-              style: AppTextStyles.urbanist14Medium(color: AppColors.primary),
+              style: AppTextStyles.urbanist14Medium(color: AppColors.white),
             ),
           ),
         ],

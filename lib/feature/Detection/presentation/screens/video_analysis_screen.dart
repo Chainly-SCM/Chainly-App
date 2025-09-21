@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
@@ -43,6 +44,17 @@ class VideoAnalysisScreen extends StatelessWidget {
               Expanded(
                 child: BlocConsumer<VideoAnalysisCubit, VideoAnalysisState>(
                   listener: (context, state) {
+                    if (state is VideoAnalysisError) {
+                      showCustomDialog(
+                        context,
+                        title: "Error",
+                        message: state.message,
+                        isSuccess: false,
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                      );
+                    }
                     if (state is VideoAnalysisCompleted) {
                       // Handle completion in listener
                       context
@@ -53,7 +65,10 @@ class VideoAnalysisScreen extends StatelessWidget {
                               Navigator.pushReplacementNamed(
                                 context,
                                 Routes.AnalysisComplete,
-                                arguments: state,
+                                arguments: {
+                                  'state': state,
+                                  'productionLineId': productionLineId,
+                                },
                               );
                             }
                           })

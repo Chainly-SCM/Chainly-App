@@ -44,9 +44,9 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                 VideoPlayer(_controller),
                 VideoProgressIndicator(_controller, allowScrubbing: true),
                 Positioned(
-                  bottom:50 ,
-                  top:50,
-                  left:50,
+                  bottom: 50,
+                  top: 50,
+                  left: 50,
                   right: 50,
                   child: IconButton(
                     icon: Icon(
@@ -54,7 +54,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
                           ? Icons.pause_circle
                           : Icons.play_circle,
                       color: Colors.white,
-                      size: 40,
+                      size: 60,
                     ),
                     onPressed: () {
                       setState(() {
