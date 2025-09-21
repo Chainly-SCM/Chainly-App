@@ -3,8 +3,10 @@ import 'dart:io';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/feature/Detection/data/models/video_process/video_download_reponse.dart';
 import 'package:chainly/feature/Detection/data/models/video_process/video_processing_reponse.dart';
-import 'package:chainly/feature/Detection/data/models/video_process/video_upload_screen.dart';
+import 'package:chainly/feature/Detection/data/models/video_process/video_upload_response.dart';
 import 'package:dio/dio.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+
 
 class VideoAnalysisApiService {
   late final Dio _dio;
@@ -22,12 +24,18 @@ class VideoAnalysisApiService {
 
     // Add interceptors for debugging
     _dio.interceptors.add(
-      LogInterceptor(
+       PrettyDioLogger(
+        requestHeader: true,
         requestBody: true,
         responseBody: true,
-        logPrint: (object) => print(object),
+        responseHeader: false,
+        error: true,
+        compact: false,
+        maxWidth: 90,
       ),
     );
+    
+    
   }
 
   /// Upload video to get processing started

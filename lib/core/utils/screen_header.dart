@@ -18,19 +18,7 @@ class ScreenHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: Container(
-            decoration: const BoxDecoration(
-              color: AppColors.lightGrey,
-              shape: BoxShape.circle,
-            ),
-            padding: const EdgeInsets.all(16),
-            child: const Icon(Icons.arrow_back, color: Colors.black, size: 22),
-          ),
-        ),
-        const SizedBox(width: 8),
-        Text(text, style: AppTextStyles.urbanist16Bold()),
+        Text(text, style: AppTextStyles.urbanist16Bold(fontSize: 20)),
 
         if (iconPath != null && ontap != null) ...[
           const Spacer(),
@@ -54,7 +42,6 @@ class ScreenHeader extends StatelessWidget {
             ),
           ),
         ],
-        horizontalSpace(8),
       ],
     );
   }

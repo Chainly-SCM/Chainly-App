@@ -1,5 +1,5 @@
 import 'package:chainly/core/Theme/app_images.dart';
-import 'package:chainly/core/utils/screen_header.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/feature/Detection/data/models/reports/report_mode.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:flutter/material.dart';
@@ -225,7 +225,7 @@ class _InsightsVideoScreenState extends State<InsightsVideoScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ScreenHeader(
+                      BackScreenHeader(
                         text: 'Insights',
                         iconPath: AppImages.filter,
                       ),

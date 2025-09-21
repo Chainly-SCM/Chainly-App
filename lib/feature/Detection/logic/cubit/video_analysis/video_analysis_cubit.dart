@@ -42,12 +42,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
       while (true) {
         final status = await _repository.getProcessingStatus(sessionId);
         if (status.hasError) {
-          emit(
-            VideoAnalysisError(
-              'Processing failed: ${status.currentStage}',
-              sessionId: sessionId,
-            ),
-          );
+          emit(VideoAnalysisError('Processing failed: ${status.currentStage}'));
           return;
         }
         if (status.isCompleted) {
@@ -61,12 +56,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         await Future.delayed(const Duration(seconds: 3));
       }
     } catch (e) {
-      emit(
-        VideoAnalysisError(
-          'Error during processing: ${e.toString()}',
-          sessionId: sessionId,
-        ),
-      );
+      emit(VideoAnalysisError('Error during processing: ${e.toString()}'));
     }
   }
 
@@ -97,7 +87,6 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
       emit(
         VideoAnalysisError(
           'Failed to download processed video: ${e.toString()}',
-          sessionId: sessionId,
         ),
       );
     }
@@ -144,12 +133,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         );
         emit(VideoAnalysisProcessing(status));
       } catch (e) {
-        emit(
-          VideoAnalysisError(
-            'Failed to check status: ${e.toString()}',
-            sessionId: _currentSessionId,
-          ),
-        );
+        emit(VideoAnalysisError('Failed to check status: ${e.toString()}'));
       }
     } else {
       emit(VideoAnalysisError('No active session'));

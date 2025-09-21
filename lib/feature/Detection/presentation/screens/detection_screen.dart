@@ -1,6 +1,7 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dart';
@@ -33,19 +34,19 @@ class _DetectionScreenState extends State<DetectionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 20),
-              ScreenHeader(text: "Defect Detection",iconPath: AppImages.filter,
-              ontap: (){
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const FilterDataction(),
-                  ),
-                );
-              },
+              ScreenHeader(
+                text: "Defect Detection",
+                iconPath: AppImages.filter,
+                ontap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const FilterDataction(),
+                    ),
+                  );
+                },
               ),
-            
-
+              const SizedBox(height: 24),
               // Upload / Record row
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,

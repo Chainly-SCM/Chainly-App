@@ -2,7 +2,7 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
-import 'package:chainly/core/utils/screen_header.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Detection/logic/cubit/product_line/product_line_cubit.dart';
 import 'package:chainly/feature/Detection/data/models/product_lines/product_line_model.dart';
@@ -65,8 +65,7 @@ class _ProductionLineScreenContentState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ScreenHeader(text: "Production Line"),
-
+                BackScreenHeader(text: "Production Line"),
 
                 const Text(
                   "Please select a production line before uploading",

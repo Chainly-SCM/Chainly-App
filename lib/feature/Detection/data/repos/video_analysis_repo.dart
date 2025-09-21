@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:chainly/feature/Detection/data/models/video_process/video_download_reponse.dart';
 import 'package:chainly/feature/Detection/data/models/video_process/video_processing_reponse.dart';
-import 'package:chainly/feature/Detection/data/models/video_process/video_upload_screen.dart';
+import 'package:chainly/feature/Detection/data/models/video_process/video_upload_response.dart';
 import 'package:chainly/feature/Detection/data/services/video_analysis_service.dart';
 import 'package:path_provider/path_provider.dart';
 
