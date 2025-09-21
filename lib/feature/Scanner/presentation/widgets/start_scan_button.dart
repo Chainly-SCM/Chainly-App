@@ -23,16 +23,14 @@ class StartScanButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomButton(
+      fontsize: 15,
       text: 'Start Scanning',
-      onPressed: (latitude != null &&
-              longitude != null &&
-              selectedStatus != null)
+      onPressed:
+          (latitude != null && longitude != null && selectedStatus != null)
           ? () async {
               final scanned = await Navigator.push<int?>(
                 context,
-                MaterialPageRoute(
-                  builder: (_) => const CameraScanScreen(),
-                ),
+                MaterialPageRoute(builder: (_) => const CameraScanScreen()),
               );
 
               if (scanned != null) {

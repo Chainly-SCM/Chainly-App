@@ -1,4 +1,6 @@
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_state.dart';
 import 'package:chainly/feature/scanner/data/models/order_status_model.dart';
@@ -36,8 +38,9 @@ class _ScannerScreenState extends State<ScannerScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            SizedBox(height: 20),
-            const AppHeader(title: "Scanner"),
+            verticalSpace(40),
+            ScreenHeader(text: "Scan Your Package"),
+
             const SizedBox(height: 30),
             LocationButton(
               latitude: latitude,
@@ -77,29 +80,39 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     builder: (_) =>
                         const Center(child: CircularProgressIndicator()),
                   );
-                } else {
+                } else if (state is ScannerCreated) {
+                  // Dismiss the loading dialog first
                   if (Navigator.canPop(context)) {
-                    Navigator.popUntil(
-                      context,
-                      (route) => route.isFirst || route.settings.name == null,
-                    );
+                    Navigator.of(context).pop();
                   }
-                }
-                if (state is ScannerCreated) {
+                  // Then show success dialog
                   showCustomDialog(
                     context,
                     title: 'Success',
                     message: 'Order tracking created successfully.',
                     isSuccess: true,
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      // Reset the cubit state to avoid any lingering states
+                      context.read<ScannerCubit>().resetState();
+                    },
                   );
                 } else if (state is ScannerError) {
+                  // Dismiss the loading dialog first
+                  if (Navigator.canPop(context)) {
+                    Navigator.of(context).pop();
+                  }
+                  // Then show error dialog
                   showCustomDialog(
                     context,
                     title: 'Error',
                     message: state.message.replaceAll('Exception:', ''),
                     isSuccess: false,
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      // Reset the cubit state to avoid any lingering states
+                      context.read<ScannerCubit>().resetState();
+                    },
                   );
                 }
               },

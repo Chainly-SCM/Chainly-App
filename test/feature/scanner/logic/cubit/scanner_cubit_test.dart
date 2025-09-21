@@ -11,52 +11,61 @@ import 'package:dio/dio.dart';
 class MockApiService implements ApiService {
   dynamic _mockResponse;
   DioException? _mockException;
-  
+
   void setMockResponse(dynamic response) {
     _mockResponse = response;
     _mockException = null;
   }
-  
+
   void setMockException(DioException exception) {
     _mockException = exception;
     _mockResponse = null;
   }
-  
+
   @override
-  Future<Response<dynamic>> get(String path, {Options? options, Map<String, dynamic>? queryParameters}) async {
+  Future<Response<dynamic>> get(
+    String path, {
+    Options? options,
+    Map<String, dynamic>? queryParameters,
+  }) async {
     if (_mockException != null) throw _mockException!;
-    
+
     return Response(
       data: _mockResponse,
       statusCode: 200,
       requestOptions: RequestOptions(path: path),
     );
   }
-  
+
   @override
-  Future<Response<dynamic>> post(String path, {dynamic data, Options? options}) async {
+  Future<Response<dynamic>> post(
+    String path, {
+    dynamic data,
+    Options? options,
+  }) async {
     if (_mockException != null) throw _mockException!;
-    
+
     return Response(
       data: _mockResponse,
       statusCode: 200,
       requestOptions: RequestOptions(path: path),
     );
   }
-  
+
   // Implementing all other required methods with minimal functionality
   @override
   Dio get dio => throw UnimplementedError();
-  
+
   @override
-  Future<Response> delete(String path, {Map<String, dynamic>? data}) => throw UnimplementedError();
-  
+  Future<Response> delete(String path, {Map<String, dynamic>? data}) =>
+      throw UnimplementedError();
+
   @override
   Future<Response> patch(String path, {data}) => throw UnimplementedError();
-  
+
   @override
   Future<Response> put(String path, {data}) => throw UnimplementedError();
-  
+
   @override
   Future<Response> postFormData(String endpoint, {FormData? data}) {
     throw UnimplementedError();
@@ -153,7 +162,9 @@ void main() {
         notes: 'Test order tracking',
       );
 
-      final mockResponseData = {'message': 'Order tracking created successfully'};
+      final mockResponseData = {
+        'message': 'Order tracking created successfully',
+      };
 
       blocTest<ScannerCubit, ScannerState>(
         'emits [ScannerCreating, ScannerCreated] when creation succeeds',
@@ -211,7 +222,9 @@ void main() {
             ),
           );
           // Set up response for fetch statuses
-          mockApiService.setMockResponse([{'id': 1, 'name': 'Pending'}]);
+          mockApiService.setMockResponse([
+            {'id': 1, 'name': 'Pending'},
+          ]);
           await cubit.fetchStatuses();
         },
         expect: () => [

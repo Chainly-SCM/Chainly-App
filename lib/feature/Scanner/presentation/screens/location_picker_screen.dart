@@ -1,4 +1,6 @@
 // package:chainly/feature/scanner/presentation/pages/location_picker_screen.dart
+import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -96,6 +98,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
           ? const Center(child: CircularProgressIndicator())
           : Stack(
               children: [
+                BackScreenHeader(text: "Pick Location"),
                 GoogleMap(
                   onMapCreated: (c) => _mapController = c,
                   initialCameraPosition: CameraPosition(

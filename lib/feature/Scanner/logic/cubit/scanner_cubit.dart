@@ -28,4 +28,8 @@ class ScannerCubit extends Cubit<ScannerState> {
       emit(ScannerError(e.toString()));
     }
   }
+
+  void resetState() {
+    emit(ScannerInitial());
+  }
 }
