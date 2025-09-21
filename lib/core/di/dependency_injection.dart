@@ -104,6 +104,9 @@ Future<void> setupGetIt() async {
     () => InsightsRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => InsightsCubit(getIt<InsightsRepo>()));
+  //=====================Supplies Feature============================
+
+
   //supplies feature
   getIt.registerLazySingleton<MaterialsRepository>(
     () => MaterialsRepository(getIt<ApiService>()),
@@ -124,11 +127,7 @@ Future<void> setupGetIt() async {
   getIt.registerFactory(
     () => ProductionLinesCubit(getIt<ProductionLineRepo>()),
   );
-  //Scanner feature
-  getIt.registerLazySingleton<ScannerRepository>(
-    () => ScannerRepository(getIt<ApiService>()),
-  );
-  getIt.registerFactory(() => ScannerCubit(getIt<ScannerRepository>()));
+ 
 
   print('GetIt initialized with:');
   print('- Dio: ${getIt.isRegistered<Dio>()}');
