@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:camera/camera.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/video_player.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
@@ -144,8 +145,8 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
                               ? const Padding(
                                   padding: EdgeInsets.all(16.0),
                                   child: CircularProgressIndicator(
+                                    color: AppColors.primary,
                                     strokeWidth: 3,
-                                    color: Colors.black,
                                   ),
                                 )
                               : Icon(
@@ -161,7 +162,7 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
                   ],
                 );
               } else {
-                return const Center(child: CircularProgressIndicator());
+                return const Center(child: CircularProgressIndicator(color: AppColors.primary));
               }
             },
           ),

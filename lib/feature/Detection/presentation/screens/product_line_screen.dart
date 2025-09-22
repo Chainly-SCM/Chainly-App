@@ -56,7 +56,7 @@ class _ProductionLineScreenContentState
         arguments: {'productionLineId': selectedProductLine!.id},
       );
     } else {
-      // Go to camera recording screen
+      
       Navigator.pushReplacementNamed(
         context,
         Routes.videoRecorder,

@@ -1,18 +1,22 @@
 import 'dart:io';
 import 'package:chainly/feature/Detection/data/models/video_process/video_processing_reponse.dart';
 import 'package:chainly/feature/Detection/data/repos/video_analysis_repo.dart';
+import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'video_analysis_cubit.dart';
 
 // Cubit
 class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
   final VideoAnalysisRepository _repository;
+  final ReportsRepository _reportsRepository;
   String? _currentSessionId;
   final int? productionLineId;
 
-  VideoAnalysisCubit(this._repository, {this.productionLineId})
-    : super(VideoAnalysisInitial());
+  VideoAnalysisCubit(
+    this._repository,
+    this._reportsRepository, {
+    this.productionLineId,
+  }) : super(VideoAnalysisInitial());
 
   String? get currentSessionId => _currentSessionId;
 
@@ -44,7 +48,28 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         return;
       }
 
-      // Step 2: Poll for processing status
+      // Step 2: Store session ID (if productionLineId is available)
+      if (productionLineId != null) {
+        print(
+          '💾 Storing session ID with production line ID: $productionLineId',
+        );
+        try {
+          await _reportsRepository.storeSessionId(
+            uploadResponse.sessionId,
+            productionLineId!,
+          );
+          print('✅ Session ID stored successfully!');
+        } catch (e) {
+          print('⚠️ Warning: Failed to store session ID: $e');
+          // Don't stop the analysis process, just log the warning
+        }
+      } else {
+        print(
+          '⚠️ Warning: Production line ID is null, skipping session ID storage',
+        );
+      }
+
+      // Step 3: Poll for processing status
       print(
         '🔄 Starting status polling with sessionId: "${uploadResponse.sessionId}"',
       );

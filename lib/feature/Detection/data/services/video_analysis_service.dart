@@ -54,10 +54,6 @@ class VideoAnalysisApiService {
         ),
       );
 
-      print('🔥 Video Upload Response Status: ${response.statusCode}');
-      print('🔥 Video Upload Response Data: ${response.data}');
-      print('🔥 Video Upload Response Data Type: ${response.data.runtimeType}');
-
       if (response.statusCode == 200) {
         if (response.data is Map<String, dynamic>) {
           print(
@@ -68,13 +64,11 @@ class VideoAnalysisApiService {
           print('✅ Session ID isEmpty: ${uploadResponse.sessionId.isEmpty}');
           return uploadResponse;
         } else if (response.data is String) {
-          // Try to decode if it's a JSON string
           try {
             final decoded = jsonDecode(response.data);
-            print('🔍 Decoded JSON Data: $decoded');
-            print('🔍 Decoded JSON Data Type: ${decoded.runtimeType}');
+            print('Decoded JSON Data: $decoded');
+            print('Decoded JSON Data Type: ${decoded.runtimeType}');
             if (decoded is Map<String, dynamic>) {
-              print('📋 Decoded Response Keys: ${decoded.keys.toList()}');
               final uploadResponse = VideoUploadResponse.fromJson(decoded);
               print(
                 '✅ Final Session ID (from string): "${uploadResponse.sessionId}"',

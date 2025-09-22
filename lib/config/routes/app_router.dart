@@ -15,6 +15,7 @@ import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
+import 'package:chainly/feature/Detection/data/models/reports/report_mode.dart';
 import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
@@ -238,11 +239,15 @@ class AppRouter {
               BlocProvider<VideoAnalysisCubit>(
                 create: (_) => VideoAnalysisCubit(
                   getIt<VideoAnalysisRepository>(),
-                  productionLineId: productionLineId, //
+                  getIt<ReportsRepository>(),
+                  productionLineId: productionLineId,
                 ),
               ),
             ],
-            child: VideoAnalysisScreen(productionLineId: productionLineId),
+            child: VideoAnalysisScreen(
+              productionLineId: productionLineId,
+              reportsRepository: getIt<ReportsRepository>(),
+            ),
           ),
         );
 
@@ -258,10 +263,12 @@ class AppRouter {
         final args = settings.arguments as Map<String, dynamic>;
         final state = args['state'];
         final productionLineId = args['productionLineId'] as int?;
+        final report = args['report'] as Report?;
         return MaterialPageRoute(
           builder: (_) => AnalysisComplete(
             state: state,
             productionLineId: productionLineId,
+            report: report,
           ),
         );
 
@@ -276,7 +283,7 @@ class AppRouter {
 
       case Routes.oneInsightDetails:
         final reportId = settings.arguments as int?;
-   
+
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),
@@ -295,6 +302,7 @@ class AppRouter {
               BlocProvider<VideoAnalysisCubit>(
                 create: (_) => VideoAnalysisCubit(
                   getIt<VideoAnalysisRepository>(),
+                  getIt<ReportsRepository>(),
                   productionLineId: productionLineId,
                 ),
               ),
