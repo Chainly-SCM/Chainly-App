@@ -10,19 +10,21 @@ class ApiService {
 
   ApiService(this.dio) {
     dio.options.baseUrl = ApiConstants.apiBaseUrl;
-    dio.options.connectTimeout = const Duration(minutes: 5); 
+    dio.options.connectTimeout = const Duration(minutes: 5);
     dio.options.receiveTimeout = const Duration(minutes: 5);
-    
+
     dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
           String? token = await TokenHelper.getToken();
-          token ??= await CacheHelper.getSecureData(key: CacheConstants.userToken);
-          
+          token ??= await CacheHelper.getSecureData(
+            key: CacheConstants.userToken,
+          );
+
           if (token != null && token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
           }
-          
+
           options.headers['Content-Type'] = 'application/json';
           options.headers['Accept'] = 'application/json';
           handler.next(options);
@@ -38,7 +40,7 @@ class ApiService {
         },
       ),
     );
-    
+
     dio.interceptors.add(
       PrettyDioLogger(
         requestHeader: true,
@@ -66,7 +68,7 @@ class ApiService {
     Options? options,
   }) async {
     return await dio.get(
-      endpoint, 
+      endpoint,
       queryParameters: queryParameters,
       options: options,
     );

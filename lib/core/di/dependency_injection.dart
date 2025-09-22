@@ -8,6 +8,8 @@ import 'package:chainly/feature/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.da
 import 'package:chainly/feature/Auth/logic/cubits/forget_password/forget_password_cubit.dart';
 import 'package:chainly/feature/Auth/logic/cubits/login/login_cubit.dart';
 import 'package:chainly/feature/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
+import 'package:chainly/feature/ChatBot/data/repos/order_repository.dart';
+import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/feature/Insights/data/repos/report_summary_repo.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
@@ -34,28 +36,29 @@ import 'package:get_it/get_it.dart';
 final getIt = GetIt.instance;
 
 Future<void> setupGetIt() async {
-  // Clear any previous registrations (useful for hot reload)
   await getIt.reset();
-  // dio and api service
+
+  // Dio and ApiService
   getIt.registerLazySingleton(() => Dio());
   getIt.registerLazySingleton<ApiService>(() => ApiService(getIt<Dio>()));
 
-  // register repo and cubit
+  // TokenStorage (قبل أي حاجة تستخدمه)
+  getIt.registerLazySingleton<TokenStorage>(() => TokenStorage());
+
+  // Auth
   getIt.registerLazySingleton<SignUpRepo>(
     () => SignUpRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => SignUpCubit(getIt<SignUpRepo>()));
 
-  //otp repo and cubit
   getIt.registerLazySingleton<OtpRepo>(() => OtpRepo(getIt<ApiService>()));
   getIt.registerFactory(() => OtpCubit(getIt<OtpRepo>()));
 
-  //login repo and cubit
   getIt.registerLazySingleton<LoginRepo>(() => LoginRepo(getIt<ApiService>()));
   getIt.registerFactory(
     () => LoginCubit(getIt<LoginRepo>(), getIt<TokenStorage>()),
   );
-  //forget password repo and cubit
+
   getIt.registerLazySingleton<ForgretPasswordRepo>(
     () => ForgretPasswordRepo(getIt<ApiService>()),
   );
@@ -63,8 +66,7 @@ Future<void> setupGetIt() async {
     () => ForgetPasswordCubit(getIt<ForgretPasswordRepo>()),
   );
 
-  //token
-  getIt.registerLazySingleton<TokenStorage>(() => TokenStorage());
+  // Video Analysis
   getIt.registerLazySingleton<VideoAnalysisApiService>(
     () => VideoAnalysisApiService(getIt<ApiService>()),
   );
@@ -75,36 +77,37 @@ Future<void> setupGetIt() async {
     () => VideoAnalysisCubit(getIt<VideoAnalysisRepository>()),
   );
 
-  //Production line feature
+  // Production line
   getIt.registerLazySingleton<ProductionLineRepo>(
     () => ProductionLineRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ProductionLineCubit(getIt<ProductionLineRepo>()));
 
-  //Reports feature
+  // Reports
   getIt.registerLazySingleton<ReportsRepository>(
     () => ReportsRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ReportsCubit(getIt<ReportsRepository>()));
 
-  //Forcasting feature
+  // Forecasting
   getIt.registerLazySingleton<ForecastingRepo>(
     () => ForecastingRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ForecastingCubit(getIt<ForecastingRepo>()));
-  //=====================Drawer Feature============================
-  //Scanner feature
+
+  // Scanner
   getIt.registerLazySingleton<ScannerRepository>(
     () => ScannerRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ScannerCubit(getIt<ScannerRepository>()));
 
-  //insights at home
+  // Insights
   getIt.registerLazySingleton<InsightsRepo>(
     () => InsightsRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => InsightsCubit(getIt<InsightsRepo>()));
-  //supplies feature
+
+  // Supplies
   getIt.registerLazySingleton<MaterialsRepository>(
     () => MaterialsRepository(getIt<ApiService>()),
   );
@@ -114,18 +117,22 @@ Future<void> setupGetIt() async {
     () => SuppliersRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(() => SuppliersCubit(getIt<SuppliersRepository>()));
-  //insights at home
+
   getIt.registerLazySingleton<ReportSummaryRepo>(
     () => ReportSummaryRepo(getIt<ApiService>()),
   );
   getIt.registerFactory(() => ReportSummaryCubit(getIt<ReportSummaryRepo>()));
 
-  //for product line at insights screen
+  // Order Feature
+  getIt.registerLazySingleton<OrderRepository>(
+    () => OrderRepository(getIt<ApiService>()),
+  );
+  getIt.registerFactory<OrderCubit>(() => OrderCubit(getIt<OrderRepository>()));
+
+  // Production Lines for insights
   getIt.registerFactory(
     () => ProductionLinesCubit(getIt<ProductionLineRepo>()),
   );
 
-  print('GetIt initialized with:');
-  print('- Dio: ${getIt.isRegistered<Dio>()}');
-  print('- ApiService: ${getIt.isRegistered<ApiService>()}');
+  print('OrderCubit registered: ${getIt.isRegistered<OrderCubit>()}');
 }

@@ -1,0 +1,389 @@
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/feature/ChatBot/data/models/chat_history.dart';
+import 'package:chainly/feature/ChatBot/data/repos/order_repository.dart';
+import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
+import 'package:chainly/feature/ChatBot/logic/order_state.dart';
+import 'package:chainly/feature/ChatBot/presentation/screens/chat_history_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:dio/dio.dart';
+
+class ChatBotScreen extends StatefulWidget {
+  const ChatBotScreen({super.key});
+
+  @override
+  State<ChatBotScreen> createState() => _ChatBotScreenState();
+}
+
+class _ChatBotScreenState extends State<ChatBotScreen> {
+  final TextEditingController _controller = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  final List<Map<String, String>> _messages = [];
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  void _scrollToBottom() {
+    Future.delayed(const Duration(milliseconds: 100), () {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    if (_messages.isNotEmpty) {
+      ChatStorage.saveSession(_messages);
+    }
+    super.dispose();
+  }
+
+  void _sendMessage() {
+    final text = _controller.text.trim();
+    if (text.isEmpty) return;
+
+    setState(() {
+      _messages.add({"role": "user", "text": text});
+    });
+    _controller.clear();
+    _scrollToBottom();
+
+    final orderId = int.tryParse(text);
+    if (orderId != null) {
+      context.read<OrderCubit>().updateOrder(orderId);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Please enter a valid order ID (number)."),
+          backgroundColor: Colors.redAccent,
+          duration: Duration(seconds: 2),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => OrderCubit(OrderRepository(ApiService(getIt<Dio>()))),
+      child: Builder(
+        builder: (context) {
+          return Scaffold(
+            body: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Colors.white, Color(0xffB5E3DE)],
+                ),
+              ),
+              child: SafeArea(
+                child: Column(
+                  children: [
+                    // Header
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: const Color(0xffDAF1EE),
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              padding: const EdgeInsets.all(8),
+                              child: const Icon(
+                                Icons.arrow_back,
+                                color: AppColors.primary,
+                                size: 22,
+                              ),
+                            ),
+                          ),
+                          const Text(
+                            "Chatbot",
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              height: 1.3,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const ChatHistoryScreen(),
+                                ),
+                              );
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: const Color(0xffDAF1EE),
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              padding: const EdgeInsets.all(8),
+                              child: const Icon(
+                                Icons.history,
+                                size: 22,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+
+                    Expanded(
+                      child: BlocListener<OrderCubit, OrderState>(
+                        listener: (context, state) {
+                          if (state is OrderLoaded) {
+                            setState(() {
+                              _messages.add({
+                                "role": "bot",
+                                "text":
+                                    "Order ${state.order.id} status: ${state.order.status}",
+                              });
+                            });
+                            _scrollToBottom();
+                          } else if (state is OrderError) {
+                            setState(() {
+                              _messages.add({
+                                "role": "bot",
+                                "text": "Error: ${state.message}",
+                              });
+                            });
+                            _scrollToBottom();
+                          }
+                        },
+                        child: ListView(
+                          controller: _scrollController,
+                          padding: const EdgeInsets.all(16),
+                          children: [
+                            if (_messages.isEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 80),
+                                child: Text(
+                                  "Chatbot \nConversation",
+                                  style: TextStyle(
+                                    fontSize: 25,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+
+                            _botQuestion(),
+
+                            if (_messages.isNotEmpty)
+                              const SizedBox(height: 15),
+
+                            // الرسائل
+                            for (var msg in _messages)
+                              msg["role"] == "user"
+                                  ? _userMessage(msg["text"] ?? "")
+                                  : _botMessage(msg["text"] ?? ""),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    // Input Field
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(25),
+                          border: Border.all(color: Colors.grey.shade300),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: TextField(
+                                controller: _controller,
+                                decoration: const InputDecoration(
+                                  hintText: "Enter order ID...",
+                                  border: InputBorder.none,
+                                ),
+                              ),
+                            ),
+                            IconButton(
+                              onPressed: () {},
+                              icon: const Icon(
+                                Icons.mic_none_outlined,
+                                color: Colors.grey,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: _sendMessage,
+                              child: Container(
+                                decoration: const BoxDecoration(
+                                  color: Color(0xffDAF1EE),
+                                  shape: BoxShape.circle,
+                                ),
+                                padding: const EdgeInsets.all(8),
+                                child: Image.asset(
+                                  AppImages.send,
+                                  width: 25,
+                                  height: 25,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _botQuestion() {
+    final options = [
+      "Track my order",
+      "Show defect report summary",
+      "Add a new supplier",
+    ];
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _botIcon(),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  "How can I help you today?",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: options.map((opt) {
+                    return GestureDetector(
+                      onTap: () {
+                        setState(() {
+                          _messages.add({"role": "user", "text": opt});
+                          if (opt == "Track my order") {
+                            _messages.add({
+                              "role": "bot",
+                              "text": "Please insert the code",
+                            });
+                          }
+                        });
+                        _scrollToBottom();
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade200,
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(opt, style: const TextStyle(fontSize: 13)),
+                      ),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _userMessage(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: const Color(0xff2bb9a3),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(text, style: const TextStyle(color: Colors.white)),
+          ),
+          const SizedBox(width: 6),
+          CircleAvatar(
+            backgroundColor: const Color(0xff2bb9a3),
+            radius: 18,
+            child: Image.asset(AppImages.person, width: 22, height: 22),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _botMessage(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _botIcon(),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(text, style: const TextStyle(fontSize: 14)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _botIcon() {
+    return CircleAvatar(
+      backgroundColor: Colors.white,
+      radius: 20,
+      child: Padding(
+        padding: const EdgeInsets.all(6),
+        child: Image.asset(AppImages.ai, fit: BoxFit.contain),
+      ),
+    );
+  }
+}

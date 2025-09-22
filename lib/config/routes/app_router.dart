@@ -14,6 +14,8 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
+import 'package:chainly/feature/ChatBot/presentation/screens/chat_bot_screen.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/presentation/screens/Insights_video_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
@@ -225,6 +227,15 @@ class AppRouter {
             child: ScannerScreen(),
           ),
         );
+
+case Routes.chatBot:
+  return MaterialPageRoute(
+    builder: (_) => BlocProvider<OrderCubit>(
+      create: (_) => getIt<OrderCubit>(),
+      child: const ChatBotScreen(),
+    ),
+  );
+
       //===================Detection ==============================//
       //Video Analysis
       case Routes.videoAnalysis:
