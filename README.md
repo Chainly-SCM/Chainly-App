@@ -1,3 +1,4 @@
+
 # Chainly - Smart Supply Chain Management App
 
 <div align="center">
@@ -476,3 +477,4 @@ This project is private and proprietary. All rights reserved.
   <p><strong>Built with ❤️ using Flutter</strong></p>
   <p>© 2024 Chainly App. All rights reserved.</p>
 </div>
+
