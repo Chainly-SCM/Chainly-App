@@ -1,7 +1,10 @@
 import 'dart:io';
+import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
@@ -32,7 +35,9 @@ class VideoAnalysisScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              verticalSpace(10),
+              verticalSpace(3),
+              BackScreenHeader(text: "Video Analysis"),
+              verticalSpace(20),
               CustomButton(
                 text: "Upload a video",
                 onPressed: () => _pickAndUploadVideo(context),
@@ -57,8 +62,17 @@ class VideoAnalysisScreen extends StatelessWidget {
                   },
                   builder: (context, state) {
                     if (state is VideoAnalysisInitial) {
-                      return const Center(
-                        child: Text("Upload a video to start analysis."),
+                      return Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(20),
+                            child: Image.asset(AppImages.upload),
+                          ),
+
+                          const Center(
+                            child: Text("Upload a video to start analysis."),
+                          ),
+                        ],
                       );
                     } else if (state is VideoAnalysisUploading) {
                       return const Center(
@@ -78,13 +92,13 @@ class VideoAnalysisScreen extends StatelessWidget {
                         stage: state.status.currentStage,
                       );
                     } else if (state is VideoAnalysisCompleted) {
-                      return BlocProvider(
-                        create: (context) =>
-                            ReportsCubit(getIt<ReportsRepository>()),
-                        child: AnalysisComplete(
-                          state: state,
-                          productionLineId: productionLineId,
-                        ),
+                      Navigator.pushNamed(
+                        context,
+                        Routes.analysisComplete,
+                        arguments: {
+                          'state': state,
+                          'productionLineId': productionLineId,
+                        },
                       );
                     } else if (state is VideoAnalysisError) {
                       return Center(

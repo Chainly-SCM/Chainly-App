@@ -17,7 +17,7 @@ import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
 import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/feature/ChatBot/presentation/screens/chat_bot_screen.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
-import 'package:chainly/feature/Detection/presentation/screens/Insights_video_screen.dart';
+import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
@@ -47,7 +47,7 @@ import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
 import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart'
     as new_insights;
-import 'package:chainly/feature/Detection/presentation/screens/Insights_video_screen.dart'
+import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart'
     as new_insights_screen;
 
 class AppRouter {
@@ -265,7 +265,7 @@ case Routes.chatBot:
             child: const ProductionLineScreen(),
           ),
         );
-      case Routes.AnalysisComplete:
+      case Routes.analysisComplete:
         final args = settings.arguments as Map<String, dynamic>;
         final state = args['state'];
         final productionLineId = args['productionLineId'] as int?;
@@ -285,21 +285,13 @@ case Routes.chatBot:
           settings: settings,
         );
 
-      case Routes.insightDetails:
+      case Routes.oneInsightDetails:
         final reportId = settings.arguments as int?;
-        if (reportId == null) {
-          // Optional: handle missing id
-          return MaterialPageRoute(
-            builder: (_) => BlocProvider(
-              create: (context) => ReportsCubit(getIt<ReportsRepository>()),
-              child: const InsightsVideoScreen(),
-            ),
-          );
-        }
+   
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),
-            child: new_insights_screen.InsightsVideoScreen(reportId: reportId),
+            child: OneInsightsScreen(reportId: reportId),
           ),
           settings: settings,
         );
