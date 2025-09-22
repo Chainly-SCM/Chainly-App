@@ -1,6 +1,7 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Detection/logic/cubit/product_line/product_line_cubit.dart';
@@ -75,9 +76,10 @@ class _ProductionLineScreenContentState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 30),
-                BackScreenHeader(text: "Production Line"),
+                verticalSpace(40),
 
+                BackScreenHeader(text: "Production Line"),
+                verticalSpace(20),
                 Text(
                   widget.isUploadMode
                       ? "Please select a production line before uploading"
@@ -86,14 +88,14 @@ class _ProductionLineScreenContentState
                     color: AppColors.black,
                   ),
                 ),
-                const SizedBox(height: 16),
+                verticalSpace(20),
                 _buildProductLineDropdown(state),
-                const SizedBox(height: 24),
+                verticalSpace(24),
                 CustomButton(
                   text: widget.isUploadMode ? "Upload Video" : "Record Video",
                   onPressed: _goToVideoAnalysis,
                 ),
-                const SizedBox(height: 16),
+                verticalSpace(16),
                 buildCreateProductLineButton(context),
               ],
             ),
@@ -152,7 +154,9 @@ class _ProductionLineScreenContentState
       border: Border.all(color: Colors.grey.shade400),
       color: Colors.white,
     ),
-    child: const Center(child: CircularProgressIndicator()),
+    child: const Center(
+      child: CircularProgressIndicator(color: AppColors.primary),
+    ),
   );
 
   Widget _errorDropdown(ProductionLineError state) => Column(
@@ -213,14 +217,17 @@ class _ProductionLineScreenContentState
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
             side: const BorderSide(color: AppColors.primary),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(15),
             ),
           ),
           onPressed: () => showCreateProductLineDialog(context),
-          icon: const Icon(Icons.add, color: AppColors.grey),
+          icon: const Icon(Icons.add, color: AppColors.grey, size: 24),
           label: Text(
             "Create New Production Line",
-            style: AppTextStyles.urbanist14Medium(color: AppColors.primary,fontSize: 16),
+            style: AppTextStyles.urbanist14Medium(
+              color: AppColors.primary,
+              fontSize: 16,
+            ),
           ),
         ),
       ),

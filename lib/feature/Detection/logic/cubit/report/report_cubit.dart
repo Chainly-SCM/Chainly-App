@@ -65,4 +65,6 @@ class ReportsCubit extends Cubit<ReportsState> {
   void reset() {
     emit(ReportsInitial());
   }
+
+  void resetState() {}
 }
