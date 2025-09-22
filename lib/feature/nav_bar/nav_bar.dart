@@ -1,7 +1,6 @@
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
-import 'package:chainly/feature/analysis/presentation/screens/analysis_feature_screen.dart';
 import 'package:chainly/feature/nav_bar/nav_item.dart';
 import 'package:flutter/material.dart';
 
@@ -20,7 +19,7 @@ class _NavBarScreenState extends State<NavBarScreen> {
     Routes.orders,
     Routes.supplies,
     Routes.suppliers,
-    Routes.analysisFeatureScreen,
+    Routes.detection,
   ];
 
   final List<GlobalKey<NavigatorState>> _navigatorKeys = List.generate(
@@ -120,8 +119,8 @@ class _NavBarScreenState extends State<NavBarScreen> {
                   onTap: () => _onItemTapped(3),
                 ),
                 NavItem(
-                  imagePath: AppImages.analysis,
-                  label: "Analysis",
+                  imagePath: AppImages.defected,
+                  label: "Detection",
                   isSelected: _selectedIndex == 4,
                   onTap: () => _onItemTapped(4),
                 ),

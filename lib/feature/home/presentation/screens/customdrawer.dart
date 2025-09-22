@@ -1,3 +1,6 @@
+import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/feature/Scanner/presentation/screens/scanner_screen.dart';
 import 'package:flutter/material.dart';
 
 class CustomEndDrawer extends StatelessWidget {
@@ -6,6 +9,7 @@ class CustomEndDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
+      backgroundColor: AppColors.white,
       elevation: 0,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
@@ -18,9 +22,7 @@ class CustomEndDrawer extends StatelessWidget {
         children: [
           // 🔹 Header
           const DrawerHeader(
-            decoration: BoxDecoration(
-              color: Color(0xffD9F0EB),
-            ),
+            decoration: BoxDecoration(color: Color(0xffD9F0EB)),
             child: Align(
               alignment: Alignment.bottomLeft,
               child: Text(
@@ -35,26 +37,41 @@ class CustomEndDrawer extends StatelessWidget {
           ),
 
           // 🔹 Items
-          _drawerItem(Icons.smart_toy_outlined, "Chatbot", onTap: () {
-            Navigator.pop(context); // يقفل الدراور
-            // TODO: navigation to chatbot
-          }),
-          _drawerItem(Icons.qr_code_scanner, "Scanner", onTap: () {
-            Navigator.pop(context);
-            // TODO: navigation to scanner
-          }),
-          _drawerItem(Icons.analytics_outlined, "Insights", onTap: () {
-            Navigator.pop(context);
-            // TODO: navigation to insights
-          }),
+          _drawerItem(
+            Icons.smart_toy_outlined,
+            "Chatbot",
+            onTap: () {
+              Navigator.pop(context);
+              // TODO: navigation to chatbot
+            },
+          ),
+          _drawerItem(
+            Icons.qr_code_scanner,
+            "Scanner",
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, Routes.codeScanner);
+             
+            },
+          ),
+          _drawerItem(
+            Icons.analytics_outlined,
+            "Insights",
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, Routes.insights);
+            },
+          ),
 
           const Spacer(),
 
-          // 🔹 Logout
-          _drawerItem(Icons.logout, "Logout", onTap: () {
-            Navigator.pop(context);
-            // TODO: handle logout
-          }),
+          _drawerItem(
+            Icons.logout,
+            "Logout",
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
           const SizedBox(height: 20),
         ],
       ),

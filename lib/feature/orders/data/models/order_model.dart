@@ -1,13 +1,10 @@
 class OrderModel {
   final String id;
-  final String date;
   final String status;
-  final String amount;
-
+  final String date; 
   OrderModel({
     required this.id,
-    required this.date,
     required this.status,
-    required this.amount,
+    required this.date,
   });
 }

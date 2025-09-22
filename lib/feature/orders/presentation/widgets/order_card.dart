@@ -1,5 +1,7 @@
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:flutter/material.dart';
 import '../../data/models/order_model.dart';
+import '../screens/order_details_screen.dart';
 
 class OrderCard extends StatelessWidget {
   final OrderModel order;
@@ -8,64 +10,65 @@ class OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.shade300),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          // Left info
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(15),
-                  border: Border.all(
-                    color: Colors.grey.shade300,
-                    width: 1,
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => OrderDetailsScreen(order: order)),
+        );
+      },
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: Colors.grey.shade300),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                    border: Border.all(color: Colors.grey.shade300, width: 1),
+                  ),
+                  child: Image.asset(
+                    AppImages.order,
+                    width: 24,
+                    height: 24,
+                    color: Colors.black54,
                   ),
                 ),
-                child: Image.asset(
-                  "assets/icons/order.png",
-                  width: 24,
-                  height: 24,
-                  color: Colors.black54,
+                const SizedBox(width: 10),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      order.id,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      order.date, style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(width: 10),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    order.id,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    order.date,
-                    style: TextStyle(color: Colors.grey.shade600),
-                  ),
-                ],
-              ),
-            ],
-          ),
+              ],
+            ),
 
-          Row(
-            children: [
-              _buildStatusBadge(order.status),
-              const SizedBox(width: 10),
-              Text(
-                order.amount,
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-            ],
-          ),
-        ],
+            _buildStatusBadge(order.status),
+          ],
+        ),
       ),
     );
   }
@@ -83,9 +86,13 @@ class OrderCard extends StatelessWidget {
         bgColor = Colors.red.shade100;
         textColor = Colors.red;
         break;
-      case "Processing":
+      case "Pending":
         bgColor = Colors.purple.shade100;
         textColor = Colors.purple;
+        break;
+      case "InTransit":
+        bgColor = Colors.blue.shade100;
+        textColor = Colors.blue;
         break;
       default:
         bgColor = Colors.grey.shade200;

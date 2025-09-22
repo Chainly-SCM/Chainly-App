@@ -22,7 +22,7 @@ class HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Builder( // 👈 عشان نجيب context خاص بالـ Scaffold
+    return Builder( 
       builder: (ctx) => Row(
         children: [
           _buildCircleIcon(AppImages.name),
@@ -32,7 +32,7 @@ class HomeHeader extends StatelessWidget {
           _buildCircleIcon(
             AppImages.drawer,
             onTap: () {
-              Scaffold.of(ctx).openEndDrawer(); // 👈 هنا بيفتح الـ endDrawer
+              Scaffold.of(ctx).openEndDrawer(); 
             },
           ),
         ],

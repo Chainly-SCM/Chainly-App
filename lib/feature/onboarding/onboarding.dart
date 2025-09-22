@@ -1,5 +1,4 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 
 class OnBoardingScreen extends StatefulWidget {
@@ -57,10 +56,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                     child: child,
                   );
                 },
-                child:
-                    _isSlidComplete
-                        ? _buildFinalButton()
-                        : _buildSlidingButton(context),
+                child: _isSlidComplete
+                    ? _buildFinalButton()
+                    : _buildSlidingButton(context),
               ),
               const SizedBox(height: 10),
             ],
@@ -151,10 +149,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       alignment: Alignment.centerRight,
       child: GestureDetector(
         onTap: () {
-          Navigator.pushNamed(
-            context,
-            Routes.login,
-          );
+          Navigator.pushNamed(context, Routes.login);
         },
         child: Container(
           height: _buttonHeight,

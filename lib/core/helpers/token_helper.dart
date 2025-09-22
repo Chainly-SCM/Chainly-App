@@ -1,7 +1,6 @@
 // Create utility functions
 import 'package:chainly/config/token_storage.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:flutter/material.dart';
 

@@ -2,7 +2,16 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
 
 class ImportingSheetScreen extends StatelessWidget {
-  const ImportingSheetScreen({super.key});
+  final String title;
+  final String buttonText;
+  final VoidCallback onPressed;
+
+  const ImportingSheetScreen({
+    super.key,
+    required this.title,
+    required this.buttonText,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -10,10 +19,9 @@ class ImportingSheetScreen extends StatelessWidget {
       backgroundColor: Colors.white,
       body: ListView(
         padding: const EdgeInsets.all(16),
-
         children: [
-          SizedBox(height: 20),
-         AppHeader(title: "Importing sheet"),
+          const SizedBox(height: 20),
+          AppHeader(title: title),
           const SizedBox(height: 24),
 
           _buildCustomTile(
@@ -66,6 +74,8 @@ class ImportingSheetScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 24),
+
+          // زرار ديناميكي
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.teal,
@@ -74,13 +84,10 @@ class ImportingSheetScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
               ),
             ),
-            onPressed: () {
-              debugPrint("Add supply tapped");
-            },
-
-            label: const Text(
-              "Importing sheet",
-              style: TextStyle(color: Colors.white, fontSize: 16),
+            onPressed: onPressed,
+            label: Text(
+              buttonText,
+              style: const TextStyle(color: Colors.white, fontSize: 16),
             ),
           ),
         ],

@@ -1,65 +1,68 @@
-import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/core/helpers/exports.dart' hide SupplierItem;
+import '../widgets/supply_info_header.dart';
+import '../widgets/suppliers_card.dart';
 
 class SupplyInfoScreen extends StatefulWidget {
+  final int materialId;
   final String name;
   final String carbon;
 
-  const SupplyInfoScreen({super.key, required this.name, required this.carbon});
+  const SupplyInfoScreen({
+    super.key,
+    required this.materialId,
+    required this.name,
+    required this.carbon,
+  });
 
   @override
   State<SupplyInfoScreen> createState() => _SupplyInfoScreenState();
 }
 
 class _SupplyInfoScreenState extends State<SupplyInfoScreen> {
-  int currentPage = 1;
+  late final SuppliersCubit cubit;
+  late final TextEditingController _searchCtrl;
 
-  final List<Map<String, String>> suppliers = [
-    {"name": "MaterialX", "carbon": "1.2 CO₂e"},
-    {"name": "EcoLogistics", "carbon": "2.1 CO₂e"},
-    {"name": "MaterialX", "carbon": "2.0 CO₂e"},
-    {"name": "GreenTech", "carbon": "3.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.5 CO₂e"},
-    {"name": "MaterialX", "carbon": "1.2 CO₂e"},
-    {"name": "EcoLogistics", "carbon": "2.1 CO₂e"},
-    {"name": "MaterialX", "carbon": "2.0 CO₂e"},
-    {"name": "GreenTech", "carbon": "3.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.5 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.5 CO₂e"},
-    {"name": "MaterialX", "carbon": "1.2 CO₂e"},
-    {"name": "EcoLogistics", "carbon": "2.1 CO₂e"},
-    {"name": "MaterialX", "carbon": "2.0 CO₂e"},
-    {"name": "GreenTech", "carbon": "3.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.5 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.5 CO₂e"},
-    {"name": "MaterialX", "carbon": "1.2 CO₂e"},
-    {"name": "EcoLogistics", "carbon": "2.1 CO₂e"},
-    {"name": "MaterialX", "carbon": "2.0 CO₂e"},
-    {"name": "GreenTech", "carbon": "3.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.0 CO₂e"},
-    {"name": "MaterialX", "carbon": "4.5 CO₂e"},
-  ];
+  String searchQuery = '';
+  String sortOrder = 'asc';
+
+  @override
+  void initState() {
+    super.initState();
+    cubit = context.read<SuppliersCubit>();
+    _searchCtrl = TextEditingController();
+
+    _fetchPage();
+  }
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  void _fetchPage({int page = 1, String query = '', String? sort}) {
+    searchQuery = query;
+    if (sort != null) sortOrder = sort;
+
+    cubit.loadSuppliers(
+      materialId: widget.materialId,
+      page: page,
+      search: searchQuery,
+      sortOrder: sortOrder,
+    );
+  }
+
+  void _toggleSort() {
+    final newOrder = sortOrder == 'asc' ? 'desc' : 'asc';
+    setState(() => sortOrder = newOrder);
+    _fetchPage(page: 1, query: searchQuery, sort: newOrder);
+  }
 
   @override
   Widget build(BuildContext context) {
-    int itemsPerPage = 6;
-    int totalPages = (suppliers.length / itemsPerPage).ceil();
-
-    int startIndex = (currentPage - 1) * itemsPerPage;
-    int endIndex =
-        (startIndex + itemsPerPage > suppliers.length)
-            ? suppliers.length
-            : startIndex + itemsPerPage;
-
-    List<Map<String, String>> currentItems = suppliers.sublist(
-      startIndex,
-      endIndex,
-    );
-
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -68,206 +71,102 @@ class _SupplyInfoScreenState extends State<SupplyInfoScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// 🔙 Back button + Title
-              Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.arrow_back),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    widget.name,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
+              SupplyInfoHeader(
+                title: widget.name,
+                searchCtrl: _searchCtrl,
+                onSearchChanged: (value) {
+                  _fetchPage(page: 1, query: value.trim());
+                },
+                onSortToggle: _toggleSort,
               ),
               const SizedBox(height: 20),
-
-              /// 🔹 الكارت
-              Card(
-                color: const Color(0xffF6F6F6),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
+              RichText(
+                text: TextSpan(
+                  style: DefaultTextStyle.of(context).style,
+                  children: [
+                    const TextSpan(
+                      text: 'Supplies Name:\n',
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '${widget.name}\n',
+                      style: const TextStyle(color: AppColors.grey),
+                    ),
+                  ],
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 16, 12, 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /// العنوان
-                      Row(
-                        children: [
-                          Image.asset(
-                            AppImages.suppliers,
-                            width: 24,
-                            height: 24,
-                            fit: BoxFit.contain,
-                          ),
-                          const SizedBox(width: 8),
-                          const Text(
-                            "Suppliers & Carbon Footprint",
-                            style: TextStyle(fontWeight: FontWeight.w500),
-                          ),
-                          const Spacer(),
-                          const Icon(Icons.swap_vert, color: Colors.grey),
-                        ],
+              ),
+              const SizedBox(height: 5),
+              RichText(
+                text: TextSpan(
+                  style: DefaultTextStyle.of(context).style,
+                  children: [
+                    const TextSpan(
+                      text: 'Carbon Footprint:\n',
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
                       ),
+                    ),
+                    TextSpan(
+                      text: '${widget.carbon}\n',
+                      style: const TextStyle(color: AppColors.grey),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              Expanded(
+                child: BlocBuilder<SuppliersCubit, SuppliersState>(
+                  builder: (context, state) {
+                    if (state is SuppliersLoading && state.oldData.isEmpty) {
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
+                        ),
+                      );
+                    }
 
-                      const SizedBox(height: 16),
+                    final data = (state is SuppliersLoaded)
+                        ? state.data
+                        : (state is SuppliersLoading)
+                        ? state.oldData
+                        : (state is SuppliersError)
+                        ? state.oldData
+                        : [];
 
-                      ListView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: currentItems.length,
-                        itemBuilder: (context, index) {
-                          final item = currentItems[index];
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  "${index + 1 + startIndex}. ${item["name"]}",
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.teal.shade50,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Image.asset(
-                                        AppImages.eco,
-                                        width: 20,
-                                        height: 20,
-                                        fit: BoxFit.contain,
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        item["carbon"]!,
-                                        style: const TextStyle(
-                                          color: Colors.teal,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          );
-                        },
-                      ),
-
-                      Center(
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.grey.shade300),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                icon: const Icon(Icons.chevron_left, size: 20),
-                                padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(),
-                                onPressed:
-                                    currentPage > 1
-                                        ? () {
-                                          setState(() {
-                                            currentPage--;
-                                          });
-                                        }
-                                        : null,
-                              ),
-                              ..._buildPageNumbers(totalPages),
-                              IconButton(
-                                icon: const Icon(Icons.chevron_right, size: 20),
-                                padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(),
-                                onPressed:
-                                    currentPage < totalPages
-                                        ? () {
-                                          setState(() {
-                                            currentPage++;
-                                          });
-                                        }
-                                        : null,
-                              ),
-                            ],
+                    if (data.isEmpty) {
+                      return const Center(
+                        child: Text(
+                          'No Suppliers for this Supply',
+                          style: TextStyle(
+                            color: Colors.grey,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
+                      );
+                    }
+
+                    return SuppliersCard(
+                      suppliers: cubit.suppliers,
+                      currentPage: cubit.currentPage,
+                      totalPages: cubit.totalPages,
+                      sortOrder: sortOrder,
+                      onSortToggle: () {
+                        final newOrder = sortOrder == 'asc' ? 'desc' : 'asc';
+                        setState(() => sortOrder = newOrder);
+                        _fetchPage(page: 1, query: searchQuery, sort: newOrder);
+                      },
+                      onPageChanged: (page) {
+                        _fetchPage(page: page, query: searchQuery);
+                      },
+                    );
+                  },
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  List<Widget> _buildPageNumbers(int totalPages) {
-    List<Widget> pages = [];
-
-    if (totalPages <= 4) {
-      for (int i = 1; i <= totalPages; i++) {
-        pages.add(_buildPageButton(i));
-      }
-    } else {
-      for (int i = 1; i <= 3; i++) {
-        pages.add(_buildPageButton(i));
-      }
-
-      if (currentPage > 3 && currentPage < totalPages - 2) {
-        pages.add(const Text("...", style: TextStyle(color: Colors.grey)));
-        pages.add(_buildPageButton(currentPage));
-      }
-
-      pages.add(const Text("...", style: TextStyle(color: Colors.grey)));
-      pages.add(_buildPageButton(totalPages));
-    }
-
-    return pages;
-  }
-
-  Widget _buildPageButton(int page) {
-    bool isSelected = currentPage == page;
-    return InkWell(
-      onTap: () {
-        setState(() {
-          currentPage = page;
-        });
-      },
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 8),
-        child: Text(
-          "$page",
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-            color: isSelected ? Colors.black : Colors.grey,
           ),
         ),
       ),

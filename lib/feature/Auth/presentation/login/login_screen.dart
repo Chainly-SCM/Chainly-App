@@ -36,7 +36,6 @@ class _LoginScreenState extends State<LoginScreen> {
               LoginDialogsHandler.handleLoginState(context, state),
       builder: (context, state) {
         return Scaffold(
-          backgroundColor: AppColors.background,
           body: SafeArea(
             child: Padding(
               padding: const EdgeInsets.symmetric(

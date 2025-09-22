@@ -1,0 +1,106 @@
+import 'package:chainly/feature/orders/presentation/widgets/editable_location_widget.dart';
+import 'package:chainly/feature/orders/presentation/widgets/order_info_section.dart';
+import 'package:flutter/material.dart';
+import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
+import '../../data/models/order_model.dart';
+
+class OrderDetailsScreen extends StatefulWidget {
+  final OrderModel order;
+  const OrderDetailsScreen({super.key, required this.order});
+
+  @override
+  State<OrderDetailsScreen> createState() => _OrderDetailsScreenState();
+}
+
+class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
+  bool isEditMode = false;
+  String? editingSection;
+  final idController = TextEditingController();
+  final publicCodeController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    idController.text = widget.order.id;
+    publicCodeController.text = '#publiccode';
+  }
+
+  void toggleEditMode() {
+    setState(() {
+      isEditMode = !isEditMode;
+      if (!isEditMode) editingSection = null;
+    });
+  }
+
+  void toggleSection(String key) {
+    setState(() {
+      editingSection = editingSection == key ? null : key;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: ListView(
+          children: [
+            const SizedBox(height: 20),
+            AppHeader(
+              title: "Order Details",
+              trailingIcon: isEditMode ? Icons.close : Icons.edit,
+              onTrailingTap: toggleEditMode,
+            ),
+            const SizedBox(height: 24),
+
+            OrderInfoSection(
+              isEditMode: isEditMode,
+              isEditing: editingSection == 'orderInfo',
+              idController: idController,
+              publicCodeController: publicCodeController,
+              orderId: widget.order.id,
+              toggleSection: () => toggleSection('orderInfo'),
+            ),
+
+            const SizedBox(height: 24),
+            const Text(
+              'Tracking',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 16),
+
+            EditableLocationWidget(
+              title: "Company's Location 1",
+              status: "Shipped",
+              isEditMode: isEditMode,
+              isEditing: editingSection == "Company's Location 1",
+              toggleSection: () => toggleSection("Company's Location 1"),
+            ),
+            EditableLocationWidget(
+              title: "Company's Location 2",
+              status: "InTransit",
+              isEditMode: isEditMode,
+              isEditing: editingSection == "Company's Location 2",
+              toggleSection: () => toggleSection("Company's Location 2"),
+            ),
+            EditableLocationWidget(
+              title: "El-Qamar Shores, Red Sea",
+              status: "InTransit",
+              isEditMode: isEditMode,
+              isEditing: editingSection == "El-Qamar Shores, Red Sea",
+              toggleSection: () => toggleSection("El-Qamar Shores, Red Sea"),
+            ),
+            EditableLocationWidget(
+              title: "User's Location",
+              status: "Delivered",
+              isEditMode: isEditMode,
+              isEditing: editingSection == "User's Location",
+              toggleSection: () => toggleSection("User's Location"),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

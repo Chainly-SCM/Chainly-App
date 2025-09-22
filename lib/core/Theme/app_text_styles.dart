@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTextStyles {
+
   static const TextStyle headline = TextStyle(
     color: Colors.white,
     fontFamily: 'Lufga',
@@ -14,6 +15,15 @@ class AppTextStyles {
     fontWeight: FontWeight.bold,
     color: Colors.black87,
     fontFamily: 'Lufga',
+  );
+  //App Text Styles
+
+ 
+
+  static const TextStyle LoginTitle = TextStyle(
+    fontSize: 28,
+    fontWeight: FontWeight.bold,  
+    color: Colors.black87,
   );
 
   static const TextStyle Subtitle = TextStyle(fontSize: 16, color: Colors.grey);
@@ -58,110 +68,143 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
     fontFamily: 'Lufga',
   );
+  // Urbanist Text Styles
+  static TextStyle urbanist32Bold({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
+      fontSize: fontSize ?? 32,
+      fontWeight: FontWeight.w700,
+      color: color ?? AppColors.black,
+    );
+  }
 
-  static TextStyle quicksand20Regular({Color? color, double? fontSize}) {
-    return GoogleFonts.quicksand(
+  static TextStyle urbanist28Bold({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
+      fontSize: fontSize ?? 28,
+      fontWeight: FontWeight.w700,
+      color: color ?? AppColors.black,
+    );
+  }
+
+  static TextStyle urbanist25Bold({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
+      fontSize: fontSize ?? 25,
+      fontWeight: FontWeight.w700,
+      color: color ?? AppColors.black,
+    );
+  }
+
+  static TextStyle urbanist24Bold({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
+      fontSize: fontSize ?? 24,
+      fontWeight: FontWeight.w700,
+      color: color ?? AppColors.black,
+    );
+  }
+
+  static TextStyle urbanist22Regular({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
+      fontSize: fontSize ?? 22,
+      fontWeight: FontWeight.w400,
+      color: color ?? AppColors.black,
+    );
+  }
+
+  static TextStyle urbanist20Regular({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 20,
       fontWeight: FontWeight.normal,
-      color: color,
+      color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle quicksand20BoldW({Color? color, double? fontSize}) {
-    return GoogleFonts.quicksand(
-      fontSize: fontSize ?? 20,
-      fontWeight: FontWeight.w700,
-      color: color ?? AppColors.white,
-    );
-  }
-
-  static TextStyle quicksand20BoldB({Color? color, double? fontSize}) {
-    return GoogleFonts.quicksand(
+  static TextStyle urbanist20Bold({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 20,
       fontWeight: FontWeight.w700,
       color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle quicksand18Regular({Color? color, double? fontSize}) {
-    return GoogleFonts.quicksand(
+  static TextStyle urbanist18Regular({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 18,
       fontWeight: FontWeight.normal,
-      color: color,
+      color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle quicksand18BoldB({Color? color, double? fontSize}) {
-    return GoogleFonts.quicksand(
+  static TextStyle urbanist18Bold({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 18,
       fontWeight: FontWeight.w700,
       color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle quicksand18BoldW({Color? color, double? fontSize}) {
-    return GoogleFonts.quicksand(
+  static TextStyle urbanist18BoldWhite({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 18,
       fontWeight: FontWeight.w700,
       color: color ?? AppColors.white,
     );
   }
 
-  static TextStyle poppins16Regular({Color? color, double? fontSize}) {
-    return GoogleFonts.poppins(
+  static TextStyle urbanist16Regular({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 16,
       fontWeight: FontWeight.normal,
-      color: color,
+      color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle poppins16Bold({Color? color, double? fontSize}) {
-    return GoogleFonts.poppins(
+  static TextStyle urbanist16Bold({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 16,
-      fontWeight: FontWeight.bold,
-      color: color,
+      fontWeight: FontWeight.w700,
+      color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle poppins16SemiBoldButton({Color? color, double? fontSize}) {
-    return GoogleFonts.poppins(
+  static TextStyle urbanist16SemiBold({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 16,
       fontWeight: FontWeight.w600,
-      color: color,
+      color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle poppins14Regular({Color? color, double? fontSize}) {
-    return GoogleFonts.poppins(
+  static TextStyle urbanist14Regular({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 14,
       fontWeight: FontWeight.normal,
-      color: color,
+      color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle poppins14Bold({Color? color, double? fontSize}) {
-    return GoogleFonts.poppins(
+  static TextStyle urbanist14Medium({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 14,
       fontWeight: FontWeight.w500,
-      color: color,
+      color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle poppins12Regular({Color? color, double? fontSize}) {
-    return GoogleFonts.poppins(
+  static TextStyle urbanist12Regular({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 12,
       fontWeight: FontWeight.normal,
-      color: color,
+      color: color ?? AppColors.black,
     );
   }
 
-  static TextStyle poppins12Bold({Color? color, double? fontSize}) {
-    return GoogleFonts.poppins(
+  static TextStyle urbanist12Medium({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
       fontSize: fontSize ?? 12,
       fontWeight: FontWeight.w500,
-      color: color,
+      color: color ?? AppColors.black,
     );
   }
+
 
   static TextStyle dividerText(Color? color) =>
       TextStyle(color: color ?? Colors.grey[600]);

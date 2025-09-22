@@ -4,6 +4,7 @@ class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback onPressed;
   final bool isOutlined;
+  final double? fontsize;
 
   const CustomButton({
     super.key,
@@ -11,14 +12,15 @@ class CustomButton extends StatelessWidget {
     required this.text,
     required this.onPressed,
     this.isOutlined = false,
+    this.fontsize,
   });
 
   @override
   Widget build(BuildContext context) {
     final Widget label = Text(
       text,
-      style: const TextStyle(
-        fontSize: 19,
+      style: TextStyle(
+        fontSize: fontsize ?? 19,
       ),
     );
 

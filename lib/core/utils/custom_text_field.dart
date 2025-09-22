@@ -12,12 +12,14 @@ class CustomTextFormField extends StatelessWidget {
     this.labelText,
     this.isObsecureText,
     this.controller,
-
+    this.onChanged,
     this.validator,
     this.suffixIcon,
     this.hasSuffixIcon = false,
     this.hasPrefixIcon = true,
   });
+
+  final void Function(String value)? onChanged;
   double? radio;
   String? hintText;
   String? prefixIcon;
@@ -31,22 +33,24 @@ class CustomTextFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      validator: validator,
-      controller: controller,
-      obscureText: isObsecureText ?? false,
-      cursorColor: AppColors.primary,
+    return SizedBox(
+      height: 55,
+      child: TextFormField(
+        onChanged: onChanged,
+        validator: validator,
+        controller: controller,
+        obscureText: isObsecureText ?? false,
+        cursorColor: AppColors.primary,
 
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: AppColors.textFieldBackground,
-        hintText: hintText,
-        labelText: labelText,
-        labelStyle: AppTextStyles.poppins14Regular(color: AppColors.grey),
-        hintStyle: AppTextStyles.poppins14Regular(color: AppColors.grey),
-        prefixIcon:
-            hasPrefixIcon && prefixIcon != null
-                ? Padding(
+        decoration: InputDecoration(
+          filled: true,
+          fillColor: AppColors.textFieldBackground,
+          hintText: hintText,
+          labelText: labelText,
+          labelStyle: AppTextStyles.urbanist16Regular(color: AppColors.grey),
+          hintStyle: AppTextStyles.urbanist16Regular(color: AppColors.grey),
+          prefixIcon: hasPrefixIcon && prefixIcon != null
+              ? Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: Image.asset(
                     prefixIcon!,
@@ -55,28 +59,29 @@ class CustomTextFormField extends StatelessWidget {
                     color: Colors.grey[600],
                   ),
                 )
-                : null,
+              : null,
 
-        suffixIcon: (hasSuffixIcon || suffixIcon != null) ? suffixIcon : null,
+          suffixIcon: (hasSuffixIcon || suffixIcon != null) ? suffixIcon : null,
 
-        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: AppColors.textFieldBackground),
+          contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide(color: AppColors.textFieldBackground),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide(color: AppColors.primary, width: 1.5),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide(color: AppColors.red, width: 1.5),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14),
+            borderSide: BorderSide(color: AppColors.red, width: 1.5),
+          ),
+          //fillColor: AppColors.white,
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: AppColors.primary, width: 1.5),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: AppColors.red, width: 1.5),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(color: AppColors.red, width: 1.5),
-        ),
-        //fillColor: AppColors.white,
       ),
     );
   }
