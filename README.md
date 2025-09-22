@@ -79,9 +79,8 @@ Chainly is a cutting-edge supply chain management application that leverages art
 ## 📸 Screenshots
 
 <div align="center">
-  <img src="assets/images/warehouse1.jpg" alt="Warehouse Management" width="250"/>
-  <img src="assets/images/warehouse2.jpg" alt="Supply Chain" width="250"/>
-  <img src="assets/images/customer.png" alt="Customer Interface" width="250"/>
+ <img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/dc788c21-2e23-4c7e-b3ef-4e850a061fd0" />
+
 </div>
 
 ## 🛠 Technology Stack
