@@ -1,4 +1,5 @@
 import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/feature/Scanner/presentation/screens/scanner_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -8,6 +9,7 @@ class CustomEndDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
+      backgroundColor: AppColors.white,
       elevation: 0,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(

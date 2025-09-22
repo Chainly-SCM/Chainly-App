@@ -1,4 +1,5 @@
 // package:chainly/feature/scanner/presentation/pages/camera_scan_screen.dart
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -22,7 +23,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Scan QR')),
+      appBar: AppBar(title:  Text('Scan QR'),backgroundColor: AppColors.white,),
       body: MobileScanner(
         controller: controller,
         onDetect: (capture) {

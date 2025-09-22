@@ -126,12 +126,12 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                     left: 16,
                     right: 16,
                     child: Card(
+                      color: AppColors.white,
                       child: Padding(
                         padding: const EdgeInsets.all(12),
                         child: Text(_address),
                       ),
-                    ),
-                  ),
+                    ),),
                 Positioned(
                   bottom: 20,
                   left: 20,

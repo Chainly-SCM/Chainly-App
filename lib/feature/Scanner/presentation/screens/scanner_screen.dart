@@ -1,3 +1,4 @@
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/screen_header.dart';
@@ -7,6 +8,7 @@ import 'package:chainly/feature/scanner/data/models/order_status_model.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../widgets/location_button.dart';
 import '../widgets/notes_field.dart';
 import '../widgets/status_dropdown.dart';
@@ -40,8 +42,9 @@ class _ScannerScreenState extends State<ScannerScreen> {
           children: [
             verticalSpace(40),
             ScreenHeader(text: "Scan Your Package"),
-
             const SizedBox(height: 30),
+
+            /// Location picker
             LocationButton(
               latitude: latitude,
               longitude: longitude,
@@ -53,8 +56,12 @@ class _ScannerScreenState extends State<ScannerScreen> {
               },
             ),
             const SizedBox(height: 20),
+
+            /// Notes input
             NotesField(onChanged: (v) => notes = v),
             const SizedBox(height: 12),
+
+            /// Status dropdown
             StatusDropdown(
               selectedStatus: selectedStatus,
               onChanged: (s) => setState(() => selectedStatus = s),
@@ -62,7 +69,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
             const Spacer(),
 
-            /// Start Scanning
+            /// Start scanning button
             StartScanButton(
               latitude: latitude,
               longitude: longitude,
@@ -71,49 +78,65 @@ class _ScannerScreenState extends State<ScannerScreen> {
             ),
 
             const SizedBox(height: 16),
+
+            /// Bloc Listener for scanner states
             BlocListener<ScannerCubit, ScannerState>(
               listener: (context, state) {
                 if (state is ScannerCreating) {
                   showDialog(
                     context: context,
                     barrierDismissible: false,
-                    builder: (_) =>
-                        const Center(child: CircularProgressIndicator()),
+                    builder: (_) => const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    ),
                   );
                 } else if (state is ScannerCreated) {
-                  // Dismiss the loading dialog first
-                  if (Navigator.canPop(context)) {
-                    Navigator.of(context).pop();
-                  }
-                  // Then show success dialog
-                  showCustomDialog(
+                  if (!mounted) return;
+                  Navigator.of(
                     context,
-                    title: 'Success',
-                    message: 'Order tracking created successfully.',
-                    isSuccess: true,
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      // Reset the cubit state to avoid any lingering states
-                      context.read<ScannerCubit>().resetState();
-                    },
-                  );
+                    rootNavigator: true,
+                  ).popUntil((route) => route.isFirst);
+
+                  Future.microtask(() {
+                    if (!mounted) return;
+                    showCustomDialog(
+                      context,
+                      title: 'Success',
+                      message: 'Order tracking created successfully.',
+                      isSuccess: true,
+                      onPressed: () {
+                        Navigator.of(
+                          context,
+                          rootNavigator: true,
+                        ).pop(); // يغلق الـdialog
+                        context.read<ScannerCubit>().resetState();
+                      },
+                    );
+                  });
                 } else if (state is ScannerError) {
-                  // Dismiss the loading dialog first
-                  if (Navigator.canPop(context)) {
-                    Navigator.of(context).pop();
-                  }
-                  // Then show error dialog
-                  showCustomDialog(
+                  // Close any existing dialogs
+                  if (!mounted) return;
+                  Navigator.of(
                     context,
-                    title: 'Error',
-                    message: state.message.replaceAll('Exception:', ''),
-                    isSuccess: false,
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                      // Reset the cubit state to avoid any lingering states
-                      context.read<ScannerCubit>().resetState();
-                    },
-                  );
+                    rootNavigator: true,
+                  ).popUntil((route) => route.isFirst);
+
+                  // Show error dialog after closing dialogs
+                  Future.microtask(() {
+                    if (!mounted) return;
+                    showCustomDialog(
+                      context,
+                      title: 'Error',
+                      message: state.message.replaceAll('Exception:', ''),
+                      isSuccess: false,
+                      onPressed: () {
+                        Navigator.of(context).pop(); // close error dialog
+                        context.read<ScannerCubit>().resetState();
+                      },
+                    );
+                  });
                 }
               },
               child: const SizedBox.shrink(),
