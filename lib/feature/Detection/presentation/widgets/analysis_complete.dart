@@ -30,7 +30,7 @@ class AnalysisComplete extends StatelessWidget {
 
                 Navigator.pushNamed(
                   context,
-                  Routes.insightDetails,
+                  Routes.oneInsightDetails,
                   arguments: reportId, // Pass reportId as int
                 );
               } else {

@@ -103,10 +103,9 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                 else
                   Expanded(
                     child: ListView.builder(
-                      itemCount:
-                          state is GetReportsSuccess
-                              ? state.reportsResponse.items.length
-                              : 0,
+                      itemCount: state is GetReportsSuccess
+                          ? state.reportsResponse.items.length
+                          : 0,
                       itemBuilder: (context, index) {
                         if (state is! GetReportsSuccess)
                           return const SizedBox.shrink();
@@ -125,20 +124,18 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color:
-                                    report.isDefected
-                                        ? Colors.red.withOpacity(0.2)
-                                        : Colors.green.withOpacity(0.2),
+                                color: report.isDefected
+                                    ? Colors.red.withOpacity(0.2)
+                                    : Colors.green.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Icon(
                                 report.isDefected
                                     ? Icons.warning
                                     : Icons.check_circle,
-                                color:
-                                    report.isDefected
-                                        ? Colors.red
-                                        : Colors.green,
+                                color: report.isDefected
+                                    ? Colors.red
+                                    : Colors.green,
                               ),
                             ),
                             title: Text('Based on "${report.videoName}"'),
@@ -148,7 +145,7 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                             onTap: () {
                               Navigator.pushNamed(
                                 context,
-                                Routes.insightDetails,
+                                Routes.oneInsightDetails,
                                 arguments: report.id,
                               );
                             },
@@ -193,15 +190,14 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
               icon: const Icon(Icons.chevron_left, size: 20),
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
-              onPressed:
-                  currentPage > 1
-                      ? () {
-                        setState(() {
-                          currentPage--;
-                        });
-                        _loadReports();
-                      }
-                      : null,
+              onPressed: currentPage > 1
+                  ? () {
+                      setState(() {
+                        currentPage--;
+                      });
+                      _loadReports();
+                    }
+                  : null,
             ),
 
             ..._buildPageNumbers(totalPages),
@@ -210,15 +206,14 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
               icon: const Icon(Icons.chevron_right, size: 20),
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
-              onPressed:
-                  currentPage < totalPages
-                      ? () {
-                        setState(() {
-                          currentPage++;
-                        });
-                        _loadReports();
-                      }
-                      : null,
+              onPressed: currentPage < totalPages
+                  ? () {
+                      setState(() {
+                        currentPage++;
+                      });
+                      _loadReports();
+                    }
+                  : null,
             ),
           ],
         ),

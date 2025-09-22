@@ -217,10 +217,10 @@ class _ProductionLineScreenContentState
             ),
           ),
           onPressed: () => showCreateProductLineDialog(context),
-          icon: const Icon(Icons.add),
+          icon: const Icon(Icons.add, color: AppColors.grey),
           label: Text(
             "Create New Production Line",
-            style: AppTextStyles.urbanist14Medium(color: AppColors.primary),
+            style: AppTextStyles.urbanist14Medium(color: AppColors.primary,fontSize: 16),
           ),
         ),
       ),
@@ -246,12 +246,15 @@ class _ProductionLineScreenContentState
             mainAxisSize: MainAxisSize.min,
             children: [
               TextFormField(
+                cursorColor: AppColors.primary,
                 controller: lineNameController,
                 decoration: const InputDecoration(labelText: "Line Name"),
                 validator: (value) =>
                     value == null || value.isEmpty ? "Required" : null,
               ),
               TextFormField(
+                cursorColor: AppColors.primary,
+
                 controller: descriptionController,
                 decoration: const InputDecoration(labelText: "Description"),
                 validator: (value) =>

@@ -69,7 +69,6 @@ class _NavBarScreenState extends State<NavBarScreen> {
         return isFirstRouteInCurrentTab;
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
         body: Stack(
           children: List.generate(
             _initialRoutes.length,
@@ -81,7 +80,6 @@ class _NavBarScreenState extends State<NavBarScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 10),
             decoration: BoxDecoration(
-              color: Colors.white,
               borderRadius: BorderRadius.circular(20),
               boxShadow: const [
                 BoxShadow(

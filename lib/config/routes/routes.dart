@@ -18,11 +18,11 @@ class Routes {
   //Computer vision feature
   static const String videoAnalysis = '/videoAnalysis';
   static const String videoRecorder = '/videoRecorder';
-  static const String AnalysisComplete = '/AnalysisComplete';
+  static const String analysisComplete = '/analysisComplete';
 
   //insights
   static const String allInsights = '/allInsights';
-  static const String insightDetails = '/insightDetails';
+  static const String oneInsightDetails = '/oneInsightDetails';
 
   //product line
   static const String productLine = '/productLine';

@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
@@ -78,13 +79,13 @@ class VideoAnalysisScreen extends StatelessWidget {
                         stage: state.status.currentStage,
                       );
                     } else if (state is VideoAnalysisCompleted) {
-                      return BlocProvider(
-                        create: (context) =>
-                            ReportsCubit(getIt<ReportsRepository>()),
-                        child: AnalysisComplete(
-                          state: state,
-                          productionLineId: productionLineId,
-                        ),
+                      Navigator.pushNamed(
+                        context,
+                        Routes.analysisComplete,
+                        arguments: {
+                          'state': state,
+                          'productionLineId': productionLineId,
+                        },
                       );
                     } else if (state is VideoAnalysisError) {
                       return Center(
