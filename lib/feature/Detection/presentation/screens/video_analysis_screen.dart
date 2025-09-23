@@ -39,6 +39,7 @@ class VideoAnalysisScreen extends StatelessWidget {
         state.sessionId,
         productionLineId,
       );
+      print('🎯 Store session response: ${storeResponse.reportId}');
 
       // Navigate to analysis complete screen with report data
       if (context.mounted) {
@@ -46,9 +47,8 @@ class VideoAnalysisScreen extends StatelessWidget {
           context,
           Routes.analysisComplete,
           arguments: {
-            'state': state,
-            'productionLineId': productionLineId,
-            'report': storeResponse.report, // Pass the report from API response
+            'reportId': storeResponse.reportId,
+            'state': state, // Pass the VideoAnalysisCompleted state
           },
         );
       }
@@ -105,11 +105,7 @@ class VideoAnalysisScreen extends StatelessWidget {
                     if (state is VideoAnalysisInitial) {
                       return Column(
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Image.asset(AppImages.upload),
-                          ),
-
+                     
                           const Center(
                             child: Text("Upload a video to start analysis."),
                           ),

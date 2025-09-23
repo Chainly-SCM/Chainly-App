@@ -10,6 +10,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
   final VideoAnalysisRepository _repository;
   final ReportsRepository _reportsRepository;
   String? _currentSessionId;
+  int? _reportId;
   final int? productionLineId;
 
   VideoAnalysisCubit(
@@ -48,26 +49,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         return;
       }
 
-      // Step 2: Store session ID (if productionLineId is available)
-      if (productionLineId != null) {
-        print(
-          '💾 Storing session ID with production line ID: $productionLineId',
-        );
-        try {
-          await _reportsRepository.storeSessionId(
-            uploadResponse.sessionId,
-            productionLineId!,
-          );
-          print('✅ Session ID stored successfully!');
-        } catch (e) {
-          print('⚠️ Warning: Failed to store session ID: $e');
-          // Don't stop the analysis process, just log the warning
-        }
-      } else {
-        print(
-          '⚠️ Warning: Production line ID is null, skipping session ID storage',
-        );
-      }
+      
 
       // Step 3: Poll for processing status
       print(
@@ -149,6 +131,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
           localVideoPath: localVideoPath,
           finalStatus: finalStatus,
           sessionId: sessionId,
+          reportId: _reportId,
         ),
       );
     } catch (e) {

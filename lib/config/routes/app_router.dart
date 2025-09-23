@@ -16,6 +16,7 @@ import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/data/models/reports/report_mode.dart';
+import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart';
 import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
@@ -261,29 +262,24 @@ class AppRouter {
         );
       case Routes.analysisComplete:
         final args = settings.arguments as Map<String, dynamic>;
+        final reportId = args['reportId'] as int;
         final state = args['state'];
-        final productionLineId = args['productionLineId'] as int?;
-        final report = args['report'] as Report?;
         return MaterialPageRoute(
-          builder: (_) => AnalysisComplete(
-            state: state,
-            productionLineId: productionLineId,
-            report: report,
-          ),
+          builder: (_) => AnalysisComplete(reportId: reportId, state: state),
         );
 
       case Routes.allInsights:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),
-            child: const new_insights.AllInsightsScreen(),
+            child: AllInsightsScreen(),
           ),
           settings: settings,
         );
 
       case Routes.oneInsightDetails:
-        final reportId = settings.arguments as int?;
-
+        int? reportId;
+        reportId = settings.arguments as int;
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),

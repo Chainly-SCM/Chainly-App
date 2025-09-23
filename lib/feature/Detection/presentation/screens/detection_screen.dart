@@ -128,7 +128,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                     if (reportState is GetReportsLoading) {
                       return const Center(child: CircularProgressIndicator());
                     } else if (reportState is GetReportsSuccess) {
-                      final reports = reportState.reportsResponse.items;
+                      final reports = reportState.reportsResponse.reports;
 
                       if (reports.isEmpty) {
                         return const Center(
@@ -143,6 +143,15 @@ class _DetectionScreenState extends State<DetectionScreen> {
                         itemCount: reports.length,
                         itemBuilder: (context, index) {
                           final report = reports[index];
+
+                          // Safe defect rate calculation
+                          final totalProducts = report.totalProducts;
+                          final defectiveCount = report.defectiveCount;
+                          final defectRateText = totalProducts > 0
+                              ? (defectiveCount / totalProducts * 100)
+                                    .toStringAsFixed(1)
+                              : '0.0';
+
                           return Container(
                             margin: const EdgeInsets.only(bottom: 8),
                             decoration: BoxDecoration(
@@ -154,30 +163,30 @@ class _DetectionScreenState extends State<DetectionScreen> {
                                 width: 40,
                                 height: 40,
                                 decoration: BoxDecoration(
-                                  color: report.isDefected
+                                  color: defectiveCount > 0
                                       ? Colors.red.withOpacity(0.2)
                                       : Colors.green.withOpacity(0.2),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Icon(
-                                  report.isDefected
+                                  defectiveCount > 0
                                       ? Icons.warning
                                       : Icons.check_circle,
-                                  color: report.isDefected
+                                  color: defectiveCount > 0
                                       ? Colors.red
                                       : Colors.green,
                                 ),
                               ),
                               title: Text('Based on "${report.videoName}"'),
                               subtitle: Text(
-                                '${report.date} · ${report.productionLine.lineName} · '
-                                'Defect Rate: ${(report.defectRate * 100).toStringAsFixed(1)}%',
+                                '${report.reportDate} · ${report.productionLine.lineName} · '
+                                'Defect Rate: $defectRateText%',
                               ),
                               onTap: () {
                                 Navigator.pushNamed(
                                   context,
                                   Routes.oneInsightDetails,
-                                  arguments: report.id,
+                                  arguments: report.reportId,
                                 );
                               },
                             ),

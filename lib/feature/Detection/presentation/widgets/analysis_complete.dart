@@ -3,19 +3,17 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Detection/data/models/reports/report_mode.dart';
+import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/video_player.dart';
 import 'package:chainly/feature/orders/presentation/widgets/custom_buttons.dart';
 
 class AnalysisComplete extends StatelessWidget {
-  final dynamic state; // يحتوى على sessionId و localVideoPath
-  final int? productionLineId;
-  final Report? report; // Report data from storeSessionId response
-
+  final dynamic state;
+  final int reportId;
   const AnalysisComplete({
     super.key,
     required this.state,
-    this.productionLineId,
-    this.report,
+    required this.reportId,
   });
 
   @override
@@ -42,7 +40,14 @@ class AnalysisComplete extends StatelessWidget {
                 height: 300,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: VideoPlayerWidget(videoUrl: state.localVideoPath),
+                  child: state?.localVideoPath != null
+                      ? VideoPlayerWidget(videoUrl: state.localVideoPath)
+                      : const Center(
+                          child: Text(
+                            'Video not available',
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(height: 12),
@@ -52,28 +57,19 @@ class AnalysisComplete extends StatelessWidget {
                   text: "View Insights",
                   onPressed: () {
                     debugPrint(
-                      '🎯 View Insights clicked with sessionId: ${state.sessionId}',
+                      '🎯 View Insights clicked with sessionId: ${state?.sessionId ?? 'null'}',
                     );
-                    debugPrint('🎯 ProductionLineId: $productionLineId');
-                    debugPrint('🎯 Report: $report');
+                    debugPrint('🎯 Report ID: ${reportId}');
+                    debugPrint(
+                      '🎯 State type: ${state?.runtimeType ?? 'null'}',
+                    );
 
-                    if (report != null) {
-                      // Navigate directly with the report ID since we already have the report data
-                      Navigator.pushNamed(
-                        context,
-                        Routes.oneInsightDetails,
-                        arguments: report!.id,
-                      );
-                    } else {
-                      showCustomDialog(
-                        context,
-                        title: "Error",
-                        message:
-                            "Report data is not available. Please try again.",
-                        isSuccess: false,
-                        onPressed: () => Navigator.of(context).pop(),
-                      );
-                    }
+                    debugPrint('🎯 Navigating with reportId: ${reportId}');
+                    Navigator.pushNamed(
+                      context,
+                      Routes.oneInsightDetails,
+                      arguments: reportId,
+                    );
                   },
                 ),
               ),

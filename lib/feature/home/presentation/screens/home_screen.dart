@@ -131,20 +131,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                     context,
                                     Routes.allrisingDemand,
                                   ).then((_) {
-                                    // عند العودة، إعادة تحميل أول 3 منتجات
                                     cubit.getTopProducts(3);
                                   });
                                 },
                                 child: Text(
-                                  "See all",
-                                  style:
-                                      AppTextStyles.urbanist16Bold(
-                                        color: AppColors.primary,
-                                      ).copyWith(
-                                        decoration: TextDecoration.underline,
-                                        decorationThickness: 2,
-                                        color: AppColors.primary,
-                                      ),
+                                  "See All",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.teal,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
                             ],
