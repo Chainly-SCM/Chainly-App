@@ -24,6 +24,7 @@ class MockApiService implements ApiService {
   @override
   Future<Response<dynamic>> get(
     String path, {
+    bool forcePlain = false,
     Options? options,
     Map<String, dynamic>? queryParameters,
   }) async {

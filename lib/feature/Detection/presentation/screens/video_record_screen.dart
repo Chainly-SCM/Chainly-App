@@ -200,9 +200,7 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
                   ],
                 );
               } else {
-                return const Center(
-                  child: CircularProgressIndicator(color: AppColors.primary),
-                );
+                return CircularProgressIndicator(color: AppColors.primary);
               }
             },
           ),

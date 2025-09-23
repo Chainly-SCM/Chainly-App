@@ -5,49 +5,79 @@ import 'package:chainly/feature/Detection/data/models/video_process/video_downlo
 import 'package:chainly/feature/Detection/data/models/video_process/video_processing_reponse.dart';
 import 'package:chainly/feature/Detection/data/models/video_process/video_upload_response.dart';
 import 'package:dio/dio.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
+import 'package:http_parser/http_parser.dart';
 
 class VideoAnalysisApiService {
-  late final Dio _dio;
-  static const String baseUrl = 'https://chainly.azurewebsites.net';
+  final ApiService _apiService;
 
-  VideoAnalysisApiService(ApiService apiService) {
-    _dio = Dio(
-      BaseOptions(
-        baseUrl: baseUrl,
-        connectTimeout: const Duration(minutes: 30),
-        receiveTimeout: const Duration(minutes: 30),
-        sendTimeout: const Duration(minutes: 30),
-      ),
-    );
-
-    // Add interceptors for debugging
-    _dio.interceptors.add(
-      PrettyDioLogger(
-        requestHeader: true,
-        requestBody: true,
-        responseBody: true,
-        responseHeader: false,
-        error: true,
-        compact: false,
-        maxWidth: 90,
-      ),
-    );
-  }
+  VideoAnalysisApiService(this._apiService);
 
   /// Upload video to get processing started
   Future<VideoUploadResponse> uploadVideo(File videoFile) async {
     try {
+      // Validate file exists
+      if (!await videoFile.exists()) {
+        throw Exception('Video file does not exist: ${videoFile.path}');
+      }
+
       String fileName = videoFile.path.split('/').last;
+
+      // Check file size (limit to 100MB for now)
+      final fileSize = await videoFile.length();
+      const maxSize = 100 * 1024 * 1024; // 100MB
+      if (fileSize > maxSize) {
+        throw Exception(
+          'Video file too large: ${fileSize / (1024 * 1024)}MB. Maximum size is ${maxSize / (1024 * 1024)}MB',
+        );
+      }
+
+      // Validate video file extension and determine content type
+      final fileExtension = fileName.toLowerCase().split('.').last;
+      const supportedFormats = ['mp4', 'mov', 'avi', 'mkv', '3gp', 'temp'];
+      
+      // Special handling for camera temp files
+      if (fileExtension == 'temp') {
+        print('📱 Detected camera temporary file, treating as mp4');
+      } else if (!supportedFormats.contains(fileExtension)) {
+        throw Exception(
+          'Unsupported video format: $fileExtension. Supported formats: ${supportedFormats.where((f) => f != 'temp').join(', ')}',
+        );
+      }
+
+      print('📹 Uploading video: ${videoFile.path}');
+      print('📏 File size: ${fileSize / (1024 * 1024)}MB');
+
+      // Determine content type based on file extension
+      String contentType = 'video/mp4'; // default
+      switch (fileExtension) {
+        case 'mp4':
+          contentType = 'video/mp4';
+          break;
+        case 'mov':
+          contentType = 'video/quicktime';
+          break;
+        case 'avi':
+          contentType = 'video/x-msvideo';
+          break;
+        case 'mkv':
+          contentType = 'video/x-matroska';
+          break;
+        case '3gp':
+          contentType = 'video/3gpp';
+          break;
+      }
+
       FormData formData = FormData.fromMap({
         'file': await MultipartFile.fromFile(
           videoFile.path,
           filename: fileName,
+          contentType: MediaType.parse(contentType),
         ),
       });
 
-      final response = await _dio.post(
-        '/api/Predictions/get-video-predictions',
+      // Use the main API service which includes authentication and proper headers
+      final response = await _apiService.dio.post(
+        'https://chainly.azurewebsites.net/api/Predictions/get-video-predictions',
         data: formData,
         options: Options(
           headers: {'Content-Type': 'multipart/form-data', 'Accept': '*/*'},
@@ -86,10 +116,22 @@ class VideoAnalysisApiService {
           'Unexpected response type: ${response.data.runtimeType}',
         );
       } else {
-        throw Exception('Failed to upload video: ${response.statusMessage}');
+        throw Exception(
+          'Failed to upload video: ${response.statusCode} - ${response.statusMessage}',
+        );
       }
     } on DioException catch (e) {
-      throw Exception('Network error uploading video: ${e.message}');
+      // Provide more detailed error information
+      String errorMessage = 'Network error uploading video: ';
+      if (e.response != null) {
+        errorMessage += 'Status ${e.response!.statusCode}';
+        if (e.response!.data != null) {
+          errorMessage += ' - ${e.response!.data}';
+        }
+      } else {
+        errorMessage += e.message ?? 'Unknown network error';
+      }
+      throw Exception(errorMessage);
     } catch (e) {
       throw Exception('Unexpected error uploading video: $e');
     }
@@ -104,8 +146,8 @@ class VideoAnalysisApiService {
         '🚀 Making request to: /api/Predictions/processing-status/$sessionId',
       );
 
-      final response = await _dio.get(
-        '/api/Predictions/processing-status/$sessionId',
+      final response = await _apiService.dio.get(
+        'https://chainly.azurewebsites.net/api/Predictions/processing-status/$sessionId',
         options: Options(headers: {'Accept': '*/*'}),
       );
 
@@ -121,10 +163,21 @@ class VideoAnalysisApiService {
         print('📊 Final processed data: $data');
         return VideoProcessingStatus.fromJson(data);
       } else {
-        throw Exception('Failed to get status: ${response.statusMessage}');
+        throw Exception(
+          'Failed to get status: ${response.statusCode} - ${response.statusMessage}',
+        );
       }
     } on DioException catch (e) {
-      throw Exception('Network error getting status: ${e.message}');
+      String errorMessage = 'Network error getting status: ';
+      if (e.response != null) {
+        errorMessage += 'Status ${e.response!.statusCode}';
+        if (e.response!.data != null) {
+          errorMessage += ' - ${e.response!.data}';
+        }
+      } else {
+        errorMessage += e.message ?? 'Unknown network error';
+      }
+      throw Exception(errorMessage);
     } catch (e) {
       throw Exception('Unexpected error getting status: $e');
     }
@@ -137,8 +190,8 @@ class VideoAnalysisApiService {
       print('⬇️ savePath: "$savePath"');
       print('⬇️ Making request to: /api/Predictions/download-video/$sessionId');
 
-      final response = await _dio.get(
-        '/api/Predictions/download-video/$sessionId',
+      final response = await _apiService.dio.get(
+        'https://chainly.azurewebsites.net/api/Predictions/download-video/$sessionId',
         options: Options(
           responseType: ResponseType.bytes,
           headers: {'Accept': '*/*'},
@@ -171,8 +224,8 @@ class VideoAnalysisApiService {
       print('ℹ️ getVideoDownloadInfo called with sessionId: "$sessionId"');
       print('ℹ️ Making request to: /api/Predictions/download-video/$sessionId');
 
-      final response = await _dio.get(
-        '/api/Predictions/download-video/$sessionId',
+      final response = await _apiService.dio.get(
+        'https://chainly.azurewebsites.net/api/Predictions/download-video/$sessionId',
         options: Options(headers: {'Accept': 'application/json'}),
       );
 
