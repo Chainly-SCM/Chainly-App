@@ -157,6 +157,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       cubit.predictOneProduct(p.id.toString()),
                                 ),
                               ),
+                          verticalSpace(70),
                         ],
                       ),
                     );
