@@ -1,9 +1,6 @@
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/utils/screen_header.dart';
-import 'package:chainly/feature/Detection/data/models/reports/report_mode.dart';
-import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/video_player.dart';
 import 'package:chainly/feature/orders/presentation/widgets/custom_buttons.dart';
 
@@ -53,24 +50,54 @@ class AnalysisComplete extends StatelessWidget {
               const SizedBox(height: 12),
               Padding(
                 padding: const EdgeInsets.all(10),
-                child: CustomButton(
-                  text: "View Insights",
-                  onPressed: () {
-                    debugPrint(
-                      '🎯 View Insights clicked with sessionId: ${state?.sessionId ?? 'null'}',
-                    );
-                    debugPrint('🎯 Report ID: ${reportId}');
-                    debugPrint(
-                      '🎯 State type: ${state?.runtimeType ?? 'null'}',
-                    );
+                child: Column(
+                  children: [
+                    CustomButton(
+                      text: "View Insights",
+                      onPressed: () {
+                        debugPrint(
+                          '🎯 View Insights clicked with sessionId: ${state?.sessionId ?? 'null'}',
+                        );
+                        debugPrint('🎯 Report ID: ${reportId}');
+                        debugPrint(
+                          '🎯 State type: ${state?.runtimeType ?? 'null'}',
+                        );
 
-                    debugPrint('🎯 Navigating with reportId: ${reportId}');
-                    Navigator.pushNamed(
-                      context,
-                      Routes.oneInsightDetails,
-                      arguments: reportId,
-                    );
-                  },
+                        debugPrint('🎯 Navigating with reportId: ${reportId}');
+                        Navigator.pushNamed(
+                          context,
+                          Routes.oneInsightDetails,
+                          arguments: reportId,
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: () {
+                        // Navigate back to DetectionScreen and remove all previous routes
+                        // Pass a flag to indicate we should refresh
+                        Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          Routes.detection,
+                          (route) => false,
+                          arguments: {'shouldRefresh': true},
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(50),
+                        side: const BorderSide(color: AppColors.primary),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                      ),
+                      child: Text(
+                        "Back to Home",
+                        style: AppTextStyles.urbanist14Medium(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

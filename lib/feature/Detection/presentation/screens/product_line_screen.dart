@@ -129,6 +129,12 @@ class _ProductionLineScreenContentState
       }
       return DropdownButtonHideUnderline(
         child: DropdownButton2<ProductLine>(
+          dropdownStyleData: DropdownStyleData(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(15),
+              color: Colors.white,
+            ),
+          ),
           isExpanded: true,
           hint: const Text('Select a production line'),
           value: selectedProductLine,

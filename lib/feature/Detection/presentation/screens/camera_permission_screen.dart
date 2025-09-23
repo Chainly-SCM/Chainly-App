@@ -64,6 +64,7 @@ class _CameraPermissionScreenState extends State<CameraPermissionScreen> {
             child: VideoRecorderScreen(
               camera: cameras!.first,
               productionLineId: widget.productionLineId,
+              reportsRepository: getIt<ReportsRepository>(),
             ),
           ),
         ),
