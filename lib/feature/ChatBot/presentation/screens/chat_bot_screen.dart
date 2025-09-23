@@ -22,11 +22,6 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
   final ScrollController _scrollController = ScrollController();
   final List<Map<String, String>> _messages = [];
 
-  @override
-  void initState() {
-    super.initState();
-  }
-
   void _scrollToBottom() {
     Future.delayed(const Duration(milliseconds: 100), () {
       if (_scrollController.hasClients) {
@@ -37,14 +32,6 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
         );
       }
     });
-  }
-
-  @override
-  void dispose() {
-    if (_messages.isNotEmpty) {
-      ChatStorage.saveSession(_messages);
-    }
-    super.dispose();
   }
 
   void _sendMessage() {
@@ -75,190 +62,183 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => OrderCubit(OrderRepository(ApiService(getIt<Dio>()))),
-      child: Builder(
-        builder: (context) {
-          return Scaffold(
-            body: Container(
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.white, Color(0xffB5E3DE)],
-                ),
-              ),
-              child: SafeArea(
-                child: Column(
-                  children: [
-                    // Header
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          GestureDetector(
-                            onTap: () => Navigator.pop(context),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: const Color(0xffDAF1EE),
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              padding: const EdgeInsets.all(8),
-                              child: const Icon(
-                                Icons.arrow_back,
-                                color: AppColors.primary,
-                                size: 22,
-                              ),
-                            ),
-                          ),
-                          const Text(
-                            "Chatbot",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
-                              height: 1.3,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const ChatHistoryScreen(),
-                                ),
-                              );
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: const Color(0xffDAF1EE),
-                                borderRadius: BorderRadius.circular(15),
-                              ),
-                              padding: const EdgeInsets.all(8),
-                              child: const Icon(
-                                Icons.history,
-                                size: 22,
-                                color: AppColors.primary,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-
-                    Expanded(
-                      child: BlocListener<OrderCubit, OrderState>(
-                        listener: (context, state) {
-                          if (state is OrderLoaded) {
-                            setState(() {
-                              _messages.add({
-                                "role": "bot",
-                                "text":
-                                    "Order ${state.order.id} status: ${state.order.status}",
-                              });
-                            });
-                            _scrollToBottom();
-                          } else if (state is OrderError) {
-                            setState(() {
-                              _messages.add({
-                                "role": "bot",
-                                "text": "Error: ${state.message}",
-                              });
-                            });
-                            _scrollToBottom();
-                          }
-                        },
-                        child: ListView(
-                          controller: _scrollController,
-                          padding: const EdgeInsets.all(16),
-                          children: [
-                            if (_messages.isEmpty)
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 80),
-                                child: Text(
-                                  "Chatbot \nConversation",
-                                  style: TextStyle(
-                                    fontSize: 25,
-                                    fontWeight: FontWeight.w400,
-                                    color: Colors.black,
-                                  ),
-                                ),
-                              ),
-
-                            _botQuestion(),
-
-                            if (_messages.isNotEmpty)
-                              const SizedBox(height: 15),
-
-                            // الرسائل
-                            for (var msg in _messages)
-                              msg["role"] == "user"
-                                  ? _userMessage(msg["text"] ?? "")
-                                  : _botMessage(msg["text"] ?? ""),
-                          ],
-                        ),
-                      ),
-                    ),
-
-                    // Input Field
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(25),
-                          border: Border.all(color: Colors.grey.shade300),
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: TextField(
-                                controller: _controller,
-                                decoration: const InputDecoration(
-                                  hintText: "Enter order ID...",
-                                  border: InputBorder.none,
-                                ),
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () {},
-                              icon: const Icon(
-                                Icons.mic_none_outlined,
-                                color: Colors.grey,
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: _sendMessage,
-                              child: Container(
-                                decoration: const BoxDecoration(
-                                  color: Color(0xffDAF1EE),
-                                  shape: BoxShape.circle,
-                                ),
-                                padding: const EdgeInsets.all(8),
-                                child: Image.asset(
-                                  AppImages.send,
-                                  width: 25,
-                                  height: 25,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+      child: Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Colors.white, Color(0xffB5E3DE)],
             ),
-          );
-        },
+          ),
+          child: SafeArea(
+            child: Column(
+              children: [
+                // Header
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                        onTap: () => Navigator.pop(context),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: const Color(0xffDAF1EE),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          padding: const EdgeInsets.all(8),
+                          child: const Icon(
+                            Icons.arrow_back,
+                            color: AppColors.primary,
+                            size: 22,
+                          ),
+                        ),
+                      ),
+                      const Text(
+                        "Chatbot",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          height: 1.3,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ChatHistoryScreen(),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: const Color(0xffDAF1EE),
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          padding: const EdgeInsets.all(8),
+                          child: const Icon(
+                            Icons.history,
+                            size: 22,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 20),
+
+                // Messages
+                Expanded(
+                  child: BlocConsumer<OrderCubit, OrderState>(
+                    listener: (context, state) {
+                      if (state is OrderLoadedMessage) {
+                        print(
+                          "[ChatBotScreen] Adding bot message: ${state.message}",
+                        );
+                        setState(() {
+                          _messages.add({"role": "bot", "text": state.message});
+                        });
+                        _scrollToBottom();
+                      } else if (state is OrderError) {
+                        print(
+                          "[ChatBotScreen] Adding bot error message: ${state.message}",
+                        );
+                        setState(() {
+                          _messages.add({"role": "bot", "text": state.message});
+                        });
+                        _scrollToBottom();
+                      }
+                    },
+                    builder: (context, state) {
+                      return ListView(
+                        controller: _scrollController,
+                        padding: const EdgeInsets.all(16),
+                        children: [
+                          if (_messages.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 80),
+                              child: Text(
+                                "Chatbot \nConversation",
+                                style: const TextStyle(
+                                  fontSize: 25,
+                                  fontWeight: FontWeight.w400,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                          _botQuestion(),
+                          if (_messages.isNotEmpty) const SizedBox(height: 15),
+                          for (var msg in _messages)
+                            msg["role"] == "user"
+                                ? _userMessage(msg["text"] ?? "")
+                                : _botMessage(msg["text"] ?? ""),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+
+                // Input Field
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: Colors.grey.shade300),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _controller,
+                            decoration: const InputDecoration(
+                              hintText: "Enter order ID...",
+                              border: InputBorder.none,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.mic_none_outlined,
+                            color: Colors.grey,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: _sendMessage,
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              color: Color(0xffDAF1EE),
+                              shape: BoxShape.circle,
+                            ),
+                            padding: const EdgeInsets.all(8),
+                            child: Image.asset(
+                              AppImages.send,
+                              width: 25,
+                              height: 25,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -368,7 +348,11 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Text(text, style: const TextStyle(fontSize: 14)),
+              child: Text(
+                text,
+                style: const TextStyle(fontSize: 14),
+                softWrap: true,
+              ),
             ),
           ),
         ],

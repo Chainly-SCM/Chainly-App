@@ -1,27 +1,35 @@
-import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
-import 'package:dio/dio.dart';
-import '../models/order_model.dart';
 
 class OrderRepository {
   final ApiService apiService;
 
   OrderRepository(this.apiService);
-
-  Future<void> updateOrder(int orderId) async {
+  Future<String> updateOrder(int orderId) async {
     try {
-      final response = await apiService.get(
-        "${ApiConstants.apiBaseUrl}/Orders/$orderId/update",
-      );
+      final response = await apiService.get("/Orders/$orderId/update");
 
-      print('📦 API response (${response.statusCode}): ${response.data}');
+      print("Response data: ${response.data}");
+      print("Response type: ${response.data.runtimeType}");
 
-      if (response.statusCode != 200) {
-        print('⚠️ Unexpected status code: ${response.statusCode}');
+      if (response.statusCode == 200) {
+        final data = response.data;
+        String? message;
+        if (data is Map<String, dynamic>) {
+          message = data["message"]?.toString();
+        } else if (data is String) {
+          message = data.trim();
+        } else if (data != null) {
+          message = data.toString().trim();
+        }
+        if (message == null || message.isEmpty) {
+          return "✅ Order updated successfully";
+        }
+        return message;
+      } else {
+        return "⚠️ Unexpected status code: ${response.statusCode}";
       }
-
     } catch (e) {
-      print('❌ API error: $e');
+      return "❌ API error: $e";
     }
   }
 }
