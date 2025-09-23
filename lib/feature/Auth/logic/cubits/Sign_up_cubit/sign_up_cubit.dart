@@ -14,6 +14,10 @@ class SignUpCubit extends Cubit<SignUpState> {
     emit(SignUpLoading());
     try {
       final response = await signUpRepo.register(request);
+      await CacheHelper.set(
+        key: CacheConstants.userFirstName,
+        value: request.fullName.split(" ").first,
+      );
       emit(SignUpSuccess(request.email, response.message));
     } catch (error) {
       String errorMessage = error.toString();

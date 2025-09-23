@@ -19,13 +19,21 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  get userName => 'Nourhan';
+  String? userName;
 
   @override
   void initState() {
     super.initState();
+    _fetchUserName();
     context.read<InsightsCubit>().getAllInsights();
     context.read<ForecastingCubit>().getTopProducts(3);
+  }
+
+  Future<void> _fetchUserName() async {
+    final name = await CacheHelper.getString(key: 'userName');
+    setState(() {
+      userName = name;
+    });
   }
 
   @override
@@ -54,7 +62,10 @@ class _HomeScreenState extends State<HomeScreen> {
               verticalSpace(15),
 
               /// Welcome Text
-              Text("Welcome $userName", style: AppTextStyles.welcomeHome),
+              Text(
+                userName != null ? "Welcome, $userName!" : "Welcome!",
+                style: AppTextStyles.welcomeHome,
+              ),
               Text(
                 "Ready to manage smarter?",
                 style: AppTextStyles.welcomeHome,
