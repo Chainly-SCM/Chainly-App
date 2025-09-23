@@ -9,6 +9,7 @@ void showCustomDialog(
   required bool isSuccess,
   required void Function()? onPressed,
 }) {
+  var static;
   showDialog(
     context: context,
     builder:
@@ -38,5 +39,47 @@ void showCustomDialog(
             
           ],
         ),
+  );
+}
+
+void showConfirmationDialog({
+  required BuildContext context,
+  required String title,
+  required String content,
+  required VoidCallback onConfirm,
+}) {
+  showDialog(
+    context: context,
+    builder: (context) => AlertDialog(
+      backgroundColor: AppColors.white,
+      title: Text(
+        title,
+        style: AppTextStyles.Title.copyWith(
+          fontSize: 18,
+          color: AppColors.black,
+        ),
+      ),
+      content: Text(content),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          child: Text("Cancel"),
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.primary,
+            textStyle: AppTextStyles.linkText,
+          ),
+        ),
+        TextButton(
+          onPressed: onConfirm,
+          child: Text("OK"),
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.primary,
+            textStyle: AppTextStyles.linkText,
+          ),
+        ),
+      ],
+    ),
   );
 }

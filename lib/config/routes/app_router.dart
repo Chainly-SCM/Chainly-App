@@ -17,6 +17,8 @@ import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
 import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/feature/ChatBot/presentation/screens/chat_bot_screen.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
+import 'package:chainly/feature/Detection/data/models/reports/report_mode.dart';
+import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart';
 import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
@@ -249,11 +251,15 @@ case Routes.chatBot:
               BlocProvider<VideoAnalysisCubit>(
                 create: (_) => VideoAnalysisCubit(
                   getIt<VideoAnalysisRepository>(),
-                  productionLineId: productionLineId, //
+                  getIt<ReportsRepository>(),
+                  productionLineId: productionLineId,
                 ),
               ),
             ],
-            child: VideoAnalysisScreen(productionLineId: productionLineId),
+            child: VideoAnalysisScreen(
+              productionLineId: productionLineId,
+              reportsRepository: getIt<ReportsRepository>(),
+            ),
           ),
         );
 
@@ -267,27 +273,24 @@ case Routes.chatBot:
         );
       case Routes.analysisComplete:
         final args = settings.arguments as Map<String, dynamic>;
+        final reportId = args['reportId'] as int;
         final state = args['state'];
-        final productionLineId = args['productionLineId'] as int?;
         return MaterialPageRoute(
-          builder: (_) => AnalysisComplete(
-            state: state,
-            productionLineId: productionLineId,
-          ),
+          builder: (_) => AnalysisComplete(reportId: reportId, state: state),
         );
 
       case Routes.allInsights:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),
-            child: const new_insights.AllInsightsScreen(),
+            child: AllInsightsScreen(),
           ),
           settings: settings,
         );
 
       case Routes.oneInsightDetails:
-        final reportId = settings.arguments as int?;
-   
+        int? reportId;
+        reportId = settings.arguments as int;
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),
@@ -306,6 +309,7 @@ case Routes.chatBot:
               BlocProvider<VideoAnalysisCubit>(
                 create: (_) => VideoAnalysisCubit(
                   getIt<VideoAnalysisRepository>(),
+                  getIt<ReportsRepository>(),
                   productionLineId: productionLineId,
                 ),
               ),

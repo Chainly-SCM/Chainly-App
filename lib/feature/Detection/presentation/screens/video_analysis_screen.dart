@@ -4,26 +4,67 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
-import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
-import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
-import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_progress.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class VideoAnalysisScreen extends StatelessWidget {
   final int productionLineId;
-  const VideoAnalysisScreen({super.key, required this.productionLineId});
+  final ReportsRepository reportsRepository;
+  const VideoAnalysisScreen({
+    super.key,
+    required this.productionLineId,
+    required this.reportsRepository,
+  });
 
   Future<void> _pickAndUploadVideo(BuildContext context) async {
     final result = await FilePicker.platform.pickFiles(type: FileType.video);
     if (result != null) {
       final file = File(result.files.single.path!);
       context.read<VideoAnalysisCubit>().analyzeVideo(file);
+    }
+  }
+
+  Future<void> _storeSessionIdAndNavigate(
+    BuildContext context,
+    VideoAnalysisCompleted state,
+  ) async {
+    try {
+      // Store session ID and get the report data
+      final storeResponse = await reportsRepository.storeSessionId(
+        state.sessionId,
+        productionLineId,
+      );
+      print('🎯 Store session response: ${storeResponse.reportId}');
+
+      // Navigate to analysis complete screen with report data
+      if (context.mounted) {
+        Navigator.pushNamed(
+          context,
+          Routes.analysisComplete,
+          arguments: {
+            'reportId': storeResponse.reportId,
+            'state': state, // Pass the VideoAnalysisCompleted state
+          },
+        );
+      }
+    } catch (e) {
+      // Show error dialog if storing session ID fails
+      if (context.mounted) {
+        showCustomDialog(
+          context,
+          title: "Error",
+          message: "Failed to store session data: ${e.toString()}",
+          isSuccess: false,
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        );
+      }
     }
   }
 
@@ -64,11 +105,7 @@ class VideoAnalysisScreen extends StatelessWidget {
                     if (state is VideoAnalysisInitial) {
                       return Column(
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Image.asset(AppImages.upload),
-                          ),
-
+                     
                           const Center(
                             child: Text("Upload a video to start analysis."),
                           ),
@@ -92,13 +129,12 @@ class VideoAnalysisScreen extends StatelessWidget {
                         stage: state.status.currentStage,
                       );
                     } else if (state is VideoAnalysisCompleted) {
-                      Navigator.pushNamed(
-                        context,
-                        Routes.analysisComplete,
-                        arguments: {
-                          'state': state,
-                          'productionLineId': productionLineId,
-                        },
+                      // Store session ID and then navigate
+                      _storeSessionIdAndNavigate(context, state);
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
+                        ),
                       );
                     } else if (state is VideoAnalysisError) {
                       return Center(

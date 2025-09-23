@@ -1,7 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
-import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dart';
@@ -18,10 +16,42 @@ class _DetectionScreenState extends State<DetectionScreen> {
   @override
   void initState() {
     super.initState();
+    _loadReports();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    
+    // Check if we should refresh (coming back from analysis)
+    final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    debugPrint('🏠 DetectionScreen didChangeDependencies - args: $args');
+    if (args != null && args['shouldRefresh'] == true) {
+      debugPrint('🏠 Should refresh detected, waiting 1.5 seconds for API...');
+      // Add a small delay to allow the API to process the new report
+      Future.delayed(const Duration(milliseconds: 1500), () {
+        if (mounted) {
+          debugPrint('🏠 Triggering refresh after delay');
+          _refreshReports();
+        }
+      });
+    }
+  }
+
+  void _loadReports() {
     // Fetch reports when the screen loads
     Future.microtask(() {
-      context.read<ReportsCubit>().getAllReports(pageNumber: 1, pageSize: 6);
+      if (mounted) {
+        context.read<ReportsCubit>().getAllReports(pageNumber: 1, pageSize: 6);
+      }
     });
+  }
+
+  Future<void> _refreshReports() async {
+    debugPrint('🔄 _refreshReports called');
+    if (mounted) {
+      context.read<ReportsCubit>().getAllReports(pageNumber: 1, pageSize: 6);
+    }
   }
 
   @override
@@ -123,105 +153,125 @@ class _DetectionScreenState extends State<DetectionScreen> {
 
               // Reports list
               Expanded(
-                child: BlocBuilder<ReportsCubit, ReportsState>(
-                  builder: (context, reportState) {
-                    if (reportState is GetReportsLoading) {
-                      return const Center(child: CircularProgressIndicator());
-                    } else if (reportState is GetReportsSuccess) {
-                      final reports = reportState.reportsResponse.items;
-
-                      if (reports.isEmpty) {
+                child: RefreshIndicator(
+                  onRefresh: _refreshReports,
+                  child: BlocBuilder<ReportsCubit, ReportsState>(
+                    builder: (context, reportState) {
+                      if (reportState is GetReportsLoading) {
                         return const Center(
-                          child: Text(
-                            "No insights available yet",
-                            style: TextStyle(fontSize: 16, color: Colors.grey),
+                          child: CircularProgressIndicator(
+                            color: AppColors.primary,
+                          ),
+                        );
+                      } else if (reportState is GetReportsSuccess) {
+                        final reports = reportState.reportsResponse.reports;
+                        debugPrint('📊 GetReportsSuccess - reports count: ${reports.length}');
+
+                        if (reports.isEmpty) {
+                          return const Center(
+                            child: Text(
+                              "No insights available yet",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          );
+                        }
+
+                        return ListView.builder(
+                          itemCount: reports.length,
+                          itemBuilder: (context, index) {
+                            final report = reports[index];
+
+                            // Safe defect rate calculation
+                            final totalProducts = report.totalProducts;
+                            final defectiveCount = report.defectiveCount;
+                            final defectRateText = totalProducts > 0
+                                ? (defectiveCount / totalProducts * 100)
+                                      .toStringAsFixed(1)
+                                : '0.0';
+
+                            return Container(
+                              margin: const EdgeInsets.only(bottom: 8),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                border: Border.all(color: Colors.grey.shade200),
+                              ),
+                              child: ListTile(
+                                leading: Container(
+                                  width: 40,
+                                  height: 40,
+                                  decoration: BoxDecoration(
+                                    color: defectiveCount > 0
+                                        ? Colors.red.withOpacity(0.2)
+                                        : Colors.green.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: Icon(
+                                    defectiveCount > 0
+                                        ? Icons.warning
+                                        : Icons.check_circle,
+                                    color: defectiveCount > 0
+                                        ? Colors.red
+                                        : Colors.green,
+                                  ),
+                                ),
+                                title: Text('Based on "${report.videoName}"'),
+                                subtitle: Text(
+                                  '${report.reportDate} · ${report.productionLine.lineName} · '
+                                  'Defect Rate: $defectRateText%',
+                                ),
+                                onTap: () {
+                                  Navigator.pushNamed(
+                                    context,
+                                    Routes.oneInsightDetails,
+                                    arguments: report.reportId,
+                                  );
+                                },
+                              ),
+                            );
+                          },
+                        );
+                      } else if (reportState is ReportsError) {
+                        return Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(
+                                Icons.error_outline,
+                                color: Colors.red,
+                                size: 48,
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                'Error fetching reports',
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                reportState.message,
+                                style: const TextStyle(color: Colors.red),
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 16),
+                              ElevatedButton(
+                                onPressed: () {
+                                  context.read<ReportsCubit>().getAllReports(
+                                    pageNumber: 1,
+                                    pageSize: 6,
+                                  );
+                                },
+                                child: const Text("Try Again"),
+                              ),
+                            ],
                           ),
                         );
                       }
 
-                      return ListView.builder(
-                        itemCount: reports.length,
-                        itemBuilder: (context, index) {
-                          final report = reports[index];
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: Colors.grey.shade200),
-                            ),
-                            child: ListTile(
-                              leading: Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: report.isDefected
-                                      ? Colors.red.withOpacity(0.2)
-                                      : Colors.green.withOpacity(0.2),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child: Icon(
-                                  report.isDefected
-                                      ? Icons.warning
-                                      : Icons.check_circle,
-                                  color: report.isDefected
-                                      ? Colors.red
-                                      : Colors.green,
-                                ),
-                              ),
-                              title: Text('Based on "${report.videoName}"'),
-                              subtitle: Text(
-                                '${report.date} · ${report.productionLine.lineName} · '
-                                'Defect Rate: ${(report.defectRate * 100).toStringAsFixed(1)}%',
-                              ),
-                              onTap: () {
-                                Navigator.pushNamed(
-                                  context,
-                                  Routes.oneInsightDetails,
-                                  arguments: report.id,
-                                );
-                              },
-                            ),
-                          );
-                        },
-                      );
-                    } else if (reportState is ReportsError) {
-                      return Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(
-                              Icons.error_outline,
-                              color: Colors.red,
-                              size: 48,
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              'Error fetching reports',
-                              style: Theme.of(context).textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              reportState.message,
-                              style: const TextStyle(color: Colors.red),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 16),
-                            ElevatedButton(
-                              onPressed: () {
-                                context.read<ReportsCubit>().getAllReports(
-                                  pageNumber: 1,
-                                  pageSize: 6,
-                                );
-                              },
-                              child: const Text("Try Again"),
-                            ),
-                          ],
-                        ),
-                      );
-                    }
-
-                    return const Center(child: CircularProgressIndicator());
-                  },
+                      return const Center(child: CircularProgressIndicator());
+                    },
+                  ),
                 ),
               ),
             ],

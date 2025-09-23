@@ -1,18 +1,23 @@
 import 'dart:io';
 import 'package:chainly/feature/Detection/data/models/video_process/video_processing_reponse.dart';
 import 'package:chainly/feature/Detection/data/repos/video_analysis_repo.dart';
+import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'video_analysis_cubit.dart';
 
 // Cubit
 class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
   final VideoAnalysisRepository _repository;
+  final ReportsRepository _reportsRepository;
   String? _currentSessionId;
+  int? _reportId;
   final int? productionLineId;
 
-  VideoAnalysisCubit(this._repository, {this.productionLineId})
-    : super(VideoAnalysisInitial());
+  VideoAnalysisCubit(
+    this._repository,
+    this._reportsRepository, {
+    this.productionLineId,
+  }) : super(VideoAnalysisInitial());
 
   String? get currentSessionId => _currentSessionId;
 
@@ -44,7 +49,9 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         return;
       }
 
-      // Step 2: Poll for processing status
+      
+
+      // Step 3: Poll for processing status
       print(
         '🔄 Starting status polling with sessionId: "${uploadResponse.sessionId}"',
       );
@@ -124,6 +131,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
           localVideoPath: localVideoPath,
           finalStatus: finalStatus,
           sessionId: sessionId,
+          reportId: _reportId,
         ),
       );
     } catch (e) {

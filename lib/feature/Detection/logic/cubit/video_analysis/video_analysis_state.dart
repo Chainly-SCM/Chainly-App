@@ -1,6 +1,5 @@
 import 'package:chainly/feature/Detection/data/models/video_process/video_processing_reponse.dart';
 
-
 abstract class VideoAnalysisState {}
 
 class VideoAnalysisInitial extends VideoAnalysisState {}
@@ -21,11 +20,13 @@ class VideoAnalysisCompleted extends VideoAnalysisState {
   final String localVideoPath;
   final VideoProcessingStatus finalStatus;
   final String sessionId;
+  final int? reportId;
 
   VideoAnalysisCompleted({
     required this.localVideoPath,
     required this.finalStatus,
     required this.sessionId,
+    this.reportId,
   });
 }
 

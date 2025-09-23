@@ -1,6 +1,7 @@
 import 'package:camera/camera.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:chainly/feature/Detection/data/repos/video_analysis_repo.dart';
+import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/screens/video_record_screen.dart';
 import 'package:flutter/material.dart';
@@ -57,11 +58,13 @@ class _CameraPermissionScreenState extends State<CameraPermissionScreen> {
           builder: (context) => BlocProvider<VideoAnalysisCubit>(
             create: (_) => VideoAnalysisCubit(
               getIt<VideoAnalysisRepository>(),
+              getIt<ReportsRepository>(),
               productionLineId: widget.productionLineId,
             ),
             child: VideoRecorderScreen(
               camera: cameras!.first,
               productionLineId: widget.productionLineId,
+              reportsRepository: getIt<ReportsRepository>(),
             ),
           ),
         ),

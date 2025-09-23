@@ -19,13 +19,21 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  get userName => 'Nourhan';
+  String? userName;
 
   @override
   void initState() {
     super.initState();
+    _fetchUserName();
     context.read<InsightsCubit>().getAllInsights();
     context.read<ForecastingCubit>().getTopProducts(3);
+  }
+
+  Future<void> _fetchUserName() async {
+    final name = await CacheHelper.getString(key: 'userName');
+    setState(() {
+      userName = name;
+    });
   }
 
   @override
@@ -54,7 +62,10 @@ class _HomeScreenState extends State<HomeScreen> {
               verticalSpace(15),
 
               /// Welcome Text
-              Text("Welcome $userName", style: AppTextStyles.welcomeHome),
+              Text(
+                userName != null ? "Welcome, $userName!" : "Welcome!",
+                style: AppTextStyles.welcomeHome,
+              ),
               Text(
                 "Ready to manage smarter?",
                 style: AppTextStyles.welcomeHome,
@@ -120,20 +131,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                     context,
                                     Routes.allrisingDemand,
                                   ).then((_) {
-                                    // عند العودة، إعادة تحميل أول 3 منتجات
                                     cubit.getTopProducts(3);
                                   });
                                 },
                                 child: Text(
-                                  "See all",
-                                  style:
-                                      AppTextStyles.urbanist16Bold(
-                                        color: AppColors.primary,
-                                      ).copyWith(
-                                        decoration: TextDecoration.underline,
-                                        decorationThickness: 2,
-                                        color: AppColors.primary,
-                                      ),
+                                  "See All",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.teal,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
                             ],

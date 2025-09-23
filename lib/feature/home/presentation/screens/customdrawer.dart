@@ -1,6 +1,8 @@
 import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/config/token_storage.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
-import 'package:chainly/feature/Scanner/presentation/screens/scanner_screen.dart';
+
+import 'package:chainly/core/helpers/show_custom_dialog.dart' as ShowCustomDialog;import 'package:chainly/feature/Scanner/presentation/screens/scanner_screen.dart';
 import 'package:flutter/material.dart';
 
 class CustomEndDrawer extends StatelessWidget {
@@ -67,8 +69,23 @@ class CustomEndDrawer extends StatelessWidget {
           _drawerItem(
             Icons.logout,
             "Logout",
-            onTap: () {
-              Navigator.pop(context);
+            onTap: () async {
+              ShowCustomDialog.showConfirmationDialog(
+                context: context,
+                title: "Logout",
+                content: "Are you sure you want to logout?",
+                onConfirm: () async {
+                  Navigator.pop(context); // Close the dialog
+                  Navigator.pop(context); // Close the drawer
+                  await TokenStorage().clearToken();
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    Routes.login,
+                    (route) => false,
+                  );
+                },
+              );
+
             },
           ),
           const SizedBox(height: 20),

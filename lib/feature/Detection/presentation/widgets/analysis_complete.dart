@@ -1,138 +1,107 @@
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/utils/screen_header.dart';
-import 'package:chainly/feature/Detection/data/models/reports/report_mode.dart';
-import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
-import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/video_player.dart';
 import 'package:chainly/feature/orders/presentation/widgets/custom_buttons.dart';
 
 class AnalysisComplete extends StatelessWidget {
-  final dynamic state; // يحتوى على sessionId و localVideoPath
-  final int? productionLineId;
-
+  final dynamic state;
+  final int reportId;
   const AnalysisComplete({
     super.key,
     required this.state,
-    this.productionLineId,
+    required this.reportId,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocProvider(
-        create: (context) => ReportsCubit(getIt<ReportsRepository>()),
-        child: BlocConsumer<ReportsCubit, ReportsState>(
-          listener: (context, reportState) {
-            // لو العملية نجحت و رجع تقرير
-            if (reportState is StoreSessionSuccess) {
-              final report = reportState.response.report;
-              if (report != null) {
-                final reportId = report.id;
-                debugPrint('🎯 Got report ID: $reportId');
-                Navigator.pushNamed(
-                  context,
-                  Routes.oneInsightDetails,
-                  arguments: reportId,
-                );
-              } else {
-                showCustomDialog(
-                  context,
-                  title: "Error",
-                  message: "Report data not available in response",
-                  isSuccess: false,
-                  onPressed: () {
-                    Navigator.of(
-                      context,
-                      rootNavigator: true,
-                    ).pop();
-                    context.read<ReportsCubit>().resetState();
-                  },
-                );
-              }
-            }
-            else if (reportState is ReportsError) {
-              showCustomDialog(
-                context,
-                title: "Error",
-                message: reportState.message,
-                isSuccess: false,
-                onPressed: () {
-                  Navigator.of(
-                    context,
-                    rootNavigator: true,
-                  ).pop();
-                  context.read<ReportsCubit>().resetState();
-                },
-              );
-            }
-          },
-          builder: (context, reportState) {
-            return SafeArea(
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            children: [
+              const SizedBox(height: 50),
+              const Align(
+                alignment: Alignment.center,
+                child: ScreenHeader(text: "Analysis Results"),
+              ),
+              const SizedBox(height: 40),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.primary, width: 2),
+                  color: AppColors.white,
+                ),
+                width: double.infinity,
+                height: 300,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: state?.localVideoPath != null
+                      ? VideoPlayerWidget(videoUrl: state.localVideoPath)
+                      : const Center(
+                          child: Text(
+                            'Video not available',
+                            style: TextStyle(color: Colors.grey),
+                          ),
+                        ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.all(10),
                 child: Column(
                   children: [
-                    const SizedBox(height: 50),
-                    const Align(
-                      alignment: Alignment.center,
-                      child: ScreenHeader(text: "Analysis Results"),
+                    CustomButton(
+                      text: "View Insights",
+                      onPressed: () {
+                        debugPrint(
+                          '🎯 View Insights clicked with sessionId: ${state?.sessionId ?? 'null'}',
+                        );
+                        debugPrint('🎯 Report ID: ${reportId}');
+                        debugPrint(
+                          '🎯 State type: ${state?.runtimeType ?? 'null'}',
+                        );
+
+                        debugPrint('🎯 Navigating with reportId: ${reportId}');
+                        Navigator.pushNamed(
+                          context,
+                          Routes.oneInsightDetails,
+                          arguments: reportId,
+                        );
+                      },
                     ),
-                    const SizedBox(height: 40),
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.primary, width: 2),
-                        color: AppColors.white,
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: () {
+                        // Navigate back to DetectionScreen and remove all previous routes
+                        // Pass a flag to indicate we should refresh
+                        Navigator.pushNamedAndRemoveUntil(
+                          context,
+                          Routes.detection,
+                          (route) => false,
+                          arguments: {'shouldRefresh': true},
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size.fromHeight(50),
+                        side: const BorderSide(color: AppColors.primary),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
                       ),
-                      width: double.infinity,
-                      height: 300,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: VideoPlayerWidget(
-                          videoUrl: state.localVideoPath,
+                      child: Text(
+                        "Back to Home",
+                        style: AppTextStyles.urbanist14Medium(
+                          color: AppColors.primary,
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    Padding(
-                      padding: const EdgeInsets.all(10),
-                      child: CustomButton(
-                        text: "View Insights",
-                        onPressed: () {
-                          debugPrint(
-                            '🎯 View Insights clicked with sessionId: ${state.sessionId}',
-                          );
-                          debugPrint('🎯 ProductionLineId: $productionLineId');
-
-                          if (productionLineId != null) {
-                            // استدعاء تخزين sessionId للحصول على التقرير
-                            context.read<ReportsCubit>().storeSessionId(
-                              state.sessionId,
-                              productionLineId!,
-                            );
-                          } else {
-                            showCustomDialog(
-                              context,
-                              title: "Error",
-                              message:
-                                  "Production Line ID is missing. Cannot fetch report.",
-                              isSuccess: false,
-                              onPressed: () => Navigator.of(context).pop(),
-                            );
-                          }
-                        },
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    if (reportState is GetReportByIdLoading)
-                      const CircularProgressIndicator(color: AppColors.primary),
                   ],
                 ),
               ),
-            );
-          },
+            ],
+          ),
         ),
       ),
     );
