@@ -1,4 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Auth/logic/cubits/login/login_cubit.dart';
@@ -90,25 +91,25 @@ class _LoginFormState extends State<LoginForm> {
             const Expanded(child: Divider(color: Colors.grey, thickness: 1)),
           ],
         ),
-        const SizedBox(height: 20),
+        verticalSpace(10),
 
-        /// Google
-        CustomButton(
-          imagePath: AppImages.gmailFilled,
-          text: "Continue with Google",
-          onPressed: () {},
-          isOutlined: true,
-        ),
-        const SizedBox(height: 16),
+        // /// Google
+        // CustomButton(
+        //   imagePath: AppImages.gmailFilled,
+        //   text: "Continue with Google",
+        //   onPressed: () {},
+        //   isOutlined: true,
+        // ),
+        // const SizedBox(height: 16),
 
-        /// Apple
-        CustomButton(
-          imagePath: AppImages.appleFilled,
-          text: "Continue with Apple",
-          onPressed: () {},
-          isOutlined: true,
-        ),
-        const SizedBox(height: 30),
+        // /// Apple
+        // CustomButton(
+        //   imagePath: AppImages.appleFilled,
+        //   text: "Continue with Apple",
+        //   onPressed: () {},
+        //   isOutlined: true,
+        // ),
+        // const SizedBox(height: 30),
 
         /// Sign Up navigation
         Padding(

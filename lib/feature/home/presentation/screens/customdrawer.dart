@@ -42,7 +42,7 @@ class CustomEndDrawer extends StatelessWidget {
             "Chatbot",
             onTap: () {
               Navigator.pop(context);
-              // TODO: navigation to chatbot
+              Navigator.pushNamed(context, Routes.chatBot);
             },
           ),
           _drawerItem(
@@ -51,7 +51,6 @@ class CustomEndDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, Routes.codeScanner);
-             
             },
           ),
           _drawerItem(

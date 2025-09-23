@@ -176,7 +176,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                               onTap: () {
                                 Navigator.pushNamed(
                                   context,
-                                  Routes.insightDetails,
+                                  Routes.oneInsightDetails,
                                   arguments: report.id,
                                 );
                               },

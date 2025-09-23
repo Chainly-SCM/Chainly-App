@@ -21,9 +21,9 @@ class AppHeader extends StatelessWidget {
             GestureDetector(
               onTap: () => Navigator.pop(context),
               child: Container(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.lightGrey,
-                  shape: BoxShape.circle,
+                  borderRadius: BorderRadius.circular(15),
                 ),
                 padding: const EdgeInsets.all(8),
                 child: const Icon(
@@ -48,9 +48,9 @@ class AppHeader extends StatelessWidget {
           GestureDetector(
             onTap: onTrailingTap,
             child: Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.lightGrey,
-                shape: BoxShape.circle,
+                borderRadius: BorderRadius.circular(15),
               ),
               padding: const EdgeInsets.all(8),
               child: Icon(trailingIcon, color: Colors.black, size: 22),

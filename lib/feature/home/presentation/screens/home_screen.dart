@@ -100,56 +100,59 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
 
                   if (products.isNotEmpty) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              "Rising Demands",
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w500,
+                    return SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                "Rising Demands",
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
-                            TextButton(
-                              onPressed: () {
-                                Navigator.pushNamed(
-                                  context,
-                                  Routes.allrisingDemand,
-                                ).then((_) {
-                                  // عند العودة، إعادة تحميل أول 3 منتجات
-                                  cubit.getTopProducts(3);
-                                });
-                              },
-                              child: Text(
-                                "See all",
-                                style:
-                                    AppTextStyles.urbanist16Bold(
-                                      color: AppColors.primary,
-                                    ).copyWith(
-                                      decoration: TextDecoration.underline,
-                                      decorationThickness: 2,
-                                      color: AppColors.primary,
-                                    ),
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pushNamed(
+                                    context,
+                                    Routes.allrisingDemand,
+                                  ).then((_) {
+                                    // عند العودة، إعادة تحميل أول 3 منتجات
+                                    cubit.getTopProducts(3);
+                                  });
+                                },
+                                child: Text(
+                                  "See all",
+                                  style:
+                                      AppTextStyles.urbanist16Bold(
+                                        color: AppColors.primary,
+                                      ).copyWith(
+                                        decoration: TextDecoration.underline,
+                                        decorationThickness: 2,
+                                        color: AppColors.primary,
+                                      ),
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        verticalSpace(10),
-                        ...products
-                            .take(3)
-                            .map(
-                              (p) => DemandItem(
-                                title: p.name,
-                                stock: "In-Stock: ${p.stock}",
-                                productId: p.id.toString(),
-                                onTap: () =>
-                                    cubit.predictOneProduct(p.id.toString()),
+                            ],
+                          ),
+                          verticalSpace(10),
+                          ...products
+                              .take(3)
+                              .map(
+                                (p) => DemandItem(
+                                  title: p.name,
+                                  stock: "In-Stock: ${p.stock}",
+                                  productId: p.id.toString(),
+                                  onTap: () =>
+                                      cubit.predictOneProduct(p.id.toString()),
+                                ),
                               ),
-                            ),
-                      ],
+                          verticalSpace(70),
+                        ],
+                      ),
                     );
                   }
 
