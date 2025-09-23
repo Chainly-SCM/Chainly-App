@@ -1,6 +1,6 @@
 part of 'package:chainly/feature/Auth/auth_imports.dart';
 class SignUpHeader extends StatelessWidget {
-  const SignUpHeader();
+  const SignUpHeader({super.key});
 
   @override
   Widget build(BuildContext context) {

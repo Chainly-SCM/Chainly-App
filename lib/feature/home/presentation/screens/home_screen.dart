@@ -5,8 +5,6 @@ import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.d
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/customdrawer.dart';
-import 'package:flutter/material.dart';
-import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/feature/home/presentation/widgets/home_header.dart';
 import 'package:chainly/feature/home/presentation/widgets/insights_section.dart';
 import 'package:chainly/feature/home/presentation/widgets/demand_item.dart';
@@ -30,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _fetchUserName() async {
-    final name = await CacheHelper.getString(key: 'userName');
+    final name = CacheHelper.getString(key: 'userName');
     setState(() {
       userName = name;
     });
@@ -46,6 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,

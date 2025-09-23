@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart';
 
 class SupplierItemWidget extends StatelessWidget {

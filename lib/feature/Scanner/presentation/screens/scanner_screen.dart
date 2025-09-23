@@ -5,9 +5,6 @@ import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_state.dart';
 import 'package:chainly/feature/scanner/data/models/order_status_model.dart';
-import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../widgets/location_button.dart';
 import '../widgets/notes_field.dart';

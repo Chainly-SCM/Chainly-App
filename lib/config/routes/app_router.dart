@@ -17,7 +17,6 @@ import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
 import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/feature/ChatBot/presentation/screens/chat_bot_screen.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
-import 'package:chainly/feature/Detection/data/models/reports/report_mode.dart';
 import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart';
 import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
@@ -47,10 +46,6 @@ import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dar
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
-import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart'
-    as new_insights;
-import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart'
-    as new_insights_screen;
 
 class AppRouter {
   Route<dynamic> generateRoute(RouteSettings settings) {

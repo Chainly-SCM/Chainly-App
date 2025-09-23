@@ -2,8 +2,6 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:chainly/feature/Auth/logic/cubits/forget_password/forget_password_cubit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../auth_imports.dart';
 
 class ForgetPasswordForm extends StatelessWidget {

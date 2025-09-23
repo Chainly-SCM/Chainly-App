@@ -264,8 +264,9 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                           ? state.reportsResponse.reports.length
                           : 0,
                       itemBuilder: (context, index) {
-                        if (state is! GetReportsSuccess)
+                        if (state is! GetReportsSuccess) {
                           return const SizedBox.shrink();
+                        }
 
                         final report = state.reportsResponse.reports[index];
 

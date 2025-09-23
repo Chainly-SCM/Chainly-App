@@ -15,7 +15,7 @@ class InsightsRepo {
         ApiConstants.getAllInsights,
       );
       return InsightsModel.fromJson(response.data);
-    } on DioError catch (e) {
+    } on DioException catch (e) {
       throw Exception(
         e.response?.data['message'] ?? 'Failed to fetch insights',
       );

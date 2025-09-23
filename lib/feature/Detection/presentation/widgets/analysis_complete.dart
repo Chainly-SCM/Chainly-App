@@ -58,12 +58,12 @@ class AnalysisComplete extends StatelessWidget {
                         debugPrint(
                           '🎯 View Insights clicked with sessionId: ${state?.sessionId ?? 'null'}',
                         );
-                        debugPrint('🎯 Report ID: ${reportId}');
+                        debugPrint('🎯 Report ID: $reportId');
                         debugPrint(
                           '🎯 State type: ${state?.runtimeType ?? 'null'}',
                         );
 
-                        debugPrint('🎯 Navigating with reportId: ${reportId}');
+                        debugPrint('🎯 Navigating with reportId: $reportId');
                         Navigator.pushNamed(
                           context,
                           Routes.oneInsightDetails,

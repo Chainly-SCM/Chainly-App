@@ -1,4 +1,3 @@
-import 'package:bloc/bloc.dart';
 import 'package:chainly/feature/Auth/data/Repositiorys/sign_up_repo.dart';
 import 'package:dio/dio.dart';
 import 'package:chainly/core/helpers/exports.dart';

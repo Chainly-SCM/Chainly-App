@@ -196,9 +196,9 @@ class _FilterDatactionState extends State<FilterDataction> {
               children: [
                 Text(
                   selectedDate != null
-                      ? "${selectedDate!.day.toString().padLeft(2, '0')}/"
-                            "${selectedDate!.month.toString().padLeft(2, '0')}/"
-                            "${selectedDate!.year}"
+                      ? "${selectedDate.day.toString().padLeft(2, '0')}/"
+                            "${selectedDate.month.toString().padLeft(2, '0')}/"
+                            "${selectedDate.year}"
                       : "00/00/0000",
                   style: TextStyle(
                     color: selectedDate != null ? Colors.black : Colors.grey,

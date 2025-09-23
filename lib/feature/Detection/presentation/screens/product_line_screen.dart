@@ -6,10 +6,7 @@ import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Detection/logic/cubit/product_line/product_line_cubit.dart';
 import 'package:chainly/feature/Detection/data/models/product_lines/product_line_model.dart';
-import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 // Choose production line, then go to video analysis (upload only)
 class ProductionLineScreen extends StatelessWidget {

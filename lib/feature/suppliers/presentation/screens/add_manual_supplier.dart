@@ -1,6 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
-import 'package:flutter/material.dart';
 
 class NewSupplierScreen extends StatelessWidget {
   const NewSupplierScreen({super.key});

@@ -10,7 +10,6 @@ import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analy
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_progress.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class VideoAnalysisScreen extends StatelessWidget {
   final int productionLineId;

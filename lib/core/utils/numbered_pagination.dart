@@ -11,7 +11,7 @@ class NumberedPagination extends StatelessWidget {
   final Color borderColor;
 
   const NumberedPagination({
-    Key? key,
+    super.key,
     required this.currentPage,
     required this.totalPages,
     required this.onPageChanged,
@@ -19,7 +19,7 @@ class NumberedPagination extends StatelessWidget {
     this.activeColor = AppColors.primary,
     this.inactiveColor = Colors.black,
     this.borderColor = const Color(0xFFDDDDDD),
-  }) : super(key: key);
+  });
 
   List<Widget> _buildPageNumbers() {
     List<Widget> pages = [];

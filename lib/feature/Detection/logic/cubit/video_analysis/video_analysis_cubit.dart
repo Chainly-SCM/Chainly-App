@@ -49,7 +49,24 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         return;
       }
 
-      
+      // Step 2: Store session ID in the database
+      if (productionLineId != null) {
+        print('💾 Storing session ID in database...');
+        try {
+          final storeResponse = await _reportsRepository.storeSessionId(
+            uploadResponse.sessionId,
+            productionLineId!,
+          );
+          _reportId = storeResponse.reportId;
+          print('✅ Session ID stored successfully! Report ID: $_reportId');
+        } catch (e) {
+          print('⚠️ Failed to store session ID: $e');
+          // Continue with analysis even if storing fails
+          print('⚠️ Continuing with video analysis...');
+        }
+      } else {
+        print('⚠️ No production line ID provided, skipping session storage');
+      }
 
       // Step 3: Poll for processing status
       print(
@@ -123,6 +140,17 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
       );
       print('✅ Video downloaded to: $localVideoPath');
 
+      // Step 5: Get video download information
+      print('ℹ️ Getting video download information...');
+      emit(
+        VideoAnalysisProcessing(
+          finalStatus.copyWith(currentStage: 'Getting download information...'),
+        ),
+      );
+
+      final downloadInfo = await _repository.getVideoDownloadInfo(sessionId);
+      print('✅ Download info retrieved: ${downloadInfo.videoUrl}');
+
       print(
         '🎉 Analysis completed! Emitting final state with sessionId: "$sessionId"',
       );
@@ -132,6 +160,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
           finalStatus: finalStatus,
           sessionId: sessionId,
           reportId: _reportId,
+          downloadInfo: downloadInfo, // Add download info to the final state
         ),
       );
     } catch (e) {

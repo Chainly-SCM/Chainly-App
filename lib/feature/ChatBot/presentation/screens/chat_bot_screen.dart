@@ -1,13 +1,8 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/feature/ChatBot/data/models/chat_history.dart';
 import 'package:chainly/feature/ChatBot/data/repos/order_repository.dart';
 import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/feature/ChatBot/logic/order_state.dart';
 import 'package:chainly/feature/ChatBot/presentation/screens/chat_history_screen.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:chainly/core/Theme/app_images.dart';
-import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:dio/dio.dart';
 
 class ChatBotScreen extends StatefulWidget {

@@ -1,9 +1,7 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/pagination_widget.dart';
-import 'package:flutter/material.dart';
 import '../widgets/supplies_header_widget.dart';
 import '../widgets/supplies_table_header_widget.dart';
 import '../widgets/supply_item_widget.dart';

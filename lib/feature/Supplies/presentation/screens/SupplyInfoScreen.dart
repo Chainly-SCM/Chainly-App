@@ -1,6 +1,4 @@
 import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/core/helpers/exports.dart' hide SupplierItem;
 import '../widgets/supply_info_header.dart';
 import '../widgets/suppliers_card.dart';

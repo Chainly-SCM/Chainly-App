@@ -1,6 +1,5 @@
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import '../../../../core/helpers/exports.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 
 class WelcomeScreen extends StatelessWidget {
