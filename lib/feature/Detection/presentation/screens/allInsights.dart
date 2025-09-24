@@ -324,7 +324,7 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                           margin: const EdgeInsets.only(bottom: 12),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: Colors.grey.shade300),
+                            border: Border.all(color: Colors.teal.shade50),
                           ),
                           child: ListTile(
                             leading: Container(

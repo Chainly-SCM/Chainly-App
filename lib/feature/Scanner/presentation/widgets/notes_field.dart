@@ -10,8 +10,10 @@ class NotesField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
+      cursorColor: AppColors.primary,
       onChanged: onChanged,
       decoration: InputDecoration(
+        
         hintText: "Any notes?",
         prefixIcon: Padding(
           padding: const EdgeInsets.all(12.0),

@@ -127,10 +127,19 @@ class _ProductionLineScreenContentState
       return DropdownButtonHideUnderline(
         child: DropdownButton2<ProductLine>(
           dropdownStyleData: DropdownStyleData(
+<<<<<<< HEAD
             maxHeight: 250,
+=======
+            maxHeight: 200, // Set maximum height for scrollable dropdown
+>>>>>>> 7a61906c93b8b9c409cef0742b4c413996580df3
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
               color: Colors.white,
+            ),
+            scrollbarTheme: ScrollbarThemeData(
+              radius: const Radius.circular(40),
+              thickness: WidgetStateProperty.all(6),
+              thumbVisibility: WidgetStateProperty.all(true),
             ),
           ),
           isExpanded: true,

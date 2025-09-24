@@ -198,7 +198,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                                   decoration: BoxDecoration(
                                     color: defectiveCount > 0
                                         ? Colors.red.withOpacity(0.2)
-                                        : Colors.green.withOpacity(0.2),
+                                        : Colors.teal.shade50,
                                     borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Padding(

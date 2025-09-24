@@ -96,7 +96,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
         backgroundColor: AppColors.white,
       ),
       body: currentPosition == null
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator(color: AppColors.primary,))
           : Stack(
               children: [
           
