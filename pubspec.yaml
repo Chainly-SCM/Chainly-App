@@ -29,6 +29,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   cupertino_icons: ^1.0.8
+  dropdown_button2: ^2.3.9
 
   flutter:
     sdk: flutter
@@ -40,30 +41,36 @@ dependencies:
   pinput: ^5.0.1
   slide_to_act: ^2.0.0
   video_player_win: ^3.2.0
-  dropdown_button2: ^2.3.9
 
 dev_dependencies:
+  bloc_test: ^10.0.0
+  build_runner: ^2.4.13
   camera: ^0.11.2
   dio: ^5.9.0
   email_validator: ^3.0.0
   equatable: ^2.0.7
-  file_picker: ^10.3.2
+  file_picker: ^8.1.4
   flutter_bloc: ^9.1.1
+  flutter_launcher_icons: ^0.14.4
   flutter_lints: ^5.0.0
   flutter_screenutil: ^5.9.3
   flutter_secure_storage: ^9.2.4
- 
   flutter_test:
     sdk: flutter
-  mockito: ^5.4.4
-  build_runner: ^2.4.13
-  bloc_test: ^10.0.0
   get_it: ^8.2.0
   mobile_scanner: ^7.0.1
+  mockito: ^5.4.4
   percent_indicator: ^4.2.5
   pretty_dio_logger: ^1.4.0
   shared_preferences: ^2.5.3
   video_player: ^2.10.0
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo.png"
+  adaptive_icon_background: "#FFFFFF" # Optional: Background color for adaptive icons (Android)
+  adaptive_icon_foreground: "assets/images/logo.png" # Optional: Foreground for adaptive icons (Android)
 
 
 # For information on the generic Dart part of this file, see the

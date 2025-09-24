@@ -1,4 +1,5 @@
 class AppImages {
+  static const String appLogo="assets/images/logo.png";
   // 📌 Images
   static const String customer = "assets/images/customer.png";
   static const String employee = "assets/images/employee.png";
