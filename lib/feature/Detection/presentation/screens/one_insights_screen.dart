@@ -52,10 +52,11 @@ class _OneInsightsScreenState extends State<OneInsightsScreen> {
                 // Safe calculation to avoid division by zero and infinity
                 final totalProducts = report.totalProducts ?? 0;
                 final defectiveCount = report.defectiveCount ?? 0;
+
                 final defectRate = (totalProducts > 0)
                     ? (defectiveCount / totalProducts).clamp(0.0, 1.0)
                     : 0.0;
-                final successRate = 1 - defectRate;
+                final successRate = (totalProducts > 0) ? 1 - defectRate : 0.0;
 
                 // Create items list from report data
                 final items = [
