@@ -151,6 +151,8 @@ class AppRouter {
                 create: (_) => getIt<ProductionLinesCubit>(),
               ),
               BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
+              //order cubit
+              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
             ],
             child: NavBarScreen(),
           ),
@@ -225,13 +227,13 @@ class AppRouter {
           ),
         );
 
-case Routes.chatBot:
-  return MaterialPageRoute(
-    builder: (_) => BlocProvider<OrderCubit>(
-      create: (_) => getIt<OrderCubit>(),
-      child: const ChatBotScreen(),
-    ),
-  );
+      case Routes.chatBot:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<OrderCubit>(
+            create: (_) => getIt<OrderCubit>(),
+            child: const ChatBotScreen(),
+          ),
+        );
 
       //===================Detection ==============================//
       //Video Analysis
@@ -268,7 +270,7 @@ case Routes.chatBot:
         );
       case Routes.analysisComplete:
         final args = settings.arguments as Map<String, dynamic>;
-        final reportId = args['reportId'] as int;
+        final reportId = (args['reportId'] as int?) ?? 0; // Handle null case
         final state = args['state'];
         return MaterialPageRoute(
           builder: (_) => AnalysisComplete(reportId: reportId, state: state),

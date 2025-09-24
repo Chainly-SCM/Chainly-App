@@ -1,9 +1,7 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/feature/ChatBot/data/repos/order_repository.dart';
 import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/feature/ChatBot/logic/order_state.dart';
 import 'package:chainly/feature/ChatBot/presentation/screens/chat_history_screen.dart';
-import 'package:dio/dio.dart';
 
 class ChatBotScreen extends StatefulWidget {
   const ChatBotScreen({super.key});
@@ -16,10 +14,21 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final List<Map<String, String>> _messages = [];
+  
+  bool _isProcessingState = false; // Guard against concurrent state processing
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   void _scrollToBottom() {
+    if (!mounted) return;
+    
     Future.delayed(const Duration(milliseconds: 100), () {
-      if (_scrollController.hasClients) {
+      if (mounted && _scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
           duration: const Duration(milliseconds: 300),
@@ -31,33 +40,42 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
 
   void _sendMessage() {
     final text = _controller.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty || !mounted) return;
 
-    setState(() {
-      _messages.add({"role": "user", "text": text});
-    });
+    print("🤖 [ChatBotScreen] User sent message: $text");
+
+    if (mounted) {
+      setState(() {
+        _messages.add({"role": "user", "text": text});
+      });
+    }
     _controller.clear();
     _scrollToBottom();
 
     final orderId = int.tryParse(text);
     if (orderId != null) {
+      print(
+        "🤖 [ChatBotScreen] Parsed order ID: $orderId, calling cubit...",
+      );
       context.read<OrderCubit>().updateOrder(orderId);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please enter a valid order ID (number)."),
-          backgroundColor: Colors.redAccent,
-          duration: Duration(seconds: 2),
-        ),
-      );
+      print("🤖 [ChatBotScreen] Invalid order ID format: $text");
+      if (mounted) {
+        setState(() {
+          _messages.add({
+            "role": "bot",
+            "text":
+                "❌ Please enter a valid order ID (numbers only). For example: 12345",
+          });
+        });
+        _scrollToBottom();
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => OrderCubit(OrderRepository(ApiService(getIt<Dio>()))),
-      child: Scaffold(
+    return Scaffold(
         body: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
@@ -79,7 +97,11 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       GestureDetector(
-                        onTap: () => Navigator.pop(context),
+                        onTap: () {
+                          if (Navigator.canPop(context)) {
+                            Navigator.pop(context);
+                          }
+                        },
                         child: Container(
                           decoration: BoxDecoration(
                             color: const Color(0xffDAF1EE),
@@ -103,13 +125,17 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                         ),
                       ),
                       GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const ChatHistoryScreen(),
-                            ),
-                          );
+                        onTap: () async {
+                          try {
+                            await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const ChatHistoryScreen(),
+                              ),
+                            );
+                          } catch (e) {
+                            print("Navigation error: $e");
+                          }
                         },
                         child: Container(
                           decoration: BoxDecoration(
@@ -133,22 +159,44 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                 Expanded(
                   child: BlocConsumer<OrderCubit, OrderState>(
                     listener: (context, state) {
-                      if (state is OrderLoadedMessage) {
-                        print(
-                          "[ChatBotScreen] Adding bot message: ${state.message}",
-                        );
-                        setState(() {
-                          _messages.add({"role": "bot", "text": state.message});
-                        });
-                        _scrollToBottom();
-                      } else if (state is OrderError) {
-                        print(
-                          "[ChatBotScreen] Adding bot error message: ${state.message}",
-                        );
-                        setState(() {
-                          _messages.add({"role": "bot", "text": state.message});
-                        });
-                        _scrollToBottom();
+                      if (_isProcessingState) {
+                        print("🤖 [ChatBotScreen] Skipping state processing - already processing");
+                        return;
+                      }
+                      
+                      _isProcessingState = true;
+                      print(
+                        "🤖 [ChatBotScreen] State changed: ${state.runtimeType}",
+                      );
+
+                      try {
+                        if (state is OrderLoadedMessage) {
+                          print(
+                            "[ChatBotScreen] Adding bot SUCCESS message: ${state.message}",
+                          );
+                          if (mounted) {
+                            setState(() {
+                              _messages.add({"role": "bot", "text": state.message});
+                            });
+                            _scrollToBottom();
+                          }
+                        } else if (state is OrderError) {
+                          print(
+                            "[ChatBotScreen] Adding bot ERROR message: ${state.message}",
+                          );
+                          if (mounted) {
+                            setState(() {
+                              _messages.add({"role": "bot", "text": state.message});
+                            });
+                            _scrollToBottom();
+                          }
+                        } else if (state is OrderLoading) {
+                          print("[ChatBotScreen] Order loading...");
+                          // Don't add loading message to avoid duplicates
+                          // The user already sees their message, so we can skip the loading indicator
+                        }
+                      } finally {
+                        _isProcessingState = false;
                       }
                     },
                     builder: (context, state) {
@@ -234,8 +282,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
             ),
           ),
         ),
-      ),
-    );
+      );
   }
 
   Widget _botQuestion() {
@@ -270,6 +317,8 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                   children: options.map((opt) {
                     return GestureDetector(
                       onTap: () {
+                        if (!mounted) return;
+                        
                         setState(() {
                           _messages.add({"role": "user", "text": opt});
                           if (opt == "Track my order") {

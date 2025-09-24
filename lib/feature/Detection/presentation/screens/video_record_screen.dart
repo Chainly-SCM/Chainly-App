@@ -5,6 +5,7 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
+import 'package:chainly/feature/Detection/presentation/widgets/analysis_progress.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as path;
 
@@ -79,23 +80,58 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
     return BlocConsumer<VideoAnalysisCubit, VideoAnalysisState>(
       listener: (context, state) {
         if (state is VideoAnalysisCompleted) {
+          print('🎯 Navigation triggered with reportId: ${state.reportId}');
           Navigator.pushNamed(
             context,
             Routes.analysisComplete,
             arguments: {
-              'reportId': state.reportId,
+              'reportId': state.reportId ?? 0, // Provide default value if null
               'state': state, // Pass the VideoAnalysisCompleted state
             },
-          );
-        } else if (state is VideoAnalysisError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('Recording and analysis failed: ${state.message}'),
-            ),
           );
         }
       },
       builder: (context, state) {
+        if (state is VideoAnalysisError) {
+          return Scaffold(
+            backgroundColor: Colors.black,
+            body: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    state.message,
+                    style: const TextStyle(color: Colors.red),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 12),
+                  ElevatedButton(
+                    onPressed: () {
+                      context.read<VideoAnalysisCubit>().reset();
+                    },
+                    child: const Text("Try Again"),
+                  ),
+                ],
+              ),
+            ),
+          );
+        } else if (state is VideoAnalysisUploading) {
+          return Scaffold(
+            backgroundColor: Colors.black,
+            body: const Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
+            ),
+          );
+        } else if (state is VideoAnalysisProcessing) {
+          return Scaffold(
+            backgroundColor: Colors.black,
+            body: AnalysisProgress(
+              progress: state.status.progress,
+              stage: state.status.currentStage,
+            ),
+          );
+        }
+
         return Scaffold(
           backgroundColor: Colors.black,
           body: FutureBuilder<void>(

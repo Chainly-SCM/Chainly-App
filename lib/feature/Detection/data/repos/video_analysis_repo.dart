@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:chainly/core/networking/api_service.dart';
-import 'package:chainly/feature/Detection/data/models/video_process/video_download_reponse.dart';
 import 'package:chainly/feature/Detection/data/models/video_process/video_processing_reponse.dart';
 import 'package:chainly/feature/Detection/data/models/video_process/video_upload_response.dart';
 import 'package:dio/dio.dart';
@@ -230,68 +229,6 @@ class VideoAnalysisRepository {
       }
     } catch (e) {
       throw Exception('Repository: Failed to download video - $e');
-    }
-  }
-
-  /// Get video download information
-  Future<VideoDownloadResponse> getVideoDownloadInfo(String sessionId) async {
-    try {
-      print('ℹ️ Getting video download info for sessionId: "$sessionId"');
-
-      final response = await _apiService.get(
-        'https://chainly.azurewebsites.net/api/Predictions/download-video/$sessionId',
-        options: Options(headers: {'Accept': 'application/json'}),
-      );
-
-      print('📋 Download Info Response Status: ${response.statusCode}');
-      print('📋 Download Info Response Data: ${response.data}');
-      print(
-        '📋 Download Info Response Data Type: ${response.data.runtimeType}',
-      );
-
-      if (response.statusCode == 200) {
-        // Check if response.data is already a Map or needs to be parsed
-        Map<String, dynamic> jsonData;
-        if (response.data is String) {
-          // If the API returns a string instead of JSON, create a default response
-          print(
-            '⚠️ API returned String instead of JSON, creating default response',
-          );
-          final downloadUrl =
-              'https://chainly.azurewebsites.net/api/Predictions/download-video/$sessionId';
-          jsonData = {
-            'video_path': '',
-            'video_url': downloadUrl,
-            'download_url': downloadUrl,
-            'file_size_bytes': 0,
-          };
-        } else if (response.data is Map<String, dynamic>) {
-          jsonData = response.data;
-        } else {
-          // Fallback for unexpected data types
-          print(
-            '⚠️ Unexpected response data type: ${response.data.runtimeType}',
-          );
-          final downloadUrl =
-              'https://chainly.azurewebsites.net/api/Predictions/download-video/$sessionId';
-          jsonData = {
-            'video_path': '',
-            'video_url': downloadUrl,
-            'download_url': downloadUrl,
-            'file_size_bytes': 0,
-          };
-        }
-
-        return VideoDownloadResponse.fromJson(jsonData);
-      } else {
-        throw Exception(
-          'Failed to get download info: ${response.statusMessage}',
-        );
-      }
-    } on DioException catch (e) {
-      throw Exception('Network error getting download info: ${e.message}');
-    } catch (e) {
-      throw Exception('Repository: Failed to get download info - $e');
     }
   }
 
