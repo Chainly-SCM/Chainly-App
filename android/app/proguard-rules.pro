@@ -7,7 +7,7 @@
 -keep class io.flutter.plugins.**  { *; }
 
 # Keep your model classes
--keep class com.example.chainly.** { *; }
+-keep class com.chainlyapp.mobile.** { *; }
 
 # Keep Kotlin Coroutines
 -keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
@@ -45,4 +45,15 @@
 }
 -keepclassmembers class kotlin.Metadata {
     public <methods>;
+}
+
+# Prevent black screen issues
+-keep class androidx.** { *; }
+-keep class com.google.android.material.** { *; }
+-dontwarn androidx.**
+-dontwarn com.google.android.material.**
+
+# Keep all classes that might be used by reflection
+-keepclassmembers class * {
+    @androidx.annotation.Keep *;
 }

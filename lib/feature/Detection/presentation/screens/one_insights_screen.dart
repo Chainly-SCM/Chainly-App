@@ -80,7 +80,7 @@ class _OneInsightsScreenState extends State<OneInsightsScreen> {
                 // Create items list from report data
                 final items = [
                   {
-                    "id": "Session ${report.reportId}",
+                    "id": "# ${report.reportId}",
                     "date": formatDateForDisplay(report.reportDate),
                   },
                 ];
