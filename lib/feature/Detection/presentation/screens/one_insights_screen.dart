@@ -220,14 +220,22 @@ class _OneInsightsScreenState extends State<OneInsightsScreen> {
                                     ),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8),
-                                      color: const Color(
-                                        0xFFE57373,
-                                      ).withOpacity(0.2),
+                                      color: report.defectiveCount > 0
+                                          ? const Color(
+                                              0xFFE57373,
+                                            ).withOpacity(0.2)
+                                          : const Color(
+                                              0xFF2C9984,
+                                            ).withOpacity(0.2),
                                     ),
                                     child: Text(
-                                      "${report.defectiveCount} of ${report.totalProducts} defected",
-                                      style: const TextStyle(
-                                        color: Color(0xFFE57373),
+                                      report.defectiveCount > 0
+                                          ? "${report.defectiveCount} of ${report.totalProducts} defected"
+                                          : " ${report.nonDefectiveCount} of ${report.totalProducts} defected",
+                                      style: TextStyle(
+                                        color: report.defectiveCount > 0
+                                            ? const Color(0xFFE57373)
+                                            : const Color(0xFF2C9984),
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
                                       ),
@@ -265,117 +273,169 @@ class _OneInsightsScreenState extends State<OneInsightsScreen> {
 
                               const SizedBox(height: 16),
 
-                              SizedBox(
-                                height: 250,
-                                child: ListView.builder(
-                                  itemCount: currentItems.length,
-                                  itemBuilder: (context, index) {
-                                    final item = currentItems[index];
-                                    return Container(
-                                      margin: const EdgeInsets.only(bottom: 12),
-                                      padding: const EdgeInsets.all(12),
+                              // Conditional content based on defect count
+                              report.defectiveCount > 0
+                                  ? SizedBox(
+                                      height: 230,
+                                      child: ListView.builder(
+                                        itemCount: currentItems.length,
+                                        itemBuilder: (context, index) {
+                                          final item = currentItems[index];
+                                          return Container(
+                                            margin: const EdgeInsets.only(
+                                              bottom: 12,
+                                            ),
+                                            padding: const EdgeInsets.all(12),
+                                            decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                            ),
+                                            child: Row(
+                                              children: [
+                                                Container(
+                                                  padding: const EdgeInsets.all(
+                                                    8,
+                                                  ),
+                                                  width: 40,
+                                                  height: 40,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                      color: const Color(
+                                                        0xffE6E6E6,
+                                                      ),
+                                                      width: 1,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          15,
+                                                        ),
+                                                  ),
+                                                  child: Image.asset(
+                                                    AppImages.order,
+                                                    width: 21,
+                                                    height: 21,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 10),
+                                                Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      item["id"]!,
+                                                      style: const TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        fontSize: 14,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 4),
+                                                    Text(
+                                                      item["date"]!,
+                                                      style: const TextStyle(
+                                                        fontSize: 12,
+                                                        color: Colors.black54,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    )
+                                  : Container(
+                                      height: 230,
+                                      width: double.infinity,
                                       decoration: BoxDecoration(
                                         color: Colors.white,
                                         borderRadius: BorderRadius.circular(12),
                                       ),
-                                      child: Row(
-                                        children: [
-                                          Container(
-                                            padding: const EdgeInsets.all(8),
-                                            width: 40,
-                                            height: 40,
-                                            decoration: BoxDecoration(
-                                              border: Border.all(
-                                                color: const Color(0xffE6E6E6),
-                                                width: 1,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
+                                      child: const Center(
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Icon(
+                                              Icons.info_outline,
+                                              size: 48,
+                                              color: Color(0xFF2C9984),
                                             ),
-                                            child: Image.asset(
-                                              AppImages.order,
-                                              width: 21,
-                                              height: 21,
+                                            SizedBox(height: 16),
+                                            Text(
+                                              "Not Available",
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w500,
+                                                color: Color(0xFF2C9984),
+                                              ),
                                             ),
-                                          ),
-                                          const SizedBox(width: 10),
-                                          Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                item["id"]!,
-                                                style: const TextStyle(
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 14,
-                                                ),
+                                            SizedBox(height: 8),
+                                            Text(
+                                              "No defective products found",
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: Colors.black54,
                                               ),
-                                              const SizedBox(height: 4),
-                                              Text(
-                                                item["date"]!,
-                                                style: const TextStyle(
-                                                  fontSize: 12,
-                                                  color: Colors.black54,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
+                                            ),
+                                          ],
+                                        ),
                                       ),
-                                    );
-                                  },
-                                ),
-                              ),
+                                    ),
 
-                              /// 🔢 Pagination
-                              Center(
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      IconButton(
-                                        icon: const Icon(
-                                          Icons.chevron_left,
-                                          size: 20,
+                              // Show pagination only when there are defective products
+                              if (report.defectiveCount > 0)
+                                /// 🔢 Pagination
+                                Center(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 6,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          icon: const Icon(
+                                            Icons.chevron_left,
+                                            size: 20,
+                                          ),
+                                          padding: EdgeInsets.zero,
+                                          constraints: const BoxConstraints(),
+                                          onPressed: currentPage > 1
+                                              ? () {
+                                                  setState(() {
+                                                    currentPage--;
+                                                  });
+                                                }
+                                              : null,
                                         ),
-                                        padding: EdgeInsets.zero,
-                                        constraints: const BoxConstraints(),
-                                        onPressed: currentPage > 1
-                                            ? () {
-                                                setState(() {
-                                                  currentPage--;
-                                                });
-                                              }
-                                            : null,
-                                      ),
-                                      ..._buildPageNumbers(totalPages),
-                                      IconButton(
-                                        icon: const Icon(
-                                          Icons.chevron_right,
-                                          size: 20,
+                                        ..._buildPageNumbers(totalPages),
+                                        IconButton(
+                                          icon: const Icon(
+                                            Icons.chevron_right,
+                                            size: 20,
+                                          ),
+                                          padding: EdgeInsets.zero,
+                                          constraints: const BoxConstraints(),
+                                          onPressed: currentPage < totalPages
+                                              ? () {
+                                                  setState(() {
+                                                    currentPage++;
+                                                  });
+                                                }
+                                              : null,
                                         ),
-                                        padding: EdgeInsets.zero,
-                                        constraints: const BoxConstraints(),
-                                        onPressed: currentPage < totalPages
-                                            ? () {
-                                                setState(() {
-                                                  currentPage++;
-                                                });
-                                              }
-                                            : null,
-                                      ),
-                                    ],
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
                             ],
                           ),
                         ),
