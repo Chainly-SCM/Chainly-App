@@ -115,29 +115,18 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
                   showDialog(
                     context: context,
                     barrierDismissible: false,
-                    builder:
-                        (_) => const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColors.primary,
-                          ),
-                        ),
+                    builder: (_) => const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    ),
                   );
                 } else if (state is SignUpSuccess) {
-                  if (Navigator.canPop(context)) Navigator.pop(context);
-                  showCustomDialog(
+                  Navigator.pushNamedAndRemoveUntil(
                     context,
-                    title: "Success",
-                    message: state.message,
-                    isSuccess: true,
-                    onPressed: () {
-                      Navigator.pop(context);
-                      Navigator.pushNamedAndRemoveUntil(
-                        context,
-                        Routes.signUpConfirmation,
-                        (route) => false,
-                        arguments: state.email,
-                      );
-                    },
+                    Routes.signUpConfirmation,
+                    (route) => false,
+                    arguments: state.email,
                   );
                 } else if (state is SignUpFailure) {
                   if (Navigator.canPop(context)) Navigator.pop(context);

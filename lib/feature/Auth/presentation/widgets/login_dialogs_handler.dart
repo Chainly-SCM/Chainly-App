@@ -10,23 +10,14 @@ class LoginDialogsHandler {
       showDialog(
         context: context,
         barrierDismissible: false,
-        builder: (_) =>  Center(child: CircularProgressIndicator(color: AppColors.primary)),
+        builder: (_) =>
+            Center(child: CircularProgressIndicator(color: AppColors.primary)),
       );
     } else if (state is LoginSuccess) {
-      Navigator.of(context).pop(); // Close loading
-      showCustomDialog(
+      Navigator.pushNamedAndRemoveUntil(
         context,
-        title: "Success",
-        message: "Login successful",
-        isSuccess: true,
-        onPressed: () {
-          Navigator.pop(context);
-          Navigator.pushNamedAndRemoveUntil(
-            context,
-            Routes.navBar,
-            (route) => false,
-          );
-        },
+        Routes.navBar,
+        (route) => false,
       );
     } else if (state is LoginFailure) {
       Navigator.of(context).pop(); // Close loading
