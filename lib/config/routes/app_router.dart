@@ -229,8 +229,13 @@ class AppRouter {
 
       case Routes.chatBot:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider<OrderCubit>(
-            create: (_) => getIt<OrderCubit>(),
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
+              BlocProvider<ReportSummaryCubit>(
+                create: (_) => getIt<ReportSummaryCubit>(),
+              ),
+            ],
             child: const ChatBotScreen(),
           ),
         );

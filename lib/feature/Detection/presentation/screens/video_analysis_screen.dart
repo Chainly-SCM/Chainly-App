@@ -10,6 +10,7 @@ import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analy
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_progress.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class VideoAnalysisScreen extends StatelessWidget {
   final int productionLineId;
@@ -28,7 +29,44 @@ class VideoAnalysisScreen extends StatelessWidget {
     }
   }
 
- 
+  Future<void> _storeSessionIdAndNavigate(
+    BuildContext context,
+    VideoAnalysisCompleted state,
+  ) async {
+    try {
+      // Store session ID and get the report data
+      final storeResponse = await reportsRepository.storeSessionId(
+        state.sessionId,
+        productionLineId,
+      );
+      print('🎯 Store session response: ${storeResponse.reportId}');
+
+      // Navigate to analysis complete screen with report data
+      if (context.mounted) {
+        Navigator.pushNamed(
+          context,
+          Routes.analysisComplete,
+          arguments: {
+            'reportId': storeResponse.reportId,
+            'state': state, // Pass the VideoAnalysisCompleted state
+          },
+        );
+      }
+    } catch (e) {
+      // Show error dialog if storing session ID fails
+      if (context.mounted) {
+        showCustomDialog(
+          context,
+          title: "Error",
+          message: "Failed to store session data: ${e.toString()}",
+          isSuccess: false,
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +105,7 @@ class VideoAnalysisScreen extends StatelessWidget {
                     if (state is VideoAnalysisInitial) {
                       return Column(
                         children: [
+                     
                           const Center(
                             child: Text("Upload a video to start analysis."),
                           ),
@@ -90,16 +129,13 @@ class VideoAnalysisScreen extends StatelessWidget {
                         stage: state.status.currentStage,
                       );
                     } else if (state is VideoAnalysisCompleted) {
-                      Navigator.pushNamed(
-                        context,
-                        Routes.analysisComplete,
-                        arguments: {
-                          'reportId':state.reportId,
-                          'state':
-                              state, // Pass the VideoAnalysisCompleted state
-                        },
+                      // Store session ID and then navigate
+                      _storeSessionIdAndNavigate(context, state);
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
+                        ),
                       );
-                    
                     } else if (state is VideoAnalysisError) {
                       return Center(
                         child: Column(

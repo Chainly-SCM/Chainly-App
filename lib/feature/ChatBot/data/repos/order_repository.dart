@@ -54,13 +54,13 @@ class OrderRepository {
         if (data is Map<String, dynamic>) {
           final status = data['status'] ?? 'Unknown';
           final location = data['location'] ?? 'Processing center';
-          return "📦 Order #$orderId\nStatus: $status\nLocation: $location";
+          return "Order #$orderId\nStatus: $status\nLocation: $location";
         }
       }
       return "Order information retrieved successfully";
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
-        return "❌ Order #$orderId not found. Please verify the order ID.";
+        return "Order #$orderId not found. Please verify the order ID.";
       }
       throw Exception(e.response?.data['message'] ?? 'Failed to track order');
     }
