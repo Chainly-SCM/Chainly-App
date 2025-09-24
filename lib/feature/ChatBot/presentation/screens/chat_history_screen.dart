@@ -2,8 +2,6 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/ChatBot/data/models/chat_history.dart';
 import 'package:chainly/feature/ChatBot/presentation/screens/chat_detail_screen.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
-import 'package:flutter/material.dart';
-import 'package:chainly/core/Theme/app_images.dart';
 
 class ChatHistoryScreen extends StatelessWidget {
   const ChatHistoryScreen({super.key});

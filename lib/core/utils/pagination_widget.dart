@@ -9,13 +9,13 @@ class PaginatedListView<T> extends StatefulWidget {
   final ValueChanged<int>? onPageChange; // 👈 للتفاعل مع Cubit عند تغيير الصفحة
 
   const PaginatedListView({
-    Key? key,
+    super.key,
     required this.items,
     required this.itemsPerPage,
     required this.itemBuilder,
     this.totalPages,
     this.onPageChange,
-  }) : super(key: key);
+  });
 
   @override
   State<PaginatedListView<T>> createState() => _PaginatedListViewState<T>();

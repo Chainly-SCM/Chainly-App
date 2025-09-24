@@ -17,7 +17,6 @@ import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
 import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/feature/ChatBot/presentation/screens/chat_bot_screen.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
-import 'package:chainly/feature/Detection/data/models/reports/report_mode.dart';
 import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart';
 import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
@@ -47,10 +46,6 @@ import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dar
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
-import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart'
-    as new_insights;
-import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart'
-    as new_insights_screen;
 
 class AppRouter {
   Route<dynamic> generateRoute(RouteSettings settings) {
@@ -156,6 +151,8 @@ class AppRouter {
                 create: (_) => getIt<ProductionLinesCubit>(),
               ),
               BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
+              //order cubit
+              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
             ],
             child: NavBarScreen(),
           ),
@@ -230,13 +227,18 @@ class AppRouter {
           ),
         );
 
-case Routes.chatBot:
-  return MaterialPageRoute(
-    builder: (_) => BlocProvider<OrderCubit>(
-      create: (_) => getIt<OrderCubit>(),
-      child: const ChatBotScreen(),
-    ),
-  );
+      case Routes.chatBot:
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
+              BlocProvider<ReportSummaryCubit>(
+                create: (_) => getIt<ReportSummaryCubit>(),
+              ),
+            ],
+            child: const ChatBotScreen(),
+          ),
+        );
 
       //===================Detection ==============================//
       //Video Analysis
@@ -273,7 +275,7 @@ case Routes.chatBot:
         );
       case Routes.analysisComplete:
         final args = settings.arguments as Map<String, dynamic>;
-        final reportId = args['reportId'] as int;
+        final reportId = (args['reportId'] as int?) ?? 0; // Handle null case
         final state = args['state'];
         return MaterialPageRoute(
           builder: (_) => AnalysisComplete(reportId: reportId, state: state),

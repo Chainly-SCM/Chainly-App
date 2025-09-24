@@ -15,7 +15,7 @@ class InsightsCubit extends Cubit<InsightsState> {
       final result = await insightsRepo.getAllInsights();
       emit(InsightsSuccess(result));
     } catch (e) {
-      emit(InsightsFailure(e.toString()));
+      emit(InsightsFailure("No insights found"));
     }
   }
 }

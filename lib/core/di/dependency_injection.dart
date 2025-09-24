@@ -22,7 +22,6 @@ import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.da
 import 'package:chainly/feature/Detection/data/repos/product_line_repo.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/data/repos/video_analysis_repo.dart';
-import 'package:chainly/feature/Detection/data/services/video_analysis_service.dart';
 import 'package:chainly/feature/Detection/logic/cubit/product_line/product_line_cubit.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
@@ -67,11 +66,8 @@ Future<void> setupGetIt() async {
   );
 
   // Video Analysis
-  getIt.registerLazySingleton<VideoAnalysisApiService>(
-    () => VideoAnalysisApiService(getIt<ApiService>()),
-  );
   getIt.registerLazySingleton<VideoAnalysisRepository>(
-    () => VideoAnalysisRepository(getIt<VideoAnalysisApiService>()),
+    () => VideoAnalysisRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(
     () => VideoAnalysisCubit(

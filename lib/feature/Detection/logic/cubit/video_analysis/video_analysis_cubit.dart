@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:chainly/feature/Detection/data/models/video_process/video_download_reponse.dart';
 import 'package:chainly/feature/Detection/data/models/video_process/video_processing_reponse.dart';
 import 'package:chainly/feature/Detection/data/repos/video_analysis_repo.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
@@ -49,9 +50,9 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         return;
       }
 
-      
+    
 
-      // Step 3: Poll for processing status
+      // Step 2: Poll for processing status
       print(
         '🔄 Starting status polling with sessionId: "${uploadResponse.sessionId}"',
       );
@@ -123,15 +124,31 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
       );
       print('✅ Video downloaded to: $localVideoPath');
 
+      // Create download info from the successful download
+      final downloadUrl =
+          'https://chainly.azurewebsites.net/api/Predictions/download-video/$sessionId';
+      final downloadInfo = VideoDownloadResponse(
+        videoPath: localVideoPath,
+        videoUrl: downloadUrl,
+        downloadUrl: downloadUrl,
+        fileSizeBytes:
+            0, // We could get the actual file size from the downloaded file if needed
+      );
+      print('✅ Download info created: ${downloadInfo.videoUrl}');
+
       print(
         '🎉 Analysis completed! Emitting final state with sessionId: "$sessionId"',
       );
+      print('📊 Report ID: $_reportId (${_reportId.runtimeType})');
+
       emit(
         VideoAnalysisCompleted(
           localVideoPath: localVideoPath,
           finalStatus: finalStatus,
           sessionId: sessionId,
           reportId: _reportId,
+
+          downloadInfo: downloadInfo, // Add download info to the final state
         ),
       );
     } catch (e) {

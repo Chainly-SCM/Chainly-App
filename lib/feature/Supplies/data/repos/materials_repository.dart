@@ -1,7 +1,6 @@
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/feature/Supplies/data/models/materials/material_response.dart';
-import 'package:dio/dio.dart';
 
 class MaterialsRepository {
     final ApiService apiService;

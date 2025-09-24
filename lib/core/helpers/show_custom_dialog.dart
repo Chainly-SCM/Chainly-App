@@ -9,36 +9,32 @@ void showCustomDialog(
   required bool isSuccess,
   required void Function()? onPressed,
 }) {
-  var static;
   showDialog(
     context: context,
-    builder:
-        (context) => AlertDialog(
-          backgroundColor: AppColors.white,
-          icon:
-              isSuccess
-                  ? Icon(Icons.check_circle, color: AppColors.green, size: 30)
-                  : Icon(Icons.error, color: AppColors.red, size: 30),
-          title: Text(
-            title,
-            style: AppTextStyles.Title.copyWith(
-              fontSize: 18,
-              color: isSuccess ? AppColors.green : AppColors.red,
-            ),
-          ),
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: onPressed,
-              child: Text("OK"),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primary,
-                textStyle: AppTextStyles.linkText,
-              ),
-            ),
-            
-          ],
+    builder: (context) => AlertDialog(
+      backgroundColor: AppColors.white,
+      icon: isSuccess
+          ? Icon(Icons.check_circle, color: AppColors.green, size: 30)
+          : Icon(Icons.error, color: AppColors.red, size: 30),
+      title: Text(
+        title,
+        style: AppTextStyles.Title.copyWith(
+          fontSize: 18,
+          color: isSuccess ? AppColors.green : AppColors.red,
         ),
+      ),
+      content: Text(message),
+      actions: [
+        TextButton(
+          onPressed: onPressed,
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.primary,
+            textStyle: AppTextStyles.linkText,
+          ),
+          child: Text("OK"),
+        ),
+      ],
+    ),
   );
 }
 
@@ -65,19 +61,19 @@ void showConfirmationDialog({
           onPressed: () {
             Navigator.pop(context);
           },
-          child: Text("Cancel"),
           style: TextButton.styleFrom(
             foregroundColor: AppColors.primary,
             textStyle: AppTextStyles.linkText,
           ),
+          child: Text("Cancel"),
         ),
         TextButton(
           onPressed: onConfirm,
-          child: Text("OK"),
           style: TextButton.styleFrom(
             foregroundColor: AppColors.primary,
             textStyle: AppTextStyles.linkText,
           ),
+          child: Text("OK"),
         ),
       ],
     ),

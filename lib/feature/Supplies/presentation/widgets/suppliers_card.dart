@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart' hide SupplierItem;
 import 'package:chainly/feature/Supplies/data/models/suppliers/supplier_item.dart';
 import 'suppliers_pagination.dart';

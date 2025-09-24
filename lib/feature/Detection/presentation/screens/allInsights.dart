@@ -1,4 +1,5 @@
 import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dart';
 import 'package:flutter/material.dart';
@@ -20,10 +21,26 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
   @override
   void initState() {
     super.initState();
+    print('🚀 AllInsights: initState - Loading reports');
     _loadReports();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Check if we should refresh when returning from other screens
+    final args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    if (args?['refresh'] == true) {
+      print('🔄 AllInsights: Refreshing due to navigation args');
+      _loadReports();
+    }
+  }
+
   void _loadReports() {
+    print(
+      '🔄 AllInsights: Loading reports - Page: $currentPage, PageSize: $itemsPerPage',
+    );
     context.read<ReportsCubit>().getAllReports(
       pageNumber: currentPage,
       pageSize: itemsPerPage,
@@ -87,6 +104,28 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
       return "${date.day.toString().padLeft(2, '0')}/"
           "${date.month.toString().padLeft(2, '0')}/"
           "${date.year}";
+    } catch (e) {
+      return dateString; // Return original if parsing fails
+    }
+  }
+
+  String _formatDateForDisplay(String dateString) {
+    try {
+      final date = DateTime.parse(dateString);
+      final now = DateTime.now();
+      final difference = now.difference(date);
+
+      if (difference.inDays == 0) {
+        return "Today";
+      } else if (difference.inDays == 1) {
+        return "Yesterday";
+      } else if (difference.inDays < 7) {
+        return "${difference.inDays} days ago";
+      } else {
+        return "${date.day.toString().padLeft(2, '0')}/"
+            "${date.month.toString().padLeft(2, '0')}/"
+            "${date.year}";
+      }
     } catch (e) {
       return dateString; // Return original if parsing fails
     }
@@ -159,6 +198,16 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
         padding: const EdgeInsets.all(16.0),
         child: BlocBuilder<ReportsCubit, ReportsState>(
           builder: (context, state) {
+            print(
+              '🏗️ AllInsights: BlocBuilder state changed to: ${state.runtimeType}',
+            );
+            if (state is GetReportsSuccess) {
+              print(
+                '📊 AllInsights: Success state with ${state.reportsResponse.reports.length} reports',
+              );
+            } else if (state is ReportsError) {
+              print('❌ AllInsights: Error state: ${state.message}');
+            }
             return Column(
               children: [
                 const SizedBox(height: 30),
@@ -264,10 +313,25 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                           ? state.reportsResponse.reports.length
                           : 0,
                       itemBuilder: (context, index) {
-                        if (state is! GetReportsSuccess)
+                        if (state is! GetReportsSuccess) {
                           return const SizedBox.shrink();
+                        }
 
                         final report = state.reportsResponse.reports[index];
+
+                        // Debug print to see what data we're getting
+                        print(
+                          '📊 Report data: ID=${report.reportId}, VideoName=${report.videoName}, TotalProducts=${report.totalProducts}, DefectiveCount=${report.defectiveCount}, ProductionLine=${report.productionLine.lineName}',
+                        );
+
+                        // Handle cases where defect data might be missing
+                        final hasDefectData = report.totalProducts > 0;
+                        final defectRate = hasDefectData
+                            ? _safeDefectRateText(
+                                report.defectiveCount,
+                                report.totalProducts,
+                              )
+                            : 'N/A';
 
                         return Container(
                           height: 80,
@@ -281,23 +345,25 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color: report.defectiveCount > 0
-                                    ? Colors.red.withOpacity(0.2)
-                                    : Colors.green.withOpacity(0.2),
+                                color: hasDefectData
+                                    ? (report.defectiveCount > 0
+                                          ? Colors.red.withOpacity(0.2)
+                                          : Colors.green.withOpacity(0.2))
+                                    : Colors.grey.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Icon(
-                                report.defectiveCount > 0
-                                    ? Icons.warning
-                                    : Icons.check_circle,
-                                color: report.defectiveCount > 0
-                                    ? Colors.red
-                                    : Colors.green,
+                              child: Image.asset(AppImages.defected
+                              
                               ),
                             ),
-                            title: Text('Based on "${report.videoName}"'),
+                            title: Text(
+                              'Based on "${report.videoName}"',
+                              style: AppTextStyles.urbanist14Medium(),
+                            ),
                             subtitle: Text(
-                              '${report.reportDate} · ${report.productionLine.lineName} · Defect Rate: ${_safeDefectRateText(report.defectiveCount, report.totalProducts)}%',
+                              hasDefectData
+                                  ? '${_formatDateForDisplay(report.reportDate)} \n· ${report.productionLine.lineName} · Defect Rate: $defectRate%'
+                                  : '${_formatDateForDisplay(report.reportDate)} · Analysis pending',
                             ),
                             onTap: () {
                               Navigator.pushNamed(

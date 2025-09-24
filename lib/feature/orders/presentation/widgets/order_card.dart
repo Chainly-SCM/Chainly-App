@@ -1,5 +1,4 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:flutter/material.dart';
 import '../../data/models/order_model.dart';
 import '../screens/order_details_screen.dart';
 

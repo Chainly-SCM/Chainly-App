@@ -1,7 +1,6 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/Auth/logic/cubits/login/login_cubit.dart';
 

@@ -2,7 +2,6 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/date_input_field.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/date_validation_error.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/filter_actions.dart';
-import 'package:flutter/material.dart';
 
 class InsightsFilterScreen extends StatefulWidget {
   final DateTime? initialStartDate;

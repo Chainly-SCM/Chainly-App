@@ -20,7 +20,9 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       email: emailController.text,
       fullName: fullNameController.text,
       companyName: companyNameController.text,
-    )) return;
+    )) {
+      return;
+    }
 
     Navigator.pushNamed(
       context,

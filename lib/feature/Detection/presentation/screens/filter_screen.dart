@@ -74,7 +74,6 @@ class _FilterDatactionState extends State<FilterDataction> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -124,21 +123,21 @@ class _FilterDatactionState extends State<FilterDataction> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.blue.shade200),
+                  border: Border.all(color: AppColors.primary),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
                       'Selected Filter:',
-                      style: TextStyle(fontWeight: FontWeight.w600),
+                      
                     ),
                     const SizedBox(height: 4),
                     Text(
                       _getDateRangeText(),
-                      style: TextStyle(color: Colors.blue.shade700),
+                      style: TextStyle(color: AppColors.primary),
                     ),
                   ],
                 ),
@@ -196,9 +195,9 @@ class _FilterDatactionState extends State<FilterDataction> {
               children: [
                 Text(
                   selectedDate != null
-                      ? "${selectedDate!.day.toString().padLeft(2, '0')}/"
-                            "${selectedDate!.month.toString().padLeft(2, '0')}/"
-                            "${selectedDate!.year}"
+                      ? "${selectedDate.day.toString().padLeft(2, '0')}/"
+                            "${selectedDate.month.toString().padLeft(2, '0')}/"
+                            "${selectedDate.year}"
                       : "00/00/0000",
                   style: TextStyle(
                     color: selectedDate != null ? Colors.black : Colors.grey,
