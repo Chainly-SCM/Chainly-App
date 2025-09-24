@@ -127,6 +127,7 @@ class _ProductionLineScreenContentState
       return DropdownButtonHideUnderline(
         child: DropdownButton2<ProductLine>(
           dropdownStyleData: DropdownStyleData(
+            maxHeight: 250,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(15),
               color: Colors.white,

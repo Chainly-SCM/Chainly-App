@@ -110,7 +110,7 @@ class VideoAnalysisScreen extends StatelessWidget {
                       return Center(
                         child: Column(
                           children: [
-                            verticalSpace(350),
+                            verticalSpace(320),
 
                             CircularProgressIndicator(color: AppColors.primary),
                             verticalSpace(10),
