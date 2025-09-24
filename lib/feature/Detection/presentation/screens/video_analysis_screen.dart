@@ -79,11 +79,6 @@ class VideoAnalysisScreen extends StatelessWidget {
               verticalSpace(3),
               BackScreenHeader(text: "Video Analysis"),
               verticalSpace(20),
-              CustomButton(
-                text: "Upload a video",
-                onPressed: () => _pickAndUploadVideo(context),
-              ),
-              const SizedBox(height: 16),
 
               // BlocBuilder to handle states
               Expanded(
@@ -105,16 +100,27 @@ class VideoAnalysisScreen extends StatelessWidget {
                     if (state is VideoAnalysisInitial) {
                       return Column(
                         children: [
-                     
-                          const Center(
-                            child: Text("Upload a video to start analysis."),
+                          CustomButton(
+                            text: "Upload a video",
+                            onPressed: () => _pickAndUploadVideo(context),
                           ),
                         ],
                       );
                     } else if (state is VideoAnalysisUploading) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
+                      return Center(
+                        child: Column(
+                          children: [
+                            verticalSpace(350),
+
+                            CircularProgressIndicator(color: AppColors.primary),
+                            verticalSpace(10),
+                            Text(
+                              "Uploading video...",
+                              style: AppTextStyles.urbanist16SemiBold(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ],
                         ),
                       );
                     } else if (state is VideoAnalysisUploading) {

@@ -3,6 +3,7 @@ import 'package:camera/camera.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
@@ -119,12 +120,23 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
       },
       builder: (context, state) {
         if (state is VideoAnalysisUploading) {
-          return const Center(
-            child: CircularProgressIndicator(color: AppColors.primary),
-          );
-        } else if (state is VideoAnalysisUploading) {
-          return const Center(
-            child: CircularProgressIndicator(color: AppColors.primary),
+          return Scaffold(
+            body: Center(
+              child: Column(
+                children: [
+                  verticalSpace(350),
+
+                  CircularProgressIndicator(color: AppColors.primary),
+                  verticalSpace(10),
+                  Text(
+                    "Uploading video...",
+                    style: AppTextStyles.urbanist16SemiBold(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           );
         } else if (state is VideoAnalysisProcessing) {
           return AnalysisProgress(

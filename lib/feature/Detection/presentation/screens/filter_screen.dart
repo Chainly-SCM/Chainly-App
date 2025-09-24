@@ -123,7 +123,7 @@ class _FilterDatactionState extends State<FilterDataction> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: AppColors.primary.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: AppColors.primary),
                 ),
@@ -132,7 +132,11 @@ class _FilterDatactionState extends State<FilterDataction> {
                   children: [
                     const Text(
                       'Selected Filter:',
-                      
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(

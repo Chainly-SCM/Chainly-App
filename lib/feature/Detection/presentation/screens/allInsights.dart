@@ -1,5 +1,6 @@
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/format_date.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dart';
 import 'package:flutter/material.dart';
@@ -109,28 +110,6 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
     }
   }
 
-  String _formatDateForDisplay(String dateString) {
-    try {
-      final date = DateTime.parse(dateString);
-      final now = DateTime.now();
-      final difference = now.difference(date);
-
-      if (difference.inDays == 0) {
-        return "Today";
-      } else if (difference.inDays == 1) {
-        return "Yesterday";
-      } else if (difference.inDays < 7) {
-        return "${difference.inDays} days ago";
-      } else {
-        return "${date.day.toString().padLeft(2, '0')}/"
-            "${date.month.toString().padLeft(2, '0')}/"
-            "${date.year}";
-      }
-    } catch (e) {
-      return dateString; // Return original if parsing fails
-    }
-  }
-
   Widget _buildSearchFilterRow() {
     bool hasActiveFilters = startDate != null || endDate != null;
 
@@ -182,10 +161,15 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
         height: 40,
         width: 40,
         decoration: BoxDecoration(
-          color: hasActiveFilter ? Colors.blue.shade100 : Colors.grey.shade200,
+          color: hasActiveFilter
+              ? AppColors.primary.withOpacity(0.1)
+              : Colors.grey.shade200,
           borderRadius: BorderRadius.circular(12),
         ),
-        child: Icon(icon, color: hasActiveFilter ? Colors.blue : Colors.black),
+        child: Icon(
+          icon,
+          color: hasActiveFilter ? AppColors.primary : Colors.black,
+        ),
       ),
     );
   }
@@ -193,7 +177,6 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: BlocBuilder<ReportsCubit, ReportsState>(
@@ -216,12 +199,9 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       "All Generated Insights",
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: AppTextStyles.urbanist14Medium(fontSize: 18),
                     ),
                     if (startDate != null || endDate != null)
                       Container(
@@ -230,13 +210,13 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.blue.shade100,
+                          color: AppColors.primary.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
                           'Filtered',
                           style: TextStyle(
-                            color: Colors.blue.shade700,
+                            color: AppColors.primary,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
@@ -258,12 +238,15 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                     ),
                   ),
                 ],
-                const SizedBox(height: 10),
 
                 // Reports List
                 if (state is GetReportsLoading && currentPage == 1)
                   const Expanded(
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    ),
                   )
                 else if (state is ReportsError)
                   Expanded(
@@ -298,11 +281,14 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                   )
                 else if (state is GetReportsSuccess &&
                     state.reportsResponse.reports.isEmpty)
-                  const Expanded(
+                  Expanded(
                     child: Center(
                       child: Text(
                         "No insights available",
-                        style: TextStyle(fontSize: 16, color: Colors.grey),
+                        style: AppTextStyles.urbanist14Medium(
+                          fontSize: 18,
+                          color: Colors.grey,
+                        ),
                       ),
                     ),
                   )
@@ -349,11 +335,12 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                                     ? (report.defectiveCount > 0
                                           ? Colors.red.withOpacity(0.2)
                                           : Colors.green.withOpacity(0.2))
-                                    : Colors.grey.withOpacity(0.2),
+                                    : Colors.green.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Image.asset(AppImages.defected
-                              
+                              child: Padding(
+                                padding: const EdgeInsets.all(7),
+                                child: Image.asset(AppImages.insights),
                               ),
                             ),
                             title: Text(
@@ -361,10 +348,9 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                               style: AppTextStyles.urbanist14Medium(),
                             ),
                             subtitle: Text(
-                              hasDefectData
-                                  ? '${_formatDateForDisplay(report.reportDate)} \n· ${report.productionLine.lineName} · Defect Rate: $defectRate%'
-                                  : '${_formatDateForDisplay(report.reportDate)} · Analysis pending',
+                              formatDateForDisplay(report.reportDate),
                             ),
+
                             onTap: () {
                               Navigator.pushNamed(
                                 context,

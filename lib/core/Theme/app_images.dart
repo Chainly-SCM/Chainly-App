@@ -20,12 +20,14 @@ class AppImages {
   static const String search = "assets/icons/search.png";
   static const String home = "assets/icons/home.png";
   static const String order = "assets/icons/order.png";
+
   static const String suppliers = "assets/icons/suppliers.png";
   static const String supplies = "assets/icons/supplies.png";
+  //===================cv features===================
+  static const String insights = "assets/icons/insights.png";
   static const String detection = "assets/icons/detection.png";
   static const String upload = "assets/icons/upload.png";
   static const String record = "assets/icons/record.png";
-  static const String lastSave = "assets/icons/last_save.png";
   static const String factory = "assets/icons/factory.png";
   static const String defected = "assets/icons/defected.png";
   static const String eco = "assets/icons/eco.png";

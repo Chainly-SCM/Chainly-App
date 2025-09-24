@@ -1,5 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/core/helpers/format_date.dart';
 import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dart';
@@ -160,12 +161,12 @@ class _DetectionScreenState extends State<DetectionScreen> {
                         );
 
                         if (reports.isEmpty) {
-                          return const Center(
+                          return Center(
                             child: Text(
                               "No insights available yet",
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.grey,
+                              style: AppTextStyles.urbanist14Medium(
+                                fontSize: 18,
+                                color: Colors.black54,
                               ),
                             ),
                           );
@@ -200,13 +201,14 @@ class _DetectionScreenState extends State<DetectionScreen> {
                                         : Colors.green.withOpacity(0.2),
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: Icon(
-                                    defectiveCount > 0
-                                        ? Icons.warning
-                                        : Icons.check_circle,
-                                    color: defectiveCount > 0
-                                        ? Colors.red
-                                        : Colors.green,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(7),
+                                    child: Image.asset(
+                                      AppImages.insights,
+                                      fit: BoxFit.cover,
+                                      width: 10,
+                                      height: 10,
+                                    ),
                                   ),
                                 ),
                                 title: Text(
@@ -214,8 +216,8 @@ class _DetectionScreenState extends State<DetectionScreen> {
                                   style: AppTextStyles.urbanist14Medium(),
                                 ),
                                 subtitle: Text(
-                                  '${report.reportDate} · \n'
-                                  'Defect Rate: $defectRateText%',
+                                  '${formatDateForDisplay(report.reportDate)} · \n',
+                                  // 'Defect Rate: $defectRateText%',
                                 ),
                                 onTap: () {
                                   Navigator.pushNamed(

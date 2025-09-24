@@ -1,5 +1,6 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/core/helpers/format_date.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -49,20 +50,38 @@ class _OneInsightsScreenState extends State<OneInsightsScreen> {
                 );
               } else if (state is GetReportByIdSuccess) {
                 final report = state.report;
-                // Safe calculation to avoid division by zero and infinity
-                final totalProducts = report.totalProducts ?? 0;
-                final defectiveCount = report.defectiveCount ?? 0;
+
+                // Debug print to see what data we're getting
+                print('🔍 OneInsights: Report data received:');
+                print('   - ReportId: ${report.reportId}');
+                print('   - TotalProducts: ${report.totalProducts}');
+                print('   - DefectiveCount: ${report.defectiveCount}');
+                print('   - NonDefectiveCount: ${report.nonDefectiveCount}');
+                print('   - ProductionLine: ${report.productionLine.lineName}');
+
+                final totalProducts = report.totalProducts;
+                final defectiveCount = report.defectiveCount;
+                final nonDefectiveCount = report.nonDefectiveCount;
 
                 final defectRate = (totalProducts > 0)
                     ? (defectiveCount / totalProducts).clamp(0.0, 1.0)
                     : 0.0;
-                final successRate = (totalProducts > 0) ? 1 - defectRate : 0.0;
+                final successRate = (totalProducts > 0)
+                    ? (nonDefectiveCount / totalProducts).clamp(0.0, 1.0)
+                    : 0.0;
+
+                print(
+                  '   - Calculated DefectRate: $defectRate (${_safePercentage(defectRate)}%)',
+                );
+                print(
+                  '   - Calculated SuccessRate: $successRate (${_safePercentage(successRate)}%)',
+                );
 
                 // Create items list from report data
                 final items = [
                   {
                     "id": "Session ${report.reportId}",
-                    "date": report.reportDate,
+                    "date": formatDateForDisplay(report.reportDate),
                   },
                 ];
 
@@ -95,7 +114,7 @@ class _OneInsightsScreenState extends State<OneInsightsScreen> {
                           ),
                           const Spacer(),
                           Text(
-                            report.reportDate,
+                            formatDateForDisplay(report.reportDate),
                             style: const TextStyle(
                               fontSize: 12,
                               color: Colors.black54,
@@ -105,7 +124,6 @@ class _OneInsightsScreenState extends State<OneInsightsScreen> {
                       ),
                       const SizedBox(height: 20),
 
-                      /// 🔵 Progress circles
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
