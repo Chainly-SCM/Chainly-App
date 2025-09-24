@@ -33,7 +33,7 @@ class AnalysisComplete extends StatelessWidget {
                   border: Border.all(color: AppColors.primary, width: 2),
                   color: AppColors.white,
                 ),
-                width: double.infinity,
+                width: 600,
                 height: 300,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10),

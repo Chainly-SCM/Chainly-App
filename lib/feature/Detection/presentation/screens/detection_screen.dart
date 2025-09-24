@@ -22,9 +22,10 @@ class _DetectionScreenState extends State<DetectionScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    
+
     // Check if we should refresh (coming back from analysis)
-    final args = ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    final args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
     debugPrint('🏠 DetectionScreen didChangeDependencies - args: $args');
     if (args != null && args['shouldRefresh'] == true) {
       debugPrint('🏠 Should refresh detected, waiting 1.5 seconds for API...');
@@ -64,18 +65,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ScreenHeader(
-                text: "Defect Detection",
-                iconPath: AppImages.filter,
-                ontap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const FilterDataction(),
-                    ),
-                  );
-                },
-              ),
+              ScreenHeader(text: "Defect Detection"),
               const SizedBox(height: 24),
               // Upload / Record row
               Row(
@@ -165,7 +155,9 @@ class _DetectionScreenState extends State<DetectionScreen> {
                         );
                       } else if (reportState is GetReportsSuccess) {
                         final reports = reportState.reportsResponse.reports;
-                        debugPrint('📊 GetReportsSuccess - reports count: ${reports.length}');
+                        debugPrint(
+                          '📊 GetReportsSuccess - reports count: ${reports.length}',
+                        );
 
                         if (reports.isEmpty) {
                           return const Center(
@@ -217,9 +209,12 @@ class _DetectionScreenState extends State<DetectionScreen> {
                                         : Colors.green,
                                   ),
                                 ),
-                                title: Text('Based on "${report.videoName}"'),
+                                title: Text(
+                                  'Based on "${report.videoName}"',
+                                  style: AppTextStyles.urbanist14Medium(),
+                                ),
                                 subtitle: Text(
-                                  '${report.reportDate} · ${report.productionLine.lineName} · '
+                                  '${report.reportDate} · \n'
                                   'Defect Rate: $defectRateText%',
                                 ),
                                 onTap: () {

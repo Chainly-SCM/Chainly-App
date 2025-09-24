@@ -21,7 +21,7 @@ class Report {
 
   factory Report.fromJson(Map<String, dynamic> json) {
     return Report(
-      reportId: json['reportId'] ?? 0,
+      reportId: json['reportId'] ?? json['id'] ?? 0, // Try both field names
       videoName: json['videoName'] ?? '',
       totalProducts: json['totalProducts'] ?? 0,
       defectiveCount: json['defectiveCount'] ?? 0,
@@ -29,7 +29,11 @@ class Report {
       reportDate: json['reportDate'] ?? '',
       productionLine: json['productionLine'] != null
           ? ProductLine.fromJson(json['productionLine'])
-          : ProductLine(id: 0, lineName: '', description: ''),
+          : ProductLine(
+              id: 0,
+              lineName: 'Unknown Production Line',
+              description: '',
+            ),
     );
   }
 }
@@ -63,8 +67,16 @@ class ReportsResponse {
 
   static List<Report> _parseReports(Map<String, dynamic> json) {
     // Handle both single report and reports array
-    if (json['reports'] != null && json['reports'] is List) {
-      // For getAllReports endpoint - expects a list
+    if (json['items'] != null && json['items'] is List) {
+      // For getAllReports endpoint - API returns 'items' field
+      print(
+        '📋 Parsing ${(json['items'] as List).length} reports from API response',
+      );
+      return (json['items'] as List)
+          .map((report) => Report.fromJson(report))
+          .toList();
+    } else if (json['reports'] != null && json['reports'] is List) {
+      // Fallback for different API structure
       return (json['reports'] as List)
           .map((report) => Report.fromJson(report))
           .toList();
@@ -73,6 +85,7 @@ class ReportsResponse {
       return [Report.fromJson(json['report'])];
     } else {
       // Return empty list if no reports found
+      print('⚠️ No reports/items found in JSON response');
       return [];
     }
   }
