@@ -1,6 +1,8 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/feature/ChatBot/logic/order_state.dart';
+import 'package:chainly/feature/ChatBot/logic/chat_message_handler.dart';
+import 'package:chainly/feature/ChatBot/utils/chat_message_formatter.dart';
 import 'package:chainly/feature/ChatBot/presentation/screens/chat_history_screen.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
 
@@ -55,87 +57,27 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
     _controller.clear();
     _scrollToBottom();
 
-    // Handle based on current context
-    if (_currentContext == 'order') {
-      _handleOrderTracking(text);
-    } else if (_currentContext == 'defect_report') {
-      _handleDefectReport(text);
-    } else {
-      // Default behavior - check if it's a number for order tracking
-      final orderId = int.tryParse(text);
-      if (orderId != null) {
-        print("🤖 [ChatBotScreen] Parsed order ID: $orderId, calling cubit...");
-        context.read<OrderCubit>().updateOrder(orderId);
-      } else {
-        print("🤖 [ChatBotScreen] Invalid input: $text");
+    // Use ChatMessageHandler to process the message
+    ChatMessageHandler.handleUserMessage(
+      context: context,
+      message: text,
+      currentContext: _currentContext,
+      setContext: (newContext) {
         if (mounted) {
           setState(() {
-            _messages.add({
-              "role": "bot",
-              "text":
-                  "❌ Please select an option from the menu above or enter a valid order ID.",
-            });
+            _currentContext = newContext;
+          });
+        }
+      },
+      addMessage: (message) {
+        if (mounted) {
+          setState(() {
+            _messages.add(message);
           });
           _scrollToBottom();
         }
-      }
-    }
-  }
-
-  void _handleOrderTracking(String text) {
-    final orderId = int.tryParse(text);
-    if (orderId != null) {
-      print("🤖 [ChatBotScreen] Parsed order ID: $orderId, calling cubit...");
-      context.read<OrderCubit>().updateOrder(orderId);
-      _currentContext = null; // Reset context
-    } else {
-      print("🤖 [ChatBotScreen] Invalid order ID format: $text");
-      if (mounted) {
-        setState(() {
-          _messages.add({
-            "role": "bot",
-            "text":
-                "❌ Please enter a valid order ID (numbers only). For example: 12345",
-          });
-        });
-        _scrollToBottom();
-      }
-    }
-  }
-
-  void _handleDefectReport(String text) {
-    final productionLineId = int.tryParse(text);
-    if (productionLineId != null) {
-      print("🤖 [ChatBotScreen] Parsed production line ID: $productionLineId");
-
-      // Get current date and 30 days ago for the report
-      final endDate = DateTime.now();
-      final startDate = endDate.subtract(const Duration(days: 30));
-
-      final startDateStr =
-          "${startDate.year}-${startDate.month.toString().padLeft(2, '0')}-${startDate.day.toString().padLeft(2, '0')}";
-      final endDateStr =
-          "${endDate.year}-${endDate.month.toString().padLeft(2, '0')}-${endDate.day.toString().padLeft(2, '0')}";
-
-      context.read<ReportSummaryCubit>().fetchReportSummary(
-        productionLineId: productionLineId,
-        startDate: startDateStr,
-        endDate: endDateStr,
-      );
-      _currentContext = null; // Reset context
-    } else {
-      print("🤖 [ChatBotScreen] Invalid production line ID format: $text");
-      if (mounted) {
-        setState(() {
-          _messages.add({
-            "role": "bot",
-            "text":
-                "❌ Please enter a valid production line ID (numbers only). For example: 1",
-          });
-        });
-        _scrollToBottom();
-      }
-    }
+      },
+    );
   }
 
   @override
@@ -290,21 +232,10 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
 
                         try {
                           if (state is ReportSummaryLoaded) {
-                            final summary = state.summary;
-                            final defectRate = (summary.defectRate * 100)
-                                .toStringAsFixed(1);
                             final message =
-                                '''📊 **Defect Report Summary**
-
-🏭 **Production Line ID:** ${summary.productionLineId}
-📦 **Total Products:** ${summary.totalProducts}
-🔴 **Defective Products:** ${summary.defectiveProductsCount}
-🟢 **Non-Defective Products:** ${summary.nonDefectiveProductsCount}
-📈 **Defect Rate:** $defectRate%
-✅ **Success Rate:** ${(summary.successRate * 100).toStringAsFixed(1)}%
-
-📅 **Report Period:** Last 30 days
-📄 **Page:** ${summary.pageNumber} of ${summary.totalPages}''';
+                                ChatMessageFormatter.formatDefectReportSummary(
+                                  state.summary,
+                                );
 
                             print(
                               "[ChatBotScreen] Adding defect report summary",
@@ -316,28 +247,26 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                               _scrollToBottom();
                             }
                           } else if (state is ReportSummaryError) {
+                            final message =
+                                ChatMessageFormatter.formatReportErrorMessage(
+                                  state.message,
+                                );
                             print(
                               "[ChatBotScreen] Adding report ERROR message: ${state.message}",
                             );
                             if (mounted) {
                               setState(() {
-                                _messages.add({
-                                  "role": "bot",
-                                  "text":
-                                      "❌ Error getting defect report: ${state.message}",
-                                });
+                                _messages.add({"role": "bot", "text": message});
                               });
                               _scrollToBottom();
                             }
                           } else if (state is ReportSummaryLoading) {
+                            final message =
+                                ChatMessageFormatter.getReportLoadingMessage();
                             print("[ChatBotScreen] Report loading...");
                             if (mounted) {
                               setState(() {
-                                _messages.add({
-                                  "role": "bot",
-                                  "text":
-                                      "🔄 Fetching defect report summary...",
-                                });
+                                _messages.add({"role": "bot", "text": message});
                               });
                               _scrollToBottom();
                             }
@@ -441,11 +370,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
   }
 
   Widget _botQuestion() {
-    final options = [
-      "Track my order",
-      "Show defect report summary",
-      "Add a new supplier",
-    ];
+    final options = ChatMessageHandler.getChatOptions();
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -476,25 +401,17 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
 
                         setState(() {
                           _messages.add({"role": "user", "text": opt});
+                          final response =
+                              ChatMessageFormatter.formatOptionResponse(opt);
+                          _messages.add({"role": "bot", "text": response});
+
+                          // Set context based on option
                           if (opt == "Track my order") {
-                            _messages.add({
-                              "role": "bot",
-                              "text": "Please insert the order code",
-                            });
-                            _currentContext = 'order';
+                            _currentContext = ChatMessageHandler.orderContext;
                           } else if (opt == "Show defect report summary") {
-                            _messages.add({
-                              "role": "bot",
-                              "text":
-                                  "Please provide the production line ID to get the defect report summary for the last 30 days",
-                            });
-                            _currentContext = 'defect_report';
-                          } else if (opt == "Add a new supplier") {
-                            _messages.add({
-                              "role": "bot",
-                              "text":
-                                  "This feature is coming soon! We're working on supplier management functionality.",
-                            });
+                            _currentContext =
+                                ChatMessageHandler.defectReportContext;
+                          } else {
                             _currentContext = null;
                           }
                         });

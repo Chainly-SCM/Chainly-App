@@ -97,21 +97,21 @@ class _InsightsFilterScreenState extends State<InsightsFilterScreen> {
           children: [
             Row(
               children: [
-               IconButton(
-              onPressed: () => Navigator.pop(context),
-              icon: Container(
-                decoration: const BoxDecoration(
-                  color: AppColors.lightGrey,
-                  shape: BoxShape.circle,
+                IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  icon: Container(
+                    decoration: const BoxDecoration(
+                      color: AppColors.lightGrey,
+                      shape: BoxShape.circle,
+                    ),
+                    padding: const EdgeInsets.all(16),
+                    child: const Icon(
+                      Icons.arrow_back,
+                      color: Colors.black,
+                      size: 22,
+                    ),
+                  ),
                 ),
-                padding: const EdgeInsets.all(16),
-                child: const Icon(
-                  Icons.arrow_back,
-                  color: Colors.black,
-                  size: 22,
-                ),
-              ),
-            ),
                 const SizedBox(width: 8),
                 Text('Filter By', style: AppTextStyles.urbanist16Bold()),
               ],

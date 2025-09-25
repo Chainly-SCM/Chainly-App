@@ -47,23 +47,24 @@ class ReportSummaryModel {
     };
   }
 
-  double get defectRate => totalProducts > 0 
-      ? defectiveProductsCount / totalProducts 
-      : 0.0;
+  double get defectRate {
+    if (totalProducts <= 0) return 0.0;
+    final rate = defectiveProductsCount / totalProducts;
+    return rate.clamp(0.0, 1.0); // Ensure rate is between 0.0 and 1.0
+  }
 
-  double get successRate => totalProducts > 0 
-      ? nonDefectiveProductsCount / totalProducts 
-      : 0.0;
+  double get successRate {
+    if (totalProducts <= 0) return 0.0;
+    final rate = nonDefectiveProductsCount / totalProducts;
+    return rate.clamp(0.0, 1.0); // Ensure rate is between 0.0 and 1.0
+  }
 }
 
 class DefectiveProduct {
   final String id;
   final String detectedAt;
 
-  DefectiveProduct({
-    required this.id,
-    required this.detectedAt,
-  });
+  DefectiveProduct({required this.id, required this.detectedAt});
 
   factory DefectiveProduct.fromJson(Map<String, dynamic> json) {
     return DefectiveProduct(
@@ -73,9 +74,6 @@ class DefectiveProduct {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'detectedAt': detectedAt,
-    };
+    return {'id': id, 'detectedAt': detectedAt};
   }
 }
