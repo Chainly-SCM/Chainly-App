@@ -7,12 +7,12 @@ class OrderCubit extends Cubit<OrderState> {
 
   OrderCubit(this.repository) : super(OrderInitial());
 
-  Future<void> trackOrder(int orderId) async {
-    print("🤖 OrderCubit - Starting order lookup for ID: $orderId");
+  Future<void> trackOrder(int orderCode) async {
+    print("🤖 OrderCubit - Starting order lookup for ID: $orderCode");
     emit(OrderLoading());
 
     try {
-      final message = await repository.trackOrderById(orderId);
+      final message = await repository.trackOrderByCode(orderCode);
       print("🤖 OrderCubit - Received message: $message");
       emit(OrderLoadedMessage(message));
     } catch (e) {
@@ -23,10 +23,6 @@ class OrderCubit extends Cubit<OrderState> {
     }
   }
 
-  @Deprecated('Use trackOrder instead')
-  Future<void> updateOrder(int orderId) async {
-    return trackOrder(orderId);
-  }
 
   void reset() {
     emit(OrderInitial());
