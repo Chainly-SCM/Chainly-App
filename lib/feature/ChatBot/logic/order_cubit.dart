@@ -17,12 +17,23 @@ class OrderCubit extends Cubit<OrderState> {
       emit(OrderLoadedMessage(message));
     } catch (e) {
       print("🤖 OrderCubit - Error occurred: $e");
-      final errorMessage =
-          "Sorry, I couldn't process your request. Please try again later.";
+      // Extract the actual error message from the exception
+      String errorMessage;
+      if (e is Exception) {
+        errorMessage = e.toString().replaceFirst('Exception: ', '');
+      } else {
+        errorMessage = e.toString();
+      }
+      // Fallback to generic message if error is empty or too technical
+      if (errorMessage.isEmpty ||
+          errorMessage.contains('DioException') ||
+          errorMessage.contains('Failed to host lookup')) {
+        errorMessage =
+            "Sorry, I couldn't process your request. Please try again later.";
+      }
       emit(OrderError(errorMessage));
     }
   }
-
 
   void reset() {
     emit(OrderInitial());

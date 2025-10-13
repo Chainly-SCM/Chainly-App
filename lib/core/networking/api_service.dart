@@ -10,8 +10,8 @@ class ApiService {
 
   ApiService(this.dio) {
     dio.options.baseUrl = ApiConstants.apiBaseUrl;
-    dio.options.connectTimeout = const Duration(minutes: 5);
-    dio.options.receiveTimeout = const Duration(minutes: 5);
+    dio.options.connectTimeout = const Duration(seconds: 5);
+    dio.options.receiveTimeout = const Duration(seconds: 5);
 
     dio.interceptors.add(
       InterceptorsWrapper(
@@ -66,7 +66,8 @@ class ApiService {
     Options? options,
     bool forcePlain = false, // 👈 باراميتر جديد
   }) async {
-    final mergedOptions = options ??
+    final mergedOptions =
+        options ??
         Options(
           responseType: forcePlain ? ResponseType.plain : ResponseType.json,
         );
