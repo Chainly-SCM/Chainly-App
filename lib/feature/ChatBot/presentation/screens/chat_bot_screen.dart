@@ -2,8 +2,10 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/feature/ChatBot/logic/order_state.dart';
 import 'package:chainly/feature/ChatBot/logic/chat_message_handler.dart';
+import 'package:chainly/feature/ChatBot/presentation/widgets/bot_icon.dart';
 import 'package:chainly/feature/ChatBot/utils/chat_message_formatter.dart';
 import 'package:chainly/feature/ChatBot/presentation/screens/chat_history_screen.dart';
+import 'package:chainly/feature/ChatBot/presentation/widgets/typing_indicator.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
 
 class ChatBotScreen extends StatefulWidget {
@@ -19,6 +21,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
   final List<Map<String, String>> _messages = [];
 
   bool _isProcessingState = false; // Guard against concurrent state processing
+  bool _isBotTyping = false; // Track bot typing state
   String?
   _currentContext; // Track what user is trying to do: 'order', 'defect_report', null
 
@@ -181,6 +184,23 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                         );
 
                         try {
+                          // Handle typing state
+                          if (state is OrderLoading) {
+                            if (mounted) {
+                              setState(() {
+                                _isBotTyping = true;
+                              });
+                              _scrollToBottom();
+                            }
+                          } else {
+                            // Stop typing when any result comes
+                            if (mounted) {
+                              setState(() {
+                                _isBotTyping = false;
+                              });
+                            }
+                          }
+
                           if (state is OrderLoadedMessage) {
                             print(
                               "[ChatBotScreen] Adding bot SUCCESS message: ${state.message}",
@@ -301,6 +321,8 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                             msg["role"] == "user"
                                 ? _userMessage(msg["text"] ?? "")
                                 : _botMessage(msg["text"] ?? ""),
+                          // Show typing indicator when bot is typing
+                          if (_isBotTyping) const TypingIndicator(),
                         ],
                       );
                     },
@@ -374,7 +396,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _botIcon(),
+        botIcon(),
         const SizedBox(width: 8),
         Flexible(
           child: Container(
@@ -470,7 +492,7 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _botIcon(),
+          botIcon(),
           const SizedBox(width: 8),
           Flexible(
             child: Container(
@@ -534,14 +556,25 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
     return Text(text, style: const TextStyle(fontSize: 14), softWrap: true);
   }
 
-  Widget _botIcon() {
-    return CircleAvatar(
-      backgroundColor: Colors.white,
-      radius: 20,
-      child: Padding(
-        padding: const EdgeInsets.all(6),
-        child: Image.asset(AppImages.ai, fit: BoxFit.contain),
-      ),
-    );
+  // Helper method to add bot messages with typing simulation
+  void _addBotMessageWithTyping(String message) {
+    if (!mounted) return;
+
+    setState(() {
+      _isBotTyping = true;
+    });
+
+    // Simulate typing delay based on message length
+    int typingDuration = (message.length * 20).clamp(800, 2500);
+
+    Future.delayed(Duration(milliseconds: typingDuration), () {
+      if (!mounted) return;
+
+      setState(() {
+        _isBotTyping = false;
+        _messages.add({"role": "bot", "text": message});
+      });
+      _scrollToBottom();
+    });
   }
 }

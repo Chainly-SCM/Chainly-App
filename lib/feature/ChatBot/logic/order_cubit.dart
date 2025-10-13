@@ -24,7 +24,6 @@ class OrderCubit extends Cubit<OrderState> {
       } else {
         errorMessage = e.toString();
       }
-      // Fallback to generic message if error is empty or too technical
       if (errorMessage.isEmpty ||
           errorMessage.contains('DioException') ||
           errorMessage.contains('Failed to host lookup')) {
