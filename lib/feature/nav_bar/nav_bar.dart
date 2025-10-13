@@ -1,11 +1,7 @@
 import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/nav_bar/nav_item.dart';
-import 'package:chainly/feature/home/presentation/screens/home_screen.dart';
-import 'package:chainly/feature/Orders/presentation/screens/orders_screen.dart';
-import 'package:chainly/feature/Supplies/presentation/screens/supplies_screen.dart';
-import 'package:chainly/feature/Suppliers/presentation/screens/suppliers_screen.dart';
-import 'package:chainly/feature/Detection/presentation/screens/detection_screen.dart';
 import 'package:flutter/material.dart';
 
 class NavBarScreen extends StatefulWidget {
@@ -31,18 +27,6 @@ class _NavBarScreenState extends State<NavBarScreen> {
     (_) => GlobalKey<NavigatorState>(),
   );
 
-  @override
-  void initState() {
-    super.initState();
-    // Reset to home tab when NavBar is initialized
-    _selectedIndex = 0;
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
   void _onItemTapped(int index) {
     if (_selectedIndex == index) {
       // Pop to first route of the current tab if already selected
@@ -67,35 +51,12 @@ class _NavBarScreenState extends State<NavBarScreen> {
       child: Navigator(
         key: _navigatorKeys[index],
         onGenerateInitialRoutes: (_, initialRoute) {
-          return [_generateSimpleRoute(initialRoute)];
+          return [AppRouter().generateRoute(RouteSettings(name: initialRoute))];
         },
         initialRoute: _initialRoutes[index],
-        onGenerateRoute: (settings) => _generateSimpleRoute(settings.name),
+        onGenerateRoute: AppRouter().generateRoute,
       ),
     );
-  }
-
-  // Simple route generator that doesn't create duplicate BlocProviders
-  Route<dynamic> _generateSimpleRoute(String? routeName) {
-    switch (routeName) {
-      case Routes.home:
-        return MaterialPageRoute(builder: (_) => const HomeScreen());
-      case Routes.orders:
-        return MaterialPageRoute(builder: (_) => OrdersScreen());
-      case Routes.supplies:
-        return MaterialPageRoute(builder: (_) => const SuppliesScreen());
-      case Routes.suppliers:
-        return MaterialPageRoute(builder: (_) => SuppliersScreen());
-      case Routes.detection:
-        return MaterialPageRoute(builder: (_) => DetectionScreen());
-      default:
-        return MaterialPageRoute(
-          builder: (_) => Scaffold(
-            appBar: AppBar(title: Text('Screen Not Found')),
-            body: Center(child: Text('Screen for $routeName not found')),
-          ),
-        );
-    }
   }
 
   @override

@@ -18,7 +18,7 @@ class OrderCubit extends Cubit<OrderState> {
     } catch (e) {
       print("🤖 OrderCubit - Error occurred: $e");
       final errorMessage =
-          "❌ Sorry, I couldn't process your request. Please try again later.";
+          "Sorry, I couldn't process your request. Please try again later.";
       emit(OrderError(errorMessage));
     }
   }

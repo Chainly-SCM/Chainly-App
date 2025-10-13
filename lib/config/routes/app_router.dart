@@ -127,7 +127,6 @@ class AppRouter {
           ),
         );
       case Routes.navBar:
-        final email = settings.arguments as String? ?? '';
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(
             providers: [
@@ -198,7 +197,12 @@ class AppRouter {
           ),
         );
       case Routes.suppliers:
-        return MaterialPageRoute(builder: (_) => SuppliersScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<SuppliersCubit>(
+            create: (context) => SuppliersCubit(getIt<SuppliersRepository>()),
+            child: SuppliersScreen(),
+          ),
+        );
       case Routes.detection:
         return MaterialPageRoute(builder: (_) => DetectionScreen());
 
@@ -264,7 +268,7 @@ class AppRouter {
                 create: (_) => getIt<ReportSummaryCubit>(),
               ),
             ],
-            child: const ChatBotScreen(),
+            child: ChatBotScreen(),
           ),
         );
 
