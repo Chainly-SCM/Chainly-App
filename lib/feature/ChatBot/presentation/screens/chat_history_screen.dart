@@ -11,7 +11,7 @@ class ChatHistoryScreen extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          SizedBox(height: 60),
+          SizedBox(height: 40),
           Padding(
             padding: const EdgeInsets.all(12),
             child: const AppHeader(title: "Chats History"),
