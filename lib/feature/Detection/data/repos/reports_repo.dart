@@ -69,7 +69,13 @@ class ReportsRepository {
       );
       final response = await apiService.get(endpoint);
 
-      return Report.fromJson(response.data);
+      // Extract the report object from the response
+      final reportData = response.data['report'];
+      if (reportData == null) {
+        throw Exception('Report data not found in API response');
+      }
+
+      return Report.fromJson(reportData);
     } on DioException catch (e) {
       throw Exception(
         e.response?.data['message'] ?? 'Failed to fetch report details',

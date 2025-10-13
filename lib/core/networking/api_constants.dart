@@ -26,6 +26,11 @@ class ApiConstants {
   //================================Get Insights in home =============================//
   static const String getAllInsights = "Orders/summary";
 
+  //================================Order Tracking =============================//
+  static const String getOrderById =
+      "Orders"; // Will be used as Orders/{orderId}
+  // Note: Currently returns 405 Method Not Allowed, using fallback until endpoint is available
+
   //================================Forcasting Feature=============================//
   //backend endpoints
   static const String getProductByCount = "Products/top/";
@@ -39,14 +44,13 @@ class ApiConstants {
       "https://demandforecasting.ambitioussky-2e6e4c68.eastus.azurecontainerapps.io/predict-batch";
 
   //================================Supplies Feature=============================//
-  static const String getAllMaterials =
-      "Materials";
-  static const String getMaterialById = "Materials/"; 
+  static const String getAllMaterials = "Materials";
+  static const String getMaterialById = "Materials/";
   //================================Drawer Feature=============================//
   static const String getReportSummary = "Reports/summary/";
- static const String getStatusOfScanner="Orders/statuses";
-  static const String postScanner="Orders/create-order-tracking";
-
+  static const String getStatusOfScanner = "Orders/statuses";
+  static const String postScanner = "Orders/create-order-tracking";
+  static const String chatbotTrackOrder = "Orders/:code/update";
 
 
 }

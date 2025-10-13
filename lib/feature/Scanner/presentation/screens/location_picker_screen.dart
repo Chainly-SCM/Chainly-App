@@ -1,7 +1,5 @@
 // package:chainly/feature/scanner/presentation/pages/location_picker_screen.dart
 import 'package:chainly/core/Theme/app_colors.dart';
-import 'package:chainly/core/utils/back_screen_header.dart';
-import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -98,7 +96,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
         backgroundColor: AppColors.white,
       ),
       body: currentPosition == null
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator(color: AppColors.primary,))
           : Stack(
               children: [
           

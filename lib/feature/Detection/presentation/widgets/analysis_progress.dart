@@ -1,5 +1,4 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:flutter/material.dart';
 
 class AnalysisProgress extends StatelessWidget {
   final double progress; 

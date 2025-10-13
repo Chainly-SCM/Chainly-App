@@ -1,4 +1,5 @@
 class AppImages {
+  static const String appLogo="assets/images/logo.png";
   // 📌 Images
   static const String customer = "assets/images/customer.png";
   static const String employee = "assets/images/employee.png";
@@ -20,12 +21,14 @@ class AppImages {
   static const String search = "assets/icons/search.png";
   static const String home = "assets/icons/home.png";
   static const String order = "assets/icons/order.png";
+
   static const String suppliers = "assets/icons/suppliers.png";
   static const String supplies = "assets/icons/supplies.png";
+  //===================cv features===================
+  static const String insights = "assets/icons/insights.png";
   static const String detection = "assets/icons/detection.png";
   static const String upload = "assets/icons/upload.png";
   static const String record = "assets/icons/record.png";
-  static const String lastSave = "assets/icons/last_save.png";
   static const String factory = "assets/icons/factory.png";
   static const String defected = "assets/icons/defected.png";
   static const String eco = "assets/icons/eco.png";
@@ -43,4 +46,7 @@ class AppImages {
   static const String date = "assets/icons/date.png";
   static const String progress = "assets/icons/progress.png";
   static const String filter = "assets/icons/filter.png";
+  static const String ai = "assets/icons/ai.png";
+  static const String send = "assets/icons/send.png";
+  static const String person = "assets/icons/person.png";
 }

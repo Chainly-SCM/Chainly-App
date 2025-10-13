@@ -1,4 +1,4 @@
-import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Insights/data/models/report_summary_model.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
@@ -51,8 +51,9 @@ class _InsightsScreenState extends State<InsightsScreen> {
   }
 
   void _loadReportSummary() {
-    final productionLineId = _selectedProductLine?.id ?? widget.productionLineId;
-    
+    final productionLineId =
+        _selectedProductLine?.id ?? widget.productionLineId;
+
     if (productionLineId != null) {
       context.read<ReportSummaryCubit>().fetchReportSummary(
         productionLineId: productionLineId,
@@ -106,7 +107,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
                         orElse: () => state.productLines.first,
                       )
                     : state.productLines.first;
-                
+
                 setState(() {
                   _selectedProductLine = initialLine;
                 });
@@ -133,7 +134,9 @@ class _InsightsScreenState extends State<InsightsScreen> {
         body: BlocBuilder<ReportSummaryCubit, ReportSummaryState>(
           builder: (context, state) {
             if (state is ReportSummaryLoading) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(
+                child: CircularProgressIndicator(color: AppColors.primary),
+              );
             } else if (state is ReportSummaryError) {
               return ErrorState(
                 message: state.message,
@@ -142,7 +145,9 @@ class _InsightsScreenState extends State<InsightsScreen> {
             } else if (state is ReportSummaryLoaded) {
               return _buildContent(state.summary);
             } else {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(
+                child: CircularProgressIndicator(color: AppColors.primary),
+              );
             }
           },
         ),
@@ -156,16 +161,17 @@ class _InsightsScreenState extends State<InsightsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-         
           const SizedBox(height: 20),
-          
+
           ProgressIndicators(summary: summary),
           const SizedBox(height: 30),
-          
+
           BlocBuilder<ProductionLinesCubit, ProductionLinesState>(
             builder: (context, state) {
               if (state is ProductionLinesLoading) {
-                return const CircularProgressIndicator();
+                return const CircularProgressIndicator(
+                  color: AppColors.primary,
+                );
               } else if (state is ProductionLinesError) {
                 return Text('Error: ${state.message}');
               } else if (state is ProductionLinesLoaded) {
@@ -179,7 +185,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
             },
           ),
           const SizedBox(height: 20),
-          
+
           DefectedProductsCard(summary: summary),
         ],
       ),

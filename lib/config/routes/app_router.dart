@@ -14,8 +14,11 @@ import 'package:chainly/feature/Auth/presentation/Intro/signup_role.dart';
 import 'package:chainly/feature/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/feature/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/feature/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/feature/ChatBot/logic/order_cubit.dart';
+import 'package:chainly/feature/ChatBot/presentation/screens/chat_bot_screen.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
-import 'package:chainly/feature/Detection/presentation/screens/Insights_video_screen.dart';
+import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart';
+import 'package:chainly/feature/Detection/presentation/screens/one_insights_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/camera_permission_screen.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
@@ -43,10 +46,6 @@ import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dar
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
-import 'package:chainly/feature/Detection/presentation/screens/allInsights.dart'
-    as new_insights;
-import 'package:chainly/feature/Detection/presentation/screens/Insights_video_screen.dart'
-    as new_insights_screen;
 
 class AppRouter {
   Route<dynamic> generateRoute(RouteSettings settings) {
@@ -128,7 +127,6 @@ class AppRouter {
           ),
         );
       case Routes.navBar:
-        final email = settings.arguments as String? ?? '';
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(
             providers: [
@@ -152,13 +150,43 @@ class AppRouter {
                 create: (_) => getIt<ProductionLinesCubit>(),
               ),
               BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
+              //order cubit
+              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
             ],
             child: NavBarScreen(),
           ),
         );
-      //main app screens
+      //main app screens - This should only be used when not in NavBar context
       case Routes.home:
-        return MaterialPageRoute(builder: (_) => const HomeScreen());
+        // Redirect to navBar instead of showing HomeScreen directly
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<ForecastingCubit>(
+                create: (_) => ForecastingCubit(getIt<ForecastingRepo>()),
+              ),
+              BlocProvider<InsightsCubit>(
+                create: (_) => InsightsCubit(getIt<InsightsRepo>()),
+              ),
+              BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
+              BlocProvider<AllMaterialsCubit>(
+                create: (_) => getIt<AllMaterialsCubit>(),
+              ),
+              BlocProvider<SuppliersCubit>(
+                create: (_) => SuppliersCubit(getIt<SuppliersRepository>()),
+              ),
+              BlocProvider<ReportSummaryCubit>(
+                create: (_) => getIt<ReportSummaryCubit>(),
+              ),
+              BlocProvider<ProductionLinesCubit>(
+                create: (_) => getIt<ProductionLinesCubit>(),
+              ),
+              BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
+              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
+            ],
+            child: NavBarScreen(),
+          ),
+        );
       case Routes.orders:
         return MaterialPageRoute(builder: (_) => OrdersScreen());
       case Routes.supplies:
@@ -169,7 +197,12 @@ class AppRouter {
           ),
         );
       case Routes.suppliers:
-        return MaterialPageRoute(builder: (_) => SuppliersScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<SuppliersCubit>(
+            create: (context) => SuppliersCubit(getIt<SuppliersRepository>()),
+            child: SuppliersScreen(),
+          ),
+        );
       case Routes.detection:
         return MaterialPageRoute(builder: (_) => DetectionScreen());
 
@@ -225,6 +258,20 @@ class AppRouter {
             child: ScannerScreen(),
           ),
         );
+
+      case Routes.chatBot:
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
+              BlocProvider<ReportSummaryCubit>(
+                create: (_) => getIt<ReportSummaryCubit>(),
+              ),
+            ],
+            child: ChatBotScreen(),
+          ),
+        );
+
       //===================Detection ==============================//
       //Video Analysis
       case Routes.videoAnalysis:
@@ -238,11 +285,15 @@ class AppRouter {
               BlocProvider<VideoAnalysisCubit>(
                 create: (_) => VideoAnalysisCubit(
                   getIt<VideoAnalysisRepository>(),
-                  productionLineId: productionLineId, //
+                  getIt<ReportsRepository>(),
+                  productionLineId: productionLineId,
                 ),
               ),
             ],
-            child: VideoAnalysisScreen(productionLineId: productionLineId),
+            child: VideoAnalysisScreen(
+              productionLineId: productionLineId,
+              reportsRepository: getIt<ReportsRepository>(),
+            ),
           ),
         );
 
@@ -254,41 +305,30 @@ class AppRouter {
             child: const ProductionLineScreen(),
           ),
         );
-      case Routes.AnalysisComplete:
+      case Routes.analysisComplete:
         final args = settings.arguments as Map<String, dynamic>;
+        final reportId = (args['reportId'] as int?) ?? 0; // Handle null case
         final state = args['state'];
-        final productionLineId = args['productionLineId'] as int?;
         return MaterialPageRoute(
-          builder: (_) => AnalysisComplete(
-            state: state,
-            productionLineId: productionLineId,
-          ),
+          builder: (_) => AnalysisComplete(reportId: reportId, state: state),
         );
 
       case Routes.allInsights:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),
-            child: const new_insights.AllInsightsScreen(),
+            child: AllInsightsScreen(),
           ),
           settings: settings,
         );
 
-      case Routes.insightDetails:
-        final reportId = settings.arguments as int?;
-        if (reportId == null) {
-          // Optional: handle missing id
-          return MaterialPageRoute(
-            builder: (_) => BlocProvider(
-              create: (context) => ReportsCubit(getIt<ReportsRepository>()),
-              child: const InsightsVideoScreen(),
-            ),
-          );
-        }
+      case Routes.oneInsightDetails:
+        int? reportId;
+        reportId = settings.arguments as int;
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),
-            child: new_insights_screen.InsightsVideoScreen(reportId: reportId),
+            child: OneInsightsScreen(reportId: reportId),
           ),
           settings: settings,
         );
@@ -303,6 +343,7 @@ class AppRouter {
               BlocProvider<VideoAnalysisCubit>(
                 create: (_) => VideoAnalysisCubit(
                   getIt<VideoAnalysisRepository>(),
+                  getIt<ReportsRepository>(),
                   productionLineId: productionLineId,
                 ),
               ),

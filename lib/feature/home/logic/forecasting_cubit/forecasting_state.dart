@@ -21,17 +21,12 @@ class PaginatedProductsLoaded extends ForecastingState {
   final ProductsResponse productsResponse;
   PaginatedProductsLoaded(this.productsResponse);
 }
+
 class LoadingMoreProducts extends ForecastingState {
   final List<ProductModel> products;
   final ProductsResponse? lastResponse;
 
-  LoadingMoreProducts({
-    required this.products,
-    this.lastResponse,
-  });
-
-  @override
-  List<Object?> get props => [products, lastResponse];
+  LoadingMoreProducts({required this.products, this.lastResponse});
 }
 
 class PaginatedProductsError extends ForecastingState {
@@ -45,9 +40,6 @@ class LoadingPrediction extends ForecastingState {
   LoadingPrediction({this.products, this.productId});
 }
 
-
-
-
 // إضافة معلمات اختيارية لتحديد المنتج الذي تم التنبؤ له
 class PredictionLoaded extends ForecastingState {
   final PredictionResponse prediction;
@@ -59,9 +51,6 @@ class PredictionLoaded extends ForecastingState {
     required this.products,
     this.productId,
   });
-
-  @override
-  List<Object?> get props => [prediction, products, productId];
 }
 
 class PredictionError extends ForecastingState {
@@ -74,11 +63,7 @@ class PredictionError extends ForecastingState {
     required this.products,
     this.productId,
   });
-
-  @override
-  List<Object?> get props => [message, products, productId];
 }
-
 
 class LoadingBatchPrediction extends ForecastingState {}
 

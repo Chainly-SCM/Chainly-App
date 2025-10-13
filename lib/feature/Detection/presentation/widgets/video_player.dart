@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 
@@ -35,7 +36,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
   @override
   Widget build(BuildContext context) {
     return _isLoading
-        ? const Center(child: CircularProgressIndicator())
+        ? const Center(child: CircularProgressIndicator(color: AppColors.primary,))
         : AspectRatio(
             aspectRatio: _controller.value.aspectRatio,
             child: Stack(

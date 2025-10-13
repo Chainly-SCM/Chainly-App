@@ -22,10 +22,9 @@ class _SignUpEmailConfirmationScreenState
           showDialog(
             context: context,
             barrierDismissible: false,
-            builder:
-                (_) => const Center(
-                  child: CircularProgressIndicator(color: AppColors.primary),
-                ),
+            builder: (_) => const Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
+            ),
           );
         } else if (state is OtpSuccess) {
           if (Navigator.canPop(context)) Navigator.pop(context);
@@ -146,8 +145,8 @@ class _SignUpEmailConfirmationScreenState
                                     color: AppColors.primary,
                                     fontWeight: FontWeight.bold,
                                   ),
-                                  recognizer:
-                                      TapGestureRecognizer()..onTap = () {},
+                                  recognizer: TapGestureRecognizer()
+                                    ..onTap = () {},
                                 ),
                               ],
                             ),

@@ -7,9 +7,16 @@ class DefectedProductsCard extends StatelessWidget {
 
   const DefectedProductsCard({super.key, required this.summary});
 
+  /// Helper method to safely get substring without range errors
+  String _getSafeSubstring(String text, int maxLength) {
+    if (text.isEmpty) return 'N/A';
+    return text.length <= maxLength ? text : text.substring(0, maxLength);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: Colors.white,
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Padding(
@@ -85,7 +92,7 @@ class DefectedProductsCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '#${product.id.substring(0, 8)}',
+                        '#${_getSafeSubstring(product.id, 8)}',
                         style: const TextStyle(
                           fontWeight: FontWeight.w500,
                           fontSize: 14,

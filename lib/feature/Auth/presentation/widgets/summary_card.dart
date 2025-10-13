@@ -1,6 +1,5 @@
 // lib/feature/Auth/widgets/summary_card.dart
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:flutter/material.dart';
 
 class SummaryCard extends StatelessWidget {
   final String fullName;

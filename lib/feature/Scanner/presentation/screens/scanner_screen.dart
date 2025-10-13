@@ -1,13 +1,9 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_state.dart';
 import 'package:chainly/feature/scanner/data/models/order_status_model.dart';
-import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../widgets/location_button.dart';
 import '../widgets/notes_field.dart';
@@ -67,7 +63,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
               onChanged: (s) => setState(() => selectedStatus = s),
             ),
 
-            const Spacer(),
+            const SizedBox(height: 30),
 
             /// Start scanning button
             StartScanButton(
@@ -93,50 +89,85 @@ class _ScannerScreenState extends State<ScannerScreen> {
                     ),
                   );
                 } else if (state is ScannerCreated) {
-                  if (!mounted) return;
-                  Navigator.of(
-                    context,
-                    rootNavigator: true,
-                  ).popUntil((route) => route.isFirst);
+                  // Close any loading dialog first
+                  Navigator.of(context, rootNavigator: true).pop();
 
-                  Future.microtask(() {
-                    if (!mounted) return;
-                    showCustomDialog(
-                      context,
-                      title: 'Success',
-                      message: 'Order tracking created successfully.',
-                      isSuccess: true,
-                      onPressed: () {
-                        Navigator.of(
-                          context,
-                          rootNavigator: true,
-                        ).pop(); // يغلق الـdialog
-                        context.read<ScannerCubit>().resetState();
-                      },
-                    );
+                  // Show success message that disappears after 3 seconds
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: const Row(
+                        children: [
+                          Icon(
+                            Icons.check_circle,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                          SizedBox(width: 8),
+                          Text(
+                            'Order tracking created successfully!',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
+                      backgroundColor: const Color(0xFF2C9984),
+                      duration: const Duration(seconds: 3),
+                      behavior: SnackBarBehavior.floating,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      margin: const EdgeInsets.all(16),
+                    ),
+                  );
+
+                  // Reset state after showing message
+                  context.read<ScannerCubit>().resetState();
+
+                  // Reset only notes for next scan (keep location and status)
+                  setState(() {
+                    notes = '';
                   });
                 } else if (state is ScannerError) {
-                  // Close any existing dialogs
+                  // Close any loading dialog first
                   if (!mounted) return;
-                  Navigator.of(
-                    context,
-                    rootNavigator: true,
-                  ).popUntil((route) => route.isFirst);
+                  Navigator.of(context, rootNavigator: true).pop();
 
-                  // Show error dialog after closing dialogs
-                  Future.microtask(() {
-                    if (!mounted) return;
-                    showCustomDialog(
-                      context,
-                      title: 'Error',
-                      message: state.message.replaceAll('Exception:', ''),
-                      isSuccess: false,
-                      onPressed: () {
-                        Navigator.of(context).pop(); // close error dialog
-                        context.read<ScannerCubit>().resetState();
-                      },
-                    );
-                  });
+                  // Show error message that disappears after 3 seconds
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Row(
+                        children: [
+                          const Icon(
+                            Icons.error_outline,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              state.message.replaceAll('Exception:', '').trim(),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      backgroundColor: const Color(0xFFE57373),
+                      duration: const Duration(seconds: 3),
+                      behavior: SnackBarBehavior.floating,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      margin: const EdgeInsets.all(16),
+                    ),
+                  );
+
+                  // Reset state after showing message
+                  context.read<ScannerCubit>().resetState();
                 }
               },
               child: const SizedBox.shrink(),

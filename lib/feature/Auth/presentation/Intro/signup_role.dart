@@ -1,7 +1,6 @@
 //part of 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 
 

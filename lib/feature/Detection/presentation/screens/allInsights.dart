@@ -1,6 +1,8 @@
 import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/format_date.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
-import 'package:chainly/feature/orders/presentation/widgets/search_filter_row.dart';
+import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -20,10 +22,26 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
   @override
   void initState() {
     super.initState();
+    print('🚀 AllInsights: initState - Loading reports');
     _loadReports();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Check if we should refresh when returning from other screens
+    final args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    if (args?['refresh'] == true) {
+      print('🔄 AllInsights: Refreshing due to navigation args');
+      _loadReports();
+    }
+  }
+
   void _loadReports() {
+    print(
+      '🔄 AllInsights: Loading reports - Page: $currentPage, PageSize: $itemsPerPage',
+    );
     context.read<ReportsCubit>().getAllReports(
       pageNumber: currentPage,
       pageSize: itemsPerPage,
@@ -32,32 +50,203 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
     );
   }
 
+  void _openFilterScreen() async {
+    final result = await Navigator.push<Map<String, String?>>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => FilterDataction(
+          initialStartDate: startDate,
+          initialEndDate: endDate,
+        ),
+      ),
+    );
+
+    if (result != null) {
+      setState(() {
+        startDate = result['startDate'];
+        endDate = result['endDate'];
+        currentPage = 1; // Reset to first page when filtering
+      });
+      _loadReports();
+    }
+  }
+
+  void _clearFilters() {
+    setState(() {
+      startDate = null;
+      endDate = null;
+      currentPage = 1;
+    });
+    _loadReports();
+  }
+
+  /// Helper method to safely calculate defect rate percentage
+  String _safeDefectRateText(int defectiveCount, int totalProducts) {
+    if (totalProducts <= 0) return '0.0';
+    final rate = (defectiveCount / totalProducts) * 100;
+    if (rate.isNaN || rate.isInfinite) return '0.0';
+    return rate.toStringAsFixed(1);
+  }
+
+  String _getFilterText() {
+    if (startDate != null && endDate != null) {
+      return 'Showing insights from ${_formatDateString(startDate!)} to ${_formatDateString(endDate!)}';
+    } else if (startDate != null) {
+      return 'Showing insights from ${_formatDateString(startDate!)}';
+    } else if (endDate != null) {
+      return 'Showing insights until ${_formatDateString(endDate!)}';
+    }
+    return '';
+  }
+
+  String _formatDateString(String dateString) {
+    try {
+      final date = DateTime.parse(dateString);
+      return "${date.day.toString().padLeft(2, '0')}/"
+          "${date.month.toString().padLeft(2, '0')}/"
+          "${date.year}";
+    } catch (e) {
+      return dateString; // Return original if parsing fails
+    }
+  }
+
+  Widget _buildSearchFilterRow() {
+    bool hasActiveFilters = startDate != null || endDate != null;
+
+    return Row(
+      children: [
+        Expanded(
+          child: Container(
+            height: 40,
+            decoration: BoxDecoration(
+              color: Colors.grey.shade200,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Row(
+              children: [
+                SizedBox(width: 8),
+                Icon(Icons.search, color: Colors.grey),
+                SizedBox(width: 8),
+                Text("Search...", style: TextStyle(color: Colors.grey)),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        _buildIconButton(
+          onTap: _openFilterScreen,
+          icon: Icons.filter_list,
+          hasActiveFilter: hasActiveFilters,
+        ),
+        if (hasActiveFilters) ...[
+          const SizedBox(width: 8),
+          _buildIconButton(
+            onTap: _clearFilters,
+            icon: Icons.clear,
+            hasActiveFilter: false,
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildIconButton({
+    VoidCallback? onTap,
+    required IconData icon,
+    bool hasActiveFilter = false,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 40,
+        width: 40,
+        decoration: BoxDecoration(
+          color: hasActiveFilter
+              ? AppColors.primary.withOpacity(0.1)
+              : Colors.grey.shade200,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Icon(
+          icon,
+          color: hasActiveFilter ? AppColors.primary : Colors.black,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: BlocBuilder<ReportsCubit, ReportsState>(
           builder: (context, state) {
+            print(
+              '🏗️ AllInsights: BlocBuilder state changed to: ${state.runtimeType}',
+            );
+            if (state is GetReportsSuccess) {
+              print(
+                '📊 AllInsights: Success state with ${state.reportsResponse.reports.length} reports',
+              );
+            } else if (state is ReportsError) {
+              print('❌ AllInsights: Error state: ${state.message}');
+            }
             return Column(
               children: [
                 const SizedBox(height: 30),
-                const SearchFilterRow(),
+                _buildSearchFilterRow(),
                 const SizedBox(height: 20),
-                const Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    "All Generated Insights",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "All Generated Insights",
+                      style: AppTextStyles.urbanist14Medium(fontSize: 18),
+                    ),
+                    if (startDate != null || endDate != null)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          'Filtered',
+                          style: TextStyle(
+                            color: AppColors.primary,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
-                const SizedBox(height: 10),
+                if (startDate != null || endDate != null) ...[
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      _getFilterText(),
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: Colors.grey.shade600,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ),
+                ],
 
                 // Reports List
                 if (state is GetReportsLoading && currentPage == 1)
                   const Expanded(
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    ),
                   )
                 else if (state is ReportsError)
                   Expanded(
@@ -91,65 +280,82 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                     ),
                   )
                 else if (state is GetReportsSuccess &&
-                    state.reportsResponse.items.isEmpty)
-                  const Expanded(
+                    state.reportsResponse.reports.isEmpty)
+                  Expanded(
                     child: Center(
                       child: Text(
                         "No insights available",
-                        style: TextStyle(fontSize: 16, color: Colors.grey),
+                        style: AppTextStyles.urbanist14Medium(
+                          fontSize: 18,
+                          color: Colors.grey,
+                        ),
                       ),
                     ),
                   )
                 else
                   Expanded(
                     child: ListView.builder(
-                      itemCount:
-                          state is GetReportsSuccess
-                              ? state.reportsResponse.items.length
-                              : 0,
+                      itemCount: state is GetReportsSuccess
+                          ? state.reportsResponse.reports.length
+                          : 0,
                       itemBuilder: (context, index) {
-                        if (state is! GetReportsSuccess)
+                        if (state is! GetReportsSuccess) {
                           return const SizedBox.shrink();
+                        }
 
-                        final report = state.reportsResponse.items[index];
+                        final report = state.reportsResponse.reports[index];
+
+                        // Debug print to see what data we're getting
+                        print(
+                          '📊 Report data: ID=${report.reportId}, VideoName=${report.videoName}, TotalProducts=${report.totalProducts}, DefectiveCount=${report.defectiveCount}, ProductionLine=${report.productionLine.lineName}',
+                        );
+
+                        // Handle cases where defect data might be missing
+                        final hasDefectData = report.totalProducts > 0;
+                        final defectRate = hasDefectData
+                            ? _safeDefectRateText(
+                                report.defectiveCount,
+                                report.totalProducts,
+                              )
+                            : 'N/A';
 
                         return Container(
                           height: 80,
                           margin: const EdgeInsets.only(bottom: 12),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: Colors.grey.shade300),
+                            border: Border.all(color: Colors.teal.shade50),
                           ),
                           child: ListTile(
                             leading: Container(
                               width: 40,
                               height: 40,
                               decoration: BoxDecoration(
-                                color:
-                                    report.isDefected
-                                        ? Colors.red.withOpacity(0.2)
-                                        : Colors.green.withOpacity(0.2),
+                                color: hasDefectData
+                                    ? (report.defectiveCount > 0
+                                          ? Colors.red.withOpacity(0.2)
+                                          : Colors.green.withOpacity(0.2))
+                                    : Colors.green.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Icon(
-                                report.isDefected
-                                    ? Icons.warning
-                                    : Icons.check_circle,
-                                color:
-                                    report.isDefected
-                                        ? Colors.red
-                                        : Colors.green,
+                              child: Padding(
+                                padding: const EdgeInsets.all(7),
+                                child: Image.asset(AppImages.insights),
                               ),
                             ),
-                            title: Text('Based on "${report.videoName}"'),
-                            subtitle: Text(
-                              '${report.date} · ${report.productionLine.lineName} · Defect Rate: ${(report.defectRate * 100).toStringAsFixed(1)}%',
+                            title: Text(
+                              'Based on "${report.videoName}"',
+                              style: AppTextStyles.urbanist14Medium(),
                             ),
+                            subtitle: Text(
+                              formatDateForDisplay(report.reportDate),
+                            ),
+
                             onTap: () {
                               Navigator.pushNamed(
                                 context,
-                                Routes.insightDetails,
-                                arguments: report.id,
+                                Routes.oneInsightDetails,
+                                arguments: report.reportId,
                               );
                             },
                           ),
@@ -193,15 +399,14 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
               icon: const Icon(Icons.chevron_left, size: 20),
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
-              onPressed:
-                  currentPage > 1
-                      ? () {
-                        setState(() {
-                          currentPage--;
-                        });
-                        _loadReports();
-                      }
-                      : null,
+              onPressed: currentPage > 1
+                  ? () {
+                      setState(() {
+                        currentPage--;
+                      });
+                      _loadReports();
+                    }
+                  : null,
             ),
 
             ..._buildPageNumbers(totalPages),
@@ -210,15 +415,14 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
               icon: const Icon(Icons.chevron_right, size: 20),
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
-              onPressed:
-                  currentPage < totalPages
-                      ? () {
-                        setState(() {
-                          currentPage++;
-                        });
-                        _loadReports();
-                      }
-                      : null,
+              onPressed: currentPage < totalPages
+                  ? () {
+                      setState(() {
+                        currentPage++;
+                      });
+                      _loadReports();
+                    }
+                  : null,
             ),
           ],
         ),

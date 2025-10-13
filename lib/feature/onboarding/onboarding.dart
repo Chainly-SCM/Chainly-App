@@ -2,6 +2,8 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/config/routes/routes.dart';
 
 class OnBoardingScreen extends StatefulWidget {
+  const OnBoardingScreen({super.key});
+
   @override
   _OnBoardingScreenState createState() => _OnBoardingScreenState();
 }

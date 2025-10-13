@@ -8,15 +8,32 @@ class ProgressIndicators extends StatelessWidget {
 
   const ProgressIndicators({super.key, required this.summary});
 
+  /// Helper method to safely calculate percentage and avoid errors
+  double _safePercentage(double value) {
+    if (value.isNaN || value.isInfinite) {
+      return 0.0;
+    }
+    return value.clamp(0.0, 1.0);
+  }
+
+  /// Helper method to safely format percentage display
+  String _formatPercentage(double value) {
+    final safeValue = _safePercentage(value);
+    return "${(safeValue * 100).round()}%";
+  }
+
   @override
   Widget build(BuildContext context) {
+    final safeSuccessRate = _safePercentage(summary.successRate);
+    final safeDefectRate = _safePercentage(summary.defectRate);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         CircularPercentIndicator(
           radius: 70,
           lineWidth: 20,
-          percent: summary.successRate,
+          percent: safeSuccessRate,
           progressColor: const Color(0xFF2C9984),
           backgroundColor: Colors.grey.shade200,
           circularStrokeCap: CircularStrokeCap.round,
@@ -24,7 +41,7 @@ class ProgressIndicators extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                "${(summary.successRate * 100).toStringAsFixed(0)}%",
+                _formatPercentage(summary.successRate),
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -40,7 +57,7 @@ class ProgressIndicators extends StatelessWidget {
         CircularPercentIndicator(
           radius: 70,
           lineWidth: 20,
-          percent: summary.defectRate,
+          percent: safeDefectRate,
           progressColor: const Color(0xFFE57373),
           backgroundColor: Colors.grey.shade200,
           circularStrokeCap: CircularStrokeCap.round,
@@ -48,7 +65,7 @@ class ProgressIndicators extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                "${(summary.defectRate * 100).toStringAsFixed(0)}%",
+                _formatPercentage(summary.defectRate),
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

@@ -16,6 +16,15 @@ class ChainlyApp extends StatelessWidget {
         theme: ThemeData(scaffoldBackgroundColor: AppColors.background),
         onGenerateRoute: AppRouter().generateRoute,
         initialRoute: Routes.onboarding,
+        // Add fallback route in case of navigation issues
+        onUnknownRoute: (settings) {
+          return MaterialPageRoute(
+            builder: (context) => Scaffold(
+              appBar: AppBar(title: const Text('Route Not Found')),
+              body: const Center(child: Text('Page not found')),
+            ),
+          );
+        },
       ),
     );
   }

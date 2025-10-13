@@ -5,8 +5,6 @@ import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.d
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/customdrawer.dart';
-import 'package:flutter/material.dart';
-import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/feature/home/presentation/widgets/home_header.dart';
 import 'package:chainly/feature/home/presentation/widgets/insights_section.dart';
 import 'package:chainly/feature/home/presentation/widgets/demand_item.dart';
@@ -19,25 +17,38 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  get userName => 'Nourhan';
+  String? userName;
 
   @override
   void initState() {
     super.initState();
+    _fetchUserName();
+    _loadHomeData();
+  }
+
+  void _loadHomeData() {
     context.read<InsightsCubit>().getAllInsights();
     context.read<ForecastingCubit>().getTopProducts(3);
+  }
+
+  Future<void> _fetchUserName() async {
+    final name = CacheHelper.getString(key: 'userName');
+    setState(() {
+      userName = name;
+    });
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // التأكد من إعادة تحميل أول 3 منتجات عند العودة إلى الشاشة
     final route = ModalRoute.of(context);
     if (route != null && route.isCurrent) {
-      context.read<ForecastingCubit>().getTopProducts(3);
+      // Refresh data when screen becomes current
+      _loadHomeData();
     }
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
@@ -54,7 +65,10 @@ class _HomeScreenState extends State<HomeScreen> {
               verticalSpace(15),
 
               /// Welcome Text
-              Text("Welcome $userName", style: AppTextStyles.welcomeHome),
+              Text(
+                userName != null ? "Welcome, $userName!" : "Welcome!",
+                style: AppTextStyles.welcomeHome,
+              ),
               Text(
                 "Ready to manage smarter?",
                 style: AppTextStyles.welcomeHome,
@@ -62,10 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
               verticalSpace(20),
 
               /// Insights
-              const Text(
-                "Today's Insights",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
-              ),
+              Text("Today's Insights", style: AppTextStyles.urbanist18Bold()),
               const SizedBox(height: 12),
               BlocBuilder<InsightsCubit, InsightsState>(
                 builder: (context, state) {
@@ -84,6 +95,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
               ),
               verticalSpace(20),
+              Text("Rising Demands", style: AppTextStyles.urbanist18Bold()),
+              verticalSpace(20),
 
               /// Rising Demands
               BlocBuilder<ForecastingCubit, ForecastingState>(
@@ -100,56 +113,50 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
 
                   if (products.isNotEmpty) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Text(
-                              "Rising Demands",
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w500,
+                    return SingleChildScrollView(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(" "),
+
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pushNamed(
+                                    context,
+                                    Routes.allrisingDemand,
+                                  ).then((_) {
+                                    cubit.getTopProducts(3);
+                                  });
+                                },
+                                child: Text(
+                                  "See All",
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.teal,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
                               ),
-                            ),
-                            TextButton(
-                              onPressed: () {
-                                Navigator.pushNamed(
-                                  context,
-                                  Routes.allrisingDemand,
-                                ).then((_) {
-                                  // عند العودة، إعادة تحميل أول 3 منتجات
-                                  cubit.getTopProducts(3);
-                                });
-                              },
-                              child: Text(
-                                "See all",
-                                style:
-                                    AppTextStyles.urbanist16Bold(
-                                      color: AppColors.primary,
-                                    ).copyWith(
-                                      decoration: TextDecoration.underline,
-                                      decorationThickness: 2,
-                                      color: AppColors.primary,
-                                    ),
+                            ],
+                          ),
+                          verticalSpace(10),
+                          ...products
+                              .take(3)
+                              .map(
+                                (p) => DemandItem(
+                                  title: p.name,
+                                  stock: "In-Stock: ${p.stock}",
+                                  productId: p.id.toString(),
+                                  onTap: () =>
+                                      cubit.predictOneProduct(p.id.toString()),
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                        verticalSpace(10),
-                        ...products
-                            .take(3)
-                            .map(
-                              (p) => DemandItem(
-                                title: p.name,
-                                stock: "In-Stock: ${p.stock}",
-                                productId: p.id.toString(),
-                                onTap: () =>
-                                    cubit.predictOneProduct(p.id.toString()),
-                              ),
-                            ),
-                      ],
+                          verticalSpace(70),
+                        ],
+                      ),
                     );
                   }
 

@@ -1,18 +1,25 @@
 import 'dart:io';
 import 'package:camera/camera.dart';
-import 'package:chainly/feature/Detection/presentation/widgets/video_player.dart';
+import 'package:chainly/config/routes/routes.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
+import 'package:chainly/feature/Detection/presentation/widgets/analysis_progress.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class VideoRecorderScreen extends StatefulWidget {
   final CameraDescription camera;
-  final int productionLineId; // Add production line ID parameter
+  final int productionLineId;
+  final ReportsRepository reportsRepository;
   const VideoRecorderScreen({
     super.key,
     required this.camera,
     required this.productionLineId,
+    required this.reportsRepository,
   });
 
   @override
@@ -46,7 +53,6 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
         _recordedFile = File(file.path);
       });
 
-      // إرسال الفيديو إلى Cubit لرفعه وتحليله
       if (_recordedFile != null) {
         context.read<VideoAnalysisCubit>().analyzeVideo(_recordedFile!);
       }
@@ -57,25 +63,93 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
     }
   }
 
+  Future<void> _storeSessionIdAndNavigate(
+    BuildContext context,
+    VideoAnalysisCompleted state,
+  ) async {
+    try {
+      // Store session ID and get the report data
+      final storeResponse = await widget.reportsRepository.storeSessionId(
+        state.sessionId,
+        widget.productionLineId,
+      );
+      print('🎯 Store session response: ${storeResponse.reportId}');
+
+      // Navigate to analysis complete screen with report data
+      if (context.mounted) {
+        Navigator.pushNamed(
+          context,
+          Routes.analysisComplete,
+          arguments: {
+            'reportId': storeResponse.reportId,
+            'state': state, // Pass the VideoAnalysisCompleted state
+          },
+        );
+      }
+    } catch (e) {
+      // Show error dialog if storing session ID fails
+      if (context.mounted) {
+        showCustomDialog(
+          context,
+          title: "Error",
+          message: "Failed to store session data: ${e.toString()}",
+          isSuccess: false,
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<VideoAnalysisCubit, VideoAnalysisState>(
       listener: (context, state) {
-        if (state is VideoAnalysisCompleted) {
-          Navigator.push(
+        if (state is VideoAnalysisError) {
+          showCustomDialog(
             context,
-            MaterialPageRoute(
-              builder: (_) =>
-                  VideoPlayerWidget(videoUrl: state.finalStatus.videoUrl),
-            ),
-          );
-        } else if (state is VideoAnalysisError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Upload failed: ${state.message}')),
+            title: "Error",
+            message: state.message,
+            isSuccess: false,
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
           );
         }
       },
       builder: (context, state) {
+        if (state is VideoAnalysisUploading) {
+          return Scaffold(
+            body: Center(
+              child: Column(
+                children: [
+                  verticalSpace(350),
+
+                  CircularProgressIndicator(color: AppColors.primary),
+                  verticalSpace(10),
+                  Text(
+                    "Uploading video...",
+                    style: AppTextStyles.urbanist16SemiBold(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        } else if (state is VideoAnalysisProcessing) {
+          return AnalysisProgress(
+            progress: state.status.progress,
+            stage: state.status.currentStage,
+          );
+        } else if (state is VideoAnalysisCompleted) {
+          // Store session ID and then navigate
+          _storeSessionIdAndNavigate(context, state);
+          return const Center(
+            child: CircularProgressIndicator(color: AppColors.primary),
+          );
+        }
         return Scaffold(
           backgroundColor: Colors.black,
           body: FutureBuilder<void>(
@@ -144,8 +218,7 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
                               ? const Padding(
                                   padding: EdgeInsets.all(16.0),
                                   child: CircularProgressIndicator(
-                                    strokeWidth: 3,
-                                    color: Colors.black,
+                                    color: AppColors.primary,
                                   ),
                                 )
                               : Icon(
@@ -161,7 +234,9 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
                   ],
                 );
               } else {
-                return const Center(child: CircularProgressIndicator());
+                return const Center(
+                  child: CircularProgressIndicator(color: AppColors.primary),
+                );
               }
             },
           ),

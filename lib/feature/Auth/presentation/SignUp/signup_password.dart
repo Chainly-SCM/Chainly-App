@@ -4,7 +4,6 @@ import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Auth/data/models/Signup/sign_up_request_model.dart';
 import 'package:chainly/feature/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.dart';
 import 'package:chainly/feature/Auth/presentation/widgets/password_filelds.dart';
-import 'package:chainly/config/routes/app_router.dart';
 import 'package:chainly/config/routes/routes.dart';
 
 class SignUpPasswordScreen extends StatefulWidget {
@@ -116,29 +115,18 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
                   showDialog(
                     context: context,
                     barrierDismissible: false,
-                    builder:
-                        (_) => const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColors.primary,
-                          ),
-                        ),
+                    builder: (_) => const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    ),
                   );
                 } else if (state is SignUpSuccess) {
-                  if (Navigator.canPop(context)) Navigator.pop(context);
-                  showCustomDialog(
+                  Navigator.pushNamedAndRemoveUntil(
                     context,
-                    title: "Success",
-                    message: state.message,
-                    isSuccess: true,
-                    onPressed: () {
-                      Navigator.pop(context);
-                      Navigator.pushNamedAndRemoveUntil(
-                        context,
-                        Routes.signUpConfirmation,
-                        (route) => false,
-                        arguments: state.email,
-                      );
-                    },
+                    Routes.signUpConfirmation,
+                    (route) => false,
+                    arguments: state.email,
                   );
                 } else if (state is SignUpFailure) {
                   if (Navigator.canPop(context)) Navigator.pop(context);
