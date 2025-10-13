@@ -7,25 +7,31 @@ class OrderCubit extends Cubit<OrderState> {
 
   OrderCubit(this.repository) : super(OrderInitial());
 
-  Future<void> trackOrder(int orderId) async {
-    print("🤖 OrderCubit - Starting order lookup for ID: $orderId");
+  Future<void> trackOrder(int orderCode) async {
+    print("🤖 OrderCubit - Starting order lookup for ID: $orderCode");
     emit(OrderLoading());
 
     try {
-      final message = await repository.trackOrderById(orderId);
+      final message = await repository.trackOrderByCode(orderCode);
       print("🤖 OrderCubit - Received message: $message");
       emit(OrderLoadedMessage(message));
     } catch (e) {
       print("🤖 OrderCubit - Error occurred: $e");
-      final errorMessage =
-          "❌ Sorry, I couldn't process your request. Please try again later.";
+      // Extract the actual error message from the exception
+      String errorMessage;
+      if (e is Exception) {
+        errorMessage = e.toString().replaceFirst('Exception: ', '');
+      } else {
+        errorMessage = e.toString();
+      }
+      if (errorMessage.isEmpty ||
+          errorMessage.contains('DioException') ||
+          errorMessage.contains('Failed to host lookup')) {
+        errorMessage =
+            "Sorry, I couldn't process your request. Please try again later.";
+      }
       emit(OrderError(errorMessage));
     }
-  }
-
-  @Deprecated('Use trackOrder instead')
-  Future<void> updateOrder(int orderId) async {
-    return trackOrder(orderId);
   }
 
   void reset() {

@@ -49,7 +49,7 @@ class ChatMessageFormatter {
 I can help you with:
 
 📦 **Order Tracking**
-- Just provide your order ID number
+- Just provide your order Code number
 - Or say "track my order"
 
 📊 **Defect Reports**
@@ -66,30 +66,30 @@ What would you like to do?''';
   static String formatOptionResponse(String option) {
     switch (option) {
       case "Track my order":
-        return "📦 Great! Please provide your order ID number and I'll track it for you.";
+        return "Please provide your order code  and I'll track it for you.";
       case "Show defect report summary":
-        return "📊 I'll help you generate a defect report summary. Please provide the production line ID.";
+        return "I'll help you generate a defect report summary. Please provide the production line ID.";
       case "Add a new supplier":
-        return "🔧 I can guide you through adding a new supplier. Let me help you with that process.";
+        return "I can guide you through adding a new supplier. Let me help you with that process.";
       default:
         return "I'm here to help! What would you like to do?";
     }
   }
 
-  /// Validates and formats order ID input
-  static String? validateOrderIdInput(String input) {
+  /// Validates and formats order Code input
+  static String? validateOrderCodeInput(String input) {
     final trimmed = input.trim();
     if (trimmed.isEmpty) {
-      return "Please enter an order ID.";
+      return "Please enter an order code.";
     }
 
-    final orderId = int.tryParse(trimmed);
-    if (orderId == null) {
-      return "Please enter a valid order ID (numbers only).";
+    final orderCode = int.tryParse(trimmed);
+    if (orderCode == null) {
+      return "Please enter a valid order code (numbers only).";
     }
 
-    if (orderId <= 0) {
-      return "Order ID must be a positive number.";
+    if (orderCode <= 0) {
+      return "Order code must be a positive number.";
     }
 
     return null; // Valid input

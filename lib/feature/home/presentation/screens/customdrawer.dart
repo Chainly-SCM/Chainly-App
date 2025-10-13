@@ -1,8 +1,10 @@
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/config/token_storage.dart';
+import 'package:chainly/config/cache/cache_helper.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
 
-import 'package:chainly/core/helpers/show_custom_dialog.dart' as ShowCustomDialog;
+import 'package:chainly/core/helpers/show_custom_dialog.dart'
+    as ShowCustomDialog;
 import 'package:flutter/material.dart';
 
 class CustomEndDrawer extends StatelessWidget {
@@ -75,17 +77,30 @@ class CustomEndDrawer extends StatelessWidget {
                 title: "Logout",
                 content: "Are you sure you want to logout?",
                 onConfirm: () async {
-                  Navigator.pop(context); // Close the dialog
-                  Navigator.pop(context); // Close the drawer
+                  // Store the navigator reference before closing dialogs
+                  final navigator = Navigator.of(context);
+
+                  // Close the dialog first
+                  navigator.pop();
+
+                  // Close the drawer
+                  navigator.pop();
+
+                  // Clear all cached data
                   await TokenStorage().clearToken();
-                  Navigator.pushNamedAndRemoveUntil(
-                    context,
+                  await CacheHelper.clearAllData();
+                  await CacheHelper.deleteAllSecureData();
+
+                  // Add a small delay to ensure cleanup is complete
+                  await Future.delayed(const Duration(milliseconds: 100));
+
+                  // Navigate to login and remove all routes from stack
+                  navigator.pushNamedAndRemoveUntil(
                     Routes.login,
                     (route) => false,
                   );
                 },
               );
-
             },
           ),
           const SizedBox(height: 20),

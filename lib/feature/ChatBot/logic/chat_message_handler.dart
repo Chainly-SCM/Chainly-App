@@ -35,13 +35,13 @@ class ChatMessageHandler {
     Function(String?) setContext,
     Function(Map<String, String>) addMessage,
   ) {
-    final orderId = int.tryParse(message.trim());
-    if (orderId != null) {
-      print("🤖 [ChatMessageHandler] Tracking order ID: $orderId");
-      context.read<OrderCubit>().trackOrder(orderId);
+    final orderCode = int.tryParse(message.trim());
+    if (orderCode != null) {
+      print("🤖 [ChatMessageHandler] Tracking order code: $orderCode");
+      context.read<OrderCubit>().trackOrder(orderCode);
       setContext(null); // Reset context
     } else {
-      print("🤖 [ChatMessageHandler] Invalid order ID format: $message");
+      print("🤖 [ChatMessageHandler] Invalid order code format: $message");
       addMessage({
         "role": "bot",
         "text":

@@ -23,6 +23,10 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _fetchUserName();
+    _loadHomeData();
+  }
+
+  void _loadHomeData() {
     context.read<InsightsCubit>().getAllInsights();
     context.read<ForecastingCubit>().getTopProducts(3);
   }
@@ -37,10 +41,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    // التأكد من إعادة تحميل أول 3 منتجات عند العودة إلى الشاشة
     final route = ModalRoute.of(context);
     if (route != null && route.isCurrent) {
-      context.read<ForecastingCubit>().getTopProducts(3);
+      // Refresh data when screen becomes current
+      _loadHomeData();
     }
   }
 
@@ -72,10 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
               verticalSpace(20),
 
               /// Insights
-              const Text(
-                "Today's Insights",
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
-              ),
+              Text("Today's Insights", style: AppTextStyles.urbanist18Bold()),
               const SizedBox(height: 12),
               BlocBuilder<InsightsCubit, InsightsState>(
                 builder: (context, state) {
@@ -93,6 +94,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   return InsightsSection(insights: null);
                 },
               ),
+              verticalSpace(20),
+              Text("Rising Demands", style: AppTextStyles.urbanist18Bold()),
               verticalSpace(20),
 
               /// Rising Demands
@@ -117,13 +120,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
-                                "Rising Demands",
-                                style: TextStyle(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
+                              Text(" "),
+
                               TextButton(
                                 onPressed: () {
                                   Navigator.pushNamed(

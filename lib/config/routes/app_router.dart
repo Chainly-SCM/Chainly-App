@@ -127,7 +127,6 @@ class AppRouter {
           ),
         );
       case Routes.navBar:
-        final email = settings.arguments as String? ?? '';
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(
             providers: [
@@ -157,9 +156,37 @@ class AppRouter {
             child: NavBarScreen(),
           ),
         );
-      //main app screens
+      //main app screens - This should only be used when not in NavBar context
       case Routes.home:
-        return MaterialPageRoute(builder: (_) => const HomeScreen());
+        // Redirect to navBar instead of showing HomeScreen directly
+        return MaterialPageRoute(
+          builder: (_) => MultiBlocProvider(
+            providers: [
+              BlocProvider<ForecastingCubit>(
+                create: (_) => ForecastingCubit(getIt<ForecastingRepo>()),
+              ),
+              BlocProvider<InsightsCubit>(
+                create: (_) => InsightsCubit(getIt<InsightsRepo>()),
+              ),
+              BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
+              BlocProvider<AllMaterialsCubit>(
+                create: (_) => getIt<AllMaterialsCubit>(),
+              ),
+              BlocProvider<SuppliersCubit>(
+                create: (_) => SuppliersCubit(getIt<SuppliersRepository>()),
+              ),
+              BlocProvider<ReportSummaryCubit>(
+                create: (_) => getIt<ReportSummaryCubit>(),
+              ),
+              BlocProvider<ProductionLinesCubit>(
+                create: (_) => getIt<ProductionLinesCubit>(),
+              ),
+              BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
+              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
+            ],
+            child: NavBarScreen(),
+          ),
+        );
       case Routes.orders:
         return MaterialPageRoute(builder: (_) => OrdersScreen());
       case Routes.supplies:
@@ -170,7 +197,12 @@ class AppRouter {
           ),
         );
       case Routes.suppliers:
-        return MaterialPageRoute(builder: (_) => SuppliersScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<SuppliersCubit>(
+            create: (context) => SuppliersCubit(getIt<SuppliersRepository>()),
+            child: SuppliersScreen(),
+          ),
+        );
       case Routes.detection:
         return MaterialPageRoute(builder: (_) => DetectionScreen());
 
@@ -236,7 +268,7 @@ class AppRouter {
                 create: (_) => getIt<ReportSummaryCubit>(),
               ),
             ],
-            child: const ChatBotScreen(),
+            child: ChatBotScreen(),
           ),
         );
 
