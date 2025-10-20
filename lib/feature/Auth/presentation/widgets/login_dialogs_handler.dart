@@ -9,9 +9,11 @@ class LoginDialogsHandler {
 
   static void handleLoginState(BuildContext context, LoginState state) async {
     if (state is LoginLoading) {
+      debugPrint('🔐 LoginDialogsHandler: showing loading dialog (root)');
       showDialog(
         context: context,
         barrierDismissible: false,
+        useRootNavigator: true,
         builder: (_) =>
             Center(child: CircularProgressIndicator(color: AppColors.primary)),
       );
@@ -19,15 +21,27 @@ class LoginDialogsHandler {
       _isNavigating = true;
 
       try {
-        // Close loading dialog first
-        Navigator.of(context).pop();
+        // Close loading dialog first (from root navigator)
+        debugPrint(
+          '🔐 LoginDialogsHandler: attempting to pop loading dialog (root)',
+        );
+        final rootNav = Navigator.of(context, rootNavigator: true);
+        if (rootNav.canPop()) {
+          rootNav.pop();
+          debugPrint('🔐 LoginDialogsHandler: popped loading dialog');
+        } else {
+          debugPrint(
+            '🔐 LoginDialogsHandler: nothing to pop on root navigator',
+          );
+        }
 
         // Add a small delay to ensure dialog is closed and context is stable
         await Future.delayed(const Duration(milliseconds: 200));
 
         // Check if context is still valid before navigation
         if (context.mounted) {
-          // Navigate to navBar and clear all previous routes
+          debugPrint('🔐 LoginDialogsHandler: navigating to NavBar');
+          // Navigate to navBar and clear all previous routes (root-level app navigation)
           Navigator.of(
             context,
           ).pushNamedAndRemoveUntil(Routes.navBar, (route) => false);
@@ -42,7 +56,13 @@ class LoginDialogsHandler {
         _isNavigating = false;
       }
     } else if (state is LoginFailure) {
-      Navigator.of(context).pop(); // Close loading
+      // Close loading dialog if present on root navigator
+      try {
+        final rootNav = Navigator.of(context, rootNavigator: true);
+        if (rootNav.canPop()) {
+          rootNav.pop();
+        }
+      } catch (_) {}
       showCustomDialog(
         context,
         title: "Error",

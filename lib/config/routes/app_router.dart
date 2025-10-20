@@ -43,6 +43,7 @@ import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dart';
+import 'package:chainly/feature/home/presentation/screens/home_screen.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
@@ -156,37 +157,12 @@ class AppRouter {
             child: NavBarScreen(),
           ),
         );
-      //main app screens - This should only be used when not in NavBar context
+      // main app screens - show HomeScreen (NavBar is root-level and will
+      // provide the necessary blocs). Mapping Routes.home to NavBarScreen
+      // here caused recursive NavBar creation when NavBar's nested
+      // navigators requested the /home initial route.
       case Routes.home:
-        // Redirect to navBar instead of showing HomeScreen directly
-        return MaterialPageRoute(
-          builder: (_) => MultiBlocProvider(
-            providers: [
-              BlocProvider<ForecastingCubit>(
-                create: (_) => ForecastingCubit(getIt<ForecastingRepo>()),
-              ),
-              BlocProvider<InsightsCubit>(
-                create: (_) => InsightsCubit(getIt<InsightsRepo>()),
-              ),
-              BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
-              BlocProvider<AllMaterialsCubit>(
-                create: (_) => getIt<AllMaterialsCubit>(),
-              ),
-              BlocProvider<SuppliersCubit>(
-                create: (_) => SuppliersCubit(getIt<SuppliersRepository>()),
-              ),
-              BlocProvider<ReportSummaryCubit>(
-                create: (_) => getIt<ReportSummaryCubit>(),
-              ),
-              BlocProvider<ProductionLinesCubit>(
-                create: (_) => getIt<ProductionLinesCubit>(),
-              ),
-              BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
-              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
-            ],
-            child: NavBarScreen(),
-          ),
-        );
+        return MaterialPageRoute(builder: (_) => HomeScreen());
       case Routes.orders:
         return MaterialPageRoute(builder: (_) => OrdersScreen());
       case Routes.supplies:
