@@ -47,6 +47,8 @@ import 'package:chainly/feature/home/presentation/screens/home_screen.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
+import 'package:chainly/feature/orders/data/repos/orders_repo.dart';
+import 'package:chainly/feature/orders/logic/cubit/orders_cubit.dart';
 
 class AppRouter {
   Route<dynamic> generateRoute(RouteSettings settings) {
@@ -152,19 +154,24 @@ class AppRouter {
               ),
               BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
               //order cubit
-              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
+              BlocProvider<OrdersCubit>(
+                create: (context) => OrdersCubit(getIt<OrdersRepository>()),
+              ),
             ],
             child: NavBarScreen(),
           ),
         );
-      // main app screens - show HomeScreen (NavBar is root-level and will
-      // provide the necessary blocs). Mapping Routes.home to NavBarScreen
-      // here caused recursive NavBar creation when NavBar's nested
-      // navigators requested the /home initial route.
+
       case Routes.home:
         return MaterialPageRoute(builder: (_) => HomeScreen());
+        //===================Orders==============================//
       case Routes.orders:
-        return MaterialPageRoute(builder: (_) => OrdersScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => OrdersCubit(getIt<OrdersRepository>()),
+            child: OrdersScreen(),
+          ),
+        );
       case Routes.supplies:
         return MaterialPageRoute(
           builder: (_) => BlocProvider<AllMaterialsCubit>(
@@ -234,7 +241,7 @@ class AppRouter {
             child: ScannerScreen(),
           ),
         );
-
+      //===================ChatBot ==============================//
       case Routes.chatBot:
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(

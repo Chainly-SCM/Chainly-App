@@ -2,10 +2,10 @@ import 'package:chainly/feature/orders/presentation/widgets/editable_location_wi
 import 'package:chainly/feature/orders/presentation/widgets/order_info_section.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
-import '../../data/models/order_model.dart';
+import '../../data/models/order_reponse_model.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
-  final OrderModel order;
+  final OrderItem order;
   const OrderDetailsScreen({super.key, required this.order});
 
   @override
@@ -21,7 +21,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    idController.text = widget.order.id;
+    idController.text = widget.order.code;
     publicCodeController.text = '#publiccode';
   }
 
@@ -59,7 +59,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               isEditing: editingSection == 'orderInfo',
               idController: idController,
               publicCodeController: publicCodeController,
-              orderId: widget.order.id,
+              orderId: widget.order.orderId.toString(),
               toggleSection: () => toggleSection('orderInfo'),
             ),
 

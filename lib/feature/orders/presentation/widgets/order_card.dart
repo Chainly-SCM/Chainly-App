@@ -1,9 +1,9 @@
 import 'package:chainly/core/helpers/exports.dart';
-import '../../data/models/order_model.dart';
+import '../../data/models/order_reponse_model.dart';
 import '../screens/order_details_screen.dart';
 
 class OrderCard extends StatelessWidget {
-  final OrderModel order;
+  final OrderItem order;
 
   const OrderCard({super.key, required this.order});
 
@@ -47,7 +47,7 @@ class OrderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      order.id,
+                      order.code,
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 14,
@@ -55,7 +55,8 @@ class OrderCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      order.date, style: TextStyle(
+                      'Order ID: ${order.orderId}',
+                      style: TextStyle(
                         fontSize: 12,
                         color: Colors.grey.shade600,
                       ),
@@ -65,7 +66,7 @@ class OrderCard extends StatelessWidget {
               ],
             ),
 
-            _buildStatusBadge(order.status),
+            _buildStatusBadge(order.lastStatus),
           ],
         ),
       ),

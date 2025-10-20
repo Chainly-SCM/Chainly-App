@@ -1,0 +1,23 @@
+import 'package:bloc/bloc.dart';
+import 'package:chainly/feature/orders/data/models/order_reponse_model.dart';
+import 'package:chainly/feature/orders/data/repos/orders_repo.dart';
+import 'package:equatable/equatable.dart';
+
+part 'orders_state.dart';
+
+class OrdersCubit extends Cubit<OrdersState> {
+  final OrdersRepository ordersRepository;
+
+  OrdersCubit(this.ordersRepository) : super(OrdersInitial());
+
+  /// Fetch all orders from the repository
+  Future<void> getAllOrders() async {
+    emit(OrdersLoading());
+    try {
+      final ordersResponse = await ordersRepository.getAllOrders();
+      emit(OrdersLoaded(ordersResponse));
+    } catch (e) {
+      emit(OrdersError(e.toString()));
+    }
+  }
+}

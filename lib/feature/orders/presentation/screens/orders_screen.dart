@@ -1,23 +1,32 @@
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/feature/orders/presentation/widgets/add_order_button.dart';
 import 'package:flutter/material.dart';
-import '../../data/models/order_model.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/feature/orders/logic/cubit/orders_cubit.dart';
+import '../../data/models/order_reponse_model.dart';
 import '../widgets/order_card.dart';
 import '../widgets/search_filter_row.dart';
 
-class OrdersScreen extends StatelessWidget {
+class OrdersScreen extends StatefulWidget {
   const OrdersScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final orders = [
-      OrderModel(id: "#345567", status: "Delivered", date: "2025-09-20"),
-      OrderModel(id: "#345568", status: "Cancelled", date: "2025-09-18"),
-      OrderModel(id: "#345569", status: "Pending", date: "2025-09-15"),
-      OrderModel(id: "#345570", status: "Delivered", date: "2025-09-14"),
-      OrderModel(id: "#345571", status: "InTransit", date: "2025-09-12"),
-    ];
+  State<OrdersScreen> createState() => _OrdersScreenState();
+}
 
+class _OrdersScreenState extends State<OrdersScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Fetch orders when the screen is initialized
+    // Use addPostFrameCallback to ensure context.read is available
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<OrdersCubit>().getAllOrders();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       body: Padding(
@@ -34,11 +43,38 @@ class OrdersScreen extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
 
+            const SizedBox(height: 10),
+
+            // Orders list driven by OrdersCubit
             Expanded(
-              child: ListView.separated(
-                itemCount: orders.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 10),
-                itemBuilder: (_, index) => OrderCard(order: orders[index]),
+              child: BlocBuilder<OrdersCubit, OrdersState>(
+                builder: (context, state) {
+                  if (state is OrdersLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  if (state is OrdersError) {
+                    return Center(child: Text(state.message));
+                  }
+
+                  if (state is OrdersLoaded) {
+                    final ordersResponse = state.ordersResponse;
+                    final items = ordersResponse.items;
+
+                    if (items.isEmpty) {
+                      return const Center(child: Text('No orders found'));
+                    }
+
+                    return ListView.separated(
+                      itemCount: items.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 10),
+                      itemBuilder: (_, index) => OrderCard(order: items[index]),
+                    );
+                  }
+
+                  // Initial / fallback
+                  return const SizedBox.shrink();
+                },
               ),
             ),
           ],

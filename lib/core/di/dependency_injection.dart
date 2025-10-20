@@ -29,6 +29,8 @@ import 'package:chainly/feature/home/data/repos/forecasting_repo.dart';
 import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
+import 'package:chainly/feature/orders/data/repos/orders_repo.dart';
+import 'package:chainly/feature/orders/logic/cubit/orders_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -41,7 +43,6 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton(() => Dio());
   getIt.registerLazySingleton<ApiService>(() => ApiService(getIt<Dio>()));
 
-  // TokenStorage (قبل أي حاجة تستخدمه)
   getIt.registerLazySingleton<TokenStorage>(() => TokenStorage());
 
   // Auth
@@ -122,16 +123,22 @@ Future<void> setupGetIt() async {
   );
   getIt.registerFactory(() => ReportSummaryCubit(getIt<ReportSummaryRepo>()));
 
-  // Order Feature
+  // Chatbot - Order Tracking
   getIt.registerLazySingleton<OrderRepository>(
     () => OrderRepository(getIt<ApiService>()),
   );
-  getIt.registerFactory<OrderCubit>(() => OrderCubit(getIt<OrderRepository>()));
 
+  getIt.registerFactory<OrderCubit>(() => OrderCubit(getIt<OrderRepository>()));
   // Production Lines for insights
   getIt.registerFactory(
     () => ProductionLinesCubit(getIt<ProductionLineRepo>()),
   );
+  //Orders feature
+  getIt.registerLazySingleton<OrdersRepository>(
+    () => OrdersRepository(getIt<ApiService>()),
+  );
+  getIt.registerFactory(() => OrdersCubit(getIt<OrdersRepository>()));
+  
 
   print('OrderCubit registered: ${getIt.isRegistered<OrderCubit>()}');
 }
