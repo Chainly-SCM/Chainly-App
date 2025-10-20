@@ -1,4 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/pagination_widget.dart';
@@ -99,7 +100,6 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                   },
                 ),
               ),
-              const SizedBox(height: 20),
 
               // ---------- Pagination ----------
               BlocBuilder<AllMaterialsCubit, MaterialsState>(
@@ -112,10 +112,11 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                     currentPage = context.read<AllMaterialsCubit>().currentPage;
                   }
 
-                  return PaginationWidget(
-                    totalPages: totalPages,
+                  return AppPagination(
                     currentPage: currentPage,
-                    onPageChange: (page) {
+                    totalPages: totalPages,
+                    onPageChanged: (page) {
+                      setState(() => currentPage = page);
                       _fetchPage(page: page, query: searchQuery);
                     },
                   );

@@ -47,17 +47,13 @@ class OrderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      order.code,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
-                      ),
+                      '#${order.orderId.toString()}',
+                      style: AppTextStyles.urbanist16Bold(fontSize: 14),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Order ID: ${order.orderId}',
-                      style: TextStyle(
-                        fontSize: 12,
+                      '${order.code}',
+                      style: AppTextStyles.urbanist14Regular().copyWith(
                         color: Colors.grey.shade600,
                       ),
                     ),
@@ -107,10 +103,8 @@ class OrderCard extends StatelessWidget {
       ),
       child: Text(
         status,
-        style: TextStyle(
-          color: textColor,
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
+        style: AppTextStyles.urbanist14Medium(
+          color: AppColors.black.withOpacity(0.8),
         ),
       ),
     );

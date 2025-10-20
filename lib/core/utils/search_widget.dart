@@ -3,8 +3,9 @@ import 'package:flutter/material.dart';
 
 class SearchBarWidget extends StatelessWidget {
   final String SearchOnText;
+  final TextEditingController? controller;
   final Function(String)? onSearchChanged;
-  const SearchBarWidget({super.key, required this.SearchOnText,  this.onSearchChanged});
+  const SearchBarWidget({super.key, required this.SearchOnText, this.controller, this.onSearchChanged});
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +24,8 @@ class SearchBarWidget extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: TextField(
+                controller: TextEditingController(),
+                onChanged: onSearchChanged,
                 decoration: InputDecoration(
                   border: InputBorder.none,
                   hintText: SearchOnText,
