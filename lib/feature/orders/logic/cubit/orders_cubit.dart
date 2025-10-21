@@ -12,12 +12,19 @@ class OrdersCubit extends Cubit<OrdersState> {
 
   /// Fetch all orders from the repository
   /// Fetch all orders from the repository. Supports server-side pagination.
-  Future<void> getAllOrders({int page = 1, int pageSize = 10}) async {
+  Future<void> getAllOrders({
+    int page = 1,
+    int pageSize = 10,
+    String? search,
+    String? status,
+  }) async {
     emit(OrdersLoading());
     try {
       final ordersResponse = await ordersRepository.getAllOrders(
         page: page,
         pageSize: pageSize,
+        search: search,
+        status: status,
       );
       emit(OrdersLoaded(ordersResponse));
     } catch (e) {

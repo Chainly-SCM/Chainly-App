@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/app_pagination_widget.dart';
@@ -19,6 +21,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
   int currentPage = 1;
   int totalPages = 1;
   final int pageSize = 10;
+  final TextEditingController _searchController = TextEditingController();
+  String? selectedStatus;
+  Timer? _debounce;
   @override
   void initState() {
     super.initState();
@@ -33,6 +38,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
     context.read<OrdersCubit>().getAllOrders(
       page: currentPage,
       pageSize: pageSize,
+      search: _searchController.text.isNotEmpty ? _searchController.text : null,
+      status: selectedStatus,
     );
   }
 
@@ -46,7 +53,22 @@ class _OrdersScreenState extends State<OrdersScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             verticalSpace(40),
-            const SearchFilterRow(),
+            SearchFilterRow(
+              controller: _searchController,
+              onSearchChanged: (value) {
+                // debounce search
+                _debounce?.cancel();
+                _debounce = Timer(const Duration(milliseconds: 500), () {
+                  currentPage = 1;
+                  _loadOrders();
+                });
+              },
+              onFilterApplied: (status) {
+                selectedStatus = status;
+                currentPage = 1;
+                _loadOrders();
+              },
+            ),
             const SizedBox(height: 20),
             Text("Orders", style: AppTextStyles.urbanist18Bold()),
             // Orders list driven by OrdersCubit
@@ -113,5 +135,12 @@ class _OrdersScreenState extends State<OrdersScreen> {
       ),
       floatingActionButton: const AddOrderButton(),
     );
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _debounce?.cancel();
+    super.dispose();
   }
 }
