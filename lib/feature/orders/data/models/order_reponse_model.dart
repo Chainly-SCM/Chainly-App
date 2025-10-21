@@ -1,3 +1,6 @@
+
+import 'package:chainly/feature/orders/data/models/tracking_model.dart';
+
 class OrdersResponse {
   final int totalCount;
   final int pageNumber;
@@ -42,12 +45,14 @@ class OrderItem {
   final int orderId;
   final String code;
   final String lastStatus;
+  final List<TrackingEntry> trackings;
 
   OrderItem({
     required this.id,
     required this.orderId,
     required this.code,
     required this.lastStatus,
+    this.trackings = const [],
   });
 
   factory OrderItem.fromJson(Map<String, dynamic> json) {
@@ -56,6 +61,10 @@ class OrderItem {
       orderId: json['orderId'] ?? 0,
       code: json['code'] ?? '',
       lastStatus: json['lastStatus'] ?? '',
+      trackings: (json['trackings'] as List<dynamic>?)
+              ?.map((e) => TrackingEntry.fromJson(e))
+              .toList() ??
+          [],
     );
   }
 
@@ -65,6 +74,8 @@ class OrderItem {
       'orderId': orderId,
       'code': code,
       'lastStatus': lastStatus,
+      'trackings': trackings.map((e) => e.toJson()).toList(),
     };
   }
 }
+

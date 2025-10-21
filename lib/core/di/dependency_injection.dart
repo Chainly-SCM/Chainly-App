@@ -31,6 +31,8 @@ import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.d
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/orders/data/repos/orders_repo.dart';
 import 'package:chainly/feature/orders/logic/cubit/orders_cubit.dart';
+import 'package:chainly/feature/orders/data/repos/order_tracking_repo.dart';
+import 'package:chainly/feature/orders/logic/cubit/order_tracking_cubit.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -138,7 +140,13 @@ Future<void> setupGetIt() async {
     () => OrdersRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(() => OrdersCubit(getIt<OrdersRepository>()));
-  
+  // Order tracking repository & cubit
+  getIt.registerLazySingleton<OrderTrackingRepository>(
+    () => OrderTrackingRepository(getIt<ApiService>()),
+  );
+  getIt.registerFactory(
+    () => OrderTrackingCubit(getIt<OrderTrackingRepository>()),
+  );
 
   print('OrderCubit registered: ${getIt.isRegistered<OrderCubit>()}');
 }

@@ -1,4 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/feature/orders/data/repos/order_tracking_repo.dart';
+import 'package:chainly/feature/orders/logic/cubit/order_tracking_cubit.dart';
 import '../../data/models/order_reponse_model.dart';
 import '../screens/order_details_screen.dart';
 
@@ -14,7 +16,14 @@ class OrderCard extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => OrderDetailsScreen(order: order)),
+          MaterialPageRoute(
+            builder: (_) => BlocProvider(
+              create: (context) => OrderTrackingCubit(
+                OrderTrackingRepository(getIt<ApiService>()),
+              )..fetchTrackings(order.orderId),
+              child: OrderDetailsScreen(order: order),
+            ),
+          ),
         );
       },
       child: Container(

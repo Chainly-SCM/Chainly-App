@@ -53,4 +53,5 @@ class ApiConstants {
   static const String chatbotTrackOrder = "Orders/:code/update";
   //================================Order Feature=============================//
   static const String getAllOrders = "Orders";
+  static const String getOrderTracking = "Orders/{orderId}/tracking";
 }
