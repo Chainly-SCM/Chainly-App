@@ -37,8 +37,16 @@ class AllMaterialsCubit extends Cubit<MaterialsState> {
       sortOrder: sortOrder ?? _sortOrder, // pass current order if none
     );
 
-    if (pageNumber == 1) _materials.clear();
-    _materials.addAll(result.items);
+    // If `loadMore` is true we append (infinite-scroll behavior).
+    // For explicit pagination (default) we replace the current list
+    // so page N shows only that page's items.
+    if (loadMore) {
+      _materials.addAll(result.items);
+    } else {
+      _materials
+        ..clear()
+        ..addAll(result.items);
+    }
     currentPage = pageNumber;
     totalPages = result.totalPages;
     _hasMore = currentPage < totalPages;

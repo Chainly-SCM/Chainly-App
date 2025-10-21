@@ -144,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        verticalSpace(10),
+                        verticalSpace(5),
                         ...products
                             .take(3)
                             .map(

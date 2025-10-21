@@ -94,7 +94,7 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
                 const BackScreenHeader(text: "Rising Demands"),
                 verticalSpace(15),
                 SearchBarWidget(
-                  SearchOnText: "Search products...",
+                  searchOnText: "Search products...",
                   onSearchChanged: _onSearchChanged,
                   controller: _searchController,
                 ),

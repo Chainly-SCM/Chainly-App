@@ -48,7 +48,7 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
             children: [
               const SizedBox(height: 20),
               SearchBarWidget(
-                SearchOnText: 'Search Supplies...',
+                searchOnText: 'Search Supplies...',
                 onSearchChanged: (value) {
                   // reload page 1 whenever query changes
                   _fetchPage(page: 1, query: value.trim());
