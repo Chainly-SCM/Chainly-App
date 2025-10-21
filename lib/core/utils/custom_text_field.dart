@@ -17,6 +17,7 @@ class CustomTextFormField extends StatelessWidget {
     this.suffixIcon,
     this.hasSuffixIcon = false,
     this.hasPrefixIcon = true,
+    this.fillcolor = AppColors.textFieldBackground,
   });
 
   final void Function(String value)? onChanged;
@@ -30,6 +31,7 @@ class CustomTextFormField extends StatelessWidget {
   String? Function(String?)? validator;
   bool hasSuffixIcon;
   bool hasPrefixIcon;
+  Color fillcolor;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +46,7 @@ class CustomTextFormField extends StatelessWidget {
 
         decoration: InputDecoration(
           filled: true,
-          fillColor: AppColors.textFieldBackground,
+          fillColor: fillcolor,
           hintText: hintText,
           labelText: labelText,
           labelStyle: AppTextStyles.urbanist16Regular(color: AppColors.grey),

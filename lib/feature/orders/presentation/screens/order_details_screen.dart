@@ -21,8 +21,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    idController.text = widget.order.code;
-    publicCodeController.text = '#publiccode';
+    // Use real order data passed from the list
+    idController.text = widget.order.orderId.toString();
+    publicCodeController.text = widget.order.code.isNotEmpty
+        ? '${widget.order.code}'
+        : '';
   }
 
   void toggleEditMode() {
@@ -54,6 +57,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
             const SizedBox(height: 24),
 
+            const SizedBox(height: 16),
+
             OrderInfoSection(
               isEditMode: isEditMode,
               isEditing: editingSection == 'orderInfo',
@@ -70,13 +75,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ),
             const SizedBox(height: 16),
 
+            // First tracking step reflects the current/last status from the order
             EditableLocationWidget(
-              title: "Company's Location 1",
-              status: "Shipped",
+              title: "Current Status",
+              status: widget.order.lastStatus,
               isEditMode: isEditMode,
-              isEditing: editingSection == "Company's Location 1",
-              toggleSection: () => toggleSection("Company's Location 1"),
+              isEditing: editingSection == "Current Status",
+              toggleSection: () => toggleSection("Current Status"),
             ),
+
+            // Other steps remain as examples (replace when API provides full tracking details)
             EditableLocationWidget(
               title: "Company's Location 2",
               status: "InTransit",
