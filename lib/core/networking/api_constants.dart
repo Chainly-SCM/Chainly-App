@@ -51,6 +51,8 @@ class ApiConstants {
   static const String getStatusOfScanner = "Orders/statuses";
   static const String postScanner = "Orders/create-order-tracking";
   static const String chatbotTrackOrder = "Orders/:code/update";
-
-
+  //================================Order Feature=============================//
+  static const String getAllOrders = "Orders";
+  static const String getOrderTracking = "Orders/{orderId}/tracking";
+  static const String importOrders = "Orders/import";
 }

@@ -43,9 +43,12 @@ import 'package:chainly/feature/home/data/repos/insights_repo.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/feature/home/presentation/screens/all_rising_demands.dart';
+import 'package:chainly/feature/home/presentation/screens/home_screen.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/feature/nav_bar/nav_bar.dart';
 import 'package:chainly/feature/onboarding/onboarding.dart';
+import 'package:chainly/feature/orders/data/repos/orders_repo.dart';
+import 'package:chainly/feature/orders/logic/cubit/orders_cubit.dart';
 
 class AppRouter {
   Route<dynamic> generateRoute(RouteSettings settings) {
@@ -151,44 +154,24 @@ class AppRouter {
               ),
               BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
               //order cubit
-              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
+              BlocProvider<OrdersCubit>(
+                create: (context) => OrdersCubit(getIt<OrdersRepository>()),
+              ),
             ],
             child: NavBarScreen(),
           ),
         );
-      //main app screens - This should only be used when not in NavBar context
+
       case Routes.home:
-        // Redirect to navBar instead of showing HomeScreen directly
+        return MaterialPageRoute(builder: (_) => HomeScreen());
+        //===================Orders==============================//
+      case Routes.orders:
         return MaterialPageRoute(
-          builder: (_) => MultiBlocProvider(
-            providers: [
-              BlocProvider<ForecastingCubit>(
-                create: (_) => ForecastingCubit(getIt<ForecastingRepo>()),
-              ),
-              BlocProvider<InsightsCubit>(
-                create: (_) => InsightsCubit(getIt<InsightsRepo>()),
-              ),
-              BlocProvider<ReportsCubit>(create: (_) => getIt<ReportsCubit>()),
-              BlocProvider<AllMaterialsCubit>(
-                create: (_) => getIt<AllMaterialsCubit>(),
-              ),
-              BlocProvider<SuppliersCubit>(
-                create: (_) => SuppliersCubit(getIt<SuppliersRepository>()),
-              ),
-              BlocProvider<ReportSummaryCubit>(
-                create: (_) => getIt<ReportSummaryCubit>(),
-              ),
-              BlocProvider<ProductionLinesCubit>(
-                create: (_) => getIt<ProductionLinesCubit>(),
-              ),
-              BlocProvider<ScannerCubit>(create: (_) => getIt<ScannerCubit>()),
-              BlocProvider<OrderCubit>(create: (_) => getIt<OrderCubit>()),
-            ],
-            child: NavBarScreen(),
+          builder: (_) => BlocProvider(
+            create: (context) => OrdersCubit(getIt<OrdersRepository>()),
+            child: OrdersScreen(),
           ),
         );
-      case Routes.orders:
-        return MaterialPageRoute(builder: (_) => OrdersScreen());
       case Routes.supplies:
         return MaterialPageRoute(
           builder: (_) => BlocProvider<AllMaterialsCubit>(
@@ -258,7 +241,7 @@ class AppRouter {
             child: ScannerScreen(),
           ),
         );
-
+      //===================ChatBot ==============================//
       case Routes.chatBot:
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(

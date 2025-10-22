@@ -1,37 +1,39 @@
+import 'package:chainly/core/utils/search_widget.dart';
 import 'package:flutter/material.dart';
 import '../screens/filter_screen.dart';
 
 class SearchFilterRow extends StatelessWidget {
-  const SearchFilterRow({super.key});
+  final TextEditingController? controller;
+  final ValueChanged<String?>? onSearchChanged;
+  final ValueChanged<String?>? onFilterApplied;
+
+  const SearchFilterRow({
+    super.key,
+    this.controller,
+    this.onSearchChanged,
+    this.onFilterApplied,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
         Expanded(
-          child: Container(
-            height: 40,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade200,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              children: const [
-                SizedBox(width: 8),
-                Icon(Icons.search, color: Colors.grey),
-                SizedBox(width: 8),
-                Text("Search...", style: TextStyle(color: Colors.grey)),
-              ],
-            ),
+          child: SearchBarWidget(
+            searchOnText: "Search orders...",
+            controller: controller,
+            onSearchChanged: (value) => onSearchChanged?.call(value),
           ),
         ),
         const SizedBox(width: 10),
         buildIconButton(
-          onTap:
-              () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const FilterScreen()),
-              ),
+          onTap: () async {
+            final selected = await Navigator.push<String?>(
+              context,
+              MaterialPageRoute(builder: (_) => const FilterScreen()),
+            );
+            if (selected != null) onFilterApplied?.call(selected);
+          },
           icon: Icons.filter_list,
         ),
       ],

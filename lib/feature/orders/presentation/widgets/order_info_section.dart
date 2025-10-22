@@ -1,3 +1,4 @@
+import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import '../widgets/info_field.dart';
@@ -33,7 +34,12 @@ class OrderInfoSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              Image.asset(AppImages.order, width: 24, height: 24, color: Colors.black54),
+              Image.asset(
+                AppImages.order,
+                width: 24,
+                height: 24,
+                color: Colors.black54,
+              ),
               const SizedBox(width: 8),
               const Text(
                 'Order Information',
@@ -49,24 +55,24 @@ class OrderInfoSection extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           isEditing
-              ? TextFormField(
+              ? CustomTextFormField(
                   controller: idController,
-                  decoration: const InputDecoration(
-                    labelText: 'Order ID',
-                    border: OutlineInputBorder(),
-                  ),
+                  labelText: 'Order ID',
+                  fillcolor: Colors.white,
                 )
               : InfoField(text: orderId),
           const SizedBox(height: 12),
           isEditing
-              ? TextFormField(
+              ? CustomTextFormField(
                   controller: publicCodeController,
-                  decoration: const InputDecoration(
-                    labelText: 'Public Code',
-                    border: OutlineInputBorder(),
-                  ),
+                  labelText: 'Public Code',
+                  fillcolor: Colors.white,
                 )
-              : const InfoField(text: '#publiccode'),
+              : InfoField(
+                  text: publicCodeController.text.isNotEmpty
+                      ? publicCodeController.text
+                      : 'N/A',
+                ),
         ],
       ),
     );

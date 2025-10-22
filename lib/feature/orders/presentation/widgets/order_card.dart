@@ -1,9 +1,11 @@
 import 'package:chainly/core/helpers/exports.dart';
-import '../../data/models/order_model.dart';
+import 'package:chainly/feature/orders/data/repos/order_tracking_repo.dart';
+import 'package:chainly/feature/orders/logic/cubit/order_tracking_cubit.dart';
+import '../../data/models/order_reponse_model.dart';
 import '../screens/order_details_screen.dart';
 
 class OrderCard extends StatelessWidget {
-  final OrderModel order;
+  final OrderItem order;
 
   const OrderCard({super.key, required this.order});
 
@@ -14,7 +16,14 @@ class OrderCard extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => OrderDetailsScreen(order: order)),
+          MaterialPageRoute(
+            builder: (_) => BlocProvider(
+              create: (context) => OrderTrackingCubit(
+                OrderTrackingRepository(getIt<ApiService>()),
+              )..fetchTrackings(order.orderId),
+              child: OrderDetailsScreen(order: order),
+            ),
+          ),
         );
       },
       child: Container(
@@ -47,16 +56,13 @@ class OrderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      order.id,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14,
-                      ),
+                      '#${order.orderId.toString()}',
+                      style: AppTextStyles.urbanist16Bold(fontSize: 14),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      order.date, style: TextStyle(
-                        fontSize: 12,
+                      '${order.code.length > 15 ? order.code.substring(0, 15) + '...' : order.code}',
+                      style: AppTextStyles.urbanist14Regular().copyWith(
                         color: Colors.grey.shade600,
                       ),
                     ),
@@ -65,7 +71,7 @@ class OrderCard extends StatelessWidget {
               ],
             ),
 
-            _buildStatusBadge(order.status),
+            _buildStatusBadge(order.lastStatus),
           ],
         ),
       ),
@@ -106,10 +112,8 @@ class OrderCard extends StatelessWidget {
       ),
       child: Text(
         status,
-        style: TextStyle(
-          color: textColor,
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
+        style: AppTextStyles.urbanist14Medium(
+          color: AppColors.black.withOpacity(0.8),
         ),
       ),
     );

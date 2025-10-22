@@ -1,8 +1,23 @@
 import '../../../../core/helpers/exports.dart';
 import '../widgets/custom_buttons.dart';
 
-class FilterScreen extends StatelessWidget {
+class FilterScreen extends StatefulWidget {
   const FilterScreen({super.key});
+
+  @override
+  State<FilterScreen> createState() => _FilterScreenState();
+}
+
+class _FilterScreenState extends State<FilterScreen> {
+  String? selectedStatus;
+
+  final List<Map<String, dynamic>> statuses = [
+    {'text': 'Delivered', 'color': AppColors.primary},
+    {'text': 'Cancelled', 'color': Colors.red},
+    {'text': 'Pending', 'color': Colors.purple},
+    {'text': 'InTransit', 'color': Colors.blue},
+    {'text': 'Shipped', 'color': Colors.orange},
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -38,37 +53,24 @@ class FilterScreen extends StatelessWidget {
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: const [
-                  StatusChip(
-                    text: "Delivered",
-                    selected: false,
-                    color: AppColors.primary,
-                  ),
-                  SizedBox(width: 10),
-                  StatusChip(
-                    text: "Cancelled",
-                    selected: false,
-                    color: Colors.red,
-                  ),
-                  SizedBox(width: 10),
-                  StatusChip(
-                    text: "Pending",
-                    selected: false,
-                    color: Colors.purple,
-                  ),
-                  SizedBox(width: 10),
-                  StatusChip(
-                    text: "InTransit",
-                    selected: false,
-                    color: Colors.blue,
-                  ),
-                  SizedBox(width: 10),
-                  StatusChip(
-                    text: "Shipped",
-                    selected: false,
-                    color: Colors.orange,
-                  ),
-                ],
+                children: statuses.map((s) {
+                  final text = s['text'] as String;
+                  final color = s['color'] as Color;
+                  final isSelected = selectedStatus == text;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: GestureDetector(
+                      onTap: () => setState(
+                        () => selectedStatus = isSelected ? null : text,
+                      ),
+                      child: StatusChip(
+                        text: text,
+                        selected: isSelected,
+                        color: color,
+                      ),
+                    ),
+                  );
+                }).toList(),
               ),
             ),
 
@@ -87,7 +89,10 @@ class FilterScreen extends StatelessWidget {
                 const SizedBox(width: 16),
                 Expanded(
                   flex: 1,
-                  child: CustomButton(text: "Apply Filter", onPressed: () {}),
+                  child: CustomButton(
+                    text: "Apply Filter",
+                    onPressed: () => Navigator.pop(context, selectedStatus),
+                  ),
                 ),
               ],
             ),

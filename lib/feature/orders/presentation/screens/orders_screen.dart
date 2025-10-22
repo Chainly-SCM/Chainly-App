@@ -1,23 +1,50 @@
+import 'dart:async';
+
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:chainly/feature/orders/presentation/widgets/add_order_button.dart';
 import 'package:flutter/material.dart';
-import '../../data/models/order_model.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/feature/orders/logic/cubit/orders_cubit.dart';
 import '../widgets/order_card.dart';
 import '../widgets/search_filter_row.dart';
 
-class OrdersScreen extends StatelessWidget {
+class OrdersScreen extends StatefulWidget {
   const OrdersScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final orders = [
-      OrderModel(id: "#345567", status: "Delivered", date: "2025-09-20"),
-      OrderModel(id: "#345568", status: "Cancelled", date: "2025-09-18"),
-      OrderModel(id: "#345569", status: "Pending", date: "2025-09-15"),
-      OrderModel(id: "#345570", status: "Delivered", date: "2025-09-14"),
-      OrderModel(id: "#345571", status: "InTransit", date: "2025-09-12"),
-    ];
+  State<OrdersScreen> createState() => _OrdersScreenState();
+}
 
+class _OrdersScreenState extends State<OrdersScreen> {
+  int currentPage = 1;
+  int totalPages = 1;
+  final int pageSize = 10;
+  final TextEditingController _searchController = TextEditingController();
+  String? selectedStatus;
+  Timer? _debounce;
+  @override
+  void initState() {
+    super.initState();
+    // Fetch orders when the screen is initialized
+    // Use addPostFrameCallback to ensure context.read is available
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadOrders();
+    });
+  }
+
+  void _loadOrders() {
+    context.read<OrdersCubit>().getAllOrders(
+      page: currentPage,
+      pageSize: pageSize,
+      search: _searchController.text.isNotEmpty ? _searchController.text : null,
+      status: selectedStatus,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       body: Padding(
@@ -26,25 +53,94 @@ class OrdersScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             verticalSpace(40),
-            const SearchFilterRow(),
-            const SizedBox(height: 20),
-
-            const Text(
-              "Orders",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            SearchFilterRow(
+              controller: _searchController,
+              onSearchChanged: (value) {
+                // debounce search
+                _debounce?.cancel();
+                _debounce = Timer(const Duration(milliseconds: 500), () {
+                  currentPage = 1;
+                  _loadOrders();
+                });
+              },
+              onFilterApplied: (status) {
+                selectedStatus = status;
+                currentPage = 1;
+                _loadOrders();
+              },
             ),
-
+            const SizedBox(height: 20),
+            Text("Orders", style: AppTextStyles.urbanist18Bold()),
+            // Orders list driven by OrdersCubit
             Expanded(
-              child: ListView.separated(
-                itemCount: orders.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 10),
-                itemBuilder: (_, index) => OrderCard(order: orders[index]),
+              child: BlocBuilder<OrdersCubit, OrdersState>(
+                builder: (context, state) {
+                  if (state is OrdersLoading) {
+                    return Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    );
+                  }
+
+                  if (state is OrdersError) {
+                    return Center(child: Text(state.message));
+                  }
+
+                  if (state is OrdersLoaded) {
+                    final ordersResponse = state.ordersResponse;
+                    final items = ordersResponse.items;
+
+                    // update pagination info from response
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      setState(() {
+                        totalPages = ordersResponse.totalPages > 0
+                            ? ordersResponse.totalPages
+                            : 1;
+                        currentPage = ordersResponse.pageNumber > 0
+                            ? ordersResponse.pageNumber
+                            : currentPage;
+                      });
+                    });
+
+                    if (items.isEmpty) {
+                      return const Center(child: Text('No orders found'));
+                    }
+
+                    return ListView.separated(
+                      itemCount: items.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 10),
+                      itemBuilder: (_, index) => OrderCard(order: items[index]),
+                    );
+                  }
+
+                  // Initial / fallback
+                  return const SizedBox.shrink();
+                },
               ),
             ),
+            // Pagination controls
+            if (totalPages > 1) verticalSpace(20),
+            AppPagination(
+              currentPage: currentPage,
+              totalPages: totalPages,
+              onPageChanged: (page) {
+                setState(() => currentPage = page);
+                _loadOrders();
+              },
+            ),
+            verticalSpace(50),
           ],
         ),
       ),
       floatingActionButton: const AddOrderButton(),
     );
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _debounce?.cancel();
+    super.dispose();
   }
 }

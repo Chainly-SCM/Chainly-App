@@ -24,7 +24,7 @@ class SuppliersScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SearchBarWidget(SearchOnText: "Search suppliers..."),
+              const SearchBarWidget(searchOnText: "Search suppliers..."),
               const SizedBox(height: 36),
               const TitleWidget(),
               const SizedBox(height: 26),

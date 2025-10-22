@@ -1,3 +1,4 @@
+import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import '../widgets/info_field.dart';
@@ -6,6 +7,10 @@ import '../widgets/expandable_location.dart';
 class EditableLocationWidget extends StatelessWidget {
   final String title;
   final String status;
+  final String? date;
+  final String? name;
+  final String? notes;
+  final Function()? onOpenMap;
   final bool isEditMode;
   final bool isEditing;
   final VoidCallback toggleSection;
@@ -14,6 +19,10 @@ class EditableLocationWidget extends StatelessWidget {
     super.key,
     required this.title,
     required this.status,
+    this.date,
+    this.name,
+    this.notes,
+    this.onOpenMap,
     required this.isEditMode,
     required this.isEditing,
     required this.toggleSection,
@@ -27,24 +36,18 @@ class EditableLocationWidget extends StatelessWidget {
       onEdit: isEditMode ? toggleSection : null,
       fields: [
         isEditing
-            ? TextFormField(
-                decoration: const InputDecoration(labelText: 'Date', border: OutlineInputBorder()),
-              )
-            : const InfoField(text: '02.09.2025', image: AppImages.date),
+            ? CustomTextFormField(labelText: 'Date')
+            : InfoField(text: date ?? 'Unknown date', image: AppImages.date),
         const SizedBox(height: 8),
         isEditing
-            ? TextFormField(
-                decoration: const InputDecoration(labelText: 'Name', border: OutlineInputBorder()),
-              )
-            : const InfoField(text: 'Adham Sherif', image: AppImages.face),
+            ? CustomTextFormField(labelText: 'Name')
+            : InfoField(text: name ?? 'Unknown name', image: AppImages.face),
         const SizedBox(height: 8),
         isEditing
-            ? TextFormField(
-                decoration: const InputDecoration(labelText: 'Notes', border: OutlineInputBorder()),
-              )
-            : const InfoField(text: 'Notes', image: AppImages.notes),
+            ? CustomTextFormField(labelText: 'Notes')
+            : InfoField(text: notes ?? 'No notes', image: AppImages.notes),
       ],
-      onOpenMap: () {},
+      onOpenMap: onOpenMap,
     );
   }
 }

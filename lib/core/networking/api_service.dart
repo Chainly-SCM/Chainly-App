@@ -10,8 +10,8 @@ class ApiService {
 
   ApiService(this.dio) {
     dio.options.baseUrl = ApiConstants.apiBaseUrl;
-    dio.options.connectTimeout = const Duration(seconds: 5);
-    dio.options.receiveTimeout = const Duration(seconds: 5);
+    dio.options.connectTimeout = const Duration(minutes: 1);
+    dio.options.receiveTimeout = const Duration(minutes: 1);
 
     dio.interceptors.add(
       InterceptorsWrapper(
@@ -64,7 +64,7 @@ class ApiService {
     String endpoint, {
     Map<String, dynamic>? queryParameters,
     Options? options,
-    bool forcePlain = false, // 👈 باراميتر جديد
+    bool forcePlain = false,
   }) async {
     final mergedOptions =
         options ??
