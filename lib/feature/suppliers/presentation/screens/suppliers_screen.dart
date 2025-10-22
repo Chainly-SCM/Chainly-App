@@ -2,52 +2,170 @@ import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/feature/suppliers/presentation/screens/SupplierInfo.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/add_button.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/pagination_widget.dart';
+import 'package:chainly/feature/suppliers/logic/cubit/suppliers_cubit.dart';
+import 'package:chainly/feature/suppliers/data/repos/suppliers_repo.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
 
-class SuppliersScreen extends StatelessWidget {
+class SuppliersScreen extends StatefulWidget {
   SuppliersScreen({super.key});
 
-  final List<Map<String, dynamic>> suppliers = List.generate(
-    25,
-    (i) => {"name": "Supplier ${i + 1}", "distance": 5 + i * 2},
-  );
+  @override
+  State<SuppliersScreen> createState() => _SuppliersScreenState();
+}
 
-  String formatDistance(dynamic distance) => "$distance km";
+class _SuppliersScreenState extends State<SuppliersScreen> {
+  late final SuppliersCubit cubit;
+  String? search;
+  String? sortType; // 'asc' or 'desc'
+  int currentPage = 1;
+  final int pageSize = 10;
+  final TextEditingController _searchCtrl = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    // create repository + cubit using the existing ApiService from GetIt
+    final repo = SuppliersRepository(getIt<ApiService>());
+    cubit = SuppliersCubit(repo);
+    _loadPage();
+  }
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    cubit.close();
+    super.dispose();
+  }
+
+  void _loadPage({int page = 1}) {
+    currentPage = page;
+    cubit.loadSuppliers(
+      page: page,
+      pageSize: pageSize,
+      search: search,
+      sortType: sortType,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 20, 24, 90),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SearchBarWidget(searchOnText: "Search suppliers..."),
-              const SizedBox(height: 36),
-              const TitleWidget(),
-              const SizedBox(height: 26),
-              const HeaderRow(),
-              const Divider(thickness: 1, height: 24),
-
-              Expanded(
-                child: PaginatedListView<Map<String, dynamic>>(
-                  items: suppliers,
-                  itemsPerPage: 5,
-                  itemBuilder: (context, item) {
-                    return SupplierItem(
-                      name: item['name'],
-                      distance: formatDistance(item['distance']),
-                    );
+    return BlocProvider.value(
+      value: cubit,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(24, 20, 24, 90),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SearchBarWidget(
+                  searchOnText: 'Search suppliers...',
+                  controller: _searchCtrl,
+                  onSearchChanged: (v) {
+                    search = v;
+                    // simple behavior: reload from first page on search changes
+                    _loadPage(page: 1);
                   },
                 ),
-              ),
-            ],
+                const SizedBox(height: 12),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const TitleWidget(),
+                    Row(
+                      children: [
+                        const Text('Sort:'),
+                        const SizedBox(width: 8),
+                        DropdownButton<String>(
+                          value: sortType,
+                          hint: const Text('Distance'),
+                          items: const [
+                            DropdownMenuItem(value: 'asc', child: Text('Asc')),
+                            DropdownMenuItem(
+                              value: 'desc',
+                              child: Text('Desc'),
+                            ),
+                          ],
+                          onChanged: (v) {
+                            setState(() => sortType = v);
+                            _loadPage(page: 1);
+                          },
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+                const HeaderRow(),
+                const Divider(thickness: 1, height: 24),
+
+                Expanded(
+                  child: BlocBuilder<SuppliersCubit, SuppliersState>(
+                    builder: (context, state) {
+                      if (state is SuppliersLoading) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+
+                      if (state is SuppliersError) {
+                        return Center(child: Text('Error: ${state.message}'));
+                      }
+
+                      if (state is SuppliersLoaded) {
+                        final resp = state.response;
+                        final suppliers = resp.items;
+
+                        if (suppliers.isEmpty) {
+                          return const Center(
+                            child: Text('No suppliers found'),
+                          );
+                        }
+
+                        return Column(
+                          children: [
+                            Expanded(
+                              child: ListView.separated(
+                                itemCount: suppliers.length,
+                                separatorBuilder: (_, __) => const Divider(
+                                  thickness: 0.8,
+                                  height: 28,
+                                  color: Colors.grey,
+                                ),
+                                itemBuilder: (context, index) {
+                                  final s = suppliers[index];
+                                  return SupplierItem(
+                                    name: s.name,
+                                    distance: s.distance,
+                                  );
+                                },
+                              ),
+                            ),
+
+                            const SizedBox(height: 10),
+                            PaginationWidget(
+                              totalPages: resp.totalPages,
+                              currentPage: resp.pageNumber,
+                              onPageChange: (p) => _loadPage(page: p),
+                            ),
+                          ],
+                        );
+                      }
+
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
+        floatingActionButton: const AddSupplierButton(),
       ),
-      floatingActionButton: const AddSupplierButton(),
     );
   }
 }
@@ -130,7 +248,6 @@ class SupplierList extends StatelessWidget {
   }
 }
 
-/// 🧱 عنصر المورد
 class SupplierItem extends StatelessWidget {
   final String name;
   final String distance;

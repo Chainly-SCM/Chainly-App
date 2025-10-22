@@ -55,4 +55,9 @@ class ApiConstants {
   static const String getAllOrders = "Orders";
   static const String getOrderTracking = "Orders/{orderId}/tracking";
   static const String importOrders = "Orders/import";
+  //================================Suppliers Feature=============================//
+  static const String getAllSuppliers = "Suppliers";
+  static const String getSupplierById = "Suppliers/";//supplierId
+  static const String importSuppliers = "Suppliers/import-suppliers";
+
 }

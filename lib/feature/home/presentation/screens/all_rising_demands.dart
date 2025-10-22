@@ -91,7 +91,7 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
             child: Column(
               children: [
                 verticalSpace(40),
-                const BackScreenHeader(text: "Rising Demands"),
+                BackScreenHeader(context, text: "All Rising Demands"),
                 verticalSpace(15),
                 SearchBarWidget(
                   searchOnText: "Search products...",

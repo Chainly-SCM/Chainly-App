@@ -5,7 +5,7 @@ class BackScreenHeader extends StatelessWidget {
   final String text;
   final String? iconPath;
   final Function()? ontap;
-  const BackScreenHeader({
+  const BackScreenHeader(BuildContext context, {
     super.key,
     required this.text,
     this.iconPath,
