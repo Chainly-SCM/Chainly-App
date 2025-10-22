@@ -1,6 +1,7 @@
 part of 'package:chainly/feature/Auth/auth_imports.dart';
+
 class CustomButton extends StatelessWidget {
-  final String? imagePath; 
+  final String? imagePath;
   final String text;
   final VoidCallback onPressed;
   final bool isOutlined;
@@ -8,7 +9,7 @@ class CustomButton extends StatelessWidget {
 
   const CustomButton({
     super.key,
-    this.imagePath, 
+    this.imagePath,
     required this.text,
     required this.onPressed,
     this.isOutlined = false,
@@ -19,12 +20,12 @@ class CustomButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget label = Text(
       text,
-      style: TextStyle(
+      style: AppTextStyles.urbanist14Medium().copyWith(
         fontSize: fontsize ?? 19,
+        color: AppColors.white,
       ),
     );
 
-  
     return SizedBox(
       width: double.infinity,
       height: 56,

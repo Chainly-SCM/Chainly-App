@@ -95,8 +95,36 @@ class _HomeScreenState extends State<HomeScreen> {
                 },
               ),
               verticalSpace(20),
-              Text("Rising Demands", style: AppTextStyles.urbanist18Bold()),
-              verticalSpace(20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("Rising Demands", style: AppTextStyles.urbanist18Bold()),
+                  Builder(
+                    builder: (context) {
+                      final cubit = context.read<ForecastingCubit>();
+                      return TextButton(
+                        onPressed: () {
+                          Navigator.pushNamed(
+                            context,
+                            Routes.allrisingDemand,
+                          ).then((_) {
+                            cubit.getTopProducts(3);
+                          });
+                        },
+                        child: Text(
+                          "See All",
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.teal,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+              verticalSpace(5),
 
               /// Rising Demands
               BlocBuilder<ForecastingCubit, ForecastingState>(
@@ -113,50 +141,23 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
 
                   if (products.isNotEmpty) {
-                    return SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(" "),
-
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.pushNamed(
-                                    context,
-                                    Routes.allrisingDemand,
-                                  ).then((_) {
-                                    cubit.getTopProducts(3);
-                                  });
-                                },
-                                child: Text(
-                                  "See All",
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.teal,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        verticalSpace(5),
+                        ...products
+                            .take(3)
+                            .map(
+                              (p) => DemandItem(
+                                title: p.name,
+                                stock: "In-Stock: ${p.stock}",
+                                productId: p.id.toString(),
+                                onTap: () =>
+                                    cubit.predictOneProduct(p.id.toString()),
                               ),
-                            ],
-                          ),
-                          verticalSpace(10),
-                          ...products
-                              .take(3)
-                              .map(
-                                (p) => DemandItem(
-                                  title: p.name,
-                                  stock: "In-Stock: ${p.stock}",
-                                  productId: p.id.toString(),
-                                  onTap: () =>
-                                      cubit.predictOneProduct(p.id.toString()),
-                                ),
-                              ),
-                          verticalSpace(70),
-                        ],
-                      ),
+                            ),
+                        verticalSpace(70),
+                      ],
                     );
                   }
 

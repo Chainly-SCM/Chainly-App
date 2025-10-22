@@ -1,3 +1,5 @@
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:flutter/material.dart';
 import 'status_badge.dart';
 
@@ -5,7 +7,7 @@ class ExpandableLocation extends StatelessWidget {
   final String title;
   final String status;
   final List<Widget> fields;
-  final VoidCallback? onOpenMap;
+  final Function()? onOpenMap;
   final VoidCallback? onEdit;
   const ExpandableLocation({
     super.key,
@@ -32,15 +34,17 @@ class ExpandableLocation extends StatelessWidget {
           tilePadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           title: Row(
             children: [
-              const Icon(Icons.location_on_outlined, size: 20),
+              Image.asset(
+                AppImages.location,
+                width: 20,
+                height: 20,
+                color: Colors.black54,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  title.length > 20 ? '${title.substring(0, 20)}...' : title,
+                  style: AppTextStyles.urbanist14Medium(),
                 ),
               ),
               StatusBadge(status: status),
@@ -70,20 +74,15 @@ class ExpandableLocation extends StatelessWidget {
                 children: [
                   ...fields,
                   const SizedBox(height: 12),
-                  ElevatedButton.icon(
-                    onPressed: onOpenMap,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xff2E8B7D),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      minimumSize: const Size(double.infinity, 48),
-                    ),
-                    icon: const Icon(Icons.location_pin, color: Colors.white),
-                    label: const Text(
-                      'Open location in map',
-                      style: TextStyle(color: Colors.white),
-                    ),
+                  CustomButton(
+                    imagePath: AppImages.location,
+                    fontsize: 18,
+                    text: 'Open location in map',
+                    onPressed: () {
+                      if (onOpenMap != null) {
+                        onOpenMap!();
+                      }
+                    },
                   ),
                 ],
               ),

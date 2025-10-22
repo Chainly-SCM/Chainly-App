@@ -27,27 +27,20 @@ class ForecastingCubit extends Cubit<ForecastingState> {
     int pageSize = 10,
     String search = '',
   }) async {
-    if (pageNumber == 1) {
-      emit(LoadingProducts());
-    } else {
-      emit(LoadingMoreProducts(products: products, lastResponse: _lastResponse));
-    }
-    
+    // For explicit pagination (not infinite scroll) show the loading
+    // state so the UI replaces the list with the new page's items.
+    emit(LoadingProducts());
+
     try {
       final response = await repo.getAllProducts(
         pageNumber: pageNumber,
         pageSize: pageSize,
         search: search,
       );
-      
+
       _lastResponse = response;
-      
-      if (pageNumber == 1) {
-        products = response.items;
-      } else {
-        products.addAll(response.items);
-      }
-      
+      products = response.items;
+
       emit(PaginatedProductsLoaded(response));
     } catch (e) {
       emit(ProductsError(e.toString()));
@@ -55,28 +48,31 @@ class ForecastingCubit extends Cubit<ForecastingState> {
   }
 
   Future<void> predictOneProduct(String id) async {
-  emit(LoadingPrediction(products: products, productId: id));
-  
-  try {
-    final prediction = await repo.predictOneProduct(id);
-    
-    _predictions[id] = prediction;
-    
-    emit(PredictionLoaded(
-      prediction: prediction,
-      products: products,
-      productId: id,
-    ));
-  } catch (e) {
-    emit(PredictionError(
-      message: e.toString(),
-      products: products,
-      productId: id,
-    ));
-  }
-}
+    emit(LoadingPrediction(products: products, productId: id));
 
-  // دالة مساعدة للحصول على تنبؤ منتج محدد
+    try {
+      final prediction = await repo.predictOneProduct(id);
+
+      _predictions[id] = prediction;
+
+      emit(
+        PredictionLoaded(
+          prediction: prediction,
+          products: products,
+          productId: id,
+        ),
+      );
+    } catch (e) {
+      emit(
+        PredictionError(
+          message: e.toString(),
+          products: products,
+          productId: id,
+        ),
+      );
+    }
+  }
+
   PredictionResponse? getPredictionForProduct(String productId) {
     return _predictions[productId];
   }

@@ -20,47 +20,35 @@ class AddSupplierButton extends StatelessWidget {
           );
         } else if (value == 'import') {
           Navigator.push(
-  context,
-  MaterialPageRoute(
-    builder: (_) => ImportingSheetScreen(
-      title: "Import Suppliers Sheet",
-      buttonText: "Import Suppliers",
-      onPressed: () {
-        debugPrint("Suppliers Import tapped");
-      },
-    ),
-  ),
-);
-
+            context,
+            MaterialPageRoute(
+              builder: (_) => ImportingSupplierSheetScreen()
+            ),
+          );
         }
       },
-      itemBuilder:
-          (context) => [
-            const PopupMenuItem(
-              value: 'manual',
-              child: Row(
-                children: [
-                  Icon(Icons.add_circle_outline, color: Colors.teal, size: 20),
-                  SizedBox(width: 8),
-                  Text('Add Manual'),
-                ],
-              ),
-            ),
-            const PopupMenuItem(
-              value: 'import',
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.file_upload_outlined,
-                    color: Colors.teal,
-                    size: 20,
-                  ),
-                  SizedBox(width: 8),
-                  Text('Import Sheet'),
-                ],
-              ),
-            ),
-          ],
+      itemBuilder: (context) => [
+        const PopupMenuItem(
+          value: 'manual',
+          child: Row(
+            children: [
+              Icon(Icons.add_circle_outline, color: Colors.teal, size: 20),
+              SizedBox(width: 8),
+              Text('Add Manual'),
+            ],
+          ),
+        ),
+        const PopupMenuItem(
+          value: 'import',
+          child: Row(
+            children: [
+              Icon(Icons.file_upload_outlined, color: Colors.teal, size: 20),
+              SizedBox(width: 8),
+              Text('Import Sheet'),
+            ],
+          ),
+        ),
+      ],
       child: FloatingActionButton(
         backgroundColor: Colors.teal,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),

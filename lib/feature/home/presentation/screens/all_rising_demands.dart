@@ -1,12 +1,13 @@
+import 'dart:async';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
-import 'package:chainly/core/utils/numbered_pagination.dart';
 import 'package:chainly/core/utils/search_widget.dart';
-import 'package:chainly/feature/home/data/models/prediction/product_model.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/feature/home/presentation/widgets/demand_item.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AllRisingDemandsScreen extends StatefulWidget {
   const AllRisingDemandsScreen({super.key});
@@ -16,23 +17,21 @@ class AllRisingDemandsScreen extends StatefulWidget {
 }
 
 class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
-  final ScrollController _scrollController = ScrollController();
   int currentPage = 1;
-  bool _isLoadingMore = false;
+  int totalPages = 1;
   final TextEditingController _searchController = TextEditingController();
+  Timer? _debounce;
 
   @override
   void initState() {
     super.initState();
     _loadProducts();
-    _scrollController.addListener(_onScroll);
   }
 
   void _loadProducts({bool reset = false}) {
     if (reset) {
       currentPage = 1;
     }
-
     context.read<ForecastingCubit>().getAllProducts(
       pageNumber: currentPage,
       pageSize: 10,
@@ -40,29 +39,19 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
     );
   }
 
-  void _onScroll() {
-    if (_scrollController.position.pixels ==
-        _scrollController.position.maxScrollExtent) {
-      final cubit = context.read<ForecastingCubit>();
-      final state = cubit.state;
-
-      if (state is PaginatedProductsLoaded &&
-          currentPage < state.productsResponse.totalPages &&
-          !_isLoadingMore) {
-        setState(() {
-          _isLoadingMore = true;
-          currentPage++;
-        });
-        _loadProducts();
-        setState(() => _isLoadingMore = false);
-      }
-    }
-  }
-
   void _onSearchChanged(String value) {
-    Future.delayed(const Duration(milliseconds: 500), () {
+    // Debounce user typing
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
       _loadProducts(reset: true);
     });
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -73,86 +62,98 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
           final cubit = context.read<ForecastingCubit>();
           final products = cubit.products;
 
-          if (state is LoadingProducts && products.isEmpty) {
-            return const Center(child: CircularProgressIndicator());
+          if (state is PaginatedProductsLoaded) {
+            final newTotal = state.productsResponse.totalPages > 0
+                ? state.productsResponse.totalPages
+                : 1;
+            final newPage = state.productsResponse.pageNumber > 0
+                ? state.productsResponse.pageNumber
+                : currentPage;
+
+            if (newTotal != totalPages || newPage != currentPage) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) {
+                  setState(() {
+                    totalPages = newTotal;
+                    currentPage = newPage;
+                  });
+                }
+              });
+            }
           }
 
-          if (products.isEmpty) {
-            return const Center(child: Text("No Products available"));
-          }
+          final displayTotalPages = state is PaginatedProductsLoaded
+              ? state.productsResponse.totalPages
+              : totalPages;
 
           return Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
               children: [
                 verticalSpace(40),
-                BackScreenHeader(text: "Rising Demands"),
+                const BackScreenHeader(text: "Rising Demands"),
                 verticalSpace(15),
                 SearchBarWidget(
-                  SearchOnText: "Search products...",
+                  searchOnText: "Search products...",
                   onSearchChanged: _onSearchChanged,
+                  controller: _searchController,
                 ),
                 verticalSpace(2),
 
+                // Products List
                 Expanded(
-                  child: ListView.builder(
-                    controller: _scrollController,
-                    itemCount: products.length + 1,
-                    itemBuilder: (context, index) {
-                      if (index < products.length) {
-                        final product = products[index];
-                        return DemandItem(
-                          title: product.name,
-                          stock: "In-Stock: ${product.stock}",
-                          onTap: () =>
-                              cubit.predictOneProduct(product.id.toString()),
-                          productId: product.id.toString(),
-                        );
-                      } else if (_isLoadingMore) {
-                        return const Padding(
-                          padding: EdgeInsets.all(16.0),
-                          child: Center(child: CircularProgressIndicator()),
+                  child: Builder(
+                    builder: (_) {
+                      if (state is LoadingProducts) {
+                        return const Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.primary,
+                          ),
                         );
                       }
-                      return const SizedBox.shrink();
+
+                      if (products.isEmpty) {
+                        return const Center(
+                          child: Text(
+                            "No products found",
+                            style: TextStyle(fontSize: 16),
+                          ),
+                        );
+                      }
+
+                      return ListView.builder(
+                        itemCount: products.length,
+                        itemBuilder: (context, index) {
+                          final product = products[index];
+                          return DemandItem(
+                            title: product.name,
+                            stock: "In-Stock: ${product.stock}",
+                            onTap: () =>
+                                cubit.predictOneProduct(product.id.toString()),
+                            productId: product.id.toString(),
+                          );
+                        },
+                      );
                     },
                   ),
                 ),
 
-                // Pagination Controls
-                if (state is PaginatedProductsLoaded)
-                  _buildPaginationControls(state.productsResponse),
+                if (displayTotalPages > 1) verticalSpace(20),
+                if (displayTotalPages > 1)
+                  AppPagination(
+                    currentPage: currentPage,
+                    totalPages: displayTotalPages,
+                    onPageChanged: (page) {
+                      setState(() => currentPage = page);
+                      _loadProducts();
+                    },
+                  ),
+                verticalSpace(50),
               ],
             ),
           );
         },
       ),
     );
-  }
-
-  Widget _buildPaginationControls(ProductsResponse response) {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: NumberedPagination(
-        currentPage: currentPage,
-        totalPages: response.totalPages,
-        onPageChanged: (page) {
-          setState(() => currentPage = page);
-          _loadProducts();
-        },
-        // Optional custom styling:
-        maxVisiblePages: 3,
-        activeColor: AppColors.primary,
-        inactiveColor: Colors.grey,
-        borderColor: Colors.grey.shade300,
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _scrollController.dispose();
-    _searchController.dispose();
-    super.dispose();
   }
 }
