@@ -6,6 +6,7 @@ part 'suppliers_state.dart';
 
 class SuppliersCubit extends Cubit<SuppliersState> {
   final SuppliersRepository repository;
+  String? _currentSort; // 'asc' or 'desc'
 
   SuppliersCubit(this.repository) : super(SuppliersInitial());
 
@@ -23,12 +24,21 @@ class SuppliersCubit extends Cubit<SuppliersState> {
         page: page,
         pageSize: pageSize,
         search: search,
-        sortType: sortType,
+        sortType: sortType ?? _currentSort,
       );
+
+      // store the effective sort type
+      if (sortType != null) _currentSort = sortType;
 
       emit(SuppliersLoaded(resp));
     } catch (e) {
       emit(SuppliersError(e.toString()));
     }
+  }
+
+  /// Toggle sort between asc/desc and reload first page
+  Future<void> sortSuppliersByDistance() async {
+    _currentSort = (_currentSort == 'asc') ? 'desc' : 'asc';
+    await loadSuppliers(page: 1, pageSize: 10, sortType: _currentSort);
   }
 }
