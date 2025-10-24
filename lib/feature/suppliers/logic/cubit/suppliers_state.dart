@@ -7,7 +7,7 @@ class SuppliersInitial extends SuppliersState {}
 class SuppliersLoading extends SuppliersState {}
 
 class SuppliersLoaded extends SuppliersState {
-  final SuppliersResponse response;
+  final SuppliersCarbonResponse response;
 
   SuppliersLoaded(this.response);
 }

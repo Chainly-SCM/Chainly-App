@@ -10,7 +10,7 @@ import '../../data/models/order_reponse_model.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../logic/cubit/order_tracking_cubit.dart';
-import 'location_viewer_screen.dart';
+import '../../../../core/utils/location_viewer_screen.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   final OrderItem order;

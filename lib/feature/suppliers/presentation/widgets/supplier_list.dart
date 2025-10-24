@@ -20,6 +20,9 @@ class SupplierList extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = suppliers[index];
         return SupplierItem(
+          id: item['id'] is int
+              ? item['id'] as int
+              : int.parse(item['id'].toString()),
           name: item['name'],
           distance: formatDistance(item['distance']),
         );

@@ -2,10 +2,16 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/suppliers/presentation/screens/SupplierInfo.dart';
 
 class SupplierItem extends StatelessWidget {
+  final int id;
   final String name;
   final String distance;
 
-  const SupplierItem({super.key, required this.name, required this.distance});
+  const SupplierItem({
+    super.key,
+    required this.id,
+    required this.name,
+    required this.distance,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +19,9 @@ class SupplierItem extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const SupplierInfoScreen()),
+          MaterialPageRoute(
+            builder: (context) => SupplierInfoScreen(supplierId: id),
+          ),
         );
       },
       child: Padding(
@@ -21,7 +29,7 @@ class SupplierItem extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text( 
+            Text(
               //if length >20 ...
               name.length > 20 ? '${name.substring(0, 20)}...' : name,
               style: AppTextStyles.urbanist14Regular(),
@@ -43,7 +51,9 @@ class SupplierItem extends StatelessWidget {
                   const SizedBox(width: 5),
                   Text(
                     distance,
-                    style: AppTextStyles.urbanist14Regular(color: AppColors.primary),
+                    style: AppTextStyles.urbanist14Regular(
+                      color: AppColors.primary,
+                    ),
                   ),
                 ],
               ),

@@ -1,4 +1,5 @@
 import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
@@ -31,14 +32,17 @@ class _LocationViewerScreenState extends State<LocationViewerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title ?? 'Location'),
-        backgroundColor: AppColors.white,
-      ),
-      body: GoogleMap(
-        initialCameraPosition: CameraPosition(target: position, zoom: 16),
-        onMapCreated: (c) => _mapController = c,
-        markers: {Marker(markerId: const MarkerId('view'), position: position)},
+      body: Column(
+        children: [
+          BackScreenHeader(context, text: widget.title ?? 'Location Viewer'),
+          GoogleMap(
+            initialCameraPosition: CameraPosition(target: position, zoom: 16),
+            onMapCreated: (c) => _mapController = c,
+            markers: {
+              Marker(markerId: const MarkerId('view'), position: position),
+            },
+          ),
+        ],
       ),
     );
   }

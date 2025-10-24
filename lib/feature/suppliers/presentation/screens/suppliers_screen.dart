@@ -79,7 +79,11 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                   child: BlocBuilder<SuppliersCubit, SuppliersState>(
                     builder: (context, state) {
                       if (state is SuppliersLoading) {
-                        return const Center(child: CircularProgressIndicator(color: AppColors.primary));
+                        return const Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.primary,
+                          ),
+                        );
                       }
 
                       if (state is SuppliersError) {
@@ -109,6 +113,7 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                                 itemBuilder: (context, index) {
                                   final s = suppliers[index];
                                   return SupplierItem(
+                                    id: s.id,
                                     name: s.name,
                                     distance: s.distance,
                                   );
