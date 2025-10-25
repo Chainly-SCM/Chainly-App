@@ -1,4 +1,5 @@
 import 'package:chainly/core/Theme/app_colors.dart';
+// import spacing helper removed (not used here)
 import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -32,17 +33,37 @@ class _LocationViewerScreenState extends State<LocationViewerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          BackScreenHeader(context, text: widget.title ?? 'Location Viewer'),
-          GoogleMap(
-            initialCameraPosition: CameraPosition(target: position, zoom: 16),
-            onMapCreated: (c) => _mapController = c,
-            markers: {
-              Marker(markerId: const MarkerId('view'), position: position),
-            },
-          ),
-        ],
+      body: SafeArea(
+        child: Column(
+          children: [
+            // Header row with back button and title
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: BackScreenHeader(
+                context,
+                text: (widget.title != null && widget.title!.isNotEmpty)
+                    ? (widget.title!.length > 20
+                          ? '${widget.title!.substring(0, 20)}...'
+                          : widget.title!)
+                    : 'Location Viewer',
+              ),
+            ),
+
+            // Fill the remaining space with the map so it renders correctly
+            Expanded(
+              child: GoogleMap(
+                initialCameraPosition: CameraPosition(
+                  target: position,
+                  zoom: 16,
+                ),
+                onMapCreated: (c) => _mapController = c,
+                markers: {
+                  Marker(markerId: const MarkerId('view'), position: position),
+                },
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
