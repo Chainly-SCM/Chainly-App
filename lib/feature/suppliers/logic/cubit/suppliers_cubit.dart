@@ -7,6 +7,7 @@ part 'suppliers_state.dart';
 class SuppliersCubit extends Cubit<SuppliersState> {
   final SuppliersRepository repository;
   String? _currentSort; // 'asc' or 'desc'
+  String? _currentSearch; // last applied search term (null means no filter)
 
   SuppliersCubit(this.repository) : super(SuppliersInitial());
 
@@ -23,17 +24,32 @@ class SuppliersCubit extends Cubit<SuppliersState> {
       final resp = await repository.getSuppliers(
         page: page,
         pageSize: pageSize,
-        search: search,
+        // if caller provided a search use it, otherwise fall back to last stored
+        // search term so pagination retains the same search filter.
+        search: search ?? _currentSearch,
         sortType: sortType ?? _currentSort,
       );
 
       // store the effective sort type
       if (sortType != null) _currentSort = sortType;
+      // store the effective search term
+      if (search != null) {
+        // treat empty string as clearing the search
+        _currentSearch = search.isEmpty ? null : search;
+      }
 
       emit(SuppliersLoaded(resp));
     } catch (e) {
       emit(SuppliersError(e.toString()));
     }
+  }
+
+  /// Called by the UI when the search input changes.
+  /// This will set the current search term and reload page 1.
+  Future<void> onSearchChanged(String? query) async {
+    // normalize empty -> null
+    _currentSearch = (query == null || query.isEmpty) ? null : query;
+    await loadSuppliers(page: 1, pageSize: 10, search: _currentSearch);
   }
 
   /// Toggle sort between asc/desc and reload first page
