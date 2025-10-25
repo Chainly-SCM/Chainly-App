@@ -106,15 +106,19 @@ class _SuppliesCarbonCardState extends State<SuppliesCarbonCard> {
               Center(child: Text('Error: $_error')),
             ] else ...[
               const SizedBox(height: 12),
-              ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: _items.length,
-                itemBuilder: (context, index) {
-                  final m = _items[index];
-                  return buildSupplyItem(m.name, m.carbonFootprint ?? '-');
-                },
-              ),
+
+              if (_items.isEmpty)
+                Center(child: Text('No materials found'))
+              else
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: _items
+                      .map(
+                        (m) =>
+                            buildSupplyItem(m.name, m.carbonFootprint ?? '-'),
+                      )
+                      .toList(),
+                ),
             ],
           ],
         ),

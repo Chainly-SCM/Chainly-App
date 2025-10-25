@@ -1,12 +1,6 @@
-import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
-import 'package:chainly/core/helpers/spcaing.dart';
-import 'package:chainly/feature/suppliers/presentation/screens/all_Supplies_carbon.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/feature/suppliers/data/models/material_model.dart';
-import 'package:chainly/feature/suppliers/data/repos/suppliers_repo.dart';
-import 'package:chainly/core/networking/api_service.dart';
 
 Widget buildSupplyItem(String name, String carbon) {
   return Padding(

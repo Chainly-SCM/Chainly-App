@@ -121,6 +121,7 @@ class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
                           color: Colors.black54,
                         ),
                       ),
+
                       if (_loading)
                         const Expanded(
                           child: Center(
