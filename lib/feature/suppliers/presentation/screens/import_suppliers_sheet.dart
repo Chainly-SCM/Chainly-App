@@ -2,7 +2,7 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
-import 'package:chainly/feature/suppliers/presentation/widgets/app_header.dart';
+import 'package:chainly/feature/suppliers/presentation/widgets/import_suppliers_uploader.dart';
 import 'package:chainly/core/utils/custom_tile.dart';
 
 class ImportingSupplierSheetScreen extends StatelessWidget {
@@ -68,10 +68,12 @@ class ImportingSupplierSheetScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 24),
-          CustomButton(text: "Import Sheet", onPressed: () {
-
-            
-          }),
+          CustomButton(
+            text: "Import Sheet",
+            onPressed: () {
+              pickAndUploadSuppliers(context);
+            },
+          ),
         ],
       ),
     );
