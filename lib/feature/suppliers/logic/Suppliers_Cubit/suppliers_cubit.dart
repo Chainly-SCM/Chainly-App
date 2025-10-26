@@ -44,15 +44,13 @@ class SuppliersCubit extends Cubit<SuppliersState> {
     }
   }
 
-  /// Called by the UI when the search input changes.
-  /// This will set the current search term and reload page 1.
+
   Future<void> onSearchChanged(String? query) async {
     // normalize empty -> null
     _currentSearch = (query == null || query.isEmpty) ? null : query;
     await loadSuppliers(page: 1, pageSize: 10, search: _currentSearch);
   }
 
-  /// Toggle sort between asc/desc and reload first page
   Future<void> sortSuppliersByDistance() async {
     _currentSort = (_currentSort == 'asc') ? 'desc' : 'asc';
     await loadSuppliers(page: 1, pageSize: 10, sortType: _currentSort);

@@ -4,7 +4,7 @@ class Supplier extends Equatable {
   final int id;
   final String name;
   final String
-  distance; // keep as string because API returns formatted distance like "59.82 Km"
+  distance; 
 
   const Supplier({
     required this.id,

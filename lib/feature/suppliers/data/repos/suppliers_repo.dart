@@ -50,7 +50,6 @@ class SuppliersRepository {
         ApiConstants.getSupplierById + id.toString(),
       );
 
-      // API returns a wrapper with 'supplier' key based on screenshot
       final data = response.data as Map<String, dynamic>;
       final supplierJson = (data['supplier'] as Map<String, dynamic>?) ?? data;
 

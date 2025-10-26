@@ -1,5 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/feature/suppliers/logic/cubit/suppliers_cubit.dart';
+import 'package:chainly/feature/suppliers/logic/Suppliers_Cubit/suppliers_cubit.dart';
 
 class HeaderRow extends StatelessWidget {
   const HeaderRow({super.key});

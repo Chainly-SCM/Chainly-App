@@ -3,14 +3,15 @@ import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/core/utils/location_viewer_screen.dart';
+import 'package:chainly/feature/suppliers/logic/Suppliers_details_Cubit/supplier_detail_cubit.dart';
 import 'package:chainly/feature/suppliers/presentation/screens/all_Supplies_carbon.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/supplier_info.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/supplies_carbon_card.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:chainly/feature/suppliers/logic/cubit/supplier_detail_cubit.dart';
 import 'package:chainly/feature/suppliers/data/repos/suppliers_repo.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
+
 
 class SupplierInfoScreen extends StatefulWidget {
   final int supplierId;
