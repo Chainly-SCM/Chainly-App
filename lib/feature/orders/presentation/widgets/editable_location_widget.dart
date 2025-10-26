@@ -1,21 +1,17 @@
-import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import '../widgets/info_field.dart';
 import '../widgets/expandable_location.dart';
 
-class EditableLocationWidget extends StatelessWidget {
+class LocationWidget extends StatelessWidget {
   final String title;
   final String status;
   final String? date;
   final String? name;
   final String? notes;
   final Function()? onOpenMap;
-  final bool isEditMode;
-  final bool isEditing;
-  final VoidCallback toggleSection;
 
-  const EditableLocationWidget({
+  const LocationWidget({
     super.key,
     required this.title,
     required this.status,
@@ -23,9 +19,6 @@ class EditableLocationWidget extends StatelessWidget {
     this.name,
     this.notes,
     this.onOpenMap,
-    required this.isEditMode,
-    required this.isEditing,
-    required this.toggleSection,
   });
 
   @override
@@ -33,19 +26,13 @@ class EditableLocationWidget extends StatelessWidget {
     return ExpandableLocation(
       title: title,
       status: status,
-      onEdit: isEditMode ? toggleSection : null,
+      onEdit: null,
       fields: [
-        isEditing
-            ? CustomTextFormField(labelText: 'Date')
-            : InfoField(text: date ?? 'Unknown date', image: AppImages.date),
+        InfoField(text: date ?? 'Unknown date', image: AppImages.date),
         const SizedBox(height: 8),
-        isEditing
-            ? CustomTextFormField(labelText: 'Name')
-            : InfoField(text: name ?? 'Unknown name', image: AppImages.face),
+        InfoField(text: name ?? 'Unknown name', image: AppImages.face),
         const SizedBox(height: 8),
-        isEditing
-            ? CustomTextFormField(labelText: 'Notes')
-            : InfoField(text: notes ?? 'No notes', image: AppImages.notes),
+        InfoField(text: notes ?? 'No notes', image: AppImages.notes),
       ],
       onOpenMap: onOpenMap,
     );

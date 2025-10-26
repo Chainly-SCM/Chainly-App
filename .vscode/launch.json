@@ -6,20 +6,32 @@
       "request": "launch",
       "type": "dart",
       "program": "lib/main_development.dart",
-      "args": ["--flavor", "development"]
+      "args": [
+        "--flavor",
+        "development"
+      ]
     },
     {
       "name": "Production",
       "request": "launch",
       "type": "dart",
       "program": "lib/main_production.dart",
-      "args": ["--flavor", "production"]
+      "args": [
+        "--flavor",
+        "production"
+      ]
     },
     {
       "name": "Default (main.dart)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart"
+    },
+    {
+      "name": "Flutter (lib\\feature\\Supplies\\presentation\\widgets\\suppliers_card.dart)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib\\feature\\Supplies\\presentation\\widgets\\suppliers_card.dart"
     }
   ]
 }

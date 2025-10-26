@@ -77,7 +77,7 @@ class VideoAnalysisScreen extends StatelessWidget {
           child: Column(
             children: [
               verticalSpace(3),
-              BackScreenHeader(text: "Video Analysis"),
+              BackScreenHeader(context, text: "Video Analysis"),
               verticalSpace(20),
 
               // BlocBuilder to handle states

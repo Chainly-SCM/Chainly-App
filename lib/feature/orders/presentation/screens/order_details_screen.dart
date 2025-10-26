@@ -1,4 +1,5 @@
 import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/feature/orders/data/models/tracking_model.dart';
 import 'package:chainly/feature/orders/presentation/widgets/editable_location_widget.dart';
@@ -9,7 +10,7 @@ import '../../data/models/order_reponse_model.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../logic/cubit/order_tracking_cubit.dart';
-import 'location_viewer_screen.dart';
+import '../../../../core/utils/location_viewer_screen.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   final OrderItem order;
@@ -20,36 +21,13 @@ class OrderDetailsScreen extends StatefulWidget {
 }
 
 class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
-  bool isEditMode = false;
-  String? editingSection;
-  final idController = TextEditingController();
-  final publicCodeController = TextEditingController();
   List<TrackingEntry> trackings = [];
   bool _trackingsRequested = false;
 
   @override
   void initState() {
     super.initState();
-    // Use real order data passed from the list
-    idController.text = widget.order.orderId.toString();
-    publicCodeController.text = widget.order.code.isNotEmpty
-        ? '${widget.order.code}'
-        : '';
-
     // trackings will be loaded by the cubit when the BlocProvider is created in build
-  }
-
-  void toggleEditMode() {
-    setState(() {
-      isEditMode = !isEditMode;
-      if (!isEditMode) editingSection = null;
-    });
-  }
-
-  void toggleSection(String key) {
-    setState(() {
-      editingSection = editingSection == key ? null : key;
-    });
   }
 
   @override
@@ -58,31 +36,20 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: ListView(
+        child: Column(
           children: [
             const SizedBox(height: 20),
-            AppHeader(
-              title: "Order Details",
-              trailingIcon: isEditMode ? Icons.close : Icons.edit,
-              onTrailingTap: toggleEditMode,
-            ),
-            const SizedBox(height: 24),
-
+            BackScreenHeader(context, text: 'Order Details'),
             const SizedBox(height: 16),
-
             OrderInfoSection(
-              isEditMode: isEditMode,
-              isEditing: editingSection == 'orderInfo',
-              idController: idController,
-              publicCodeController: publicCodeController,
               orderId: widget.order.orderId.toString(),
-              toggleSection: () => toggleSection('orderInfo'),
+              publicCode: widget.order.code,
             ),
 
             const SizedBox(height: 24),
-            const Text(
+            Text(
               'Tracking',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              style: AppTextStyles.urbanist14Medium(color: AppColors.black),
             ),
             const SizedBox(height: 16),
 
@@ -116,18 +83,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     final items = state.items;
                     if (items.isEmpty) {
                       // fallback to show the order.lastStatus if no detailed trackings
-                      return EditableLocationWidget(
+                      return LocationWidget(
                         title: 'Current Status',
                         status: widget.order.lastStatus,
-                        isEditMode: isEditMode,
-                        isEditing: editingSection == 'Current Status',
-                        toggleSection: () => toggleSection('Current Status'),
+                        onOpenMap: null,
                       );
                     }
 
-                    return Column(
+                    return ListView(
                       children: items.map((t) {
-                        return EditableLocationWidget(
+                        return LocationWidget(
                           title: t.location.isNotEmpty
                               ? t.location
                               : t.timestamp,
@@ -136,9 +101,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           name:
                               t.updatedBy?['fullName']?.toString() ?? 'Unknown',
                           notes: t.notes,
-                          isEditMode: isEditMode,
-                          isEditing: editingSection == t.id.toString(),
-                          toggleSection: () => toggleSection(t.id.toString()),
                           onOpenMap: (t.latitude != null && t.longitude != null)
                               ? () {
                                   Navigator.push(

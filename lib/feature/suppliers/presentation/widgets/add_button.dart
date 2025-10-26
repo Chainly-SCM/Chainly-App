@@ -1,5 +1,4 @@
-import 'package:chainly/feature/suppliers/presentation/screens/ImportingSheet.dart';
-import 'package:chainly/feature/suppliers/presentation/screens/add_manual_supplier.dart';
+import 'package:chainly/feature/suppliers/presentation/screens/import_suppliers_sheet.dart';
 import 'package:flutter/material.dart';
 
 class AddSupplierButton extends StatelessWidget {
@@ -7,37 +6,24 @@ class AddSupplierButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //make it one only for import remove manual
+
     return PopupMenuButton<String>(
       offset: const Offset(0, -100),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       color: Colors.white,
       elevation: 6,
-      onSelected: (value) {
-        if (value == 'manual') {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const NewSupplierScreen()),
-          );
-        } else if (value == 'import') {
+      onSelected: (String value) {
+        if (value == 'import') {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => ImportingSupplierSheetScreen()
+              builder: (context) => const ImportingSupplierSheetScreen(),
             ),
           );
         }
       },
       itemBuilder: (context) => [
-        const PopupMenuItem(
-          value: 'manual',
-          child: Row(
-            children: [
-              Icon(Icons.add_circle_outline, color: Colors.teal, size: 20),
-              SizedBox(width: 8),
-              Text('Add Manual'),
-            ],
-          ),
-        ),
         const PopupMenuItem(
           value: 'import',
           child: Row(

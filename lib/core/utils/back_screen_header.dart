@@ -5,7 +5,8 @@ class BackScreenHeader extends StatelessWidget {
   final String text;
   final String? iconPath;
   final Function()? ontap;
-  const BackScreenHeader({
+  const BackScreenHeader(
+    BuildContext context, {
     super.key,
     required this.text,
     this.iconPath,
@@ -28,7 +29,13 @@ class BackScreenHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Text(text, style: AppTextStyles.urbanist16Bold(fontSize: 20)),
+        Text(
+          text,
+          style: AppTextStyles.urbanist14Medium(
+            color: Colors.black,
+            fontSize: 20,
+          ),
+        ),
 
         if (iconPath != null && ontap != null) ...[
           const Spacer(),
