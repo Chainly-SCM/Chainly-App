@@ -1,0 +1,137 @@
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/app_info_card.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/info_rectangle.dart';
+import 'package:chainly/core/utils/profile_image_picker.dart';
+import 'package:chainly/feature/Auth/auth_imports.dart';
+import 'package:chainly/feature/Profile/data/datasources/profile_local_datasource.dart';
+import 'package:chainly/feature/Profile/data/datasources/profile_remote_datasource.dart';
+import 'package:chainly/feature/Profile/data/repositories/profile_repository.dart';
+import 'package:chainly/feature/Profile/presentation/cubit/profile_cubit.dart';
+import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  late final ProfileCubit cubit;
+
+  @override
+  void initState() {
+    super.initState();
+    final repo = ProfileRepository(
+      ProfileRemoteDataSource(getIt<ApiService>()),
+      ProfileLocalDataSource(),
+    );
+    cubit = ProfileCubit(repo);
+    // fetch profile on first frame
+    Future.microtask(() => cubit.fetchProfile());
+  }
+
+  @override
+  void dispose() {
+    cubit.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider.value(
+      value: cubit,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BackScreenHeader(context, text: "Profile"),
+                verticalSpace(20),
+                Center(
+                  child: BlocBuilder<ProfileCubit, ProfileState>(
+                    builder: (context, state) {
+                      String imageUrl = AppImages.defaultPerson;
+                      if (state is ProfileLoaded) {
+                        final profile = state.profile;
+                        imageUrl = (profile.profilePicture?.isNotEmpty ?? false)
+                            ? profile.profilePicture
+                            : AppImages.defaultPerson;
+                      }
+
+                      return ProfileImagePicker(
+                        size: 150,
+                        initialImageUrl: imageUrl,
+                        onImageSelected: (file) {
+                          // Handle uploaded image upload if needed
+                          print('New image path: ${file.path}');
+                        },
+                      );
+                    },
+                  ),
+                ),
+                verticalSpace(20),
+                BlocBuilder<ProfileCubit, ProfileState>(
+                  builder: (context, state) {
+                    if (state is ProfileLoading) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+
+                    String name = '—';
+                    String company = '—';
+                    if (state is ProfileLoaded) {
+                      final profile = state.profile;
+                      name = profile.name ?? '';
+                      company = profile.companyName ?? '';
+                    }
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AppInfoCard(
+                          cardValue: name,
+                          cardTitle: "Personal",
+                          imagePath: AppImages.person,
+                        ),
+                        verticalSpace(12),
+                        AppInfoCard(
+                          cardValue: company,
+                          cardTitle: "Company’s Name",
+                          imagePath: AppImages.factory,
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                verticalSpace(20),
+                InfoButton(
+                  text: "Change Password",
+                  imagePath: AppImages.lock,
+                  onTap: () {
+                    // Handle change password button tap
+                  },
+                ),
+                verticalSpace(30),
+                CustomButton(
+                  text: "Log Out",
+                  imagePath: AppImages.logout,
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

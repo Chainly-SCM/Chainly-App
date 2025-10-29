@@ -58,6 +58,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   get_it: ^8.2.0
+  image_picker: ^1.2.0
   mobile_scanner: ^7.0.1
   mockito: ^5.4.4
   percent_indicator: ^4.2.5
@@ -71,7 +72,6 @@ flutter_launcher_icons:
   image_path: "assets/images/logo.png"
   adaptive_icon_background: "#FFFFFF" # Optional: Background color for adaptive icons (Android)
   adaptive_icon_foreground: "assets/images/logo.png" # Optional: Foreground for adaptive icons (Android)
-
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

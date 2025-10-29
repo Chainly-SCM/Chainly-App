@@ -16,6 +16,7 @@ class AppColors {
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
   static const Color grey = Color(0xFF9E9E9E);
+  static const Color greyLight = Color(0xffF6F6F6);
   static const Color darkGrey = Color(0xFF666666);
-   static const Color titleTextFieldColor = Color(0xFF4D4D4D);
+  static const Color titleTextFieldColor = Color(0xFF4D4D4D);
 }

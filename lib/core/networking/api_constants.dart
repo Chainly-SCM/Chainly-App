@@ -59,5 +59,7 @@ class ApiConstants {
   static const String getAllSuppliers = "Suppliers";
   static const String getSupplierById = "Suppliers/";//supplierId
   static const String importSuppliers = "Suppliers/import-suppliers";
+    //================================Users =============================//
+  static const String getUserProfile = "Users/me";
 
 }

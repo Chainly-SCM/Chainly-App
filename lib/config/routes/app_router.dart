@@ -24,6 +24,7 @@ import 'package:chainly/feature/Detection/presentation/widgets/analysis_complete
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/feature/Insights/presentation/screens/insights_screen.dart';
+import 'package:chainly/feature/Profile/presentation/Screens/profile_screen.dart';
 import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/feature/Scanner/presentation/screens/scanner_screen.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
@@ -129,6 +130,8 @@ class AppRouter {
             child: VerifyPasswordOtp(email: email),
           ),
         );
+        case Routes.profileScreen:
+        return MaterialPageRoute(builder: (_) => const ProfileScreen());
       case Routes.navBar:
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(

@@ -8,6 +8,7 @@ class Routes {
   static const String signUpPassword = '/signUpPassword';
   static const String signUpConfirmation = '/signUpConfirmation';
   static const String navBar = '/navBar';
+  static const String profileScreen = '/profileScreen';
   // Main app screens
   static const String home = '/home';
   static const String orders = '/orders';
@@ -38,7 +39,6 @@ class Routes {
   static const String codeScanner = '/codeScanner';
   static const String chatBot = '/chatBot';
 
-
   //
 
   // Additional screens
@@ -49,5 +49,4 @@ class Routes {
   static const String settings = '/settings';
   static const String notifications = '/notifications';
   static const String theme = '/theme';
-  static const String profile = '/profile';
 }
