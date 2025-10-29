@@ -13,6 +13,8 @@ import 'package:chainly/feature/Profile/data/repositories/profile_repository.dar
 import 'package:chainly/feature/Profile/presentation/cubit/profile_cubit.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
+import 'package:chainly/feature/Profile/presentation/widgets/personal_info.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -53,83 +55,87 @@ class _ProfileScreenState extends State<ProfileScreen> {
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                BackScreenHeader(context, text: "Profile"),
-                verticalSpace(20),
-                Center(
-                  child: BlocBuilder<ProfileCubit, ProfileState>(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  BackScreenHeader(context, text: "Profile"),
+                  verticalSpace(10),
+                  Center(
+                    child: BlocBuilder<ProfileCubit, ProfileState>(
+                      builder: (context, state) {
+                        String imageUrl = AppImages.defaultPerson;
+                        if (state is ProfileLoaded) {
+                          final profile = state.profile;
+                          imageUrl =
+                              (profile.profilePicture?.isNotEmpty ?? false)
+                              ? profile.profilePicture
+                              : AppImages.defaultPerson;
+                        }
+
+                        return ProfileImagePicker(
+                          size: 150,
+                          initialImageUrl: imageUrl,
+                          // disable editing here: show the image but don't allow picking a new one
+                          enableEditing: false,
+                        );
+                      },
+                    ),
+                  ),
+                  verticalSpace(20),
+                  BlocBuilder<ProfileCubit, ProfileState>(
                     builder: (context, state) {
-                      String imageUrl = AppImages.defaultPerson;
-                      if (state is ProfileLoaded) {
-                        final profile = state.profile;
-                        imageUrl = (profile.profilePicture?.isNotEmpty ?? false)
-                            ? profile.profilePicture
-                            : AppImages.defaultPerson;
+                      if (state is ProfileLoading) {
+                        return Center(child: CupertinoActivityIndicator());
                       }
 
-                      return ProfileImagePicker(
-                        size: 150,
-                        initialImageUrl: imageUrl,
-                        // disable editing here: show the image but don't allow picking a new one
-                        enableEditing: false,
+                      String name = '—';
+                      String company = '—';
+                      String email = '—';
+                      if (state is ProfileLoaded) {
+                        final profile = state.profile;
+                        name = profile.name;
+                        company = profile.companyName;
+                        email = profile.email;
+                      }
+
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Info2Card(
+                            cardValue1: name,
+                            cardValue2: email,
+                            cardTitle: "Personal Info",
+                            imagePath: AppImages.person,
+                          ),
+
+                          verticalSpace(12),
+
+                          AppInfoCard(
+                            cardValue: company,
+                            cardTitle: "Company’s Name",
+                            imagePath: AppImages.factory,
+                          ),
+                        ],
                       );
                     },
                   ),
-                ),
-                verticalSpace(20),
-                BlocBuilder<ProfileCubit, ProfileState>(
-                  builder: (context, state) {
-                    if (state is ProfileLoading) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
-                        ),
-                      );
-                    }
-
-                    String name = '—';
-                    String company = '—';
-                    if (state is ProfileLoaded) {
-                      final profile = state.profile;
-                      name = profile.name;
-                      company = profile.companyName;
-                    }
-
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        AppInfoCard(
-                          cardValue: name,
-                          cardTitle: "Personal",
-                          imagePath: AppImages.person,
-                        ),
-                        verticalSpace(12),
-                        AppInfoCard(
-                          cardValue: company,
-                          cardTitle: "Company’s Name",
-                          imagePath: AppImages.factory,
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                verticalSpace(20),
-                InfoButton(
-                  text: "Change Password",
-                  imagePath: AppImages.lock,
-                  onTap: () {
-                    // Handle change password button tap
-                  },
-                ),
-                verticalSpace(30),
-                CustomButton(
-                  text: "Log Out",
-                  imagePath: "assets/icons/logout.png",
-                  onPressed: () {},
-                ),
-              ],
+                  verticalSpace(20),
+                  InfoButton(
+                    text: "Change Password",
+                    imagePath: AppImages.lock,
+                    onTap: () {
+                      // Handle change password button tap
+                    },
+                  ),
+                  verticalSpace(20),
+                  CustomButton(
+                    text: "Log Out",
+                    imagePath: "assets/icons/logout.png",
+                    onPressed: () {},
+                  ),
+                ],
+              ),
             ),
           ),
         ),

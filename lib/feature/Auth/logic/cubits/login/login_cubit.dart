@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:chainly/config/token_storage.dart';
+// removed unused imports: api_error and api_exceptions are not used here
 import 'package:chainly/feature/Auth/data/Repositiorys/login_repo.dart';
 import 'package:chainly/feature/Auth/data/models/Login/login_response_model.dart';
 import 'package:dio/dio.dart';
@@ -23,11 +24,20 @@ class LoginCubit extends Cubit<LoginState> {
 
       emit(LoginSuccess(response));
     } on DioException catch (e) {
-      final errorMessage =
-          e.response?.data["message"] ?? "Something went wrong!";
-      emit(LoginFailure(errorMessage));
-    } catch (errorMessage) {
-      emit(LoginFailure(errorMessage.toString()));
+      
+
+      if (e.response?.statusCode == 401) {
+        // Always emit friendly invalid-credentials message
+        emit(
+          LoginFailure('There is something wrong with the email or password'),
+        );
+        return;
+      }
+
+    
+    } catch (e) {
+      // Non-Dio errors: emit their string representation
+      emit(LoginFailure(e.toString()));
     }
   }
 }

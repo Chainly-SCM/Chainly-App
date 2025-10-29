@@ -8,6 +8,7 @@ import 'package:chainly/feature/home/presentation/screens/customdrawer.dart';
 import 'package:chainly/feature/home/presentation/widgets/home_header.dart';
 import 'package:chainly/feature/home/presentation/widgets/insights_section.dart';
 import 'package:chainly/feature/home/presentation/widgets/demand_item.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -81,16 +82,14 @@ class _HomeScreenState extends State<HomeScreen> {
               BlocBuilder<InsightsCubit, InsightsState>(
                 builder: (context, state) {
                   if (state is InsightsLoading) {
-                    return const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
-                      ),
-                    );
+                    return CircularProgressIndicator(color: AppColors.primary);
                   } else if (state is InsightsSuccess) {
                     return InsightsSection(insights: state.insights);
                   } else if (state is InsightsFailure) {
                     return Center(child: Text(state.errorMessage));
                   }
+
+                  // Fallback
                   return InsightsSection(insights: null);
                 },
               ),

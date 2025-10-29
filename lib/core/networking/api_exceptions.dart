@@ -2,9 +2,10 @@ import 'package:chainly/core/networking/api_error.dart';
 import 'package:dio/dio.dart';
 
 class ApiExceptions {
-
-
-  static ApiError handleError(DioException error, {String defaultMessage = 'An unexpected error occurred. Please try again.'}) {
+  static ApiError handleError(
+    DioException error, {
+    String defaultMessage = 'An unexpected error occurred. Please try again.',
+  }) {
     final statusCode = error.response?.statusCode;
     final data = error.response?.data;
 
@@ -14,23 +15,29 @@ class ApiExceptions {
       }
     }
 
-    if(statusCode == 302) {
+    if (statusCode == 302) {
       throw ApiError(message: 'This Email Already Taken');
     }
-
+    if (statusCode == 401) {
+      throw ApiError(message: 'Invalid email or password');
+    }
 
     print(statusCode);
     print(data);
 
     switch (error.type) {
       case DioExceptionType.connectionTimeout:
-        return ApiError(message: "Connection timeout. Please check your internet connection");
+        return ApiError(
+          message: "Connection timeout. Please check your internet connection",
+        );
       case DioExceptionType.sendTimeout:
         return ApiError(message: "Request timeout. Please try again");
       case DioExceptionType.receiveTimeout:
         return ApiError(message: "Response timeout. Please try again");
       default:
-        return ApiError(message: "An unexpected error occurred. Please try again");
+        return ApiError(
+          message: "An unexpected error occurred. Please try again",
+        );
     }
   }
 }
