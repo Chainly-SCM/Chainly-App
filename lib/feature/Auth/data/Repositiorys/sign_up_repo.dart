@@ -1,4 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:chainly/feature/Auth/data/models/Signup/sign_up_request_model.dart';
 import 'package:chainly/feature/Auth/data/models/Signup/sign_up_response_model.dart';
 import 'package:dio/dio.dart';
@@ -15,7 +17,11 @@ class SignUpRepo {
       );
       return SignUpResponse.fromJson(response.data);
     } on DioException catch (e) {
-      throw Exception(e.response?.data['message'] ?? 'Registration failed');
+      // Ensure the error is handled and a non-nullable result is not omitted.
+      ApiExceptions.handleError(e);
+      throw ApiError(message: e.toString());
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 }

@@ -1,3 +1,5 @@
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:chainly/feature/Auth/data/models/otp/otp_request.dart';
 import 'package:chainly/feature/Auth/data/models/otp/otp_response.dart';
 import 'package:dio/dio.dart';
@@ -19,7 +21,10 @@ class OtpRepo {
         return OtpResponse(message: "OTP validated successfully", success: true);
       }
     } on DioException catch (e) {
-      throw Exception(e.response?.data['message'] ?? 'OTP validation failed');
+      ApiExceptions.handleError(e);
+      throw ApiError(message: e.toString());
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 }

@@ -1,5 +1,6 @@
 import 'package:chainly/config/token_storage.dart';
 import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/core/networking/dio_client.dart';
 import 'package:chainly/feature/Auth/data/Repositiorys/forget_password_repo.dart';
 import 'package:chainly/feature/Auth/data/Repositiorys/login_repo.dart';
 import 'package:chainly/feature/Auth/data/Repositiorys/sign_up_repo.dart';
@@ -18,6 +19,7 @@ import 'package:chainly/feature/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/feature/Supplies/data/repos/materials_repository.dart';
 import 'package:chainly/feature/Supplies/data/repos/suppliers_repository.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
+
 import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/Detection/data/repos/product_line_repo.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
@@ -33,7 +35,6 @@ import 'package:chainly/feature/orders/data/repos/orders_repo.dart';
 import 'package:chainly/feature/orders/logic/cubit/orders_cubit.dart';
 import 'package:chainly/feature/orders/data/repos/order_tracking_repo.dart';
 import 'package:chainly/feature/orders/logic/cubit/order_tracking_cubit.dart';
-import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.instance;
@@ -42,9 +43,11 @@ Future<void> setupGetIt() async {
   await getIt.reset();
 
   // Dio and ApiService
-  getIt.registerLazySingleton(() => Dio());
-  getIt.registerLazySingleton<ApiService>(() => ApiService(getIt<Dio>()));
+  // register a single DioClient
+  getIt.registerLazySingleton<DioClient>(() => DioClient());
 
+  // register ApiService using the DioClient from GetIt
+  getIt.registerLazySingleton<ApiService>(() => ApiService(getIt<DioClient>()));
   getIt.registerLazySingleton<TokenStorage>(() => TokenStorage());
 
   // Auth

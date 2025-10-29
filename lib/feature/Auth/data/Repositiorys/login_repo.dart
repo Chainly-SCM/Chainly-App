@@ -1,4 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:chainly/feature/Auth/data/models/Login/login_request_model.dart';
 import 'package:chainly/feature/Auth/data/models/Login/login_response_model.dart';
 import 'package:dio/dio.dart';
@@ -17,8 +19,11 @@ class LoginRepo {
       );
 
       return LoginResponse.fromJson(response.data);
-    } on DioException catch (e) {
-      throw Exception(e.response?.data['message'] ?? 'Login failed');
+    }on DioException catch (e) {
+      ApiExceptions.handleError(e);
+      throw ApiError(message: e.toString());
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 }
