@@ -9,11 +9,15 @@ class ProfileImagePicker extends StatefulWidget {
   final String? initialImageUrl;
   final void Function(File)? onImageSelected;
 
+  /// When false the picker will display the image but won't allow editing/selecting a new one.
+  final bool enableEditing;
+
   const ProfileImagePicker({
     super.key,
     this.size = 100,
     this.initialImageUrl,
     this.onImageSelected,
+    this.enableEditing = true,
   });
 
   @override
@@ -46,34 +50,50 @@ class _ProfileImagePickerState extends State<ProfileImagePicker> {
 
     return Stack(
       children: [
-        CircleAvatar(radius: widget.size / 2, backgroundImage: imageProvider),
-        Positioned(
-          bottom: 0,
-          right: 4,
-          child: GestureDetector(
-            onTap: _pickImage,
+        Container(
+          width: widget.size,
+          height: widget.size,
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: AppColors.greyLight,
+            shape: BoxShape.circle,
+          ),
+          child: CircleAvatar(
+            radius: (widget.size - 12) / 2,
+            backgroundImage: imageProvider,
+            backgroundColor: Colors.transparent,
+          ),
+        ),
 
-            child: Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: Color(0xffF6F6F6),
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.15),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Image.asset(
-                AppImages.camera,
-                width: widget.size * 0.2,
-                height: widget.size * 0.2,
+        if (widget.enableEditing)
+          Positioned(
+            bottom: 0,
+            right: 4,
+            child: GestureDetector(
+              onTap: _pickImage,
+
+              child: Container(
+                color: AppColors.white,
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: Color(0xffF6F6F6),
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.15),
+                      blurRadius: 4,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Image.asset(
+                  AppImages.camera,
+                  width: widget.size * 0.2,
+                  height: widget.size * 0.2,
+                ),
               ),
             ),
           ),
-        ),
       ],
     );
   }

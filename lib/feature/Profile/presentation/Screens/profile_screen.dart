@@ -72,10 +72,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       return ProfileImagePicker(
                         size: 150,
                         initialImageUrl: imageUrl,
-                        onImageSelected: (file) {
-                          // Handle uploaded image upload if needed
-                          print('New image path: ${file.path}');
-                        },
+                        // disable editing here: show the image but don't allow picking a new one
+                        enableEditing: false,
                       );
                     },
                   ),
@@ -84,15 +82,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 BlocBuilder<ProfileCubit, ProfileState>(
                   builder: (context, state) {
                     if (state is ProfileLoading) {
-                      return const Center(child: CircularProgressIndicator());
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primary,
+                        ),
+                      );
                     }
 
                     String name = '—';
                     String company = '—';
                     if (state is ProfileLoaded) {
                       final profile = state.profile;
-                      name = profile.name ?? '';
-                      company = profile.companyName ?? '';
+                      name = profile.name;
+                      company = profile.companyName;
                     }
 
                     return Column(
@@ -124,7 +126,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 verticalSpace(30),
                 CustomButton(
                   text: "Log Out",
-                  imagePath: AppImages.logout,
+                  imagePath: "assets/icons/logout.png",
                   onPressed: () {},
                 ),
               ],
