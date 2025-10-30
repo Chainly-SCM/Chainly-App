@@ -30,16 +30,19 @@ class ProductionLineSelector extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
+            color: AppColors.greyLight,
             border: Border.all(color: Colors.grey.shade300),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(16),
           ),
           child: DropdownButton<ProductLine>(
+            dropdownColor: AppColors.white,
             value: selectedProductLine,
             isExpanded: true,
             underline: const SizedBox(), // Remove default underline
             icon: const Icon(Icons.arrow_drop_down, color: Colors.grey),
             items: productLines.map((ProductLine line) {
               return DropdownMenuItem<ProductLine>(
+                
                 value: line,
                 child: Text(
                   line.lineName,

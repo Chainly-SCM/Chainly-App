@@ -1,3 +1,4 @@
+import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class InsightCard extends StatelessWidget {
@@ -41,8 +42,11 @@ class InsightCard extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-          Text(label, style: const TextStyle(fontSize: 12, color: Colors.black54)),
+          Text(value, style: AppTextStyles.urbanist20Bold(color: Colors.black)),
+          Text(
+            label,
+            style: AppTextStyles.urbanist12Regular(color: Colors.black54),
+          ),
         ],
       ),
     );

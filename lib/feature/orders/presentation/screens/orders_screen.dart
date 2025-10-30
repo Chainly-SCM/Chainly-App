@@ -4,6 +4,7 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:chainly/feature/orders/presentation/widgets/add_order_button.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/feature/orders/logic/cubit/orders_cubit.dart';
@@ -76,11 +77,11 @@ class _OrdersScreenState extends State<OrdersScreen> {
               child: BlocBuilder<OrdersCubit, OrdersState>(
                 builder: (context, state) {
                   if (state is OrdersLoading) {
-                    return Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
-                      ),
-                    );
+                   return Center(
+                        child: CupertinoActivityIndicator(
+                          color: AppColors.primary,
+                        ),
+                      );
                   }
 
                   if (state is OrdersError) {

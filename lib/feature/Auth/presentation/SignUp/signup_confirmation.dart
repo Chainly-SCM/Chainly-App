@@ -22,9 +22,8 @@ class _SignUpEmailConfirmationScreenState
           showDialog(
             context: context,
             barrierDismissible: false,
-            builder: (_) => const Center(
-              child: CircularProgressIndicator(color: AppColors.primary),
-            ),
+            builder: (_) =>
+                centeredCupertinoLoader(color: AppColors.white, size: 30),
           );
         } else if (state is OtpSuccess) {
           if (Navigator.canPop(context)) Navigator.pop(context);

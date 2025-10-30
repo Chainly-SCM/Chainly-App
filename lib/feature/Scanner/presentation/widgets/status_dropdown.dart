@@ -4,6 +4,7 @@ import 'package:chainly/feature/scanner/data/models/order_status_model.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 
 class StatusDropdown extends StatelessWidget {
   final OrderStatus? selectedStatus;
@@ -20,7 +21,7 @@ class StatusDropdown extends StatelessWidget {
     return BlocBuilder<ScannerCubit, ScannerState>(
       builder: (context, state) {
         if (state is ScannerLoading) {
-          return const Center(child: CircularProgressIndicator());
+          return centeredCupertinoLoader();
         } else if (state is ScannerStatusesLoaded) {
           return Container(
             padding: const EdgeInsets.symmetric(horizontal: 12),

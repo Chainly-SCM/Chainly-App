@@ -9,6 +9,7 @@ import 'package:chainly/feature/suppliers/data/models/material_model.dart';
 import 'package:chainly/feature/suppliers/data/repos/suppliers_repo.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 
 class SuppliesCarbonCard extends StatefulWidget {
   const SuppliesCarbonCard({super.key});
@@ -98,9 +99,7 @@ class _SuppliesCarbonCardState extends State<SuppliesCarbonCard> {
 
             if (_loading) ...[
               const SizedBox(height: 12),
-              const Center(
-                child: CircularProgressIndicator(color: AppColors.primary),
-              ),
+              centeredCupertinoLoader(),
             ] else if (_error != null) ...[
               const SizedBox(height: 12),
               Center(child: Text('Error: $_error')),

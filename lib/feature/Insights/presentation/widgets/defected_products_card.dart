@@ -1,4 +1,6 @@
 // widgets/defected_products_card.dart
+import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Insights/data/models/report_summary_model.dart';
 import 'package:flutter/material.dart';
 
@@ -7,7 +9,6 @@ class DefectedProductsCard extends StatelessWidget {
 
   const DefectedProductsCard({super.key, required this.summary});
 
-  /// Helper method to safely get substring without range errors
   String _getSafeSubstring(String text, int maxLength) {
     if (text.isEmpty) return 'N/A';
     return text.length <= maxLength ? text : text.substring(0, maxLength);
@@ -18,7 +19,7 @@ class DefectedProductsCard extends StatelessWidget {
     return Card(
       color: Colors.white,
       elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -36,11 +37,11 @@ class DefectedProductsCard extends StatelessWidget {
   Widget _buildHeader() {
     return Row(
       children: [
-        const Icon(Icons.warning_amber, color: Color(0xFFE57373)),
+        Image.asset(AppImages.defected, width: 24, height: 24),
         const SizedBox(width: 8),
-        const Text(
+        Text(
           "Defected Products",
-          style: TextStyle(fontWeight: FontWeight.w500),
+          style: AppTextStyles.urbanist16Bold(color: Colors.black87),
         ),
         const Spacer(),
         Container(
@@ -51,11 +52,7 @@ class DefectedProductsCard extends StatelessWidget {
           ),
           child: Text(
             "${summary.defectiveProductsCount} of ${summary.totalProducts} defected",
-            style: const TextStyle(
-              color: Color(0xFFE57373),
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-            ),
+            style: AppTextStyles.urbanist12Medium(color: Color(0xFFE57373)),
           ),
         ),
       ],
@@ -70,8 +67,8 @@ class DefectedProductsCard extends StatelessWidget {
               margin: const EdgeInsets.only(bottom: 12),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.grey.shade50,
-                borderRadius: BorderRadius.circular(8),
+                color: AppColors.greyLight,
+                borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
                 children: [
@@ -93,16 +90,14 @@ class DefectedProductsCard extends StatelessWidget {
                     children: [
                       Text(
                         '#${_getSafeSubstring(product.id, 8)}',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 14,
+                        style: AppTextStyles.urbanist14Medium(
+                          color: Colors.black87,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         product.detectedAt,
-                        style: const TextStyle(
-                          fontSize: 12,
+                        style: AppTextStyles.urbanist12Medium(
                           color: Colors.black54,
                         ),
                       ),

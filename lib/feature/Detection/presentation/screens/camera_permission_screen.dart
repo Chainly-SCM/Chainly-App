@@ -1,5 +1,6 @@
 import 'package:camera/camera.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 import 'package:chainly/feature/Detection/data/repos/video_analysis_repo.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
@@ -78,14 +79,14 @@ class _CameraPermissionScreenState extends State<CameraPermissionScreen> {
       backgroundColor: Colors.black,
       body: Center(
         child: isLoading
-            ? const Column(
+            ? Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircularProgressIndicator(color: Colors.white),
-                  SizedBox(height: 16),
-                  Text(
+                  centeredCupertinoLoader(),
+                  const SizedBox(height: 16),
+                  const Text(
                     'Initializing camera...',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
                   ),
                 ],
               )

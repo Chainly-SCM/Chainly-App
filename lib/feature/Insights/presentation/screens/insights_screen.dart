@@ -1,4 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/feature/Insights/data/models/report_summary_model.dart';
 import 'package:chainly/feature/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/feature/Insights/logic/reports_summary/reports_summary_cubit.dart';
@@ -8,8 +10,10 @@ import 'package:chainly/feature/Insights/presentation/widgets/error_state.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/production_line_selector.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/progress_indicators.dart';
 import 'package:chainly/feature/Detection/data/models/product_lines/product_line_model.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 
 class InsightsScreen extends StatefulWidget {
   final int? productionLineId;
@@ -99,7 +103,6 @@ class _InsightsScreenState extends State<InsightsScreen> {
         BlocListener<ProductionLinesCubit, ProductionLinesState>(
           listener: (context, state) {
             if (state is ProductionLinesLoaded) {
-              // Auto-select the first product line or the one from widget
               if (state.productLines.isNotEmpty) {
                 final initialLine = widget.productionLineId != null
                     ? state.productLines.firstWhere(
@@ -118,25 +121,10 @@ class _InsightsScreenState extends State<InsightsScreen> {
         ),
       ],
       child: Scaffold(
-        backgroundColor: Colors.white,
-        appBar: AppBar(
-          title: const Text('Insights'),
-          backgroundColor: Colors.white,
-          foregroundColor: Colors.black,
-          elevation: 0,
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.filter_list),
-              onPressed: _openFilterScreen,
-            ),
-          ],
-        ),
         body: BlocBuilder<ReportSummaryCubit, ReportSummaryState>(
           builder: (context, state) {
             if (state is ReportSummaryLoading) {
-              return const Center(
-                child: CircularProgressIndicator(color: AppColors.primary),
-              );
+              return centeredCupertinoLoader();
             } else if (state is ReportSummaryError) {
               return ErrorState(
                 message: state.message,
@@ -145,9 +133,7 @@ class _InsightsScreenState extends State<InsightsScreen> {
             } else if (state is ReportSummaryLoaded) {
               return _buildContent(state.summary);
             } else {
-              return const Center(
-                child: CircularProgressIndicator(color: AppColors.primary),
-              );
+              return centeredCupertinoLoader();
             }
           },
         ),
@@ -157,20 +143,27 @@ class _InsightsScreenState extends State<InsightsScreen> {
 
   Widget _buildContent(ReportSummaryModel summary) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 20),
+          verticalSpace(25),
+          BackScreenHeader(
+            context,
+            text: "Insights",
+            iconPath: AppImages.filter,
+            ontap: _openFilterScreen,
+          ),
+          verticalSpace(30),
 
           ProgressIndicators(summary: summary),
-          const SizedBox(height: 30),
+          verticalSpace(30),
 
           BlocBuilder<ProductionLinesCubit, ProductionLinesState>(
             builder: (context, state) {
               if (state is ProductionLinesLoading) {
-                return const CircularProgressIndicator(
-                  color: AppColors.primary,
+                return Center(
+                  child: CupertinoActivityIndicator(color: AppColors.primary),
                 );
               } else if (state is ProductionLinesError) {
                 return Text('Error: ${state.message}');

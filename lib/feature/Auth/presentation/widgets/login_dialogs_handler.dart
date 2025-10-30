@@ -1,4 +1,6 @@
 import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/config/routes/routes.dart';
@@ -15,7 +17,7 @@ class LoginDialogsHandler {
         barrierDismissible: false,
         useRootNavigator: true,
         builder: (_) =>
-            Center(child: CircularProgressIndicator(color: AppColors.primary)),
+            centeredCupertinoLoader(color: AppColors.white, size: 30),
       );
     } else if (state is LoginSuccess && !_isNavigating) {
       _isNavigating = true;

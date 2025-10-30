@@ -1,4 +1,5 @@
 // components/filter_actions.dart
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:flutter/material.dart';
 
 class FilterActions extends StatelessWidget {
@@ -15,13 +16,9 @@ class FilterActions extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(
-          child: _buildCancelButton(),
-        ),
+        Expanded(child: _buildCancelButton()),
         const SizedBox(width: 12),
-        Expanded(
-          child: _buildApplyButton(),
-        ),
+        Expanded(child: _buildApplyButton()),
       ],
     );
   }
@@ -34,20 +31,12 @@ class FilterActions extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           backgroundColor: Colors.white,
           foregroundColor: Colors.black87,
-          side: BorderSide(
-            color: Colors.grey.shade400,
-            width: 1,
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          side: BorderSide(color: Colors.grey.shade400, width: 1),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
-        child: const Text(
+        child: Text(
           'Cancel',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
+          style: AppTextStyles.urbanist16Bold(color: Colors.black87),
         ),
       ),
     );
@@ -61,16 +50,11 @@ class FilterActions extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.teal,
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
-        child: const Text(
+        child: Text(
           'Apply Filter',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-          ),
+          style: AppTextStyles.urbanist16Bold(color: Colors.white),
         ),
       ),
     );

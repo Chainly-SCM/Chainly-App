@@ -1,5 +1,7 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:dio/dio.dart';
@@ -34,9 +36,7 @@ Future<void> pickAndUploadSuppliers(BuildContext context) async {
     barrierDismissible: false,
     builder: (dialogContext) {
       progressDialogContext = dialogContext;
-      return const Center(
-        child: CircularProgressIndicator(color: AppColors.primary),
-      );
+      return centeredCupertinoLoader(size: 50);
     },
   );
 

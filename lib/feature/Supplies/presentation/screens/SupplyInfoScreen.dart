@@ -1,3 +1,4 @@
+import 'package:chainly/core/utils/ui_helpers.dart';
 import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/core/helpers/exports.dart' hide SupplierItem;
 import '../widgets/supply_info_header.dart';
@@ -120,11 +121,7 @@ class _SupplyInfoScreenState extends State<SupplyInfoScreen> {
                 child: BlocBuilder<SuppliersCubit, SuppliersState>(
                   builder: (context, state) {
                     if (state is SuppliersLoading && state.oldData.isEmpty) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
-                        ),
-                      );
+                      return centeredCupertinoLoader();
                     }
 
                     final data = (state is SuppliersLoaded)
@@ -136,13 +133,10 @@ class _SupplyInfoScreenState extends State<SupplyInfoScreen> {
                         : [];
 
                     if (data.isEmpty) {
-                      return const Center(
+                      return  Center(
                         child: Text(
                           'No Suppliers for this Supply',
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontWeight: FontWeight.w500,
-                          ),
+                          style: AppTextStyles.urbanist16Regular(color: AppColors.grey),
                         ),
                       );
                     }

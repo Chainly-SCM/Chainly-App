@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:chainly/core/networking/dio_client.dart';
 
 class ApiService {

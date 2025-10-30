@@ -1,4 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/date_input_field.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/date_validation_error.dart';
 import 'package:chainly/feature/Insights/presentation/widgets/filter_actions.dart';
@@ -91,31 +93,13 @@ class _InsightsFilterScreenState extends State<InsightsFilterScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                IconButton(
-                  onPressed: () => Navigator.pop(context),
-                  icon: Container(
-                    decoration: const BoxDecoration(
-                      color: AppColors.lightGrey,
-                      shape: BoxShape.circle,
-                    ),
-                    padding: const EdgeInsets.all(16),
-                    child: const Icon(
-                      Icons.arrow_back,
-                      color: Colors.black,
-                      size: 22,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text('Filter By', style: AppTextStyles.urbanist16Bold()),
-              ],
-            ),
+            verticalSpace(25),
+            BackScreenHeader(context, text: "Filter Insights"),
+
             const SizedBox(height: 24),
             Text('Date', style: AppTextStyles.urbanist16Bold()),
             const SizedBox(height: 24),

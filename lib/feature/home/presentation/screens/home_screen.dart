@@ -1,6 +1,7 @@
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/feature/home/logic/insights_cubit.dart/insights_cubit.dart';
@@ -8,6 +9,7 @@ import 'package:chainly/feature/home/presentation/screens/customdrawer.dart';
 import 'package:chainly/feature/home/presentation/widgets/home_header.dart';
 import 'package:chainly/feature/home/presentation/widgets/insights_section.dart';
 import 'package:chainly/feature/home/presentation/widgets/demand_item.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -51,123 +53,131 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      endDrawer: const CustomEndDrawer(),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              /// Header
-              const HomeHeader(),
+    return RefreshIndicator(
+      displacement: 50,
+      backgroundColor: AppColors.primary,
 
-              verticalSpace(15),
+      color: AppColors.white,
+      onRefresh: () async {
+        _loadHomeData();
+      },
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        endDrawer: const CustomEndDrawer(),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                /// Header
+                const HomeHeader(),
 
-              /// Welcome Text
-              Text(
-                userName != null ? "Welcome, $userName!" : "Welcome!",
-                style: AppTextStyles.welcomeHome,
-              ),
-              Text(
-                "Ready to manage smarter?",
-                style: AppTextStyles.welcomeHome,
-              ),
-              verticalSpace(20),
+                verticalSpace(15),
 
-              /// Insights
-              Text("Today's Insights", style: AppTextStyles.urbanist18Bold()),
-              const SizedBox(height: 12),
-              BlocBuilder<InsightsCubit, InsightsState>(
-                builder: (context, state) {
-                  if (state is InsightsLoading) {
-                    return CircularProgressIndicator(color: AppColors.primary);
-                  } else if (state is InsightsSuccess) {
-                    return InsightsSection(insights: state.insights);
-                  } else if (state is InsightsFailure) {
-                    return Center(child: Text(state.errorMessage));
-                  }
+                /// Welcome Text
+                Text(
+                  userName != null ? "Welcome, $userName!" : "Welcome!",
+                  style: AppTextStyles.welcomeHome,
+                ),
+                Text(
+                  "Ready to manage smarter?",
+                  style: AppTextStyles.welcomeHome,
+                ),
+                verticalSpace(20),
 
-                  // Fallback
-                  return InsightsSection(insights: null);
-                },
-              ),
-              verticalSpace(20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text("Rising Demands", style: AppTextStyles.urbanist18Bold()),
-                  Builder(
-                    builder: (context) {
-                      final cubit = context.read<ForecastingCubit>();
-                      return TextButton(
-                        onPressed: () {
-                          Navigator.pushNamed(
-                            context,
-                            Routes.allrisingDemand,
-                          ).then((_) {
-                            cubit.getTopProducts(3);
-                          });
-                        },
-                        child: Text(
-                          "See All",
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.teal,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-              verticalSpace(5),
+                /// Insights
+                Text("Today's Insights", style: AppTextStyles.urbanist18Bold()),
+                const SizedBox(height: 12),
+                BlocBuilder<InsightsCubit, InsightsState>(
+                  builder: (context, state) {
+                    if (state is InsightsLoading) {
+                      return centeredCupertinoLoader();
+                    } else if (state is InsightsSuccess) {
+                      return InsightsSection(insights: state.insights);
+                    } else if (state is InsightsFailure) {
+                      return Center(child: Text(state.errorMessage));
+                    }
 
-              /// Rising Demands
-              BlocBuilder<ForecastingCubit, ForecastingState>(
-                builder: (context, state) {
-                  final cubit = context.read<ForecastingCubit>();
-                  final products = cubit.products;
-
-                  if (state is LoadingProducts && products.isEmpty) {
-                    return const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
-                      ),
-                    );
-                  }
-
-                  if (products.isNotEmpty) {
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        verticalSpace(5),
-                        ...products
-                            .take(3)
-                            .map(
-                              (p) => DemandItem(
-                                title: p.name,
-                                stock: "In-Stock: ${p.stock}",
-                                productId: p.id.toString(),
-                                onTap: () =>
-                                    cubit.predictOneProduct(p.id.toString()),
-                              ),
+                    // Fallback
+                    return InsightsSection(insights: null);
+                  },
+                ),
+                verticalSpace(20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "Rising Demands",
+                      style: AppTextStyles.urbanist18Bold(),
+                    ),
+                    Builder(
+                      builder: (context) {
+                        final cubit = context.read<ForecastingCubit>();
+                        return TextButton(
+                          onPressed: () {
+                            Navigator.pushNamed(
+                              context,
+                              Routes.allrisingDemand,
+                            ).then((_) {
+                              cubit.getTopProducts(3);
+                            });
+                          },
+                          child: Text(
+                            "See All",
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.teal,
+                              fontWeight: FontWeight.w600,
                             ),
-                        verticalSpace(70),
-                      ],
-                    );
-                  }
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+                verticalSpace(5),
 
-                  if (state is ProductsError) {
-                    return Center(child: Text(state.message));
-                  }
+                /// Rising Demands
+                BlocBuilder<ForecastingCubit, ForecastingState>(
+                  builder: (context, state) {
+                    final cubit = context.read<ForecastingCubit>();
+                    final products = cubit.products;
 
-                  return const SizedBox.shrink();
-                },
-              ),
-            ],
+                    if (state is LoadingProducts && products.isEmpty) {
+                      return centeredCupertinoLoader();
+                    }
+
+                    if (products.isNotEmpty) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          verticalSpace(5),
+                          ...products
+                              .take(3)
+                              .map(
+                                (p) => DemandItem(
+                                  title: p.name,
+                                  stock: "In-Stock: ${p.stock}",
+                                  productId: p.id.toString(),
+                                  onTap: () =>
+                                      cubit.predictOneProduct(p.id.toString()),
+                                ),
+                              ),
+                          verticalSpace(70),
+                        ],
+                      );
+                    }
+
+                    if (state is ProductsError) {
+                      return Center(child: Text(state.message));
+                    }
+
+                    return const SizedBox.shrink();
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

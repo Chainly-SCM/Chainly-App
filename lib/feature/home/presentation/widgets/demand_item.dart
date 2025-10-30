@@ -2,6 +2,7 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/home/data/models/prediction/prediction_model.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
+import 'package:flutter/cupertino.dart';
 
 class DemandItem extends StatefulWidget {
   final String title;
@@ -40,7 +41,7 @@ class _DemandItemState extends State<DemandItem> {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: const Color(0xffEAEAEA)),
         ),
         child: Column(
@@ -48,18 +49,17 @@ class _DemandItemState extends State<DemandItem> {
           children: [
             Text(
               widget.title,
-              style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+              style: AppTextStyles.urbanist16Bold(fontSize: 14),
             ),
             const SizedBox(height: 4),
             Text(
               widget.stock,
-              style: const TextStyle(color: Colors.black54, fontSize: 12),
+              style: AppTextStyles.urbanist12Regular(color: Colors.black54),
             ),
             if (showMessage) ...[
               const SizedBox(height: 8),
               BlocConsumer<ForecastingCubit, ForecastingState>(
                 listener: (context, state) {
-                  // عند استقبال حالة تنبؤ جديدة، التحقق إذا كانت لهذا المنتج المحدد
                   if (state is PredictionLoaded &&
                       state.productId == widget.productId) {
                     setState(() {
@@ -73,25 +73,18 @@ class _DemandItemState extends State<DemandItem> {
                   }
                 },
                 builder: (context, state) {
-                  // التحقق إذا كانت حالة التحميل خاصة بهذا المنتج
                   final bool isLoadingForThisProduct =
                       state is LoadingPrediction &&
                       state.productId == widget.productId;
 
-                  // إذا كان التحميل جارٍ لهذا المنتج، عرض مؤشر التحميل
                   if (isLoadingForThisProduct) {
-                    return const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: AppColors.primary,
-                        ),
+                    return Center(
+                      child: CupertinoActivityIndicator(
+                        color: AppColors.primary,
                       ),
                     );
                   }
 
-                  // الحصول على التنبؤ من الـ Cubit لهذا المنتج المحدد
                   final cubit = context.read<ForecastingCubit>();
                   final prediction =
                       cubit.getPredictionForProduct(widget.productId) ??
@@ -102,7 +95,7 @@ class _DemandItemState extends State<DemandItem> {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: Colors.teal.shade50,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
                         children: [
@@ -125,8 +118,7 @@ class _DemandItemState extends State<DemandItem> {
                           Expanded(
                             child: Text(
                               _formatPredictionMessage(prediction),
-                              style: const TextStyle(
-                                fontSize: 12,
+                              style: AppTextStyles.urbanist14Regular(
                                 color: Colors.black87,
                               ),
                             ),

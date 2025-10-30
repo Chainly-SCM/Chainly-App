@@ -3,8 +3,10 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/format_date.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 
 class AllInsightsScreen extends StatefulWidget {
   const AllInsightsScreen({super.key});
@@ -243,7 +245,7 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                 if (state is GetReportsLoading && currentPage == 1)
                   const Expanded(
                     child: Center(
-                      child: CircularProgressIndicator(
+                      child: CupertinoActivityIndicator(
                         color: AppColors.primary,
                       ),
                     ),
@@ -366,9 +368,9 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
 
                 // Loading indicator at bottom when loading more
                 if (state is GetReportsLoading && currentPage > 1)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16.0),
-                    child: Center(child: CircularProgressIndicator()),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16.0),
+                    child: centeredCupertinoLoader(color: AppColors.primary),
                   ),
 
                 // Pagination controls

@@ -30,7 +30,7 @@ class AnalysisProgress extends StatelessWidget {
                       width: 120,
                       height: 120,
                       child: CircularProgressIndicator(
-                        value: value, // القيمة المتحركة
+                        value: value, 
                         strokeWidth: 8,
                         backgroundColor: Colors.grey.shade200,
                         valueColor: const AlwaysStoppedAnimation<Color>(

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';
@@ -126,7 +127,7 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
                 children: [
                   verticalSpace(350),
 
-                  CircularProgressIndicator(color: AppColors.primary),
+                  centeredCupertinoLoader(color: AppColors.primary),
                   verticalSpace(10),
                   Text(
                     "Uploading video...",
@@ -146,8 +147,8 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
         } else if (state is VideoAnalysisCompleted) {
           // Store session ID and then navigate
           _storeSessionIdAndNavigate(context, state);
-          return const Center(
-            child: CircularProgressIndicator(color: AppColors.primary),
+          return Center(
+            child: centeredCupertinoLoader(color: AppColors.primary),
           );
         }
         return Scaffold(
@@ -215,9 +216,9 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
                           child:
                               (state is VideoAnalysisUploading ||
                                   state is VideoAnalysisProcessing)
-                              ? const Padding(
-                                  padding: EdgeInsets.all(16.0),
-                                  child: CircularProgressIndicator(
+                              ? Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: centeredCupertinoLoader(
                                     color: AppColors.primary,
                                   ),
                                 )
@@ -234,8 +235,8 @@ class _VideoRecorderScreenState extends State<VideoRecorderScreen> {
                   ],
                 );
               } else {
-                return const Center(
-                  child: CircularProgressIndicator(color: AppColors.primary),
+                return Center(
+                  child: centeredCupertinoLoader(color: AppColors.primary),
                 );
               }
             },

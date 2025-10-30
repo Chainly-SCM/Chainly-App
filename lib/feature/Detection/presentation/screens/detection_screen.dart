@@ -5,6 +5,8 @@ import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/product_line_screen.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 
 class DetectionScreen extends StatefulWidget {
   const DetectionScreen({super.key});
@@ -149,11 +151,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                   child: BlocBuilder<ReportsCubit, ReportsState>(
                     builder: (context, reportState) {
                       if (reportState is GetReportsLoading) {
-                        return const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColors.primary,
-                          ),
-                        );
+                        return centeredCupertinoLoader();
                       } else if (reportState is GetReportsSuccess) {
                         final reports = reportState.reportsResponse.reports;
                         debugPrint(
@@ -266,7 +264,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                         );
                       }
 
-                      return const Center(child: CircularProgressIndicator());
+                      return centeredCupertinoLoader();
                     },
                   ),
                 ),

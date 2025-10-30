@@ -7,6 +7,7 @@ import 'package:chainly/feature/suppliers/logic/Suppliers_details_Cubit/supplier
 import 'package:chainly/feature/suppliers/presentation/screens/all_Supplies_carbon.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/supplier_info.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/supplies_carbon_card.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/feature/suppliers/data/repos/suppliers_repo.dart';
 import 'package:chainly/core/networking/api_service.dart';
@@ -67,11 +68,11 @@ class _SupplierInfoScreenState extends State<SupplierInfoScreen> {
               BlocBuilder<SupplierDetailCubit, SupplierDetailState>(
                 builder: (context, state) {
                   if (state is SupplierDetailLoading) {
-                    return const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
-                      ),
-                    );
+                  return Center(
+                        child: CupertinoActivityIndicator(
+                          color: AppColors.primary,
+                        ),
+                      );
                   }
 
                   if (state is SupplierDetailError) {

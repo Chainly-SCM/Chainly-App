@@ -18,17 +18,14 @@ class CustomAuthText extends StatelessWidget {
       child: RichText(
         text: TextSpan(
           text: "$normalText ",
-          style: AppTextStyles.Subtitle,
+          style: AppTextStyles.urbanist16Regular(color: AppColors.grey),
           children: [
             WidgetSpan(
               child: GestureDetector(
                 onTap: onActionTap,
                 child: Text(
                   actionText,
-                  style: AppTextStyles.Subtitle.copyWith(
-                    color: AppColors.primary,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: AppTextStyles.urbanist16Bold(color: AppColors.primary),
                 ),
               ),
             ),

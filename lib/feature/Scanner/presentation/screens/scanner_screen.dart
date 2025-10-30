@@ -9,6 +9,7 @@ import '../widgets/location_button.dart';
 import '../widgets/notes_field.dart';
 import '../widgets/status_dropdown.dart';
 import '../widgets/start_scan_button.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});
@@ -82,11 +83,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
                   showDialog(
                     context: context,
                     barrierDismissible: false,
-                    builder: (_) => const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
-                      ),
-                    ),
+                    builder: (_) => centeredCupertinoLoader(),
                   );
                 } else if (state is ScannerCreated) {
                   // Close any loading dialog first

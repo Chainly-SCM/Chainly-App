@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:chainly/core/utils/search_widget.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/add_button.dart';
 import 'package:chainly/feature/suppliers/logic/Suppliers_Cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/suppliers/data/repos/suppliers_repo.dart';
@@ -59,7 +60,7 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
         backgroundColor: Colors.white,
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 20, 24, 90),
+            padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -79,15 +80,29 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                   child: BlocBuilder<SuppliersCubit, SuppliersState>(
                     builder: (context, state) {
                       if (state is SuppliersLoading) {
-                        return const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColors.primary,
-                          ),
-                        );
+                        return centeredCupertinoLoader();
                       }
 
                       if (state is SuppliersError) {
-                        return Center(child: Text('Error: ${state.message}'));
+                        // Wrap the error view in a RefreshIndicator so the
+                        // user can pull-to-refresh when an error occurs.
+                        return RefreshIndicator(
+                          displacement: 50,
+                          backgroundColor: AppColors.primary,
+                          color: AppColors.white,
+                          onRefresh: () async => _loadPage(page: currentPage),
+                          child: ListView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            children: [
+                              SizedBox(
+                                height: 300,
+                                child: Center(
+                                  child: Text('Error: ${state.message}'),
+                                ),
+                              ),
+                            ],
+                          ),
+                        );
                       }
 
                       if (state is SuppliersLoaded) {
@@ -95,29 +110,57 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                         final suppliers = resp.items;
 
                         if (suppliers.isEmpty) {
-                          return const Center(
-                            child: Text('No suppliers found'),
+                          return RefreshIndicator(
+                            displacement: 50,
+                            backgroundColor: AppColors.primary,
+                            color: AppColors.white,
+                            onRefresh: () async => _loadPage(page: currentPage),
+                            child: ListView(
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              children: [
+                                SizedBox(
+                                  height: 300,
+                                  child: Center(
+                                    child: Text(
+                                      'No suppliers found',
+                                      style: AppTextStyles.urbanist16Regular(
+                                        color: AppColors.grey,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                           );
                         }
 
                         return Column(
                           children: [
                             Expanded(
-                              child: ListView.separated(
-                                itemCount: suppliers.length,
-                                separatorBuilder: (_, __) => const Divider(
-                                  thickness: 0.8,
-                                  height: 28,
-                                  color: Colors.grey,
+                              child: RefreshIndicator(
+                                displacement: 50,
+                                backgroundColor: AppColors.primary,
+                                color: AppColors.white,
+                                onRefresh: () async =>
+                                    _loadPage(page: currentPage),
+                                child: ListView.separated(
+                                  physics:
+                                      const AlwaysScrollableScrollPhysics(),
+                                  itemCount: suppliers.length,
+                                  separatorBuilder: (_, __) => const Divider(
+                                    thickness: 0.8,
+                                    height: 28,
+                                    color: Colors.grey,
+                                  ),
+                                  itemBuilder: (context, index) {
+                                    final s = suppliers[index];
+                                    return SupplierItem(
+                                      id: s.id,
+                                      name: s.name,
+                                      distance: s.distance,
+                                    );
+                                  },
                                 ),
-                                itemBuilder: (context, index) {
-                                  final s = suppliers[index];
-                                  return SupplierItem(
-                                    id: s.id,
-                                    name: s.name,
-                                    distance: s.distance,
-                                  );
-                                },
                               ),
                             ),
 

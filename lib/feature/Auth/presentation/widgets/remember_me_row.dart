@@ -20,16 +20,20 @@ class RememberMeRow extends StatelessWidget {
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             ),
-            const Text('Remember me', style: AppTextStyles.rememberMe),
+            horizontalSpace(7),
+            Text(
+              'Remember me',
+              style: AppTextStyles.urbanist16Regular(color: AppColors.black),
+            ),
           ],
         ),
         TextButton(
           onPressed: () {
             Navigator.pushNamed(context, Routes.forgotPassword);
           },
-          child: const Text(
+          child: Text(
             'Forgot Password?',
-            style: AppTextStyles.linkTextSemiBold,
+            style: AppTextStyles.urbanist16Bold(color: AppColors.primary),
           ),
         ),
       ],

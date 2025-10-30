@@ -2,6 +2,7 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:flutter/material.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
@@ -92,14 +93,14 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Pick Location'),
+      appBar: AppBar(
+        title: const Text('Pick Location'),
         backgroundColor: AppColors.white,
       ),
       body: currentPosition == null
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary,))
+          ? centeredCupertinoLoader()
           : Stack(
               children: [
-          
                 GoogleMap(
                   onMapCreated: (c) => _mapController = c,
                   initialCameraPosition: CameraPosition(
@@ -129,7 +130,8 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                         padding: const EdgeInsets.all(12),
                         child: Text(_address),
                       ),
-                    ),),
+                    ),
+                  ),
                 Positioned(
                   bottom: 20,
                   left: 20,

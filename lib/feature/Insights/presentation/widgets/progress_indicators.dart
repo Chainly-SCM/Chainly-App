@@ -1,4 +1,5 @@
 // widgets/progress_indicators.dart
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/feature/Insights/data/models/report_summary_model.dart';
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
@@ -42,14 +43,11 @@ class ProgressIndicators extends StatelessWidget {
             children: [
               Text(
                 _formatPercentage(summary.successRate),
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: AppTextStyles.urbanist18Bold(),
               ),
-              const Text(
+              Text(
                 "Flawless",
-                style: TextStyle(fontSize: 12, color: Color(0xFF2C9984)),
+                style: AppTextStyles.urbanist14Medium(color: Color(0xFF2C9984)),
               ),
             ],
           ),
@@ -66,14 +64,11 @@ class ProgressIndicators extends StatelessWidget {
             children: [
               Text(
                 _formatPercentage(summary.defectRate),
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: AppTextStyles.urbanist18Bold(),
               ),
-              const Text(
+              Text(
                 "Defected",
-                style: TextStyle(fontSize: 12, color: Color(0xFFE57373)),
+                style: AppTextStyles.urbanist14Medium(color: Color(0xFFE57373)),
               ),
             ],
           ),

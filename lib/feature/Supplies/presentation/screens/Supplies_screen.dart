@@ -2,6 +2,7 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/feature/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 import '../widgets/supplies_header_widget.dart';
 import '../widgets/supplies_table_header_widget.dart';
 import '../widgets/supply_item_widget.dart';
@@ -65,11 +66,7 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                 child: BlocBuilder<AllMaterialsCubit, MaterialsState>(
                   builder: (context, state) {
                     if (state is MaterialsLoading && state.oldData.isEmpty) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.primary,
-                        ),
-                      );
+                      return centeredCupertinoLoader();
                     }
 
                     final data = (state is MaterialsLoaded)
@@ -81,7 +78,7 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                         : [];
 
                     if (data.isEmpty) {
-                      return const Center(child: Text('No Supplies found'));
+                      return  Center(child: Text('No Supplies found',style:  AppTextStyles.urbanist16Regular(color: AppColors.grey),));
                     }
 
                     return ListView.separated(

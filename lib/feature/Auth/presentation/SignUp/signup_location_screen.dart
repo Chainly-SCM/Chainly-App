@@ -88,57 +88,54 @@ class _SignUpLocationScreenState extends State<SignUpLocationScreen> {
   void _showLocationServiceError() {
     showDialog(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text("Location Service Disabled"),
-            content: const Text(
-              "Please enable location services to use this feature.",
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text("OK"),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        title: const Text("Location Service Disabled"),
+        content: const Text(
+          "Please enable location services to use this feature.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("OK"),
           ),
+        ],
+      ),
     );
   }
 
   void _showLocationPermissionError() {
     showDialog(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text("Location Permission Required"),
-            content: const Text(
-              "This app needs location permission to function properly.",
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text("OK"),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        title: const Text("Location Permission Required"),
+        content: const Text(
+          "This app needs location permission to function properly.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("OK"),
           ),
+        ],
+      ),
     );
   }
 
   void _showLocationError() {
     showDialog(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text("Location Error"),
-            content: const Text(
-              "Unable to get your current location. Please try again.",
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text("OK"),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        title: const Text("Location Error"),
+        content: const Text(
+          "Unable to get your current location. Please try again.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("OK"),
           ),
+        ],
+      ),
     );
   }
 
@@ -148,7 +145,7 @@ class _SignUpLocationScreenState extends State<SignUpLocationScreen> {
         context,
         Routes.signUpPassword,
         arguments: {
-          'role':widget.role,
+          'role': widget.role,
           'email': widget.email,
           'fullName': widget.fullName,
           'companyName': widget.companyName,
@@ -159,19 +156,16 @@ class _SignUpLocationScreenState extends State<SignUpLocationScreen> {
     } else {
       showDialog(
         context: context,
-        builder:
-            (context) => AlertDialog(
-              title: const Text("Location Not Available"),
-              content: const Text(
-                "Please wait for location to load or try again.",
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text("OK"),
-                ),
-              ],
+        builder: (context) => AlertDialog(
+          title: const Text("Location Not Available"),
+          content: const Text("Please wait for location to load or try again."),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("OK"),
             ),
+          ],
+        ),
       );
     }
   }
@@ -181,9 +175,9 @@ class _SignUpLocationScreenState extends State<SignUpLocationScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: const BackButton(color: Colors.black),
-        title: const Text(
+        title:  Text(
           "Location",
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
+          style:AppTextStyles.urbanist20Bold(color: Colors.black),
         ),
         centerTitle: true,
         backgroundColor: Colors.white,
@@ -191,58 +185,90 @@ class _SignUpLocationScreenState extends State<SignUpLocationScreen> {
       ),
       body: Material(
         // Add Material widget here
-        child:
-            currentPosition == null
-                ? const Center(child: CircularProgressIndicator())
-                : Stack(
-                  children: [
-                    GoogleMap(
-                      onMapCreated: (controller) {
-                        _mapController = controller;
-                        if (currentPosition != null) {
-                          _mapController!.animateCamera(
-                            CameraUpdate.newLatLngZoom(currentPosition!, 16),
-                          );
-                        }
-                      },
-                      initialCameraPosition: CameraPosition(
-                        target:
-                            currentPosition ?? const LatLng(30.0444, 31.2357),
-                        zoom: 14,
-                      ),
-                      myLocationEnabled: true,
-                      myLocationButtonEnabled: false,
-                      markers:
-                          currentPosition != null
-                              ? {
-                                Marker(
-                                  markerId: const MarkerId("currentLocation"),
-                                  position: currentPosition!,
-                                  infoWindow: InfoWindow(
-                                    title: "Selected Location",
-                                    snippet: _address,
-                                  ),
-                                ),
-                              }
-                              : {},
-                      onTap: (LatLng position) {
-                        setState(() {
-                          currentPosition = position;
-                        });
-                        _getAddressFromLatLng(
-                          position.latitude,
-                          position.longitude,
+        child: currentPosition == null
+            ? centeredCupertinoLoader()
+            : Stack(
+                children: [
+                  GoogleMap(
+                    onMapCreated: (controller) {
+                      _mapController = controller;
+                      if (currentPosition != null) {
+                        _mapController!.animateCamera(
+                          CameraUpdate.newLatLngZoom(currentPosition!, 16),
                         );
-                      },
+                      }
+                    },
+                    initialCameraPosition: CameraPosition(
+                      target: currentPosition ?? const LatLng(30.0444, 31.2357),
+                      zoom: 14,
                     ),
+                    myLocationEnabled: true,
+                    myLocationButtonEnabled: false,
+                    markers: currentPosition != null
+                        ? {
+                            Marker(
+                              markerId: const MarkerId("currentLocation"),
+                              position: currentPosition!,
+                              infoWindow: InfoWindow(
+                                title: "Selected Location",
+                                snippet: _address,
+                              ),
+                            ),
+                          }
+                        : {},
+                    onTap: (LatLng position) {
+                      setState(() {
+                        currentPosition = position;
+                      });
+                      _getAddressFromLatLng(
+                        position.latitude,
+                        position.longitude,
+                      );
+                    },
+                  ),
 
-                    // Search Bar
+                  // Search Bar
+                  Positioned(
+                    top: 16,
+                    left: 16,
+                    right: 16,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(8),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: TextField(
+                        controller: _searchController,
+                        decoration: InputDecoration(
+                          hintText: "Search for location...",
+                          border: InputBorder.none,
+                          suffixIcon: IconButton(
+                            icon: const Icon(Icons.search),
+                            onPressed: () {
+                              // Implement search functionality here
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // Address Card
+                  if (_address.isNotEmpty)
                     Positioned(
-                      top: 16,
+                      top: 80,
                       left: 16,
                       right: 16,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(8),
@@ -254,74 +280,36 @@ class _SignUpLocationScreenState extends State<SignUpLocationScreen> {
                             ),
                           ],
                         ),
-                        child: TextField(
-                          controller: _searchController,
-                          decoration: InputDecoration(
-                            hintText: "Search for location...",
-                            border: InputBorder.none,
-                            suffixIcon: IconButton(
-                              icon: const Icon(Icons.search),
-                              onPressed: () {
-                                // Implement search functionality here
-                              },
-                            ),
-                          ),
+                        child: Text(
+                          _address,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ),
                     ),
 
-                    // Address Card
-                    if (_address.isNotEmpty)
-                      Positioned(
-                        top: 80,
-                        left: 16,
-                        right: 16,
-                        child: Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(8),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withOpacity(0.1),
-                                blurRadius: 8,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          child: Text(
-                            _address,
-                            style: const TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                      ),
-
-                    // Locate Me Button
-                    Positioned(
-                      bottom: 100,
-                      right: 15,
-                      child: FloatingActionButton(
-                        onPressed: _getCurrentLocation,
-                        backgroundColor: Colors.white,
-                        child: const Icon(
-                          Icons.my_location,
-                          color: Colors.green,
-                        ),
-                      ),
+                  // Locate Me Button
+                  Positioned(
+                    bottom: 100,
+                    right: 15,
+                    child: FloatingActionButton(
+                      onPressed: _getCurrentLocation,
+                      backgroundColor: Colors.white,
+                      child: const Icon(Icons.my_location, color: Colors.green),
                     ),
+                  ),
 
-                    // Confirm Button
-                    Positioned(
-                      bottom: 20,
-                      left: 20,
-                      right: 20,
-                      child: CustomButton(
-                        text: "Confirm Location",
-                        onPressed: _onConfirmLocation,
-                      ),
+                  // Confirm Button
+                  Positioned(
+                    bottom: 20,
+                    left: 20,
+                    right: 20,
+                    child: CustomButton(
+                      text: "Confirm Location",
+                      onPressed: _onConfirmLocation,
                     ),
-                  ],
-                ),
+                  ),
+                ],
+              ),
       ),
     );
   }

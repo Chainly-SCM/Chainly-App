@@ -40,12 +40,11 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               const Text('Strengthen.', style: AppTextStyles.headline),
 
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'Your supply chain, synced in real time—from\nsourcing to delivery',
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 14,
-                  height: 1.4,
+                style: AppTextStyles.urbanist14Medium(
+                  color: AppColors.white,
+                  fontSize: 16,
                 ),
               ),
               const Spacer(),
@@ -179,13 +178,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'Get Started',
-              style: TextStyle(
-                color: AppColors.primary,
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
+              style: AppTextStyles.urbanist16Bold(color: AppColors.primary),
             ),
             const SizedBox(width: 8),
             Icon(Icons.arrow_forward, color: AppColors.primary),

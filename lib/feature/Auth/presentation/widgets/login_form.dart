@@ -45,9 +45,7 @@ class _LoginFormState extends State<LoginForm> {
           prefixIcon: AppImages.email,
           controller: widget.emailController,
         ),
-        const SizedBox(height: 12),
-
-        /// Password مع أيقونة العين
+        verticalSpace(12),
         CustomTextFormField(
           hintText: 'Password',
           prefixIcon: AppImages.lock,
@@ -63,18 +61,16 @@ class _LoginFormState extends State<LoginForm> {
             },
           ),
         ),
-        const SizedBox(height: 12),
 
         const RememberMeRow(),
-        const SizedBox(height: 20),
+        verticalSpace(20),
 
         /// Login button
         CustomButton(
           text: "Continue",
           onPressed: () => _onLoginPressed(context),
         ),
-        const SizedBox(height: 20),
-
+        verticalSpace(20),
         /// Divider
         Row(
           children: [
@@ -83,7 +79,7 @@ class _LoginFormState extends State<LoginForm> {
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Text(
                 'OR',
-                style: AppTextStyles.dividerText(Colors.grey[600]),
+                style: AppTextStyles.urbanist16Regular(color: AppColors.grey),
               ),
             ),
             const Expanded(child: Divider(color: Colors.grey, thickness: 1)),

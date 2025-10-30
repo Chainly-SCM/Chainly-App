@@ -1,6 +1,7 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/ui_helpers.dart';
 import 'package:chainly/feature/orders/data/models/tracking_model.dart';
 import 'package:chainly/feature/orders/presentation/widgets/editable_location_widget.dart';
 import 'package:chainly/feature/orders/presentation/widgets/order_info_section.dart';
@@ -68,11 +69,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     }
                   });
                   if (state is OrderTrackingLoading) {
-                    return const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primary,
-                      ),
-                    );
+                      return centeredCupertinoLoader();
                   }
 
                   if (state is OrderTrackingError) {

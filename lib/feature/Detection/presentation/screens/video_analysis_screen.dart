@@ -10,6 +10,7 @@ import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analy
 import 'package:chainly/feature/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:chainly/feature/Detection/presentation/widgets/analysis_progress.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class VideoAnalysisScreen extends StatelessWidget {
@@ -112,7 +113,10 @@ class VideoAnalysisScreen extends StatelessWidget {
                           children: [
                             verticalSpace(320),
 
-                            CircularProgressIndicator(color: AppColors.primary),
+                            CupertinoActivityIndicator(
+                              color: AppColors.primary,
+                            ),
+
                             verticalSpace(10),
                             Text(
                               "Uploading video...",
@@ -124,8 +128,8 @@ class VideoAnalysisScreen extends StatelessWidget {
                         ),
                       );
                     } else if (state is VideoAnalysisUploading) {
-                      return const Center(
-                        child: CircularProgressIndicator(
+                      return Center(
+                        child: CupertinoActivityIndicator(
                           color: AppColors.primary,
                         ),
                       );
@@ -137,8 +141,8 @@ class VideoAnalysisScreen extends StatelessWidget {
                     } else if (state is VideoAnalysisCompleted) {
                       // Store session ID and then navigate
                       _storeSessionIdAndNavigate(context, state);
-                      return const Center(
-                        child: CircularProgressIndicator(
+                       return Center(
+                        child: CupertinoActivityIndicator(
                           color: AppColors.primary,
                         ),
                       );

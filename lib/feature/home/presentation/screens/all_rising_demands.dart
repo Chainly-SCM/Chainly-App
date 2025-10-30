@@ -7,6 +7,7 @@ import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/feature/home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/feature/home/presentation/widgets/demand_item.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AllRisingDemandsScreen extends StatefulWidget {
@@ -87,7 +88,7 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
               : totalPages;
 
           return Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(16),
             child: Column(
               children: [
                 verticalSpace(40),
@@ -105,8 +106,8 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
                   child: Builder(
                     builder: (_) {
                       if (state is LoadingProducts) {
-                        return const Center(
-                          child: CircularProgressIndicator(
+                        return Center(
+                          child: CupertinoActivityIndicator(
                             color: AppColors.primary,
                           ),
                         );
@@ -148,7 +149,7 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
                       _loadProducts();
                     },
                   ),
-                verticalSpace(50),
+                verticalSpace(20),
               ],
             ),
           );
