@@ -10,6 +10,7 @@ import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Profile/data/datasources/profile_local_datasource.dart';
 import 'package:chainly/feature/Profile/data/datasources/profile_remote_datasource.dart';
 import 'package:chainly/feature/Profile/data/repositories/profile_repository.dart';
+import 'package:chainly/feature/Profile/presentation/Screens/change_password.dart';
 import 'package:chainly/feature/Profile/presentation/cubit/profile_cubit.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
@@ -73,13 +74,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Center(
                       child: BlocBuilder<ProfileCubit, ProfileState>(
                         builder: (context, state) {
-                          String imageUrl = AppImages.defaultPerson;
+                          String? imageUrl;
                           if (state is ProfileLoaded) {
                             final profile = state.profile;
-                            imageUrl =
-                                (profile.profilePicture?.isNotEmpty ?? false)
+                            imageUrl = profile.profilePicture.isNotEmpty
                                 ? profile.profilePicture
-                                : AppImages.defaultPerson;
+                                : null; // rely on backend default image when absent
                           }
 
                           return ProfileImagePicker(
@@ -134,7 +134,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       text: "Change Password",
                       imagePath: AppImages.lock,
                       onTap: () {
-                        // Handle change password button tap
+                        final state = cubit.state;
+                        final email = (state is ProfileLoaded)
+                            ? state.profile.email
+                            : '';
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                ChangePasswordScreen(email: email),
+                          ),
+                        );
                       },
                     ),
                     verticalSpace(20),

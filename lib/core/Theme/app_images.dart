@@ -50,6 +50,7 @@ class AppImages {
   static const String send = "assets/icons/send.png";
   static const String person = "assets/icons/person.png";
   static const String logout = "assets/icons/logout.png";
-  static const String defaultPerson = "assets/icons/default_person.png";
+  // default person avatar image lives under assets/images
+  static const String defaultPerson = "assets/images/default_person.png";
   static const String camera = "assets/icons/camera.png";
 }

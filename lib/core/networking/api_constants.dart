@@ -7,6 +7,8 @@ class ApiConstants {
   static const String forgotPassword = "Authentication/forget-password";
   static const String resetPassword = "Authentication/reset-password";
   static const String validateOtp = "Authentication/validate-otp";
+  static const String changePassword = "Authentication/change-password";
+  static const String refreshToken = "Authentication/refreshToken";
 
   //================================Video Prediction Feature =============================//
   static const String videoProcess = "http://20.51.117.96:8000/process-video/";

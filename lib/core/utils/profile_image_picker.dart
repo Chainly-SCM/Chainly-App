@@ -42,11 +42,34 @@ class _ProfileImagePickerState extends State<ProfileImagePicker> {
 
   @override
   Widget build(BuildContext context) {
-    final imageProvider = _pickedImage != null
-        ? FileImage(_pickedImage!)
-        : (widget.initialImageUrl != null
-              ? NetworkImage(widget.initialImageUrl!)
-              : const AssetImage(AppImages.person) as ImageProvider);
+    // Choose the correct ImageProvider depending on the source:
+    // - picked file -> FileImage
+    // - initialImageUrl starting with http/https -> NetworkImage
+    // - initialImageUrl starting with file:// -> FileImage from URI
+    // - otherwise treat initialImageUrl as an asset path -> AssetImage
+    // No local default image: if there's no picked image and no initialImageUrl,
+    // we intentionally leave the backgroundImage null so the CircleAvatar
+    // shows only its backgroundColor. The backend is expected to return a
+    // default avatar image when appropriate.
+    ImageProvider? imageProvider;
+    if (_pickedImage != null) {
+      imageProvider = FileImage(_pickedImage!);
+    } else if (widget.initialImageUrl != null &&
+        widget.initialImageUrl!.isNotEmpty) {
+      final url = widget.initialImageUrl!;
+      if (url.startsWith('http://') || url.startsWith('https://')) {
+        imageProvider = NetworkImage(url);
+      } else if (url.startsWith('file://')) {
+        // Convert file URI to filesystem path
+        final file = File(Uri.parse(url).toFilePath());
+        imageProvider = FileImage(file);
+      } else {
+        // treat as an asset path
+        imageProvider = AssetImage(url);
+      }
+    } else {
+      imageProvider = null;
+    }
 
     return Stack(
       children: [

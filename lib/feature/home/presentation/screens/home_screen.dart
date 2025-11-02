@@ -21,17 +21,33 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String? userName;
+  // Prevent automatic repeated loads when the screen becomes current multiple times
+  // (for example when switching tabs). We still allow manual refresh via Pull-to-Refresh.
+  bool _hasAutoLoaded = false;
 
   @override
   void initState() {
     super.initState();
     _fetchUserName();
     _loadHomeData();
+    _hasAutoLoaded = true;
   }
 
   void _loadHomeData() {
-    context.read<InsightsCubit>().getAllInsights();
-    context.read<ForecastingCubit>().getTopProducts(3);
+    // Only fetch insights if we don't already have a successful load.
+    // This prevents reloading when returning to the Home screen from
+    // another route.
+    final insightsCubit = context.read<InsightsCubit>();
+    if (insightsCubit.state is! InsightsSuccess &&
+        insightsCubit.state is! InsightsLoading) {
+      insightsCubit.getAllInsights();
+    }
+
+    // Only fetch top products if we don't already have any loaded.
+    final forecastingCubit = context.read<ForecastingCubit>();
+    if (forecastingCubit.products.isEmpty) {
+      forecastingCubit.getTopProducts(3);
+    }
   }
 
   Future<void> _fetchUserName() async {
@@ -44,10 +60,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+   
     final route = ModalRoute.of(context);
-    if (route != null && route.isCurrent) {
-      // Refresh data when screen becomes current
+    if (!_hasAutoLoaded && route != null && route.isCurrent) {
       _loadHomeData();
+      _hasAutoLoaded = true;
     }
   }
 

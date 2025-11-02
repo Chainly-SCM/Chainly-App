@@ -19,4 +19,18 @@ class ProfileRepository {
       rethrow;
     }
   }
+
+  Future<void> changePassword({
+    required String email,
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirm,
+  }) async {
+    return remote.changePassword(
+      email: email,
+      currentPassword: currentPassword,
+      newPassword: newPassword,
+      newPasswordConfirm: newPasswordConfirm,
+    );
+  }
 }
