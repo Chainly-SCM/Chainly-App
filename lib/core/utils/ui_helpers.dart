@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 /// Small helper that returns a centered CupertinoActivityIndicator with the
 /// app primary color. Kept here for convenience; move to a shared helpers file
 /// if you want to reuse across the app.
-Widget centeredCupertinoLoader({Color? color, double size = 50}) {
+Widget centeredCupertinoLoader({Color? color, double size = 40}) {
 
   return Center(
     child: SizedBox(

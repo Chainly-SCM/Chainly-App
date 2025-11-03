@@ -35,19 +35,20 @@ class ChatMessageHandler {
     Function(String?) setContext,
     Function(Map<String, String>) addMessage,
   ) {
-    final orderCode = int.tryParse(message.trim());
-    if (orderCode != null) {
-      print("🤖 [ChatMessageHandler] Tracking order code: $orderCode");
-      context.read<OrderCubit>().trackOrder(orderCode);
-      setContext(null); // Reset context
-    } else {
-      print("🤖 [ChatMessageHandler] Invalid order code format: $message");
+    final codeStr = message.trim();
+    if (!_isValidOrderCode(codeStr)) {
+      print("🤖 [ChatMessageHandler] Invalid order code: $message");
       addMessage({
         "role": "bot",
         "text":
-            "❌ Please enter a valid order number (numbers only). For example: 12345",
+            "❌ Please enter a valid order ID (letters and numbers allowed). For example: 12345 or AB12CD",
       });
       setContext(null); // Reset context on error
+    } else {
+      print("🤖 [ChatMessageHandler] Tracking order for code: $codeStr");
+      // OrderCubit.trackOrder now accepts String order codes
+      context.read<OrderCubit>().trackOrder(codeStr);
+      setContext(null); // Reset context after handling
     }
   }
 
@@ -96,11 +97,11 @@ class ChatMessageHandler {
     Function(String?) setContext,
     Function(Map<String, String>) addMessage,
   ) {
-    final orderId = int.tryParse(message.trim());
-    if (orderId != null) {
-      // If user enters a number directly, assume it's an order ID
-      print("🤖 [ChatMessageHandler] Direct order tracking for ID: $orderId");
-      context.read<OrderCubit>().trackOrder(orderId);
+    final codeStr = message.trim();
+    if (_isValidOrderCode(codeStr)) {
+      // If user enters an alphanumeric code directly, assume it's an order ID
+      print("🤖 [ChatMessageHandler] Direct order tracking for ID: $codeStr");
+      context.read<OrderCubit>().trackOrder(codeStr);
     } else {
       // Handle text-based queries
       final lowerMessage = message.toLowerCase().trim();
@@ -127,6 +128,20 @@ class ChatMessageHandler {
         });
       }
     }
+  }
+
+  /// Validates an order code: allow letters, digits, underscore and dash.
+  /// Adjust min/max length as needed. Accepts codes of length 1..64.
+  static bool _isValidOrderCode(String code) {
+    if (code.isEmpty) return false;
+    if (code.length > 64) return false;
+    final charPattern = RegExp(r'[A-Za-z0-9_-]');
+    // Ensure every character is allowed
+    for (final rune in code.runes) {
+      final char = String.fromCharCode(rune);
+      if (!charPattern.hasMatch(char)) return false;
+    }
+    return true;
   }
 
   /// Checks if the message is related to order tracking

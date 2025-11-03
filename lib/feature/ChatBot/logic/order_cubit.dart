@@ -7,7 +7,7 @@ class OrderCubit extends Cubit<OrderState> {
 
   OrderCubit(this.repository) : super(OrderInitial());
 
-  Future<void> trackOrder(int orderCode) async {
+  Future<void> trackOrder(String orderCode) async {
     print("🤖 OrderCubit - Starting order lookup for ID: $orderCode");
     emit(OrderLoading());
 

@@ -4,6 +4,7 @@ import 'package:chainly/config/token_storage.dart';
 import 'package:chainly/feature/Auth/data/Repositiorys/login_repo.dart';
 import 'package:chainly/feature/Auth/data/models/Login/login_response_model.dart';
 import 'package:dio/dio.dart';
+import 'dart:async';
 
 part 'login_state.dart';
 
@@ -16,7 +17,10 @@ class LoginCubit extends Cubit<LoginState> {
   Future<void> login(String email, String password) async {
     emit(LoginLoading());
     try {
-      final response = await loginRepo.login(email, password);
+      // Add a timeout so the UI doesn't stay loading forever if the request hangs.
+      final response = await loginRepo
+          .login(email, password)
+          .timeout(const Duration(seconds: 15));
 
       if (response.token.isNotEmpty) {
         await _tokenStorage.saveToken(response.token);
@@ -24,17 +28,22 @@ class LoginCubit extends Cubit<LoginState> {
 
       emit(LoginSuccess(response));
     } on DioException catch (e) {
-      
-
+      // Handle common HTTP errors with friendly messages.
       if (e.response?.statusCode == 401) {
-        // Always emit friendly invalid-credentials message
         emit(
           LoginFailure('There is something wrong with the email or password'),
         );
         return;
       }
 
-    
+      // For other Dio exceptions (network, server, etc.) emit a generic message
+      // including available information for debugging.
+      final message = e.message ?? 'Network error occurred. Please try again.';
+      emit(LoginFailure(message));
+    } on TimeoutException catch (_) {
+      emit(
+        LoginFailure('Request timed out. Check your connection and try again.'),
+      );
     } catch (e) {
       // Non-Dio errors: emit their string representation
       emit(LoginFailure(e.toString()));

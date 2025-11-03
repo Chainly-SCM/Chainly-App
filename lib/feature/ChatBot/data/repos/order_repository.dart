@@ -8,13 +8,10 @@ class OrderRepository {
 
   OrderRepository(this.apiService);
 
-  Future<String> trackOrderByCode(int orderCode) async {
+  Future<String> trackOrderByCode(String orderCode) async {
     try {
       final response = await apiService.get(
-        ApiConstants.chatbotTrackOrder.replaceFirst(
-          ':code',
-          orderCode.toString(),
-        ),
+        ApiConstants.chatbotTrackOrder.replaceFirst(':code', orderCode),
       );
 
       // Handle both string and JSON responses
