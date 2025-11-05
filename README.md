@@ -11,22 +11,6 @@
   [![License](https://img.shields.io/badge/License-Private-red.svg)]()
 </div>
 
-## 📋 Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Technology Stack](#technology-stack)
-- [Project Architecture](#project-architecture)
-- [Getting Started](#getting-started)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Usage](#usage)
-- [API Documentation](#api-documentation)
-- [Testing](#testing)
-- [Contributing](#contributing)
-- [Documentation](#documentation)
-
 ## 🌟 Overview
 
 Chainly is a cutting-edge supply chain management application that leverages artificial intelligence and modern mobile technology to optimize business operations. Built with Flutter, it provides real-time insights, demand forecasting, quality control, and comprehensive tracking capabilities for modern businesses.
@@ -82,6 +66,7 @@ Chainly is a cutting-edge supply chain management application that leverages art
  <img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/dc788c21-2e23-4c7e-b3ef-4e850a061fd0" />
 
 </div>
+## 📸 App Demo
 
 ## 🛠 Technology Stack
 
