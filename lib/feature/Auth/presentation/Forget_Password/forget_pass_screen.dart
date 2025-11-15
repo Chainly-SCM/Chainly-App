@@ -1,7 +1,9 @@
 part of '../../auth_imports.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
-  const ForgetPasswordScreen({super.key});
+  final String? initialEmail;
+
+  const ForgetPasswordScreen({super.key, this.initialEmail});
 
   @override
   State<ForgetPasswordScreen> createState() => _ForgetPasswordScreenState();
@@ -13,7 +15,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   @override
   void initState() {
     super.initState();
-    emailController = TextEditingController();
+    // If an initial email was provided (via route arguments), prefill the controller
+    emailController = TextEditingController(text: widget.initialEmail ?? '');
   }
 
   @override
@@ -31,8 +34,8 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
           child: BlocConsumer<ForgetPasswordCubit, ForgetPasswordState>(
-            listener:
-                (context, state) => DialogsHandler.handleForgetPasswordState(
+            listener: (context, state) =>
+                DialogsHandler.handleForgetPasswordState(
                   context,
                   state,
                   emailController.text.trim(),

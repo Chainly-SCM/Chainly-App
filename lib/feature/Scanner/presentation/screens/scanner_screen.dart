@@ -9,7 +9,7 @@ import '../widgets/location_button.dart';
 import '../widgets/notes_field.dart';
 import '../widgets/status_dropdown.dart';
 import '../widgets/start_scan_button.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});

@@ -115,11 +115,12 @@ class AppRouter {
         );
 
       case Routes.forgotPassword:
+        final args = settings.arguments as String?;
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (context) =>
                 ForgetPasswordCubit(getIt<ForgretPasswordRepo>()),
-            child: ForgetPasswordScreen(),
+            child: ForgetPasswordScreen(initialEmail: args),
           ),
         );
       case Routes.verifyPasswordOtp:
@@ -130,7 +131,7 @@ class AppRouter {
             child: VerifyPasswordOtp(email: email),
           ),
         );
-        case Routes.profileScreen:
+      case Routes.profileScreen:
         return MaterialPageRoute(builder: (_) => const ProfileScreen());
       case Routes.navBar:
         return MaterialPageRoute(
@@ -167,7 +168,7 @@ class AppRouter {
 
       case Routes.home:
         return MaterialPageRoute(builder: (_) => HomeScreen());
-        //===================Orders==============================//
+      //===================Orders==============================//
       case Routes.orders:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(

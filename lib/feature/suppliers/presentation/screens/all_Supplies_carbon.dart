@@ -4,7 +4,7 @@ import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/core/utils/search_widget.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/supply_item.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';

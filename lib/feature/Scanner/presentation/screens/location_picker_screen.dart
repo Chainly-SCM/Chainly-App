@@ -2,7 +2,7 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';

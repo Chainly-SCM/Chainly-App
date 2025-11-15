@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/feature/Detection/data/repos/reports_repo.dart';

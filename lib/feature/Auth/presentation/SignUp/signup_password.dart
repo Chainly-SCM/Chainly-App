@@ -1,6 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Auth/data/models/Signup/sign_up_request_model.dart';
 import 'package:chainly/feature/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.dart';

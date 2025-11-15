@@ -4,7 +4,7 @@ import 'package:chainly/feature/scanner/data/models/order_status_model.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 class StatusDropdown extends StatelessWidget {
   final OrderStatus? selectedStatus;

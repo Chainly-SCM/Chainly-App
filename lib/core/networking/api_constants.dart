@@ -5,9 +5,9 @@ class ApiConstants {
   static const String login = "Authentication/login";
   static const String register = "Authentication/register";
   static const String forgotPassword = "Authentication/forget-password";
-  static const String resetPassword = "Authentication/reset-password";
+  //static const String resetPassword = "Authentication/reset-password";
   static const String validateOtp = "Authentication/validate-otp";
-  static const String changePassword = "Authentication/change-password";
+  static const String changePassword = "Authentication/reset-password";
   static const String refreshToken = "Authentication/refreshToken";
 
   //================================Video Prediction Feature =============================//
@@ -59,9 +59,8 @@ class ApiConstants {
   static const String importOrders = "Orders/import";
   //================================Suppliers Feature=============================//
   static const String getAllSuppliers = "Suppliers";
-  static const String getSupplierById = "Suppliers/";//supplierId
+  static const String getSupplierById = "Suppliers/"; //supplierId
   static const String importSuppliers = "Suppliers/import-suppliers";
-    //================================Users =============================//
+  //================================Users =============================//
   static const String getUserProfile = "Users/me";
-
 }

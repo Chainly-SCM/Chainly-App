@@ -3,7 +3,7 @@ import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/core/utils/custom_text_field.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/feature/Auth/auth_imports.dart';
 import 'package:chainly/feature/Detection/logic/cubit/product_line/product_line_cubit.dart';
 import 'package:chainly/feature/Detection/data/models/product_lines/product_line_model.dart';

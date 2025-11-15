@@ -7,7 +7,7 @@ import 'package:dio/dio.dart';
 import 'dart:convert';
 import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:chainly/core/networking/api_service.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 /// Helper function to pick an Excel sheet and upload it to Orders/import.
 /// Shows progress and a dialog with the server `message` field.

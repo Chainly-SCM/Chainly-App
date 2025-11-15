@@ -1,7 +1,7 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/helpers/format_date.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';

@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoPlayerWidget extends StatefulWidget {

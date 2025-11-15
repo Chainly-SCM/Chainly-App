@@ -6,7 +6,7 @@ import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dar
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 class AllInsightsScreen extends StatefulWidget {
   const AllInsightsScreen({super.key});

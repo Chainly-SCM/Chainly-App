@@ -5,7 +5,6 @@ import 'package:chainly/feature/Profile/data/models/profile_model.dart';
 class ProfileRepository {
   final ProfileRemoteDataSource remote;
   final ProfileLocalDataSource local;
-
   ProfileRepository(this.remote, this.local);
 
   Future<ProfileModel> getProfile() async {
@@ -21,6 +20,7 @@ class ProfileRepository {
   }
 
   Future<void> changePassword({
+
     required String email,
     required String currentPassword,
     required String newPassword,

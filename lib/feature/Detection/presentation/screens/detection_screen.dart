@@ -6,7 +6,7 @@ import 'package:chainly/feature/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/feature/Detection/presentation/screens/filter_screen.dart';
 import 'package:chainly/feature/Detection/presentation/screens/product_line_screen.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 class DetectionScreen extends StatefulWidget {
   const DetectionScreen({super.key});

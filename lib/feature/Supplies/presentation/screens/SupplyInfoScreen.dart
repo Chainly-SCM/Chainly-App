@@ -1,4 +1,4 @@
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/feature/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import 'package:chainly/core/helpers/exports.dart' hide SupplierItem;
 import '../widgets/supply_info_header.dart';

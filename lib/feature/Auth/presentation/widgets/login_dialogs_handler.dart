@@ -1,5 +1,5 @@
 import 'package:chainly/core/Theme/app_colors.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';

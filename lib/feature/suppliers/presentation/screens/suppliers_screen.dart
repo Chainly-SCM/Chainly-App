@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:chainly/core/utils/search_widget.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/feature/suppliers/presentation/widgets/add_button.dart';
 import 'package:chainly/feature/suppliers/logic/Suppliers_Cubit/suppliers_cubit.dart';
 import 'package:chainly/feature/suppliers/data/repos/suppliers_repo.dart';

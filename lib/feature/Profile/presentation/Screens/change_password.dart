@@ -1,5 +1,6 @@
 import 'package:chainly/config/routes/routes.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/core/utils/custom_password_field.dart';
@@ -82,16 +83,26 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                 if (state is ChangePasswordLoading) {
                   // optional: show loader or disable UI
                 } else if (state is ChangePasswordSuccess) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Password changed successfully'),
-                    ),
-                  );
-                  Navigator.pop(context);
-                } else if (state is ChangePasswordError) {
-                  ScaffoldMessenger.of(
+                  showCustomDialog(
                     context,
-                  ).showSnackBar(SnackBar(content: Text(state.message)));
+                    title: "Success",
+                    message: 'Password changed successfully.',
+                    isSuccess: true,
+                    onPressed: () {
+                      Navigator.pop(context); // close dialog
+                      Navigator.pop(context); // go back
+                    },
+                  );
+                } else if (state is ChangePasswordError) {
+                  showCustomDialog(
+                    context,
+                    title: "Error",
+                    message: state.message,
+                    isSuccess: false,
+                    onPressed: () {
+                      Navigator.pop(context); // close dialog
+                    },
+                  );
                 }
               },
               child: Form(
@@ -110,12 +121,12 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                           ? 'Enter current password'
                           : null,
                     ),
-                    verticalSpace(16),
+                    verticalSpace(20),
                     Text(
                       "Change Password",
                       style: AppTextStyles.urbanist18Bold(),
                     ),
-                    verticalSpace(16),
+                    verticalSpace(20),
                     CustomPasswordField(
                       controller: _newController,
                       labelText: "New Password",
@@ -148,7 +159,13 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       normalText: "Forget Password?",
                       actionText: "Reset",
                       onActionTap: () {
-                        Navigator.pushNamed(context, Routes.resetPassword);
+                        // Reuse the same forget-password screen and logic from the auth flow.
+                        // Pass the current email (if available) so the form can be prefilled.
+                        Navigator.pushNamed(
+                          context,
+                          Routes.forgotPassword,
+                          arguments: widget.email ?? '',
+                        );
                       },
                     ),
                   ],

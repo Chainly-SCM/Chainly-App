@@ -13,7 +13,7 @@ import 'package:chainly/feature/Detection/data/models/product_lines/product_line
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:chainly/core/utils/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 class InsightsScreen extends StatefulWidget {
   final int? productionLineId;
