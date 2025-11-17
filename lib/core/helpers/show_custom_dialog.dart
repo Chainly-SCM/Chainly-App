@@ -1,5 +1,5 @@
-import 'package:chainly/core/Theme/app_colors.dart';
-import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/Core/Theme/app_colors.dart';
+import 'package:chainly/Core/Theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 void showCustomDialog(
@@ -8,6 +8,10 @@ void showCustomDialog(
   required String message,
   required bool isSuccess,
   required void Function()? onPressed,
+  // If true, the dialog will be popped automatically before calling `onPressed`.
+  // Use this when `onPressed` performs navigation that should happen after the
+  // dialog is dismissed (for example pushing a new route).
+  bool autoPopDialog = false,
 }) {
   showDialog(
     context: context,
@@ -26,7 +30,14 @@ void showCustomDialog(
       content: Text(message),
       actions: [
         TextButton(
-          onPressed: onPressed,
+          onPressed: autoPopDialog
+              ? () {
+                  // Close the dialog first using the dialog's context
+                  Navigator.pop(context);
+                  // Then execute the provided callback (which typically navigates)
+                  if (onPressed != null) onPressed();
+                }
+              : onPressed,
           style: TextButton.styleFrom(
             foregroundColor: AppColors.primary,
             textStyle: AppTextStyles.linkText,

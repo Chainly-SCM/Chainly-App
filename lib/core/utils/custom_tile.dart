@@ -1,13 +1,10 @@
-import 'package:chainly/core/Theme/app_colors.dart';
-import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/Core/Theme/app_colors.dart';
+import 'package:chainly/Core/Theme/app_images.dart';
+import 'package:chainly/Core/Theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomTile extends StatelessWidget {
-  const CustomTile({
-    super.key,
-    required this.title,
-    required this.children,
-  });
+  const CustomTile({super.key, required this.title, required this.children});
 
   final String title;
   final List<Widget> children;
@@ -36,11 +33,7 @@ class CustomTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.darkGrey,
-                    fontSize: 14,
-                  ),
+                  style: AppTextStyles.urbanist14Medium(color: Colors.black54),
                 ),
               ),
             ],

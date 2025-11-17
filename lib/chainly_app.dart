@@ -1,6 +1,6 @@
-import 'package:chainly/config/routes/app_router.dart';
-import 'package:chainly/config/routes/routes.dart';
-import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/Config/routes/app_router.dart';
+import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/Core/helpers/exports.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChainlyApp extends StatelessWidget {

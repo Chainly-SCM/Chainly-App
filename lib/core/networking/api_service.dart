@@ -1,93 +1,95 @@
-import 'package:chainly/config/cache/cache_const.dart';
-import 'package:chainly/config/cache/cache_helper.dart';
-import 'package:chainly/core/helpers/token_helper.dart';
 import 'package:dio/dio.dart';
-import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/Core/networking/dio_client.dart';
 
 class ApiService {
-  final Dio dio;
+  final DioClient _dioClient;
 
-  ApiService(this.dio) {
-    dio.options.baseUrl = ApiConstants.apiBaseUrl;
-    dio.options.connectTimeout = const Duration(minutes: 1);
-    dio.options.receiveTimeout = const Duration(minutes: 1);
+  ApiService(this._dioClient);
 
-    dio.interceptors.add(
-      InterceptorsWrapper(
-        onRequest: (options, handler) async {
-          String? token = await TokenHelper.getToken();
-          token ??= await CacheHelper.getSecureData(
-            key: CacheConstants.userToken,
-          );
+  /// CRUD METHODS
 
-          if (token != null && token.isNotEmpty) {
-            options.headers['Authorization'] = 'Bearer $token';
-          }
-
-          options.headers['Content-Type'] = 'application/json';
-          options.headers['Accept'] = 'application/json';
-          handler.next(options);
-        },
-        onError: (error, handler) async {
-          if (error.response?.statusCode == 401) {
-            await TokenHelper.clearToken();
-            await CacheHelper.deleteSecureData(key: CacheConstants.userToken);
-          }
-          handler.next(error);
-        },
-      ),
-    );
-
-    dio.interceptors.add(
-      PrettyDioLogger(
-        requestHeader: true,
-        requestBody: true,
-        responseBody: true,
-        responseHeader: false,
-        error: true,
-        compact: false,
-        maxWidth: 90,
-      ),
-    );
-  }
-
-  Future<Response> post(String endpoint, {Map<String, dynamic>? data}) async {
-    return await dio.post(endpoint, data: data);
-  }
-
-  Future<Response> postFormData(String endpoint, {FormData? data}) async {
-    return await dio.post(endpoint, data: data);
-  }
-
-  Future<Response> get(
-    String endpoint, {
+  /// get
+  Future<Response<dynamic>> get(
+    String endPoint, {
     Map<String, dynamic>? queryParameters,
     Options? options,
-    bool forcePlain = false,
   }) async {
-    final mergedOptions =
-        options ??
-        Options(
-          responseType: forcePlain ? ResponseType.plain : ResponseType.json,
-        );
-
-    return await dio.get(
-      endpoint,
-      queryParameters: queryParameters,
-      options: mergedOptions,
-    );
+    try {
+      final response = await _dioClient.dio.get(
+        endPoint,
+        queryParameters: queryParameters,
+        options: options,
+      );
+      return response;
+    } on DioException catch (e) {
+      rethrow;
+    }
   }
 
-  Future<Response> put(String endpoint, {Map<String, dynamic>? data}) async {
-    return await dio.put(endpoint, data: data);
+  /// post
+  Future<Response<dynamic>> post(
+    String endPoint, {
+    dynamic data,
+    Options? options,
+  }) async {
+    try {
+      final response = await _dioClient.dio.post(
+        endPoint,
+        data: data,
+        options: options,
+      );
+      return response;
+    } on DioException {
+      rethrow;
+    }
   }
 
-  Future<Response> delete(String endpoint, {Map<String, dynamic>? data}) async {
-    return await dio.delete(endpoint, data: data);
+  /// put || update
+  Future<Response<dynamic>> put(String endPoint, {dynamic data}) async {
+    try {
+      final response = await _dioClient.dio.put(endPoint, data: data);
+      return response;
+    } on DioException {
+      rethrow;
+    }
   }
 
-  Future<Response> patch(String endpoint, {Map<String, dynamic>? data}) async {
-    return await dio.patch(endpoint, data: data);
+  /// delete
+  Future<Response<dynamic>> delete(String endPoint, {dynamic data}) async {
+    try {
+      final response = await _dioClient.dio.delete(endPoint, data: data);
+      return response;
+    } on DioException {
+      rethrow;
+    }
+  }
+
+  Future<Response<dynamic>> postFormData(
+    String endpoint, {
+    FormData? data,
+    Options? options,
+  }) async {
+    try {
+      final response = await _dioClient.dio.post(
+        endpoint,
+        data: data,
+        options: options ?? Options(contentType: 'multipart/form-data'),
+      );
+      return response;
+    } on DioException {
+      rethrow;
+    }
+  }
+
+  Future<Response<dynamic>> patch(
+    String endpoint, {
+    Map<String, dynamic>? data,
+  }) async {
+    try {
+      final response = await _dioClient.dio.patch(endpoint, data: data);
+      return response;
+    } on DioException {
+      rethrow;
+    }
   }
 }
