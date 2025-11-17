@@ -398,6 +398,12 @@
       "languageVersion": "3.0"
     },
     {
+      "name": "gap",
+      "rootUri": "file:///C:/Users/FUTURE/AppData/Local/Pub/Cache/hosted/pub.dev/gap-3.0.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "geoclue",
       "rootUri": "file:///C:/Users/FUTURE/AppData/Local/Pub/Cache/hosted/pub.dev/geoclue-0.1.1",
       "packageUri": "lib/",

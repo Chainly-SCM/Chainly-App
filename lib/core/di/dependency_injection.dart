@@ -3,6 +3,7 @@ import 'package:chainly/Core/networking/api_service.dart';
 import 'package:chainly/Core/networking/dio_client.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/forget_password_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/login_repo.dart';
+import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/logout_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/sign_up_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/validate_otp_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.dart';
@@ -62,6 +63,11 @@ Future<void> setupGetIt() async {
   getIt.registerLazySingleton<LoginRepo>(() => LoginRepo(getIt<ApiService>()));
   getIt.registerFactory(
     () => LoginCubit(getIt<LoginRepo>(), getIt<TokenStorage>()),
+  );
+
+  // Auth repository that contains actions like logout
+  getIt.registerLazySingleton<LogoutRepo>(
+    () => LogoutRepo(getIt<ApiService>(), getIt<TokenStorage>()),
   );
 
   getIt.registerLazySingleton<ForgretPasswordRepo>(

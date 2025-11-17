@@ -34,6 +34,7 @@
         "flutter_screenutil",
         "flutter_secure_storage",
         "flutter_test",
+        "gap",
         "get_it",
         "image_picker",
         "mobile_scanner",
@@ -140,6 +141,13 @@
         "async",
         "collection",
         "meta"
+      ]
+    },
+    {
+      "name": "gap",
+      "version": "3.0.1",
+      "dependencies": [
+        "flutter"
       ]
     },
     {
