@@ -1,5 +1,5 @@
-import 'package:chainly/core/Theme/app_images.dart';
-import 'package:chainly/core/utils/custom_text_field.dart';
+import 'package:chainly/Core/Theme/app_images.dart';
+import 'package:chainly/Core/utils/custom_text_field.dart';
 import 'package:flutter/material.dart';
 
 /// A password text field with a visibility toggle that wraps
@@ -12,6 +12,7 @@ class CustomPasswordField extends StatefulWidget {
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
   final bool initialObscure;
+  final String? serverErrorText;
 
   const CustomPasswordField({
     super.key,
@@ -22,6 +23,7 @@ class CustomPasswordField extends StatefulWidget {
     this.validator,
     this.onChanged,
     this.initialObscure = true,
+    this.serverErrorText,
   });
 
   @override
@@ -49,6 +51,7 @@ class _CustomPasswordFieldState extends State<CustomPasswordField> {
       isObsecureText: _isObscure,
       onChanged: widget.onChanged,
       validator: widget.validator,
+      serverErrorText: widget.serverErrorText,
       hasSuffixIcon: true,
       suffixIcon: IconButton(
         icon: Icon(

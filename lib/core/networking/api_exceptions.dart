@@ -1,4 +1,4 @@
-import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/Core/networking/api_error.dart';
 import 'package:dio/dio.dart';
 
 class ApiExceptions {

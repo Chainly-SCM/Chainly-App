@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:chainly/core/networking/dio_client.dart';
+import 'package:chainly/Core/networking/dio_client.dart';
 
 class ApiService {
   final DioClient _dioClient;
