@@ -41,6 +41,7 @@ dependencies:
   pinput: ^5.0.1
   slide_to_act: ^2.0.0
   video_player_win: ^3.2.0
+  skeletonizer: ^2.1.0+1
 
 dev_dependencies:
   bloc_test: ^10.0.0
@@ -58,11 +59,13 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   get_it: ^8.2.0
+  image_picker: ^1.2.0
   mobile_scanner: ^7.0.1
   mockito: ^5.4.4
   percent_indicator: ^4.2.5
   pretty_dio_logger: ^1.4.0
   shared_preferences: ^2.5.3
+  skeletonizer: ^2.1.0+1
   video_player: ^2.10.0
 
 flutter_launcher_icons:
@@ -71,7 +74,6 @@ flutter_launcher_icons:
   image_path: "assets/images/logo.png"
   adaptive_icon_background: "#FFFFFF" # Optional: Background color for adaptive icons (Android)
   adaptive_icon_foreground: "assets/images/logo.png" # Optional: Foreground for adaptive icons (Android)
-
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

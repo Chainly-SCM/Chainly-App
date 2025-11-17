@@ -1,0 +1,127 @@
+import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/Core/utils/app_pagination_widget.dart';
+import 'package:chainly/Core/utils/search_widget.dart';
+import 'package:chainly/Feature/Manager/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
+import 'package:chainly/Core/helpers/ui_helpers.dart';
+import '../widgets/supplies_header_widget.dart';
+import '../widgets/supplies_table_header_widget.dart';
+import '../widgets/supply_item_widget.dart';
+
+class SuppliesScreen extends StatefulWidget {
+  const SuppliesScreen({super.key});
+
+  @override
+  State<SuppliesScreen> createState() => _SuppliesScreenState();
+}
+
+class _SuppliesScreenState extends State<SuppliesScreen> {
+  int currentPage = 1;
+  String searchQuery = '';
+  final TextEditingController _searchCtrl = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchPage(); // initial load
+  }
+
+  void _fetchPage({int page = 1, String query = ''}) {
+    setState(() {
+      currentPage = page;
+      searchQuery = query;
+    });
+    context.read<AllMaterialsCubit>().loadMaterials(
+      pageNumber: page,
+      search: query,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 20),
+              SearchBarWidget(
+                searchOnText: 'Search Supplies...',
+                onSearchChanged: (value) {
+                  // reload page 1 whenever query changes
+                  _fetchPage(page: 1, query: value.trim());
+                },
+              ),
+
+              const SizedBox(height: 20),
+              const SuppliesHeaderWidget(),
+              const SizedBox(height: 30),
+              const SuppliesTableHeaderWidget(),
+              const Divider(thickness: 1, height: 20),
+
+              // ---------- Materials list ----------
+              Expanded(
+                child: BlocBuilder<AllMaterialsCubit, MaterialsState>(
+                  builder: (context, state) {
+                    if (state is MaterialsLoading && state.oldData.isEmpty) {
+                      return centeredCupertinoLoader();
+                    }
+
+                    final data = (state is MaterialsLoaded)
+                        ? state.data
+                        : (state is MaterialsLoading)
+                        ? state.oldData
+                        : (state is MaterialsError)
+                        ? state.oldData
+                        : [];
+
+                    if (data.isEmpty) {
+                      return  Center(child: Text('No Supplies found',style:  AppTextStyles.urbanist16Regular(color: AppColors.grey),));
+                    }
+
+                    return ListView.separated(
+                      itemCount: data.length,
+                      separatorBuilder: (_, __) => const Divider(
+                        thickness: 0.8,
+                        height: 20,
+                        color: Colors.grey,
+                      ),
+                      itemBuilder: (context, index) {
+                        final item = data[index];
+                        return SupplyItemWidget(item: item);
+                      },
+                    );
+                  },
+                ),
+              ),
+
+              // ---------- Pagination ----------
+              BlocBuilder<AllMaterialsCubit, MaterialsState>(
+                builder: (context, state) {
+                  int totalPages = 1;
+                  int currentPage = 1;
+
+                  if (state is MaterialsLoaded) {
+                    totalPages = state.totalPages;
+                    currentPage = context.read<AllMaterialsCubit>().currentPage;
+                  }
+
+                  return AppPagination(
+                    currentPage: currentPage,
+                    totalPages: totalPages,
+                    onPageChanged: (page) {
+                      setState(() => currentPage = page);
+                      _fetchPage(page: page, query: searchQuery);
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

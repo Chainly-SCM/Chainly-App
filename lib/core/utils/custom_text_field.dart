@@ -1,4 +1,4 @@
-import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/Core/Theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 import '../Theme/app_colors.dart';
@@ -14,6 +14,7 @@ class CustomTextFormField extends StatelessWidget {
     this.controller,
     this.onChanged,
     this.validator,
+    this.serverErrorText,
     this.suffixIcon,
     this.hasSuffixIcon = false,
     this.hasPrefixIcon = true,
@@ -21,17 +22,18 @@ class CustomTextFormField extends StatelessWidget {
   });
 
   final void Function(String value)? onChanged;
-  double? radio;
-  String? hintText;
-  String? prefixIcon;
-  Widget? suffixIcon;
-  String? labelText;
-  bool? isObsecureText;
-  TextEditingController? controller;
-  String? Function(String?)? validator;
-  bool hasSuffixIcon;
-  bool hasPrefixIcon;
-  Color fillcolor;
+  final double? radio;
+  final String? hintText;
+  final String? prefixIcon;
+  final Widget? suffixIcon;
+  final String? labelText;
+  final bool? isObsecureText;
+  final TextEditingController? controller;
+  final String? Function(String?)? validator;
+  final String? serverErrorText;
+  final bool hasSuffixIcon;
+  final bool hasPrefixIcon;
+  final Color fillcolor;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +41,13 @@ class CustomTextFormField extends StatelessWidget {
       height: 55,
       child: TextFormField(
         onChanged: onChanged,
-        validator: validator,
+        validator: (v) {
+          // If server provided an error for this field, show it
+          if (serverErrorText != null && serverErrorText!.isNotEmpty)
+            return serverErrorText;
+          if (validator != null) return validator!(v);
+          return null;
+        },
         controller: controller,
         obscureText: isObsecureText ?? false,
         cursorColor: AppColors.primary,
@@ -74,6 +82,7 @@ class CustomTextFormField extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: AppColors.primary, width: 1.5),
           ),
+          errorText: serverErrorText,
           errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: AppColors.red, width: 1.5),

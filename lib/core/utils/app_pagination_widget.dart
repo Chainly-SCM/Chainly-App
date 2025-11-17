@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/Core/helpers/exports.dart';
 
 class AppPagination extends StatelessWidget {
   final int currentPage;
