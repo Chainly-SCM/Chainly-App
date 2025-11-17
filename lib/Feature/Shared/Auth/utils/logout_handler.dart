@@ -108,6 +108,21 @@ Future<void> handleLogout(BuildContext context) async {
         ? extract(e.response?.data)
         : (e.message ?? 'Logout failed');
 
+    // Treat 'Token is invalid' as successful logout (token already gone on server)
+    if (msg.toLowerCase().contains('token is invalid') ||
+        (e.response?.statusCode != null && e.response!.statusCode == 400)) {
+      // ensure tokens cleared locally
+      try {
+        await getIt<TokenStorage>().clearToken();
+      } catch (_) {}
+
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).pushNamedAndRemoveUntil(Routes.login, (route) => false);
+      return;
+    }
+
     showCustomDialog(
       context,
       title: 'Error',

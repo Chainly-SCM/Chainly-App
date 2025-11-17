@@ -14,16 +14,28 @@ class LoginCubit extends Cubit<LoginState> {
 
   LoginCubit(this.loginRepo, this._tokenStorage) : super(LoginInitial());
 
-  Future<void> login(String email, String password) async {
+  Future<void> login(
+    String email,
+    String password, {
+    bool rememberMe = false,
+  }) async {
     emit(LoginLoading());
     try {
-      // Add a timeout so the UI doesn't stay loading forever if the request hangs.
       final response = await loginRepo
-          .login(email, password)
+          .login(email, password, rememberMe: rememberMe)
           .timeout(const Duration(seconds: 15));
 
       if (response.token.isNotEmpty) {
-        await _tokenStorage.saveToken(response.token);
+        final accessExpiry = DateTime.now().add(const Duration(days: 1));
+        final refreshExpiry =
+            response.refreshTokenExpiration ??
+            DateTime.now().add(const Duration(days: 10));
+        await _tokenStorage.saveToken(
+          response.token,
+          accessExpiry: accessExpiry,
+          refreshExpiry: refreshExpiry,
+          remember: rememberMe,
+        );
       }
 
       emit(LoginSuccess(response));

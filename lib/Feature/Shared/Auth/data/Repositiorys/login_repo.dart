@@ -9,9 +9,17 @@ class LoginRepo {
   final ApiService apiService;
   LoginRepo(this.apiService);
 
-  Future<LoginResponse> login(String email, String password) async {
+  Future<LoginResponse> login(
+    String email,
+    String password, {
+    bool rememberMe = false,
+  }) async {
     try {
-      final request = LoginRequest(email: email, password: password);
+      final request = LoginRequest(
+        email: email,
+        password: password,
+        rememberMe: rememberMe,
+      );
 
       final response = await apiService.post(
         ApiConstants.login,
@@ -19,7 +27,7 @@ class LoginRepo {
       );
 
       return LoginResponse.fromJson(response.data);
-    }on DioException catch (e) {
+    } on DioException catch (e) {
       ApiExceptions.handleError(e);
       throw ApiError(message: e.toString());
     } catch (e) {

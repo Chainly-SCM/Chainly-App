@@ -1,7 +1,14 @@
 part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 
 class RememberMeRow extends StatelessWidget {
-  const RememberMeRow({super.key});
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  const RememberMeRow({
+    super.key,
+    required this.value,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,8 +21,10 @@ class RememberMeRow extends StatelessWidget {
               width: 24,
               height: 24,
               child: Checkbox(
-                value: false,
-                onChanged: (bool? newValue) {},
+                value: value,
+                onChanged: (bool? newValue) {
+                  if (newValue != null) onChanged(newValue);
+                },
                 activeColor: AppColors.primary,
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
