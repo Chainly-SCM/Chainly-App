@@ -157,9 +157,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     CustomButton(
                       text: "Log Out",
                       imagePath: "assets/icons/logout.png",
-                      onPressed: () {
-                        handleLogout(context);
-                      },
+                      onPressed: () => handleLogout(context),
                     ),
                   ],
                 ),

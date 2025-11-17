@@ -65,7 +65,6 @@ Future<void> setupGetIt() async {
     () => LoginCubit(getIt<LoginRepo>(), getIt<TokenStorage>()),
   );
 
-  // Auth repository that contains actions like logout
   getIt.registerLazySingleton<LogoutRepo>(
     () => LogoutRepo(getIt<ApiService>(), getIt<TokenStorage>()),
   );

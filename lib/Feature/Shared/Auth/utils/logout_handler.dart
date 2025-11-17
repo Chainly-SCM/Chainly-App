@@ -4,6 +4,7 @@ import 'package:chainly/Core/networking/api_service.dart';
 import 'package:chainly/Core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Core/di/dependency_injection.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/logout_repo.dart';
+import 'package:chainly/Config/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
@@ -15,9 +16,11 @@ Future<void> handleLogout(BuildContext context) async {
     context: context,
     builder: (ctx) => AlertDialog(
       backgroundColor: AppColors.white,
-      title:  Text('Logout',style: AppTextStyles.urbanist18Bold(),),
-      content:  Text('Are you sure you want to log out?',
-       style: AppTextStyles.urbanist16Regular(),),
+      title: Text('Logout', style: AppTextStyles.urbanist18Bold()),
+      content: Text(
+        'Are you sure you want to log out?',
+        style: AppTextStyles.urbanist16Regular(),
+      ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(false),
@@ -25,7 +28,10 @@ Future<void> handleLogout(BuildContext context) async {
         ),
         TextButton(
           onPressed: () => Navigator.of(ctx).pop(true),
-          child: Text('OK', style: AppTextStyles.urbanist16Regular(color: AppColors.primary)),
+          child: Text(
+            'OK',
+            style: AppTextStyles.urbanist16Regular(color: AppColors.primary),
+          ),
         ),
       ],
     ),
@@ -37,16 +43,36 @@ Future<void> handleLogout(BuildContext context) async {
   showDialog(
     context: context,
     barrierDismissible: false,
-    builder: (_) => const Center(child: CupertinoActivityIndicator()),
+    useRootNavigator: true,
+    builder: (_) => const Dialog(
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      child: Center(child: CupertinoActivityIndicator()),
+    ),
   );
+
+  await Future.delayed(const Duration(milliseconds: 50));
 
   final logoutRepo = LogoutRepo(getIt<ApiService>(), getIt<TokenStorage>());
 
   try {
-    await logoutRepo.logout(context);
+    await logoutRepo.logout();
+
+    // close loading dialog
+    try {
+      Navigator.of(context, rootNavigator: true).pop();
+    } catch (_) {}
+
+    // navigate to login (root navigator), clearing stack
+    Navigator.of(
+      context,
+      rootNavigator: true,
+    ).pushNamedAndRemoveUntil(Routes.login, (route) => false);
+
+    return;
   } on DioException catch (e) {
     try {
-      Navigator.of(context).pop();
+      Navigator.of(context, rootNavigator: true).pop();
     } catch (_) {}
 
     String extract(dynamic d) {
@@ -86,16 +112,20 @@ Future<void> handleLogout(BuildContext context) async {
       context,
       title: 'Error',
       message: msg,
+      autoPopDialog: true,
+
       isSuccess: false,
       onPressed: () => Navigator.pop(context),
     );
   } catch (e) {
     try {
-      Navigator.of(context).pop();
+      Navigator.of(context, rootNavigator: true).pop();
     } catch (_) {}
     showCustomDialog(
       context,
       title: 'Error',
+      autoPopDialog: true,
+
       message: e.toString(),
       isSuccess: false,
       onPressed: () => Navigator.pop(context),
