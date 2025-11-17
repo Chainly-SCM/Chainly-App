@@ -3,13 +3,7 @@ part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 class SignUpPersonalInfoScreen extends StatelessWidget {
   final String role;
 
-
-
-  const SignUpPersonalInfoScreen({
-    super.key,
-    required this.role,
-   
-  });
+  const SignUpPersonalInfoScreen({super.key, required this.role});
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +37,7 @@ class SignUpPersonalInfoScreen extends StatelessWidget {
           const SizedBox(height: 30),
 
           // Form
-          Expanded(
-            child: PersonalInfoForm(
-              role: role,
-            ),
-          ),
+          Expanded(child: PersonalInfoForm(role: role)),
         ],
       ),
     );
