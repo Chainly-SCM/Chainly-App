@@ -1,8 +1,8 @@
 import 'package:chainly/Core/helpers/token_helper.dart';
 import 'package:chainly/Core/networking/api_constants.dart';
+import 'package:chainly/Core/networking/auth_interceptor.dart';
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
-
 
 class DioClient {
   final Dio _dio = Dio(
@@ -13,7 +13,7 @@ class DioClient {
   );
 
   DioClient() {
-     dio.interceptors.add(
+    dio.interceptors.add(
       PrettyDioLogger(
         requestHeader: true,
         requestBody: true,
@@ -24,7 +24,7 @@ class DioClient {
         maxWidth: 90,
       ),
     );
- 
+
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
@@ -42,7 +42,8 @@ class DioClient {
         },
       ),
     );
-    
+    // add auth interceptor after basic header logging interceptor
+    _dio.interceptors.add(AuthInterceptor(_dio));
   }
 
   Dio get dio => _dio;

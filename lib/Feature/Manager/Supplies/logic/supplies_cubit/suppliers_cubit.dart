@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:chainly/Core/networking/api_exceptions.dart';
-import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supplier_item.dart';
+import 'package:chainly/Feature/Manager/Supplies/data/models/suppliers/supplier_item.dart';
 import 'package:meta/meta.dart';
 import 'package:chainly/Feature/Manager/Supplies/data/repos/suppliers_repository.dart';
 

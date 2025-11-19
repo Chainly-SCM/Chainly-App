@@ -2,7 +2,8 @@ import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Config/token_storage.dart';
 import 'package:chainly/Config/cache/cache_helper.dart';
 import 'package:chainly/Core/Theme/app_colors.dart';
-
+import 'package:chainly/Feature/Shared/Auth/utils/logout_handler.dart';
+import 'package:gap/gap.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart'
     as ShowCustomDialog;
 import 'package:flutter/material.dart';
@@ -71,39 +72,12 @@ class CustomEndDrawer extends StatelessWidget {
           _drawerItem(
             Icons.logout,
             "Logout",
-            onTap: () async {
-              ShowCustomDialog.showConfirmationDialog(
-                context: context,
-                title: "Logout",
-                content: "Are you sure you want to logout?",
-                onConfirm: () async {
-                  // Store the navigator reference before closing dialogs
-                  final navigator = Navigator.of(context);
-
-                  // Close the dialog first
-                  navigator.pop();
-
-                  // Close the drawer
-                  navigator.pop();
-
-                  // Clear all cached data
-                  await TokenStorage().clearToken();
-                  await CacheHelper.clearAllData();
-                  await CacheHelper.deleteAllSecureData();
-
-                  // Add a small delay to ensure cleanup is complete
-                  await Future.delayed(const Duration(milliseconds: 100));
-
-                  // Navigate to login and remove all routes from stack
-                  navigator.pushNamedAndRemoveUntil(
-                    Routes.login,
-                    (route) => false,
-                  );
-                },
-              );
+            onTap: () {
+              handleLogout(context);
             },
           ),
-          const SizedBox(height: 20),
+          const Gap(20),
+          //const SizedBox(height: 20),
         ],
       ),
     );

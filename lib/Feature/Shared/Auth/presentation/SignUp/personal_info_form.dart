@@ -1,5 +1,11 @@
 // personal_info_form.dart
-part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
+import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/Core/Theme/app_images.dart';
+import 'package:chainly/Core/helpers/personal_info_validator.dart';
+import 'package:chainly/Feature/Customer/Home/Presentation/Screens/home_screen.dart';
+import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
+import 'package:chainly/Feature/Shared/Auth/presentation/widgets/personal_info_fields.dart';
+import 'package:flutter/material.dart';
 
 class PersonalInfoForm extends StatefulWidget {
   final String role;
@@ -21,6 +27,16 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       fullName: fullNameController.text,
       companyName: companyNameController.text,
     )) {
+      return;
+    }
+
+    // If user chose Customer role, finish signup here and navigate to CustomerHome.
+    if (widget.role.toLowerCase() == 'customer') {
+      // Clear navigation stack and go to customer home
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (_) => const CustomerHomeScreen()),
+        (route) => false,
+      );
       return;
     }
 

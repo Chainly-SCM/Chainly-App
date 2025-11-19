@@ -67,46 +67,9 @@ Chainly is a cutting-edge supply chain management application that leverages art
 
 </div>
 
+
 ## 📸 App Demo
 [Watch Demo](https://drive.google.com/file/d/1ELwXK9YE3TGJMXD9PRWq_7IlhbmH5o2e/view?usp=sharing)
-
-
-## 🛠 Technology Stack
-
-### Frontend
-- **Flutter 3.8.1**: Cross-platform mobile development
-- **Dart 3.8.1**: Programming language
-- **BLoC Pattern**: State management architecture
-- **GetIt**: Dependency injection
-
-### State Management
-- **flutter_bloc**: ^9.1.1 - State management
-- **equatable**: ^2.0.7 - Value equality
-
-### Networking
-- **dio**: ^5.9.0 - HTTP client
-- **pretty_dio_logger**: ^1.4.0 - Network logging
-
-### UI/UX
-- **flutter_screenutil**: ^5.9.3 - Responsive design
-- **google_fonts**: ^6.3.1 - Typography
-- **percent_indicator**: ^4.2.5 - Progress indicators
-
-### Hardware Integration
-- **camera**: ^0.11.2 - Camera access
-- **mobile_scanner**: ^7.0.1 - QR/Barcode scanning
-- **geolocator**: ^14.0.2 - GPS location
-- **google_maps_flutter**: ^2.9.0 - Maps integration
-
-### Storage & Security
-- **flutter_secure_storage**: ^9.2.4 - Secure data storage
-- **shared_preferences**: ^2.5.3 - Local preferences
-
-### Development Tools
-- **flutter_lints**: ^5.0.0 - Code analysis
-- **mockito**: ^5.4.4 - Testing framework
-- **build_runner**: ^2.4.13 - Code generation
-
 ## 🏗 Project Architecture
 
 Chainly follows Clean Architecture principles with a feature-first approach:
@@ -147,6 +110,43 @@ lib/
 #### Presentation Layer
 - **Screens**: Complete screen widgets
 - **Widgets**: Reusable UI components
+
+
+## 🛠 Technology Stack
+
+### Frontend
+- **Flutter 3.8.1**: Cross-platform mobile development
+- **Dart 3.8.1**: Programming language
+- **BLoC Pattern**: State management architecture
+- **GetIt**: Dependency injection
+
+### State Management
+- **flutter_bloc**: ^9.1.1 - State management
+- **equatable**: ^2.0.7 - Value equality
+
+### Networking
+- **dio**: ^5.9.0 - HTTP client
+- **pretty_dio_logger**: ^1.4.0 - Network logging
+
+### UI/UX
+- **flutter_screenutil**: ^5.9.3 - Responsive design
+- **google_fonts**: ^6.3.1 - Typography
+- **percent_indicator**: ^4.2.5 - Progress indicators
+
+### Hardware Integration
+- **camera**: ^0.11.2 - Camera access
+- **mobile_scanner**: ^7.0.1 - QR/Barcode scanning
+- **geolocator**: ^14.0.2 - GPS location
+- **google_maps_flutter**: ^2.9.0 - Maps integration
+
+### Storage & Security
+- **flutter_secure_storage**: ^9.2.4 - Secure data storage
+- **shared_preferences**: ^2.5.3 - Local preferences
+
+### Development Tools
+- **flutter_lints**: ^5.0.0 - Code analysis
+- **mockito**: ^5.4.4 - Testing framework
+- **build_runner**: ^2.4.13 - Code generation
 
 ## 🚀 Getting Started
 
