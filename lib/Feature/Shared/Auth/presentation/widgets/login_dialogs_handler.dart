@@ -42,11 +42,9 @@ class LoginDialogsHandler {
 
         // Check if context is still valid before navigation
         if (context.mounted) {
-          debugPrint('🔐 LoginDialogsHandler: navigating to NavBar');
-          // Navigate to navBar and clear all previous routes (root-level app navigation)
-          Navigator.of(
-            context,
-          ).pushNamedAndRemoveUntil(Routes.navBar, (route) => false);
+          debugPrint('🔐 LoginDialogsHandler: navigating to NavBar (root)');
+          // Navigate to navBar using the root navigator and clear all previous routes
+          rootNav.pushNamedAndRemoveUntil(Routes.navBar, (route) => false);
         }
       } catch (e) {
         // If navigation fails, try alternative approach

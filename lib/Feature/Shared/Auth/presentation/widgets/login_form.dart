@@ -21,13 +21,18 @@ class LoginForm extends StatefulWidget {
 
 class _LoginFormState extends State<LoginForm> {
   bool _isObscure = true;
+  bool _rememberMe = false;
 
   void _onLoginPressed(BuildContext context) {
     final email = widget.emailController.text.trim();
     final password = widget.passwordController.text.trim();
 
     if (email.isNotEmpty && password.isNotEmpty) {
-      context.read<LoginCubit>().login(email, password);
+      context.read<LoginCubit>().login(
+        email,
+        password,
+        rememberMe: _rememberMe,
+      );
     } else {
       ScaffoldMessenger.of(
         context,
@@ -62,7 +67,10 @@ class _LoginFormState extends State<LoginForm> {
           ),
         ),
 
-        const RememberMeRow(),
+        RememberMeRow(
+          value: _rememberMe,
+          onChanged: (v) => setState(() => _rememberMe = v),
+        ),
         verticalSpace(20),
 
         /// Login button
@@ -71,6 +79,7 @@ class _LoginFormState extends State<LoginForm> {
           onPressed: () => _onLoginPressed(context),
         ),
         verticalSpace(20),
+
         /// Divider
         Row(
           children: [
