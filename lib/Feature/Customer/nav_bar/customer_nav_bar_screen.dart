@@ -19,7 +19,7 @@ class _CustomerNavBarScreenState extends State<CustomerNavBarScreen> {
   final List<String> _initialRoutes = [
     Routes.customerHome, // '/customer/home'
     // Routes.customerOrders, // '/customer/orders'
-    // Routes.customerNotifications, // '/customer/notifications'
+    Routes.customerNotifications, // '/customer/notifications'
     // Routes.customerProfile, // '/customer/profile'
   ];
 
@@ -122,7 +122,7 @@ class _CustomerNavBarScreenState extends State<CustomerNavBarScreen> {
                             ),
                           ],
                         ),
-                       // const SizedBox(width: 20),
+                        // const SizedBox(width: 20),
                         // right group
                         Row(
                           children: [

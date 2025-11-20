@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTextStyles {
-
   static const TextStyle headline = TextStyle(
     color: Colors.white,
     fontFamily: 'Lufga',
@@ -18,11 +17,9 @@ class AppTextStyles {
   );
   //App Text Styles
 
- 
-
   static const TextStyle LoginTitle = TextStyle(
     fontSize: 28,
-    fontWeight: FontWeight.bold,  
+    fontWeight: FontWeight.bold,
     color: Colors.black87,
   );
 
@@ -109,6 +106,15 @@ class AppTextStyles {
     );
   }
 
+  
+  static TextStyle urbanist23Regular({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
+      fontSize: fontSize ?? 23,
+      fontWeight: FontWeight.w500,
+      color: color ?? AppColors.black,
+    );
+  }
+
   static TextStyle urbanist20Regular({Color? color, double? fontSize}) {
     return GoogleFonts.urbanist(
       fontSize: fontSize ?? 20,
@@ -189,6 +195,14 @@ class AppTextStyles {
     );
   }
 
+  static TextStyle urbanist18Medium({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
+      fontSize: fontSize ?? 18,
+      fontWeight: FontWeight.w500,
+      color: color ?? AppColors.black,
+    );
+  }
+
   static TextStyle urbanist12Regular({Color? color, double? fontSize}) {
     return GoogleFonts.urbanist(
       fontSize: fontSize ?? 12,
@@ -204,7 +218,6 @@ class AppTextStyles {
       color: color ?? AppColors.black,
     );
   }
-
 
   static TextStyle dividerText(Color? color) =>
       TextStyle(color: color ?? Colors.grey[600]);
