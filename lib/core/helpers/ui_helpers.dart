@@ -1,6 +1,5 @@
 import 'package:chainly/Core/Theme/app_colors.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 
 /// Small helper that returns a centered CupertinoActivityIndicator with the
 /// app primary color.

@@ -23,10 +23,9 @@ class CustomButton extends StatelessWidget {
           minimumSize: const Size.fromHeight(56), // 👈 ارتفاع الزرار ثابت
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side:
-                isOutlined
-                    ? const BorderSide(color: AppColors.borderGrey, width: 1.2)
-                    : BorderSide.none,
+            side: isOutlined
+                ? const BorderSide(color: AppColors.borderGrey, width: 1.2)
+                : BorderSide.none,
           ),
           elevation: isOutlined ? 0 : 2,
         ),

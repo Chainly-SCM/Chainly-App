@@ -1,5 +1,3 @@
-
-
 import 'package:chainly/Core/networking/api_constants.dart';
 import 'package:chainly/Core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Home/data/models/insights/insights_model.dart';
@@ -11,9 +9,7 @@ class InsightsRepo {
 
   Future<InsightsModel> getAllInsights() async {
     try {
-      final response = await apiService.get(
-        ApiConstants.getAllInsights,
-      );
+      final response = await apiService.get(ApiConstants.getAllInsights);
       return InsightsModel.fromJson(response.data);
     } on DioException catch (e) {
       throw Exception(
@@ -21,4 +17,4 @@ class InsightsRepo {
       );
     }
   }
-} 
+}

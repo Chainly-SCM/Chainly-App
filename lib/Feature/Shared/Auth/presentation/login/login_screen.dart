@@ -31,9 +31,8 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<LoginCubit, LoginState>(
-      listener:
-          (context, state) =>
-              LoginDialogsHandler.handleLoginState(context, state),
+      listener: (context, state) =>
+          LoginDialogsHandler.handleLoginState(context, state),
       builder: (context, state) {
         return Scaffold(
           body: SafeArea(

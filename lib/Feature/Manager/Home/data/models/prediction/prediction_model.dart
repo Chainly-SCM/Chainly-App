@@ -12,7 +12,8 @@ class PredictionResponse {
   factory PredictionResponse.fromJson(Map<String, dynamic> json) {
     return PredictionResponse(
       product_id: json['product_id'] as int,
-      predicted_change_percentage: (json['predicted_change_percentage'] as num).toDouble(),
+      predicted_change_percentage: (json['predicted_change_percentage'] as num)
+          .toDouble(),
       prediction_date: json['prediction_date'] as String,
     );
   }

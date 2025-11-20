@@ -11,7 +11,6 @@ import 'package:chainly/Feature/Manager/Detection/logic/cubit/video_analysis/vid
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/analysis_progress.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class VideoAnalysisScreen extends StatelessWidget {
   final int productionLineId;
@@ -141,7 +140,7 @@ class VideoAnalysisScreen extends StatelessWidget {
                     } else if (state is VideoAnalysisCompleted) {
                       // Store session ID and then navigate
                       _storeSessionIdAndNavigate(context, state);
-                       return Center(
+                      return Center(
                         child: CupertinoActivityIndicator(
                           color: AppColors.primary,
                         ),

@@ -42,7 +42,6 @@ class ProductionLineSelector extends StatelessWidget {
             icon: const Icon(Icons.arrow_drop_down, color: Colors.grey),
             items: productLines.map((ProductLine line) {
               return DropdownMenuItem<ProductLine>(
-                
                 value: line,
                 child: Text(
                   line.lineName,

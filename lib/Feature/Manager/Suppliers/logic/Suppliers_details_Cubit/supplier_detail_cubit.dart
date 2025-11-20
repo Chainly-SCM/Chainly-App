@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/repos/suppliers_repo.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/supplier_detail_model.dart';
 

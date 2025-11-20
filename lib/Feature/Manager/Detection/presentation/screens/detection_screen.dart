@@ -3,9 +3,7 @@ import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Core/helpers/format_date.dart';
 import 'package:chainly/Core/utils/screen_header.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/report/report_cubit.dart';
-import 'package:chainly/Feature/Manager/Detection/presentation/screens/filter_screen.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/screens/product_line_screen.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 
 class DetectionScreen extends StatefulWidget {

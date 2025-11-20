@@ -5,9 +5,6 @@ class OrderStatus {
   OrderStatus({required this.id, required this.name});
 
   factory OrderStatus.fromJson(Map<String, dynamic> json) {
-    return OrderStatus(
-      id: json['id'] as int,
-      name: json['name'] as String,
-    );
+    return OrderStatus(id: json['id'] as int, name: json['name'] as String);
   }
 }

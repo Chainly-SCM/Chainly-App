@@ -1,4 +1,5 @@
 part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
+
 class LocationAddressCard extends StatelessWidget {
   final String address;
 

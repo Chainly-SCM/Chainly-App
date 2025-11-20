@@ -1,8 +1,6 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
 import 'package:chainly/Core/Theme/app_text_styles.dart';
 import 'package:chainly/Core/helpers/spcaing.dart';
 import 'package:chainly/Core/utils/app_pagination_widget.dart';
-import 'package:chainly/Core/utils/back_screen_header.dart';
 import 'package:chainly/Core/utils/search_widget.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supply_item.dart';
@@ -124,9 +122,7 @@ class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
                       ),
 
                       if (_loading)
-                        Expanded(
-                          child: centeredCupertinoLoader(),
-                        )
+                        Expanded(child: centeredCupertinoLoader())
                       else if (_error != null)
                         Expanded(child: Center(child: Text('Error: $_error')))
                       else ...[

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../Theme/app_colors.dart';
 
 class CustomTextFormField extends StatelessWidget {
-  CustomTextFormField({
+  const CustomTextFormField({
     super.key,
     this.radio,
     this.hintText,
@@ -43,8 +43,9 @@ class CustomTextFormField extends StatelessWidget {
         onChanged: onChanged,
         validator: (v) {
           // If server provided an error for this field, show it
-          if (serverErrorText != null && serverErrorText!.isNotEmpty)
+          if (serverErrorText != null && serverErrorText!.isNotEmpty) {
             return serverErrorText;
+          }
           if (validator != null) return validator!(v);
           return null;
         },

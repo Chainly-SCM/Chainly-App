@@ -3,7 +3,6 @@ import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Config/routes/routes.dart';
 
-
 class SignUpRoleScreen extends StatefulWidget {
   const SignUpRoleScreen({super.key});
 

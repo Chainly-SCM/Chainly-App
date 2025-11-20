@@ -1,7 +1,6 @@
 // states/report_summary_state.dart
 part of 'reports_summary_cubit.dart';
 
-
 abstract class ReportSummaryState extends Equatable {
   const ReportSummaryState();
 

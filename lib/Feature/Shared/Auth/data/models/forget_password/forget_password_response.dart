@@ -4,8 +4,6 @@ class ForgetPasswordResponse {
   ForgetPasswordResponse({this.message});
 
   factory ForgetPasswordResponse.fromJson(Map<String, dynamic> json) {
-    return ForgetPasswordResponse(
-      message: json['message'],
-    );
+    return ForgetPasswordResponse(message: json['message']);
   }
 }

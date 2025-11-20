@@ -61,7 +61,9 @@ class OrderCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${order.code.length > 15 ? order.code.substring(0, 15) + '...' : order.code}',
+                      order.code.length > 15
+                          ? '${order.code.substring(0, 15)}...'
+                          : order.code,
                       style: AppTextStyles.urbanist14Regular().copyWith(
                         color: Colors.grey.shade600,
                       ),

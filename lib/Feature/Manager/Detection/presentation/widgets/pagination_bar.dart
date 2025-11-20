@@ -20,7 +20,9 @@ class PaginationBar extends StatelessWidget {
         children: [
           IconButton(
             icon: const Icon(Icons.chevron_left, size: 20),
-            onPressed: currentPage > 1 ? () => onPageChanged(currentPage - 1) : null,
+            onPressed: currentPage > 1
+                ? () => onPageChanged(currentPage - 1)
+                : null,
           ),
           for (int i = 1; i <= totalPages; i++)
             InkWell(
@@ -30,7 +32,9 @@ class PaginationBar extends StatelessWidget {
                 child: Text(
                   "$i",
                   style: TextStyle(
-                    fontWeight: i == currentPage ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: i == currentPage
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                     color: i == currentPage ? Colors.black : Colors.grey,
                   ),
                 ),
@@ -38,7 +42,9 @@ class PaginationBar extends StatelessWidget {
             ),
           IconButton(
             icon: const Icon(Icons.chevron_right, size: 20),
-            onPressed: currentPage < totalPages ? () => onPageChanged(currentPage + 1) : null,
+            onPressed: currentPage < totalPages
+                ? () => onPageChanged(currentPage + 1)
+                : null,
           ),
         ],
       ),

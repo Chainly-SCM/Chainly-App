@@ -175,9 +175,9 @@ class _SignUpLocationScreenState extends State<SignUpLocationScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: const BackButton(color: Colors.black),
-        title:  Text(
+        title: Text(
           "Location",
-          style:AppTextStyles.urbanist20Bold(color: Colors.black),
+          style: AppTextStyles.urbanist20Bold(color: Colors.black),
         ),
         centerTitle: true,
         backgroundColor: Colors.white,

@@ -1,4 +1,3 @@
-
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
 
 class OrdersResponse {
@@ -22,7 +21,8 @@ class OrdersResponse {
       pageNumber: json['pageNumber'] ?? 0,
       pageSize: json['pageSize'] ?? 0,
       totalPages: json['totalPages'] ?? 0,
-      items: (json['items'] as List<dynamic>?)
+      items:
+          (json['items'] as List<dynamic>?)
               ?.map((e) => OrderItem.fromJson(e))
               .toList() ??
           [],
@@ -61,7 +61,8 @@ class OrderItem {
       orderId: json['orderId'] ?? 0,
       code: json['code'] ?? '',
       lastStatus: json['lastStatus'] ?? '',
-      trackings: (json['trackings'] as List<dynamic>?)
+      trackings:
+          (json['trackings'] as List<dynamic>?)
               ?.map((e) => TrackingEntry.fromJson(e))
               .toList() ??
           [],
@@ -78,4 +79,3 @@ class OrderItem {
     };
   }
 }
-

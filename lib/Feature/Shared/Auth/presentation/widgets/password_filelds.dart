@@ -25,7 +25,8 @@ class PasswordFields extends StatelessWidget {
           prefixIcon: AppImages.lock,
           isObsecureText: isObscureText,
           controller: passwordController,
-          hasSuffixIcon: true, suffixIcon: GestureDetector(
+          hasSuffixIcon: true,
+          suffixIcon: GestureDetector(
             onTap: onToggleObscure,
             child: Icon(
               isObscureText ? Icons.visibility_off : Icons.visibility,

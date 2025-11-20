@@ -2,10 +2,12 @@ class ChatStorage {
   static final List<ChatSession> sessions = [];
 
   static void saveSession(List<Map<String, String>> messages) {
-    sessions.add(ChatSession(
-      date: DateTime.now().toString().substring(0,16),
-      messages: List<Map<String, String>>.from(messages),
-    ));
+    sessions.add(
+      ChatSession(
+        date: DateTime.now().toString().substring(0, 16),
+        messages: List<Map<String, String>>.from(messages),
+      ),
+    );
   }
 }
 

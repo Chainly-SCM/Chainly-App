@@ -8,8 +8,8 @@ class SuppliersCard extends StatelessWidget {
   final int currentPage;
   final int totalPages;
   final Function(int) onPageChanged;
-  final VoidCallback onSortToggle; 
-  final String sortOrder;          
+  final VoidCallback onSortToggle;
+  final String sortOrder;
 
   const SuppliersCard({
     super.key,

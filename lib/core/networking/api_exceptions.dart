@@ -42,19 +42,6 @@ class ApiExceptions {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 // if(statusCode == 302) {
 //   return ApiError(message: 'The Email is Already Taken');
 // }

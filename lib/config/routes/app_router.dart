@@ -44,7 +44,6 @@ import 'package:chainly/Feature/Manager/Home/data/repos/insights_repo.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/Feature/Manager/Home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/screens/all_rising_demands.dart';
-import 'package:chainly/Feature/Manager/Home/presentation/screens/home_screen.dart';
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Feature/Manager/Nav_bar/nav_bar.dart';
 import 'package:chainly/Feature/Shared/Onboarding/onboarding.dart';

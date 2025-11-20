@@ -79,13 +79,12 @@ class NewSupplierScreen extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder:
-                              (context) => SignUpLocationScreen(
-                                role: "supplier",
-                                email: "test@example.com",
-                                fullName: "John Doe",
-                                companyName: "My Company",
-                              ),
+                          builder: (context) => SignUpLocationScreen(
+                            role: "supplier",
+                            email: "test@example.com",
+                            fullName: "John Doe",
+                            companyName: "My Company",
+                          ),
                         ),
                       );
                     },

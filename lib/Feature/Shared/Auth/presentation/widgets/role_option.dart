@@ -1,5 +1,5 @@
-
 part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
+
 class RoleOption extends StatelessWidget {
   final String role;
   final String iconPath;

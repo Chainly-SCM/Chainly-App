@@ -1,4 +1,5 @@
 part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
+
 class LocationSearchBar extends StatelessWidget {
   final TextEditingController controller;
 

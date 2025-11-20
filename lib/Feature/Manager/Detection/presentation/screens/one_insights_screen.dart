@@ -1,4 +1,3 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
 import 'package:chainly/Core/Theme/app_images.dart';
 import 'package:chainly/Core/helpers/format_date.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
@@ -46,7 +45,7 @@ class _OneInsightsScreenState extends State<OneInsightsScreen> {
           child: BlocBuilder<ReportsCubit, ReportsState>(
             builder: (context, state) {
               if (state is GetReportByIdLoading) {
-                  return centeredCupertinoLoader();
+                return centeredCupertinoLoader();
               } else if (state is GetReportByIdSuccess) {
                 final report = state.report;
 

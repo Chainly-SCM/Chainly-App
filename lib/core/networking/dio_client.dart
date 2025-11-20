@@ -9,6 +9,7 @@ class DioClient {
     BaseOptions(
       baseUrl: ApiConstants.apiBaseUrl,
       headers: {"Content-Type": 'application/json'},
+    
     ),
   );
 

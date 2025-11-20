@@ -23,13 +23,9 @@ class SuppliersLoaded extends SuppliersState {
   });
 }
 
-
 class SuppliersError extends SuppliersState {
   final String message;
   final List<SupplierItem> oldData;
 
-  SuppliersError({
-    required this.message,
-    this.oldData = const [],
-  });
+  SuppliersError({required this.message, this.oldData = const []});
 }

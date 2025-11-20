@@ -133,10 +133,12 @@ class _SupplyInfoScreenState extends State<SupplyInfoScreen> {
                         : [];
 
                     if (data.isEmpty) {
-                      return  Center(
+                      return Center(
                         child: Text(
                           'No Suppliers for this Supply',
-                          style: AppTextStyles.urbanist16Regular(color: AppColors.grey),
+                          style: AppTextStyles.urbanist16Regular(
+                            color: AppColors.grey,
+                          ),
                         ),
                       );
                     }

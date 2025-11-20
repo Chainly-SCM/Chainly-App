@@ -27,7 +27,7 @@ class ReportSummaryRepo {
           'pageSize': pageSize,
         },
       );
-      
+
       return ReportSummaryModel.fromJson(response.data);
     } on DioException catch (e) {
       throw Exception(

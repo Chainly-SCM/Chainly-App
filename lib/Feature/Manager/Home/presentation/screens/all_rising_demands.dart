@@ -8,7 +8,6 @@ import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/demand_item.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AllRisingDemandsScreen extends StatefulWidget {
   const AllRisingDemandsScreen({super.key});

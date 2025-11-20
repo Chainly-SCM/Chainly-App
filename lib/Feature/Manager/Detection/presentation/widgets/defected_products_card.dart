@@ -31,12 +31,16 @@ class DefectedProductsCard extends StatelessWidget {
               children: [
                 Image.asset(AppImages.defected, width: 24, height: 24),
                 const SizedBox(width: 8),
-                const Text("Defected Products",
-                    style: TextStyle(fontWeight: FontWeight.w500)),
+                const Text(
+                  "Defected Products",
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
                 const Spacer(),
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: const Color(0xFFE57373).withOpacity(0.2),
@@ -56,13 +60,17 @@ class DefectedProductsCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                  color: Colors.white, borderRadius: BorderRadius.circular(12)),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+              ),
               child: Row(
                 children: [
                   Image.asset(AppImages.factory, width: 24, height: 24),
                   const SizedBox(width: 8),
-                  Text(productionLine,
-                      style: const TextStyle(fontWeight: FontWeight.w500)),
+                  Text(
+                    productionLine,
+                    style: const TextStyle(fontWeight: FontWeight.w500),
+                  ),
                 ],
               ),
             ),
@@ -85,12 +93,20 @@ class DefectedProductsCard extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(item["id"]!,
-                            style: const TextStyle(
-                                fontWeight: FontWeight.w500, fontSize: 14)),
-                        Text(item["date"]!,
-                            style: const TextStyle(
-                                fontSize: 12, color: Colors.black54)),
+                        Text(
+                          item["id"]!,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Text(
+                          item["date"]!,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.black54,
+                          ),
+                        ),
                       ],
                     ),
                   ],

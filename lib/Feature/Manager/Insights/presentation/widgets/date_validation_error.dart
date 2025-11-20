@@ -10,10 +10,7 @@ class DateValidationError extends StatelessWidget {
       padding: const EdgeInsets.only(top: 8.0),
       child: Text(
         'Start date cannot be after end date',
-        style: TextStyle(
-          color: Colors.red.shade700,
-          fontSize: 12,
-        ),
+        style: TextStyle(color: Colors.red.shade700, fontSize: 12),
       ),
     );
   }

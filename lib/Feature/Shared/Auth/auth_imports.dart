@@ -1,6 +1,5 @@
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/personal_info_validator.dart';
 import 'package:chainly/Core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Core/helpers/spcaing.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
@@ -10,10 +9,6 @@ import 'package:chainly/Feature/Shared/Auth/logic/cubits/otp_cubit/otp_cubit.dar
 import 'package:chainly/Feature/Shared/Auth/presentation/SignUp/personal_info_form.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/widgets/dialogs_handler.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/widgets/forget_password_form.dart';
-import 'package:chainly/Feature/Shared/Auth/presentation/widgets/personal_info_fields.dart';
-import 'package:flutter/cupertino.dart';
-
-
 
 import 'package:flutter/gestures.dart';
 

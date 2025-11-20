@@ -4,8 +4,6 @@ import 'package:chainly/Core/helpers/format_date.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/screens/filter_screen.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 
 class AllInsightsScreen extends StatefulWidget {

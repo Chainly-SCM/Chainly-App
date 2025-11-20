@@ -2,7 +2,6 @@ import 'package:chainly/Core/networking/api_service.dart';
 import 'package:chainly/Core/networking/api_constants.dart';
 import 'package:chainly/Feature/Manager/Supplies/data/models/suppliers/supplier_response.dart';
 
-
 class SuppliersRepository {
   final ApiService api;
   SuppliersRepository(this.api);

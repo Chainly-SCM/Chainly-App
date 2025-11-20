@@ -50,8 +50,6 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         return;
       }
 
-    
-
       // Step 2: Poll for processing status
       print(
         '🔄 Starting status polling with sessionId: "${uploadResponse.sessionId}"',

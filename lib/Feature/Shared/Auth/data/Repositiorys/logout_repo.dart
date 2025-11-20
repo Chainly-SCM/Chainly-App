@@ -1,10 +1,5 @@
 import 'package:chainly/Config/token_storage.dart';
 import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/networking/api_error.dart';
-import 'package:chainly/Core/networking/api_exceptions.dart';
-import 'package:chainly/Feature/Shared/Auth/data/models/Signup/sign_up_request_model.dart';
-import 'package:chainly/Feature/Shared/Auth/data/models/Signup/sign_up_response_model.dart';
-import 'package:dio/dio.dart';
 
 class LogoutRepo {
   final ApiService apiService;
@@ -15,10 +10,7 @@ class LogoutRepo {
     final token = await tokenStorage.getToken();
 
     try {
-      await apiService.post(
-        ApiConstants.logout,
-        data: {'token': token},
-      );
+      await apiService.post(ApiConstants.logout, data: {'token': token});
     } catch (e) {
       rethrow;
     }
@@ -26,4 +18,3 @@ class LogoutRepo {
     await tokenStorage.clearToken();
   }
 }
-  

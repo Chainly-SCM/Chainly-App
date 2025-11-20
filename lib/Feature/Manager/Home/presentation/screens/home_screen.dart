@@ -9,8 +9,6 @@ import 'package:chainly/Feature/Manager/Home/presentation/screens/customdrawer.d
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/home_header.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/insights_section.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/demand_item.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -60,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-   
+
     final route = ModalRoute.of(context);
     if (!_hasAutoLoaded && route != null && route.isCurrent) {
       _loadHomeData();

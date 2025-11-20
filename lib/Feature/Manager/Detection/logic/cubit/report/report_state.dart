@@ -1,6 +1,5 @@
 part of 'report_cubit.dart';
 
-
 @immutable
 abstract class ReportsState {}
 

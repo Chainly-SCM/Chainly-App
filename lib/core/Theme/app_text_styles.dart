@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 
 class AppTextStyles {
-
   static const TextStyle headline = TextStyle(
     color: Colors.white,
     fontFamily: 'Lufga',
@@ -18,11 +17,9 @@ class AppTextStyles {
   );
   //App Text Styles
 
- 
-
   static const TextStyle LoginTitle = TextStyle(
     fontSize: 28,
-    fontWeight: FontWeight.bold,  
+    fontWeight: FontWeight.bold,
     color: Colors.black87,
   );
 
@@ -204,7 +201,6 @@ class AppTextStyles {
       color: color ?? AppColors.black,
     );
   }
-
 
   static TextStyle dividerText(Color? color) =>
       TextStyle(color: color ?? Colors.grey[600]);

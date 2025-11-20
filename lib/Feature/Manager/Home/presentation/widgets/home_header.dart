@@ -1,4 +1,3 @@
-import 'package:chainly/Config/routes/app_router.dart';
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/Core/Theme/app_images.dart';

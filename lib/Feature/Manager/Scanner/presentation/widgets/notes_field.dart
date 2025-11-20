@@ -13,7 +13,6 @@ class NotesField extends StatelessWidget {
       cursorColor: AppColors.primary,
       onChanged: onChanged,
       decoration: InputDecoration(
-        
         hintText: "Any notes?",
         prefixIcon: Padding(
           padding: const EdgeInsets.all(12.0),

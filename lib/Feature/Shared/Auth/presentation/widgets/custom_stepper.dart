@@ -1,5 +1,3 @@
-
-
 part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 
 class CustomStepper extends StatelessWidget {

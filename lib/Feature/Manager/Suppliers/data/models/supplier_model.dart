@@ -3,8 +3,7 @@ import 'package:equatable/equatable.dart';
 class Supplier extends Equatable {
   final int id;
   final String name;
-  final String
-  distance; 
+  final String distance;
 
   const Supplier({
     required this.id,

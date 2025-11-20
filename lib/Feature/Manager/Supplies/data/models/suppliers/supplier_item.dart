@@ -1,5 +1,3 @@
-
-
 class SupplierItem {
   final int id;
   final String name;

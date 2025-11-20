@@ -1,6 +1,5 @@
 // components/filter_actions.dart
 import 'package:chainly/Core/helpers/exports.dart';
-import 'package:flutter/material.dart';
 
 class FilterActions extends StatelessWidget {
   final VoidCallback onCancel;

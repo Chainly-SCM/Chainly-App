@@ -11,8 +11,6 @@ import 'package:chainly/Feature/Manager/Insights/presentation/widgets/production
 import 'package:chainly/Feature/Manager/Insights/presentation/widgets/progress_indicators.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 
 class InsightsScreen extends StatefulWidget {

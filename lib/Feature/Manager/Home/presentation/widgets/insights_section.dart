@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 class InsightsSection extends StatelessWidget {
   final InsightsModel? insights;
-  
+
   const InsightsSection({super.key, this.insights});
 
   @override

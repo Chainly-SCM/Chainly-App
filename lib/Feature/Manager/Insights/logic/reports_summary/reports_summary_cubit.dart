@@ -18,7 +18,7 @@ class ReportSummaryCubit extends Cubit<ReportSummaryState> {
     int pageSize = 10,
   }) async {
     emit(ReportSummaryLoading());
-    
+
     try {
       final summary = await repo.getReportSummary(
         productionLineId: productionLineId,
@@ -27,7 +27,7 @@ class ReportSummaryCubit extends Cubit<ReportSummaryState> {
         pageNumber: pageNumber,
         pageSize: pageSize,
       );
-      
+
       emit(ReportSummaryLoaded(summary));
     } catch (e) {
       emit(ReportSummaryError(e.toString()));

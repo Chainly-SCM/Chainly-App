@@ -16,8 +16,8 @@ class _DateFieldState extends State<DateField> {
     final DateTime? picked = await showDatePicker(
       context: context,
       initialDate: selectedDate ?? DateTime.now(),
-      firstDate: DateTime(2000), 
-      lastDate: DateTime(2100), 
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2100),
     );
     if (picked != null && picked != selectedDate) {
       setState(() {
@@ -46,14 +46,17 @@ class _DateFieldState extends State<DateField> {
                 Text(
                   selectedDate != null
                       ? "${selectedDate!.day.toString().padLeft(2, '0')}/"
-                        "${selectedDate!.month.toString().padLeft(2, '0')}/"
-                        "${selectedDate!.year}"
+                            "${selectedDate!.month.toString().padLeft(2, '0')}/"
+                            "${selectedDate!.year}"
                       : "00/00/0000",
                   style: const TextStyle(color: Colors.grey),
                 ),
                 const SizedBox(width: 10),
-                const Icon(Icons.calendar_today_outlined,
-                    size: 18, color: Colors.grey),
+                const Icon(
+                  Icons.calendar_today_outlined,
+                  size: 18,
+                  color: Colors.grey,
+                ),
               ],
             ),
           ],

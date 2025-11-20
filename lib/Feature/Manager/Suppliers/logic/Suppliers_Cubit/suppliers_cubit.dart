@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/repos/suppliers_repo.dart';
-import 'package:equatable/equatable.dart';
 
 part 'suppliers_state.dart';
 
@@ -43,7 +42,6 @@ class SuppliersCubit extends Cubit<SuppliersState> {
       emit(SuppliersError(e.toString()));
     }
   }
-
 
   Future<void> onSearchChanged(String? query) async {
     // normalize empty -> null

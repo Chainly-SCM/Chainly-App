@@ -40,12 +40,8 @@ class _VerifyPasswordOtpState extends State<VerifyPasswordOtp> {
       ),
       body: SafeArea(
         child: BlocConsumer<OtpCubit, OtpState>(
-          listener:
-              (context, state) => OtpDialogsHandler.handleOtpState(
-                context,
-                state,
-                widget.email,
-              ),
+          listener: (context, state) =>
+              OtpDialogsHandler.handleOtpState(context, state, widget.email),
           builder: (context, state) {
             return VerifyPasswordForm(
               email: widget.email,

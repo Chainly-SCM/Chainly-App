@@ -22,7 +22,7 @@ class _CameraScanScreenState extends State<CameraScanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title:  Text('Scan QR'),backgroundColor: AppColors.white,),
+      appBar: AppBar(title: Text('Scan QR'), backgroundColor: AppColors.white),
       body: MobileScanner(
         controller: controller,
         onDetect: (capture) {

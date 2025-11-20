@@ -1,15 +1,10 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
 import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Core/utils/back_screen_header.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/editable_location_widget.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/order_info_section.dart';
-import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/app_header.dart';
-import 'package:flutter/material.dart';
 import '../../data/models/order_reponse_model.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../logic/cubit/order_tracking_cubit.dart';
 import 'package:chainly/Core/utils/location_viewer_screen.dart';
 
@@ -69,7 +64,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     }
                   });
                   if (state is OrderTrackingLoading) {
-                      return centeredCupertinoLoader();
+                    return centeredCupertinoLoader();
                   }
 
                   if (state is OrderTrackingError) {

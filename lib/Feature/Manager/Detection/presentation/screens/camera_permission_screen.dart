@@ -86,7 +86,7 @@ class _CameraPermissionScreenState extends State<CameraPermissionScreen> {
                   const SizedBox(height: 16),
                   const Text(
                     'Initializing camera...',
-                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                    style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
                 ],
               )

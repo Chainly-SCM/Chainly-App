@@ -21,13 +21,12 @@ class NavItem extends StatelessWidget {
       child: Container(
         width: 60,
         height: 60,
-        decoration:
-            isSelected
-                ? BoxDecoration(
-                  color: Color(0xFFDAF1EE),
-                  borderRadius: BorderRadius.circular(12),
-                )
-                : null,
+        decoration: isSelected
+            ? BoxDecoration(
+                color: Color(0xFFDAF1EE),
+                borderRadius: BorderRadius.circular(12),
+              )
+            : null,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -35,20 +34,16 @@ class NavItem extends StatelessWidget {
               imagePath,
               width: 26,
               height: 26,
-              color:
-                  isSelected
-                      ? AppColors.iconSelected
-                      : AppColors.black,
+              color: isSelected ? AppColors.iconSelected : AppColors.black,
             ),
             const SizedBox(height: 4),
             Text(
               label,
               style: TextStyle(
                 fontSize: 12,
-                color:
-                    isSelected
-                        ? AppColors.iconSelected
-                        : AppColors.iconUnselected,
+                color: isSelected
+                    ? AppColors.iconSelected
+                    : AppColors.iconUnselected,
               ),
             ),
           ],

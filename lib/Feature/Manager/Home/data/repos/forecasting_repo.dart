@@ -77,7 +77,8 @@ class ForecastingRepo {
     } on DioException catch (e) {
       if (e.type == DioExceptionType.connectionError) {
         throw Exception(
-          'Connection error: The API endpoint might be unreachable or blocked by CORS policy. ' 'Please ensure you are running in a supported environment and the API is accessible.',
+          'Connection error: The API endpoint might be unreachable or blocked by CORS policy. '
+          'Please ensure you are running in a supported environment and the API is accessible.',
         );
       }
       throw Exception(

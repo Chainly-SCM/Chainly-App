@@ -75,10 +75,10 @@ class _ProductionLineScreenContentState
               children: [
                 verticalSpace(40),
 
-                BackScreenHeader(context,
-                    text: widget.isUploadMode
-                        ? "Upload Video"
-                        : "Record Video"),
+                BackScreenHeader(
+                  context,
+                  text: widget.isUploadMode ? "Upload Video" : "Record Video",
+                ),
                 verticalSpace(20),
                 Text(
                   widget.isUploadMode

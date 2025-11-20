@@ -13,4 +13,3 @@ class OrderError extends OrderState {
   final String message;
   OrderError(this.message);
 }
-

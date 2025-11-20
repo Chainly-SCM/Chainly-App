@@ -116,7 +116,8 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
                   showDialog(
                     context: context,
                     barrierDismissible: false,
-                    builder: (_) => centeredCupertinoLoader(color: AppColors.white),
+                    builder: (_) =>
+                        centeredCupertinoLoader(color: AppColors.white),
                   );
                 } else if (state is SignUpSuccess) {
                   Navigator.pushNamedAndRemoveUntil(

@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
 import '../../data/repos/order_tracking_repo.dart';
 import '../../data/models/tracking_model.dart';
 

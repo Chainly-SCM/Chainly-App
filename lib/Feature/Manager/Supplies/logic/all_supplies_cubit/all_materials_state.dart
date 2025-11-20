@@ -5,15 +5,11 @@ abstract class MaterialsState {}
 
 class MaterialsInitial extends MaterialsState {}
 
-
 class MaterialsLoading extends MaterialsState {
   final List<MaterialItem> oldData;
   final bool isFirstFetch;
 
-  MaterialsLoading({
-    required this.oldData,
-    this.isFirstFetch = false,
-  });
+  MaterialsLoading({required this.oldData, this.isFirstFetch = false});
 }
 
 class MaterialsLoaded extends MaterialsState {
@@ -27,14 +23,9 @@ class MaterialsLoaded extends MaterialsState {
   });
 }
 
-
 class MaterialsError extends MaterialsState {
   final String message;
-  final List<MaterialItem> oldData; 
+  final List<MaterialItem> oldData;
 
-  MaterialsError({
-    required this.message,
-    this.oldData = const [],
-  });
+  MaterialsError({required this.message, this.oldData = const []});
 }
-

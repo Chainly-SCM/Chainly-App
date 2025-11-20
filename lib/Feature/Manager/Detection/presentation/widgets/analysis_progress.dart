@@ -1,7 +1,7 @@
 import 'package:chainly/Core/helpers/exports.dart';
 
 class AnalysisProgress extends StatelessWidget {
-  final double progress; 
+  final double progress;
   final String stage;
 
   const AnalysisProgress({
@@ -30,7 +30,7 @@ class AnalysisProgress extends StatelessWidget {
                       width: 120,
                       height: 120,
                       child: CircularProgressIndicator(
-                        value: value, 
+                        value: value,
                         strokeWidth: 8,
                         backgroundColor: Colors.grey.shade200,
                         valueColor: const AlwaysStoppedAnimation<Color>(

@@ -20,17 +20,15 @@ class LocationConfirmButton extends StatelessWidget {
       right: 20,
       child: CustomButton(
         text: "Confirm Location",
-        onPressed:
-            position != null
-                ? onConfirm
-                : () => showDialog(
-                  context: context,
-                  builder:
-                      (_) => const AlertDialog(
-                        title: Text("Location Not Selected"),
-                        content: Text("Please pick a location first."),
-                      ),
+        onPressed: position != null
+            ? onConfirm
+            : () => showDialog(
+                context: context,
+                builder: (_) => const AlertDialog(
+                  title: Text("Location Not Selected"),
+                  content: Text("Please pick a location first."),
                 ),
+              ),
       ),
     );
   }

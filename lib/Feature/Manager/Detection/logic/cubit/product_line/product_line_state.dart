@@ -1,6 +1,5 @@
 part of 'product_line_cubit.dart';
 
-
 @immutable
 abstract class ProductionLineState {}
 

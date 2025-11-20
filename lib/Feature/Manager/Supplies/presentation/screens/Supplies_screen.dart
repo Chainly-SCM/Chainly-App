@@ -78,7 +78,14 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                         : [];
 
                     if (data.isEmpty) {
-                      return  Center(child: Text('No Supplies found',style:  AppTextStyles.urbanist16Regular(color: AppColors.grey),));
+                      return Center(
+                        child: Text(
+                          'No Supplies found',
+                          style: AppTextStyles.urbanist16Regular(
+                            color: AppColors.grey,
+                          ),
+                        ),
+                      );
                     }
 
                     return ListView.separated(

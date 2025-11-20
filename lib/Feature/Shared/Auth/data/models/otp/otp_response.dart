@@ -1,5 +1,5 @@
 class OtpResponse {
-  final String? message; 
+  final String? message;
   final bool success;
 
   OtpResponse({this.message, required this.success});

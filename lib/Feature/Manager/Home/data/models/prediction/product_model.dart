@@ -26,24 +26,21 @@ class ProductsResponse {
   }
 
   Map<String, dynamic> toJson() => {
-        'totalCount': totalCount,
-        'pageNumber': pageNumber,
-        'pageSize': pageSize,
-        'totalPages': totalPages,
-        'items': items.map((item) => item.toJson()).toList(),
-      };
+    'totalCount': totalCount,
+    'pageNumber': pageNumber,
+    'pageSize': pageSize,
+    'totalPages': totalPages,
+    'items': items.map((item) => item.toJson()).toList(),
+  };
 }
+
 //==================product model============//
 class ProductModel {
   final int id;
   final String name;
   final int stock;
 
-  ProductModel({
-    required this.id,
-    required this.name,
-    required this.stock,
-  });
+  ProductModel({required this.id, required this.name, required this.stock});
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
@@ -53,9 +50,5 @@ class ProductModel {
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'stock': stock,
-      };
+  Map<String, dynamic> toJson() => {'id': id, 'name': name, 'stock': stock};
 }

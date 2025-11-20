@@ -26,11 +26,17 @@ class InsightsCircles extends StatelessWidget {
           center: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("${(successRate * 100).toStringAsFixed(0)}%",
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.bold)),
-              const Text("Flawless",
-                  style: TextStyle(fontSize: 12, color: Color(0xFF2C9984))),
+              Text(
+                "${(successRate * 100).toStringAsFixed(0)}%",
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Text(
+                "Flawless",
+                style: TextStyle(fontSize: 12, color: Color(0xFF2C9984)),
+              ),
             ],
           ),
         ),
@@ -44,11 +50,17 @@ class InsightsCircles extends StatelessWidget {
           center: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("${(defectRate * 100).toStringAsFixed(0)}%",
-                  style: const TextStyle(
-                      fontSize: 18, fontWeight: FontWeight.bold)),
-              const Text("Defected",
-                  style: TextStyle(fontSize: 12, color: Color(0xFFE57373))),
+              Text(
+                "${(defectRate * 100).toStringAsFixed(0)}%",
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const Text(
+                "Defected",
+                style: TextStyle(fontSize: 12, color: Color(0xFFE57373)),
+              ),
             ],
           ),
         ),

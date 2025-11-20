@@ -1,8 +1,8 @@
-
 part of 'login_cubit.dart';
+
 abstract class LoginState {
   final LoginResponse? loginResponse;
-  
+
   LoginState({
     this.loginResponse,
     // other parameters...
