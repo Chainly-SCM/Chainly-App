@@ -49,4 +49,16 @@ class Routes {
   static const String settings = '/settings';
   static const String notifications = '/notifications';
   static const String theme = '/theme';
+
+
+  // customer screens
+  static const String customerHome = '/customerHome';
+  static const String navBarCustomer = '/nav/customer';
+
+  static const customerOrders = '/customer/orders';
+static const customerNotifications = '/customer/notifications';
+static const customerProfile = '/customer/profile';
+static const customerAiChat = '/customer/aiChat';
 }
+
+
