@@ -3,6 +3,7 @@ class Routes {
   static const String welcomeScreen = '/welcomeScreen';
   static const String login = '/login';
   static const String signUpRole = '/signUpRole';
+  static const String registerCustomer = '/register/customer';
   static const String signUpPersonalInfo = '/signUpPersonalInfo';
   static const String signUpLocation = '/signUpLocation';
   static const String signUpPassword = '/signUpPassword';
@@ -50,15 +51,12 @@ class Routes {
   static const String notifications = '/notifications';
   static const String theme = '/theme';
 
-
   // customer screens
   static const String customerHome = '/customerHome';
   static const String navBarCustomer = '/nav/customer';
 
   static const customerOrders = '/customer/orders';
-static const customerNotifications = '/customer/notifications';
-static const customerProfile = '/customer/profile';
-static const customerAiChat = '/customer/aiChat';
+  static const customerNotifications = '/customer/notifications';
+  static const customerProfile = '/customer/profile';
+  static const customerAiChat = '/customer/aiChat';
 }
-
-

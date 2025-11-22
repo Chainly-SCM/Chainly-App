@@ -41,7 +41,7 @@ class CustomerNavItem extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              label,
+              label.length > 8 ? '${label.substring(0, 8)}...' : label,
               style: TextStyle(
                 fontSize: 10,
                 color: isSelected

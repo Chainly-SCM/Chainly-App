@@ -18,11 +18,12 @@ class LoginCubit extends Cubit<LoginState> {
     String email,
     String password, {
     bool rememberMe = false,
+    required bool isCustomer,
   }) async {
     emit(LoginLoading());
     try {
       final response = await loginRepo
-          .login(email, password, rememberMe: rememberMe)
+          .login(email, password, rememberMe: rememberMe, isCustomer: isCustomer)
           .timeout(const Duration(seconds: 15));
 
       if (response.token.isNotEmpty) {

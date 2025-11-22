@@ -53,4 +53,5 @@ class AppImages {
   // default person avatar image lives under assets/images
   static const String defaultPerson = "assets/images/default_person.png";
   static const String camera = "assets/icons/camera.png";
+  static const String phone = "assets/icons/person.png";
 }

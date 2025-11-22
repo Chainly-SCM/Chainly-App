@@ -13,12 +13,14 @@ class LoginRepo {
     String email,
     String password, {
     bool rememberMe = false,
+    required bool isCustomer,
   }) async {
     try {
       final request = LoginRequest(
         email: email,
         password: password,
         rememberMe: rememberMe,
+        isCustomer: isCustomer,
       );
 
       final response = await apiService.post(

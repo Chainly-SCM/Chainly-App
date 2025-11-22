@@ -17,6 +17,7 @@ import 'package:chainly/Feature/Shared/Auth/presentation/Intro/signup_role.dart'
 import 'package:chainly/Feature/Shared/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/login/login_screen.dart';
+import 'package:chainly/Feature/Shared/Auth/presentation/SignUp/register_customer_screen.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/Feature/Manager/ChatBot/presentation/screens/chat_bot_screen.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
@@ -75,6 +76,14 @@ class AppRouter {
 
       case Routes.signUpRole:
         return MaterialPageRoute(builder: (_) => SignUpRoleScreen());
+
+      case Routes.registerCustomer:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => SignUpCubit(getIt<SignUpRepo>()),
+            child: const RegisterCustomerScreen(),
+          ),
+        );
 
       case Routes.signUpPersonalInfo:
         final args = settings.arguments as String?;

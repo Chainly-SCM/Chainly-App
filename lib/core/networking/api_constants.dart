@@ -4,11 +4,13 @@ class ApiConstants {
   //================================Auth =============================//
   static const String login = "Authentication/login";
   static const String register = "Authentication/register";
+  static const String registerCustomer = "Authentication/customer/register";
   static const String forgotPassword = "Authentication/forget-password";
   static const String validateOtp = "Authentication/validate-otp";
   static const String changePassword = "Authentication/reset-password";
   static const String refreshToken = "Authentication/refreshToken";
   static const String logout = "Authentication/logout";
+  //-----------------------Customer Auth-----------------------//
 
   //================================Video Prediction Feature =============================//
   static const String videoProcess = "http://20.51.117.96:8000/process-video/";
