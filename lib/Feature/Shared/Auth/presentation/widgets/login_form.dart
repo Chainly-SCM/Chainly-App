@@ -4,7 +4,7 @@ import 'package:chainly/Core/utils/custom_text_field.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/login/login_cubit.dart';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Feature/Shared/Auth/presentation/widgets/check_user_role.dart';
+// Role selection moved to a separate screen: SelectRoleScreen
 
 class LoginForm extends StatefulWidget {
   final TextEditingController emailController;
@@ -30,13 +30,10 @@ class _LoginFormState extends State<LoginForm> {
 
     if (email.isNotEmpty && password.isNotEmpty) {
       // Save selected role to cache so post-login navigation can read it
-      final isCustomer = CheckUserRoleRow.selectedRole == UserRole.customer;
-      try {
-        CacheHelper.set(
-          key: CacheConstants.userRole,
-          value: isCustomer ? 'customer' : 'manager',
-        );
-      } catch (_) {}
+      // Read selected role from cache (selected on the pre-login screen).
+      final roleFromCache = CacheHelper.getString(key: CacheConstants.userRole);
+      final isCustomer =
+          (roleFromCache != null && roleFromCache.toLowerCase() == 'customer');
 
       context.read<LoginCubit>().login(
         email,
@@ -84,8 +81,8 @@ class _LoginFormState extends State<LoginForm> {
         ),
         verticalSpace(20),
         //row to check if he is customer or manager
-        CheckUserRoleRow(),
-        verticalSpace(20),
+        // Role selection is handled on a separate screen before login.
+        const SizedBox.shrink(),
 
         /// Login button
         CustomButton(

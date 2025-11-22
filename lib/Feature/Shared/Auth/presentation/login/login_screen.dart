@@ -1,5 +1,6 @@
 import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/login/login_cubit.dart';
+import 'package:chainly/Config/routes/routes.dart';
 import '../widgets/login_form.dart';
 import '../widgets/login_dialogs_handler.dart';
 
@@ -19,6 +20,13 @@ class _LoginScreenState extends State<LoginScreen> {
     super.initState();
     emailController = TextEditingController();
     passwordController = TextEditingController();
+    // If user role not selected yet, show pre-login role selection screen
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final role = CacheHelper.getString(key: CacheConstants.userRole);
+      if (role == null) {
+        Navigator.pushNamed(context, Routes.selectRole);
+      }
+    });
   }
 
   @override
@@ -31,9 +39,8 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<LoginCubit, LoginState>(
-      listener:
-          (context, state) =>
-              LoginDialogsHandler.handleLoginState(context, state),
+      listener: (context, state) =>
+          LoginDialogsHandler.handleLoginState(context, state),
       builder: (context, state) {
         return Scaffold(
           body: SafeArea(

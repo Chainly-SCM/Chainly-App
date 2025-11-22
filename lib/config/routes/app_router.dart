@@ -28,6 +28,7 @@ import 'package:chainly/Feature/Manager/Detection/presentation/widgets/analysis_
 import 'package:chainly/Feature/Manager/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights/presentation/screens/insights_screen.dart';
+import 'package:chainly/Feature/Shared/Auth/presentation/login/select_role_screen.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/Screens/profile_screen.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/Feature/Manager/Scanner/presentation/screens/scanner_screen.dart';
@@ -73,6 +74,9 @@ class AppRouter {
             child: LoginScreen(),
           ),
         );
+
+      case Routes.selectRole:
+        return MaterialPageRoute(builder: (_) => const SelectRoleScreen());
 
       case Routes.signUpRole:
         return MaterialPageRoute(builder: (_) => SignUpRoleScreen());

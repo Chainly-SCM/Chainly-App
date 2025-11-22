@@ -2,6 +2,7 @@ class Routes {
   static const String onboarding = '/onboarding';
   static const String welcomeScreen = '/welcomeScreen';
   static const String login = '/login';
+  static const String selectRole = '/selectRole';
   static const String signUpRole = '/signUpRole';
   static const String registerCustomer = '/register/customer';
   static const String signUpPersonalInfo = '/signUpPersonalInfo';
