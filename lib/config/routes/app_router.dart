@@ -1,5 +1,8 @@
 import 'package:chainly/Config/token_storage.dart';
 import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/Feature/Customer/Home/Presentation/Screens/home_screen.dart';
+import 'package:chainly/Feature/Customer/Notifications/presentation/screens/customer_notifications_screen.dart';
+import 'package:chainly/Feature/Customer/nav_bar/customer_nav_bar_screen.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/forget_password_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/login_repo.dart';
@@ -337,6 +340,18 @@ class AppRouter {
             ],
             child: CameraPermissionScreen(productionLineId: productionLineId),
           ),
+        );
+
+      case Routes.customerHome:
+        return MaterialPageRoute(builder: (_) => CustomerHomeScreen());
+
+      // ==== Customer NavBar (root for customer flow) ====
+      case Routes.navBarCustomer:
+        return MaterialPageRoute(builder: (_) => const CustomerNavBarScreen());
+
+      case Routes.customerNotifications:
+        return MaterialPageRoute(
+          builder: (_) => const CustomerNotificationsScreen(),
         );
 
       default:

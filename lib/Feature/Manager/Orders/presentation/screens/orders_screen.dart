@@ -8,7 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
-import '../widgets/order_card.dart';
+import '../../../../Shared/widgets/order_card.dart';
 import '../widgets/search_filter_row.dart';
 
 class OrdersScreen extends StatefulWidget {
