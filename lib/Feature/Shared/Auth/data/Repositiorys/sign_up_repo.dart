@@ -29,7 +29,7 @@ class SignUpRepo {
   Future<SignUpResponse> registerCustomer(CustomerSignUpRequest request) async {
     try {
       final response = await apiService.post(
-        ApiConstants.registerCustomer,
+        ApiConstants.customerRegister,
         data: request.toJson(),
       );
       return SignUpResponse.fromJson(response.data);

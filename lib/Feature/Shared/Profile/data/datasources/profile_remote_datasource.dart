@@ -8,9 +8,24 @@ class ProfileRemoteDataSource {
   ProfileRemoteDataSource(this.apiService);
 
   Future<ProfileModel> fetchProfile() async {
-    final response = await apiService.get(ApiConstants.getUserProfile);
-    // response.data expected to be a Map<String, dynamic>
-    return ProfileModel.fromJson(response.data);
+    try {
+      // Try manager user endpoint first
+      final response = await apiService.get(ApiConstants.getUserProfile);
+      if (response.data != null && response.data is Map<String, dynamic>) {
+        return ProfileModel.fromJson(response.data);
+      }
+    } catch (e) {
+      // ignore and try customer endpoint below
+    }
+
+    // Fallback: try customer endpoint which may return `phone` instead of `companyName`
+    final resp2 = await apiService.get(ApiConstants.customerProfile);
+    if (resp2.data != null && resp2.data is Map<String, dynamic>) {
+      return ProfileModel.fromJson(resp2.data);
+    }
+
+    // If neither returned usable data, throw
+    throw Exception('Failed to fetch profile from known endpoints');
   }
 
   /// Call change password endpoint

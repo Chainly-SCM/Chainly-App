@@ -23,8 +23,8 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
       value: selectedRole!.toLowerCase(),
     );
 
-    // Navigate to login screen (replace this screen)
-    Navigator.pushReplacementNamed(context, Routes.login);
+    // Navigate to login screen
+    Navigator.pushNamed(context, Routes.login);
   }
 
   @override

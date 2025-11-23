@@ -2,7 +2,7 @@ import 'package:chainly/Config/token_storage.dart';
 import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Feature/Customer/Home/Presentation/Screens/home_screen.dart';
 import 'package:chainly/Feature/Customer/Notifications/presentation/screens/customer_notifications_screen.dart';
-import 'package:chainly/Feature/Customer/nav_bar/customer_nav_bar_screen.dart';
+import 'package:chainly/Feature/Customer/Orders/presentation/screens/customer_orders_screen.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/forget_password_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/login_repo.dart';
@@ -29,6 +29,8 @@ import 'package:chainly/Feature/Manager/Insights/logic/production_line/productio
 import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights/presentation/screens/insights_screen.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/login/select_role_screen.dart';
+import 'package:chainly/Feature/Shared/Nav_bar/customer_nav_bar.dart';
+import 'package:chainly/Feature/Shared/Nav_bar/manager_nav_bar.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/Screens/profile_screen.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/Feature/Manager/Scanner/presentation/screens/scanner_screen.dart';
@@ -51,7 +53,6 @@ import 'package:chainly/Feature/Manager/Home/logic/insights_cubit.dart/insights_
 import 'package:chainly/Feature/Manager/Home/presentation/screens/all_rising_demands.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/screens/home_screen.dart';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Feature/Manager/Nav_bar/nav_bar.dart';
 import 'package:chainly/Feature/Shared/Onboarding/onboarding.dart';
 import 'package:chainly/Feature/Manager/Orders/data/repos/orders_repo.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
@@ -149,7 +150,8 @@ class AppRouter {
         );
       case Routes.profileScreen:
         return MaterialPageRoute(builder: (_) => const ProfileScreen());
-      case Routes.navBar:
+
+      case Routes.managerNavBar:
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(
             providers: [
@@ -178,7 +180,7 @@ class AppRouter {
                 create: (context) => OrdersCubit(getIt<OrdersRepository>()),
               ),
             ],
-            child: NavBarScreen(),
+            child: ManagerNavBar(),
           ),
         );
 
@@ -355,17 +357,19 @@ class AppRouter {
           ),
         );
 
+      //=========================== Customer Screens =====================
+      case Routes.customerNavBar:
+        return MaterialPageRoute(builder: (_) => const CustomerNavBar());
       case Routes.customerHome:
-        return MaterialPageRoute(builder: (_) => CustomerHomeScreen());
-
-      // ==== Customer NavBar (root for customer flow) ====
-      case Routes.navBarCustomer:
-        return MaterialPageRoute(builder: (_) => const CustomerNavBarScreen());
-
+        return MaterialPageRoute(builder: (_) => const CustomerHomeScreen());
+      case Routes.customerOrders:
+        return MaterialPageRoute(builder: (_) => const CustomerOrdersScreen());
       case Routes.customerNotifications:
         return MaterialPageRoute(
           builder: (_) => const CustomerNotificationsScreen(),
         );
+      case Routes.customerProfile:
+        return MaterialPageRoute(builder: (_) => const ProfileScreen());
 
       default:
         return MaterialPageRoute(

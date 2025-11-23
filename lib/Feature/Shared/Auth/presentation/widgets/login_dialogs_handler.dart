@@ -47,8 +47,8 @@ class LoginDialogsHandler {
           // determine role stored during signup or profile and navigate accordingly
           final role = CacheHelper.getString(key: CacheConstants.userRole);
           final targetRoute = (role != null && role.toLowerCase() == 'customer')
-              ? Routes.navBarCustomer
-              : Routes.navBar;
+              ? Routes.customerNavBar
+              : Routes.managerNavBar;
           debugPrint(
             '🔐 LoginDialogsHandler: navigating to $targetRoute (root)',
           );
@@ -58,7 +58,7 @@ class LoginDialogsHandler {
       } catch (e) {
         // If navigation fails, try alternative approach
         if (context.mounted) {
-          Navigator.of(context).pushReplacementNamed(Routes.navBar);
+          Navigator.of(context).pushReplacementNamed(Routes.managerNavBar);
         }
       } finally {
         // Reset flag after navigation attempt

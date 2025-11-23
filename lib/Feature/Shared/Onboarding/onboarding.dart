@@ -150,6 +150,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       alignment: Alignment.centerRight,
       child: GestureDetector(
         onTap: () {
+          
           Navigator.pushNamed(context, Routes.selectRole);
         },
         child: Container(

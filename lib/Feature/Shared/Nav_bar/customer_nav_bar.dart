@@ -1,26 +1,26 @@
+import 'package:chainly/Feature/Shared/Nav_bar/nav_item.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/Core/Theme/app_images.dart';
 import 'package:chainly/Config/routes/app_router.dart';
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Core/helpers/exports.dart';
-import 'customer_nav_item.dart';
 
-class CustomerNavBarScreen extends StatefulWidget {
-  const CustomerNavBarScreen({super.key});
+class CustomerNavBar extends StatefulWidget {
+  const CustomerNavBar({super.key});
 
   @override
-  State<CustomerNavBarScreen> createState() => _CustomerNavBarScreenState();
+  State<CustomerNavBar> createState() => _CustomerNavBarState();
 }
 
-class _CustomerNavBarScreenState extends State<CustomerNavBarScreen> {
+class _CustomerNavBarState extends State<CustomerNavBar> {
   int _selectedIndex = 0;
 
   // independent customer routes (define these in routes.dart)
   final List<String> _initialRoutes = [
-    Routes.customerHome, // '/customer/home'
-    // Routes.customerOrders, // '/customer/orders'
-    Routes.customerNotifications, // '/customer/notifications'
-    // Routes.customerProfile, // '/customer/profile'
+    Routes.customerHome,
+    Routes.customerOrders,
+    Routes.customerNotifications,
+    Routes.customerProfile,
   ];
 
   final List<GlobalKey<NavigatorState>> _navigatorKeys = List.generate(
@@ -46,6 +46,9 @@ class _CustomerNavBarScreenState extends State<CustomerNavBarScreen> {
       offstage: _selectedIndex != index,
       child: Navigator(
         key: _navigatorKeys[index],
+        onGenerateInitialRoutes: (_, initialRoute) {
+          return [AppRouter().generateRoute(RouteSettings(name: initialRoute))];
+        },
         initialRoute: _initialRoutes[index],
         onGenerateRoute: AppRouter().generateRoute,
       ),
@@ -108,13 +111,14 @@ class _CustomerNavBarScreenState extends State<CustomerNavBarScreen> {
                         // left group
                         Row(
                           children: [
-                            CustomerNavItem(
+                            NavItem(
                               imagePath: AppImages.home,
                               label: "Home",
                               isSelected: _selectedIndex == 0,
                               onTap: () => _onItemTapped(0),
                             ),
-                            CustomerNavItem(
+
+                            NavItem(
                               imagePath: AppImages.order,
                               label: "Orders",
                               isSelected: _selectedIndex == 1,
@@ -126,13 +130,13 @@ class _CustomerNavBarScreenState extends State<CustomerNavBarScreen> {
                         // right group
                         Row(
                           children: [
-                            CustomerNavItem(
+                            NavItem(
                               imagePath: AppImages.notification,
                               label: "Notification",
                               isSelected: _selectedIndex == 2,
                               onTap: () => _onItemTapped(2),
                             ),
-                            CustomerNavItem(
+                            NavItem(
                               imagePath: AppImages.name,
                               label: "Profile",
                               isSelected: _selectedIndex == 3,

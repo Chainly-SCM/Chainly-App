@@ -1,17 +1,17 @@
 import 'package:chainly/Core/Theme/app_images.dart';
 import 'package:chainly/Config/routes/app_router.dart';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Feature/Manager/Nav_bar/nav_item.dart';
+import 'package:chainly/Feature/Shared/Nav_bar/nav_item.dart';
 import 'package:flutter/material.dart';
 
-class NavBarScreen extends StatefulWidget {
-  const NavBarScreen({super.key});
+class ManagerNavBar extends StatefulWidget {
+  const ManagerNavBar({super.key});
 
   @override
-  State<NavBarScreen> createState() => _NavBarScreenState();
+  State<ManagerNavBar> createState() => _ManagerNavBarState();
 }
 
-class _NavBarScreenState extends State<NavBarScreen> {
+class _ManagerNavBarState extends State<ManagerNavBar> {
   int _selectedIndex = 0;
 
   final List<String> _initialRoutes = [
