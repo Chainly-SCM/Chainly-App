@@ -173,11 +173,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           final profile = state.profile;
                           name = profile.name;
                           email = profile.email;
-                          hasPhone = (profile.phone?.isNotEmpty ?? false);
-                          // If phone exists use it, otherwise fall back to companyName (via contact)
-                          companyOrPhone = (profile.contact.isNotEmpty)
-                              ? profile.contact
-                              : '—';
+                          // Prefer explicit cached role decision when available (fast),
+                          // otherwise infer from the actual profile payload.
+                          hasPhone =
+                              _cachedHasPhone ??
+                              (profile.phone?.isNotEmpty ?? false);
+                          // If role indicates customer, we still want to show the phone slot
+                          // even if it's empty; otherwise show companyName via contact.
+                          companyOrPhone = hasPhone
+                              ? (profile.phone ?? '')
+                              : ((profile.contact.isNotEmpty)
+                                    ? profile.contact
+                                    : '—');
                         }
 
                         return Column(
