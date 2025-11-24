@@ -1,8 +1,7 @@
 // personal_info_form.dart
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Core/Theme/app_images.dart';
-import 'package:chainly/Core/helpers/personal_info_validator.dart';
-import 'package:chainly/Feature/Customer/Home/Presentation/Screens/home_screen.dart';
+import 'package:chainly/Core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/widgets/personal_info_fields.dart';
 import 'package:flutter/material.dart';
@@ -19,41 +18,107 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController fullNameController = TextEditingController();
   final TextEditingController companyNameController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
 
-  Future<void> _navigateToLocationScreen() async {
-    if (!PersonalInfoValidator.validate(
-      context: context,
-      email: emailController.text,
-      fullName: fullNameController.text,
-      companyName: companyNameController.text,
-    )) {
-      return;
-    }
+  Future<void> _navigateToNextStep() async {
+    if (!_validateLocal()) return;
 
-    // If user chose Customer role, finish signup here and navigate to CustomerHome.
-    if (widget.role.toLowerCase() == 'customer') {
-      // Clear navigation stack and go to customer home
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const CustomerHomeScreen()),
-        (route) => false,
+    final roleLower = widget.role.toLowerCase();
+
+    if (roleLower == 'customer') {
+      Navigator.pushNamed(
+        context,
+        Routes.signUpPassword,  arguments: {
+          'role': widget.role,
+          'email': emailController.text.trim(),
+          'fullName': fullNameController.text.trim(),
+          'phone': phoneController.text.trim(),
+        },
       );
       return;
     }
 
+   
     Navigator.pushNamed(
       context,
       Routes.signUpLocation,
       arguments: {
         'role': widget.role,
-        'email': emailController.text,
-        'fullName': fullNameController.text,
-        'companyName': companyNameController.text,
+        'email': emailController.text.trim(),
+        'fullName': fullNameController.text.trim(),
+        'companyName': companyNameController.text.trim(),
       },
     );
   }
 
+  bool _validateLocal() {
+    final email = emailController.text.trim();
+    final fullName = fullNameController.text.trim();
+    final company = companyNameController.text.trim();
+    final phone = phoneController.text.trim();
+
+    if (email.isEmpty) {
+      showCustomDialog(
+        context,
+        title: 'Error',
+        message: 'Please enter your email',
+        isSuccess: false,
+        onPressed: () => Navigator.pop(context),
+      );
+      return false;
+    }
+    if (!RegExp(r"^[^@\s]+@[^@\s]+\.[^@\s]+$").hasMatch(email)) {
+      showCustomDialog(
+        context,
+        title: 'Error',
+        message: 'Please enter a valid email address',
+        isSuccess: false,
+        onPressed: () => Navigator.pop(context),
+      );
+      return false;
+    }
+    if (fullName.isEmpty) {
+      showCustomDialog(
+        context,
+        title: 'Error',
+        message: 'Please enter your full name',
+        isSuccess: false,
+        onPressed: () => Navigator.pop(context),
+      );
+      return false;
+    }
+
+    if (widget.role.toLowerCase() == 'customer') {
+      if (phone.isEmpty) {
+        showCustomDialog(
+          context,
+          title: 'Error',
+          message: 'Please enter your phone number',
+          isSuccess: false,
+          onPressed: () => Navigator.pop(context),
+        );
+        return false;
+      }
+    } else {
+      if (company.isEmpty) {
+        showCustomDialog(
+          context,
+          title: 'Error',
+          message: 'Please enter your company name',
+          isSuccess: false,
+          onPressed: () => Navigator.pop(context),
+        );
+        return false;
+      }
+    }
+
+    return true;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isCustomer = widget.role.toLowerCase() == 'customer';
+
     return Scaffold(
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -63,12 +128,15 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
               emailController: emailController,
               fullNameController: fullNameController,
               companyNameController: companyNameController,
+              phoneController: phoneController,
+              showCompany: !isCustomer,
+              showPhone: isCustomer,
             ),
             const SizedBox(height: 16),
             CustomButton(
-              text: "Choose Location",
+              text: isCustomer ? "Continue" : "Choose Location",
               imagePath: AppImages.location,
-              onPressed: _navigateToLocationScreen,
+              onPressed: _navigateToNextStep,
             ),
             const SizedBox(height: 30),
           ],
@@ -82,6 +150,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     emailController.dispose();
     fullNameController.dispose();
     companyNameController.dispose();
+    phoneController.dispose();
     super.dispose();
   }
 }

@@ -82,19 +82,12 @@ class AppRouter {
       case Routes.signUpRole:
         return MaterialPageRoute(builder: (_) => SignUpRoleScreen());
 
-      case Routes.registerCustomer:
-        return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => SignUpCubit(getIt<SignUpRepo>()),
-            child: const RegisterCustomerScreen(),
-          ),
-        );
-
       case Routes.signUpPersonalInfo:
         final args = settings.arguments as String?;
         return MaterialPageRoute(
           builder: (_) => SignUpPersonalInfoScreen(role: args ?? ''),
         );
+
       case Routes.signUpLocation:
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
@@ -105,23 +98,50 @@ class AppRouter {
             companyName: args?['companyName'] ?? '',
           ),
         );
+
+      case '/register/customer':
+        final args = settings.arguments as Map<String, dynamic>?;
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => SignUpCubit(getIt<SignUpRepo>()),
+            child: SignUpPersonalInfoScreen(
+              role: 'customer',
+            ),
+          ),
+        );
+
       case Routes.signUpPassword:
         final args = settings.arguments as Map<String, dynamic>?;
+        // safe conversion helper for nullable numeric values
+        double? _toNullableDouble(dynamic value) {
+          if (value == null) return null;
+          if (value is double) return value;
+          if (value is num) return value.toDouble();
+          if (value is String) {
+            return double.tryParse(value);
+          }
+          return null;
+        }
+
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (context) => SignUpCubit(getIt<SignUpRepo>()),
             child: Builder(
               builder: (context) => SignUpPasswordScreen(
-                role: args?['role'] ?? '',
-                email: args?['email'] ?? '',
-                fullName: args?['fullName'] ?? '',
-                companyName: args?['companyName'] ?? '',
-                locationLatitude: args?['locationLatitude'] ?? 0.0,
-                locationLongitude: args?['locationLongitude'] ?? 0.0,
+                role: args?['role']?.toString() ?? '',
+                email: args?['email']?.toString() ?? '',
+                fullName: args?['fullName']?.toString() ?? '',
+                companyName: args?['companyName']?.toString(),
+                locationLatitude: _toNullableDouble(args?['locationLatitude']),
+                locationLongitude: _toNullableDouble(
+                  args?['locationLongitude'],
+                ),
+                phone: args?['phone']?.toString(),
               ),
             ),
           ),
         );
+
       case Routes.signUpConfirmation:
         final email = settings.arguments as String? ?? '';
         return MaterialPageRoute(
@@ -140,6 +160,7 @@ class AppRouter {
             child: ForgetPasswordScreen(initialEmail: args),
           ),
         );
+
       case Routes.verifyPasswordOtp:
         final email = settings.arguments as String? ?? '';
         return MaterialPageRoute(
@@ -148,6 +169,7 @@ class AppRouter {
             child: VerifyPasswordOtp(email: email),
           ),
         );
+
       case Routes.profileScreen:
         return MaterialPageRoute(builder: (_) => const ProfileScreen());
 

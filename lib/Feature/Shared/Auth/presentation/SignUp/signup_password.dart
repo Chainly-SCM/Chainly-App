@@ -11,18 +11,20 @@ class SignUpPasswordScreen extends StatefulWidget {
   final String role;
   final String fullName;
   final String email;
-  final String companyName;
-  final double locationLatitude;
-  final double locationLongitude;
+  final String? companyName;
+  final double? locationLatitude;
+  final double? locationLongitude;
+  final String? phone;
 
   const SignUpPasswordScreen({
     super.key,
     this.role = "Manager",
     required this.fullName,
     required this.email,
-    required this.companyName,
-    required this.locationLatitude,
-    required this.locationLongitude,
+    this.companyName,
+    this.locationLatitude,
+    this.locationLongitude,
+    this.phone,
   });
 
   @override
@@ -75,19 +77,27 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
   }
 
   void _register() {
-    if (_validateInputs()) {
-      context.read<SignUpCubit>().register(
-        SignUpRequest(
-          fullName: widget.fullName,
-          email: widget.email,
-          password: passwordController.text,
-          confirmPassword: confirmPasswordController.text,
-          companyName: widget.companyName,
-          locationLatitude: widget.locationLatitude,
-          locationLongitude: widget.locationLongitude,
-        ),
-      );
-    }
+    if (!_validateInputs()) return;
+
+    // Build payload based on role
+    final roleLower = widget.role.toLowerCase();
+
+    final SignUpRequest request = SignUpRequest(
+      fullName: widget.fullName,
+      email: widget.email,
+      password: passwordController.text,
+      confirmPassword: confirmPasswordController.text,
+      // include company/location only for manager (or other non-customer roles)
+      companyName: roleLower == 'customer' ? null : widget.companyName,
+      locationLatitude:
+          roleLower == 'customer' ? null : widget.locationLatitude,
+      locationLongitude:
+          roleLower == 'customer' ? null : widget.locationLongitude,
+      // include phone only for customer
+      phone: roleLower == 'customer' ? widget.phone : null,
+    );
+
+    context.read<SignUpCubit>().register(request);
   }
 
   @override
@@ -116,7 +126,8 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
                   showDialog(
                     context: context,
                     barrierDismissible: false,
-                    builder: (_) => centeredCupertinoLoader(color: AppColors.white),
+                    builder: (_) =>
+                        centeredCupertinoLoader(color: AppColors.white),
                   );
                 } else if (state is SignUpSuccess) {
                   Navigator.pushNamedAndRemoveUntil(

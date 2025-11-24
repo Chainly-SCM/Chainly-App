@@ -25,9 +25,34 @@ class SignUpCubit extends Cubit<SignUpState> {
       String errorMessage = error.toString();
 
       if (error is DioException) {
-        if (error.response?.data != null &&
-            error.response?.data["message"] != null) {
-          errorMessage = error.response!.data["message"];
+        final data = error.response?.data;
+        // Prefer explicit message if present
+        if (data != null) {
+          try {
+            if (data is Map && data["message"] != null) {
+              errorMessage = data["message"].toString();
+            } else if (data is Map && data["errors"] != null) {
+              // Build readable message from validation errors map
+              final errors = data["errors"];
+              if (errors is Map) {
+                final parts = <String>[];
+                errors.forEach((key, value) {
+                  if (value is List) {
+                    parts.add('$key: ${value.join(', ')}');
+                  } else {
+                    parts.add('$key: $value');
+                  }
+                });
+                errorMessage = parts.join('\n');
+              } else {
+                errorMessage = errors.toString();
+              }
+            } else {
+              errorMessage = data.toString();
+            }
+          } catch (_) {
+            errorMessage = error.toString();
+          }
         }
       }
       emit(SignUpFailure(errorMessage));
@@ -47,9 +72,32 @@ class SignUpCubit extends Cubit<SignUpState> {
       String errorMessage = error.toString();
 
       if (error is DioException) {
-        if (error.response?.data != null &&
-            error.response?.data["message"] != null) {
-          errorMessage = error.response!.data["message"];
+        final data = error.response?.data;
+        if (data != null) {
+          try {
+            if (data is Map && data["message"] != null) {
+              errorMessage = data["message"].toString();
+            } else if (data is Map && data["errors"] != null) {
+              final errors = data["errors"];
+              if (errors is Map) {
+                final parts = <String>[];
+                errors.forEach((key, value) {
+                  if (value is List) {
+                    parts.add('$key: ${value.join(', ')}');
+                  } else {
+                    parts.add('$key: $value');
+                  }
+                });
+                errorMessage = parts.join('\n');
+              } else {
+                errorMessage = errors.toString();
+              }
+            } else {
+              errorMessage = data.toString();
+            }
+          } catch (_) {
+            errorMessage = error.toString();
+          }
         }
       }
       emit(SignUpFailure(errorMessage));
