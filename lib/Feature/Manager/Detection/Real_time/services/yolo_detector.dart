@@ -46,10 +46,12 @@ class YoloDetector {
 
     // نفترض الـ input: [1, H, W, 3] و H = W = inputSize
     final inputShape = _interpreter!.getInputTensor(0).shape;
-    final inputSize = inputShape[1];
+    // inputShape expected to be 4D: [1, H, W, 3] (NHWC) or [1, 3, H, W] (NCHW)
+    final bool isNCHW = inputShape.length == 4 && inputShape[1] == 3;
+    final int inputSize = isNCHW ? inputShape[2] : inputShape[1];
     final resized = img.copyResize(image, width: inputSize, height: inputSize);
 
-    final input = _imageToByteListFloat32(resized, inputSize);
+    final input = _imageToByteListFloat32(resized, inputShape);
 
     // ====== OUTPUT SHAPE: [1, 5, 8400] ======
     final outputTensor = _interpreter!.getOutputTensor(0);
@@ -96,23 +98,59 @@ class YoloDetector {
     );
   }
 
-  Float32List _imageToByteListFloat32(img.Image image, int inputSize) {
-    final convertedBytes = Float32List(1 * inputSize * inputSize * 3);
-    int pixelIndex = 0;
+  // Builds a Float32List matching the interpreter input tensor shape.
+  // Accepts either NHWC ([1, H, W, 3]) or NCHW ([1, 3, H, W]).
+  Float32List _imageToByteListFloat32(img.Image image, List<int> inputShape) {
+    if (inputShape.length != 4) {
+      // Fallback: assume NHWC with square input
+      final int size = image.width;
+      final buffer = Float32List(1 * size * size * 3);
+      int idx = 0;
+      for (int y = 0; y < size; y++) {
+        for (int x = 0; x < size; x++) {
+          final p = image.getPixel(x, y);
+          final r = (p.r) / 255.0;
+          final g = (p.g) / 255.0;
+          final b = (p.b) / 255.0;
+          buffer[idx++] = r;
+          buffer[idx++] = g;
+          buffer[idx++] = b;
+        }
+      }
+      return buffer;
+    }
 
-    for (int y = 0; y < inputSize; y++) {
-      for (int x = 0; x < inputSize; x++) {
-        final p = image.getPixel(x, y);
-        final r = img.getRed(p);
-        final g = img.getGreen(p);
-        final b = img.getBlue(p);
+    final bool isNCHW = inputShape[1] == 3;
+    final int inputSize = isNCHW ? inputShape[2] : inputShape[1];
+    final int numElements = inputShape.reduce((a, b) => a * b);
+    final buffer = Float32List(numElements);
 
-        convertedBytes[pixelIndex++] = r / 255.0;
-        convertedBytes[pixelIndex++] = g / 255.0;
-        convertedBytes[pixelIndex++] = b / 255.0;
+    if (isNCHW) {
+      // layout: [1, C, H, W] -> fill channel-first
+      int idx = 0;
+      for (int c = 0; c < 3; c++) {
+        for (int y = 0; y < inputSize; y++) {
+          for (int x = 0; x < inputSize; x++) {
+            final p = image.getPixel(x, y);
+            final value = (c == 0 ? p.r : (c == 1 ? p.g : p.b)) / 255.0;
+            buffer[idx++] = value;
+          }
+        }
+      }
+    } else {
+      // NHWC: [1, H, W, C] -> fill row-major with channels last
+      int idx = 0;
+      for (int y = 0; y < inputSize; y++) {
+        for (int x = 0; x < inputSize; x++) {
+          final p = image.getPixel(x, y);
+          buffer[idx++] = p.r / 255.0;
+          buffer[idx++] = p.g / 255.0;
+          buffer[idx++] = p.b / 255.0;
+        }
       }
     }
-    return convertedBytes;
+
+    return buffer;
   }
 
   List<DetectionBox> _parseYoloOutput(
