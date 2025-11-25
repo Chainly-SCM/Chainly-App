@@ -145,12 +145,16 @@ class _LoginFormState extends State<LoginForm> {
               final roleLower = roleFromCache.toLowerCase();
 
               if (roleLower == 'customer') {
-                Navigator.pushNamed(context, Routes.registerCustomer);
+                Navigator.pushNamed(
+                  context,
+                  Routes.registerCustomer,
+                  arguments: {'skipRoleStep': true},
+                );
               } else {
                 Navigator.pushNamed(
                   context,
                   Routes.signUpPersonalInfo,
-                  arguments: roleFromCache,
+                  arguments: {'role': roleFromCache, 'skipRoleStep': true},
                 );
               }
             },

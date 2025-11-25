@@ -1,5 +1,6 @@
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/sign_up_repo.dart';
 import 'package:dio/dio.dart';
+import 'package:chainly/Core/networking/api_error.dart';
 import 'package:chainly/Core/helpers/exports.dart';
 import '../../../data/models/Signup/sign_up_request_model.dart';
 import '../../../data/models/Signup/customer_sign_up_request.dart';
@@ -18,11 +19,15 @@ class SignUpCubit extends Cubit<SignUpState> {
         key: CacheConstants.userFirstName,
         value: request.fullName.split(" ").first,
       );
-      // persist role for later navigation/login decisions
-      await CacheHelper.set(key: CacheConstants.userRole, value: 'Customer');
+      // persist role for later navigation/login decisions (manager registration)
+      await CacheHelper.set(key: CacheConstants.userRole, value: 'Manager');
       emit(SignUpSuccess(request.email, response.message));
     } catch (error) {
       String errorMessage = error.toString();
+
+      if (error is ApiError) {
+        errorMessage = error.message;
+      }
 
       if (error is DioException) {
         final data = error.response?.data;
@@ -67,9 +72,15 @@ class SignUpCubit extends Cubit<SignUpState> {
         key: CacheConstants.userFirstName,
         value: request.fullName.split(" ").first,
       );
+      // persist role for later navigation/login decisions (customer registration)
+      await CacheHelper.set(key: CacheConstants.userRole, value: 'Customer');
       emit(SignUpSuccess(request.email, response.message));
     } catch (error) {
       String errorMessage = error.toString();
+
+      if (error is ApiError) {
+        errorMessage = error.message;
+      }
 
       if (error is DioException) {
         final data = error.response?.data;

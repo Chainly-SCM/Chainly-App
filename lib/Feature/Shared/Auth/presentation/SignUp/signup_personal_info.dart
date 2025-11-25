@@ -2,8 +2,13 @@ part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 
 class SignUpPersonalInfoScreen extends StatelessWidget {
   final String role;
+  final bool skipRoleStep;
 
-  const SignUpPersonalInfoScreen({super.key, required this.role});
+  const SignUpPersonalInfoScreen({
+    super.key,
+    required this.role,
+    this.skipRoleStep = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,12 +37,14 @@ class SignUpPersonalInfoScreen extends StatelessWidget {
           const SizedBox(height: 20),
 
           // Custom Stepper
-          const CustomStepper(currentStep: 1),
+          CustomStepper(currentStep: 1, showRoleStep: !skipRoleStep),
 
           const SizedBox(height: 30),
 
           // Form
-          Expanded(child: PersonalInfoForm(role: role)),
+          Expanded(
+            child: PersonalInfoForm(role: role, skipRoleStep: skipRoleStep),
+          ),
         ],
       ),
     );

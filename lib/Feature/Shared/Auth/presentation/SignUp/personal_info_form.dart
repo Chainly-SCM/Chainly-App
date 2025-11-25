@@ -8,7 +8,12 @@ import 'package:flutter/material.dart';
 
 class PersonalInfoForm extends StatefulWidget {
   final String role;
-  const PersonalInfoForm({super.key, required this.role});
+  final bool skipRoleStep;
+  const PersonalInfoForm({
+    super.key,
+    required this.role,
+    this.skipRoleStep = false,
+  });
 
   @override
   State<PersonalInfoForm> createState() => _PersonalInfoFormState();
@@ -34,6 +39,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
           'email': emailController.text.trim(),
           'fullName': fullNameController.text.trim(),
           'phone': phoneController.text.trim(),
+          'skipRoleStep': widget.skipRoleStep,
         },
       );
       return;
@@ -47,6 +53,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
         'email': emailController.text.trim(),
         'fullName': fullNameController.text.trim(),
         'companyName': companyNameController.text.trim(),
+        'skipRoleStep': widget.skipRoleStep,
       },
     );
   }
@@ -119,28 +126,26 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   Widget build(BuildContext context) {
     final isCustomer = widget.role.toLowerCase() == 'customer';
 
-    return Scaffold(
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0),
-        child: Column(
-          children: [
-            PersonalInfoFields(
-              emailController: emailController,
-              fullNameController: fullNameController,
-              companyNameController: companyNameController,
-              phoneController: phoneController,
-              showCompany: !isCustomer,
-              showPhone: isCustomer,
-            ),
-            const SizedBox(height: 16),
-            CustomButton(
-              text: isCustomer ? "Continue" : "Choose Location",
-              imagePath: isCustomer ? AppImages.location : null,
-              onPressed: _navigateToNextStep,
-            ),
-            const SizedBox(height: 30),
-          ],
-        ),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 24.0),
+      child: Column(
+        children: [
+          PersonalInfoFields(
+            emailController: emailController,
+            fullNameController: fullNameController,
+            companyNameController: companyNameController,
+            phoneController: phoneController,
+            showCompany: !isCustomer,
+            showPhone: isCustomer,
+          ),
+          const SizedBox(height: 16),
+          CustomButton(
+            text: isCustomer ? "Continue" : "Choose Location",
+            imagePath: isCustomer ? null : AppImages.location,
+            onPressed: _navigateToNextStep,
+          ),
+          const SizedBox(height: 30),
+        ],
       ),
     );
   }

@@ -2,8 +2,13 @@ part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 
 class SignUpEmailConfirmationScreen extends StatefulWidget {
   final String email;
+  final bool skipRoleStep;
 
-  const SignUpEmailConfirmationScreen({super.key, required this.email});
+  const SignUpEmailConfirmationScreen({
+    super.key,
+    required this.email,
+    this.skipRoleStep = false,
+  });
 
   @override
   State<SignUpEmailConfirmationScreen> createState() =>
@@ -54,18 +59,16 @@ class _SignUpEmailConfirmationScreenState
       },
       builder: (context, state) {
         return Scaffold(
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Colors.black),
-              onPressed: () => Navigator.pop(context),
-            ),
-          ),
           body: SafeArea(
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 const SizedBox(height: 30),
+                IconButton(
+                  alignment: Alignment.centerLeft,
+                  icon: const Icon(Icons.arrow_back, color: Colors.black),
+                  onPressed: () => Navigator.pop(context),
+                ),
 
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -76,7 +79,10 @@ class _SignUpEmailConfirmationScreenState
                 ),
                 const SizedBox(height: 20),
 
-                const CustomStepper(currentStep: 3),
+                CustomStepper(
+                  currentStep: 3,
+                  showRoleStep: !widget.skipRoleStep,
+                ),
                 const SizedBox(height: 30),
 
                 Expanded(

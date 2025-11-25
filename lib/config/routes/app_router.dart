@@ -82,9 +82,21 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => SignUpRoleScreen());
 
       case Routes.signUpPersonalInfo:
-        final args = settings.arguments as String?;
+        final args = settings.arguments;
+        String roleArg = '';
+        bool skipRoleStep = false;
+        if (args is String) {
+          roleArg = args;
+        } else if (args is Map<String, dynamic>) {
+          roleArg = args['role']?.toString() ?? '';
+          skipRoleStep = args['skipRoleStep'] == true;
+        }
+
         return MaterialPageRoute(
-          builder: (_) => SignUpPersonalInfoScreen(role: args ?? ''),
+          builder: (_) => SignUpPersonalInfoScreen(
+            role: roleArg,
+            skipRoleStep: skipRoleStep,
+          ),
         );
 
       case Routes.signUpLocation:
@@ -95,16 +107,18 @@ class AppRouter {
             email: args?['email'] ?? '',
             fullName: args?['fullName'] ?? '',
             companyName: args?['companyName'] ?? '',
+            skipRoleStep: args?['skipRoleStep'] == true,
           ),
         );
 
       case Routes.registerCustomer:
-        final args = settings.arguments as Map<String, dynamic>?;
+        final regArgs = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (context) => SignUpCubit(getIt<SignUpRepo>()),
             child: SignUpPersonalInfoScreen(
               role: 'customer',
+              skipRoleStep: regArgs?['skipRoleStep'] == true,
             ),
           ),
         );
@@ -136,17 +150,32 @@ class AppRouter {
                   args?['locationLongitude'],
                 ),
                 phone: args?['phone']?.toString(),
+                skipRoleStep: args is Map<String, dynamic>
+                    ? (args['skipRoleStep'] == true)
+                    : false,
               ),
             ),
           ),
         );
 
       case Routes.signUpConfirmation:
-        final email = settings.arguments as String? ?? '';
+        final args = settings.arguments;
+        String emailArg = '';
+        bool skipRoleStepArg = false;
+        if (args is String) {
+          emailArg = args;
+        } else if (args is Map<String, dynamic>) {
+          emailArg = args['email']?.toString() ?? '';
+          skipRoleStepArg = args['skipRoleStep'] == true;
+        }
+
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (context) => OtpCubit(getIt<OtpRepo>()),
-            child: SignUpEmailConfirmationScreen(email: email),
+            child: SignUpEmailConfirmationScreen(
+              email: emailArg,
+              skipRoleStep: skipRoleStepArg,
+            ),
           ),
         );
 

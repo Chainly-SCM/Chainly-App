@@ -3,6 +3,7 @@ import 'package:chainly/Core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/Signup/sign_up_request_model.dart';
+import 'package:chainly/Feature/Shared/Auth/data/models/Signup/customer_sign_up_request.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/widgets/password_filelds.dart';
 import 'package:chainly/Config/routes/routes.dart';
@@ -15,6 +16,7 @@ class SignUpPasswordScreen extends StatefulWidget {
   final double? locationLatitude;
   final double? locationLongitude;
   final String? phone;
+  final bool skipRoleStep;
 
   const SignUpPasswordScreen({
     super.key,
@@ -25,6 +27,7 @@ class SignUpPasswordScreen extends StatefulWidget {
     this.locationLatitude,
     this.locationLongitude,
     this.phone,
+    this.skipRoleStep = false,
   });
 
   @override
@@ -82,19 +85,29 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
     // Build payload based on role
     final roleLower = widget.role.toLowerCase();
 
+    if (roleLower == 'customer') {
+      // Use the customer-specific request and endpoint
+      final customerRequest = CustomerSignUpRequest(
+        fullName: widget.fullName,
+        email: widget.email,
+        phone: widget.phone ?? '',
+        password: passwordController.text,
+        confirmPassword: confirmPasswordController.text,
+      );
+
+      context.read<SignUpCubit>().registerCustomer(customerRequest);
+      return;
+    }
+
     final SignUpRequest request = SignUpRequest(
       fullName: widget.fullName,
       email: widget.email,
       password: passwordController.text,
       confirmPassword: confirmPasswordController.text,
       // include company/location only for manager (or other non-customer roles)
-      companyName: roleLower == 'customer' ? null : widget.companyName,
-      locationLatitude:
-          roleLower == 'customer' ? null : widget.locationLatitude,
-      locationLongitude:
-          roleLower == 'customer' ? null : widget.locationLongitude,
-      // include phone only for customer
-      phone: roleLower == 'customer' ? widget.phone : null,
+      companyName: widget.companyName,
+      locationLatitude: widget.locationLatitude,
+      locationLongitude: widget.locationLongitude,
     );
 
     context.read<SignUpCubit>().register(request);
@@ -116,7 +129,7 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
           const SizedBox(height: 30),
           const SignUpHeader(),
           const SizedBox(height: 20),
-          const CustomStepper(currentStep: 2),
+          CustomStepper(currentStep: 2, showRoleStep: !widget.skipRoleStep),
           const SizedBox(height: 30),
 
           Expanded(
@@ -134,7 +147,10 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
                     context,
                     Routes.signUpConfirmation,
                     (route) => false,
-                    arguments: state.email,
+                    arguments: {
+                      'email': state.email,
+                      'skipRoleStep': widget.skipRoleStep,
+                    },
                   );
                 } else if (state is SignUpFailure) {
                   if (Navigator.canPop(context)) Navigator.pop(context);
