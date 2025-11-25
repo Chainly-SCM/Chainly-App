@@ -28,7 +28,8 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     if (roleLower == 'customer') {
       Navigator.pushNamed(
         context,
-        Routes.signUpPassword,  arguments: {
+        Routes.signUpPassword,
+        arguments: {
           'role': widget.role,
           'email': emailController.text.trim(),
           'fullName': fullNameController.text.trim(),
@@ -38,7 +39,6 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
       return;
     }
 
-   
     Navigator.pushNamed(
       context,
       Routes.signUpLocation,
@@ -135,7 +135,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
             const SizedBox(height: 16),
             CustomButton(
               text: isCustomer ? "Continue" : "Choose Location",
-              imagePath: AppImages.location,
+              imagePath: isCustomer ? AppImages.location : null,
               onPressed: _navigateToNextStep,
             ),
             const SizedBox(height: 30),

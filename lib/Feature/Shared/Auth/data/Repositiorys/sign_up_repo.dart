@@ -12,13 +12,12 @@ class SignUpRepo {
 
   Future<SignUpResponse> register(SignUpRequest request) async {
     try {
-      final response = await apiService.post(
-        ApiConstants.register,
-        data: request.toJson(),
+      final response = await apiService.postFormData(
+        ApiConstants.managerRegister,
+        data: FormData.fromMap(request.toJson()),
       );
       return SignUpResponse.fromJson(response.data);
     } on DioException catch (e) {
-      // Ensure the error is handled and a non-nullable result is not omitted.
       ApiExceptions.handleError(e);
       throw ApiError(message: e.toString());
     } catch (e) {
@@ -28,9 +27,9 @@ class SignUpRepo {
 
   Future<SignUpResponse> registerCustomer(CustomerSignUpRequest request) async {
     try {
-      final response = await apiService.post(
+      final response = await apiService.postFormData(
         ApiConstants.customerRegister,
-        data: request.toJson(),
+        data: FormData.fromMap(request.toJson()),
       );
       return SignUpResponse.fromJson(response.data);
     } on DioException catch (e) {

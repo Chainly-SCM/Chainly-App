@@ -125,18 +125,34 @@ class _LoginFormState extends State<LoginForm> {
         // ),
         // const SizedBox(height: 30),
 
-        /// Sign Up navigation
+        /// Sign Up navigation (use cached role if available)
         Padding(
           padding: const EdgeInsets.only(bottom: 20.0),
           child: CustomAuthText(
             normalText: "Don't have an account?",
             actionText: "Create an account",
             onActionTap: () {
-              Navigator.pushNamed(
-                context,
-                Routes.signUpRole,
-                arguments: "Manager",
+              final roleFromCache = CacheHelper.getString(
+                key: CacheConstants.userRole,
               );
+
+              if (roleFromCache == null || roleFromCache.isEmpty) {
+                // Fallback to the old role-selection screen if nothing in cache
+                Navigator.pushNamed(context, Routes.signUpRole);
+                return;
+              }
+
+              final roleLower = roleFromCache.toLowerCase();
+
+              if (roleLower == 'customer') {
+                Navigator.pushNamed(context, Routes.registerCustomer);
+              } else {
+                Navigator.pushNamed(
+                  context,
+                  Routes.signUpPersonalInfo,
+                  arguments: roleFromCache,
+                );
+              }
             },
           ),
         ),

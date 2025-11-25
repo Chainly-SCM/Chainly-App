@@ -17,7 +17,6 @@ import 'package:chainly/Feature/Shared/Auth/presentation/Intro/signup_role.dart'
 import 'package:chainly/Feature/Shared/Auth/presentation/Intro/welcome_screen.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/SignUp/signup_password.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/login/login_screen.dart';
-import 'package:chainly/Feature/Shared/Auth/presentation/SignUp/register_customer_screen.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/Feature/Manager/ChatBot/presentation/screens/chat_bot_screen.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
@@ -28,7 +27,7 @@ import 'package:chainly/Feature/Manager/Detection/presentation/widgets/analysis_
 import 'package:chainly/Feature/Manager/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights/presentation/screens/insights_screen.dart';
-import 'package:chainly/Feature/Shared/Auth/presentation/login/select_role_screen.dart';
+import 'package:chainly/Feature/Shared/Auth/presentation/widgets/select_role_screen.dart';
 import 'package:chainly/Feature/Shared/Nav_bar/customer_nav_bar.dart';
 import 'package:chainly/Feature/Shared/Nav_bar/manager_nav_bar.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/Screens/profile_screen.dart';
@@ -99,7 +98,7 @@ class AppRouter {
           ),
         );
 
-      case '/register/customer':
+      case Routes.registerCustomer:
         final args = settings.arguments as Map<String, dynamic>?;
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
