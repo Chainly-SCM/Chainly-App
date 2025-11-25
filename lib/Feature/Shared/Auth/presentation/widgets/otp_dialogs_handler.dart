@@ -25,7 +25,7 @@ class OtpDialogsHandler {
         isSuccess: true,
         autoPopDialog: true,
         onPressed: () {
-          Navigator.pushNamed(context, Routes.navBar, arguments: email);
+          Navigator.pushNamed(context, Routes.managerNavBar, arguments: email);
         },
       );
     } else if (state is OtpFailure) {

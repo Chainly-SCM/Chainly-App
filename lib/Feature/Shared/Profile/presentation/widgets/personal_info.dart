@@ -3,18 +3,20 @@ import 'package:chainly/Core/Theme/app_text_styles.dart';
 import 'package:chainly/Core/helpers/spcaing.dart';
 import 'package:flutter/material.dart';
 
-class Info2Card extends StatelessWidget {
+class InfoCard extends StatelessWidget {
   final String cardValue1;
   final String cardValue2;
+  final String? cardValue3;
 
   final String cardTitle;
   final String imagePath;
 
-  const Info2Card({
+  const InfoCard({
     super.key,
     required this.cardValue1,
     required this.cardValue2,
     required this.cardTitle,
+    this.cardValue3,
     required this.imagePath,
   });
 
@@ -76,6 +78,24 @@ class Info2Card extends StatelessWidget {
               ),
               child: Text(cardValue2, style: AppTextStyles.urbanist14Regular()),
             ),
+            if (cardValue3 != null) ...[
+              verticalSpace(11),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  cardValue3!,
+                  style: AppTextStyles.urbanist14Regular(),
+                ),
+              ),
+            ],
           ],
         ),
       ),

@@ -3,6 +3,7 @@ import 'package:chainly/Core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/Signup/sign_up_request_model.dart';
+import 'package:chainly/Feature/Shared/Auth/data/models/Signup/customer_sign_up_request.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/widgets/password_filelds.dart';
 import 'package:chainly/Config/routes/routes.dart';
@@ -11,18 +12,22 @@ class SignUpPasswordScreen extends StatefulWidget {
   final String role;
   final String fullName;
   final String email;
-  final String companyName;
-  final double locationLatitude;
-  final double locationLongitude;
+  final String? companyName;
+  final double? locationLatitude;
+  final double? locationLongitude;
+  final String? phone;
+  final bool skipRoleStep;
 
   const SignUpPasswordScreen({
     super.key,
     this.role = "Manager",
     required this.fullName,
     required this.email,
-    required this.companyName,
-    required this.locationLatitude,
-    required this.locationLongitude,
+    this.companyName,
+    this.locationLatitude,
+    this.locationLongitude,
+    this.phone,
+    this.skipRoleStep = false,
   });
 
   @override
@@ -75,19 +80,37 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
   }
 
   void _register() {
-    if (_validateInputs()) {
-      context.read<SignUpCubit>().register(
-        SignUpRequest(
-          fullName: widget.fullName,
-          email: widget.email,
-          password: passwordController.text,
-          confirmPassword: confirmPasswordController.text,
-          companyName: widget.companyName,
-          locationLatitude: widget.locationLatitude,
-          locationLongitude: widget.locationLongitude,
-        ),
+    if (!_validateInputs()) return;
+
+    // Build payload based on role
+    final roleLower = widget.role.toLowerCase();
+
+    if (roleLower == 'customer') {
+      // Use the customer-specific request and endpoint
+      final customerRequest = CustomerSignUpRequest(
+        fullName: widget.fullName,
+        email: widget.email,
+        phone: widget.phone ?? '',
+        password: passwordController.text,
+        confirmPassword: confirmPasswordController.text,
       );
+
+      context.read<SignUpCubit>().registerCustomer(customerRequest);
+      return;
     }
+
+    final SignUpRequest request = SignUpRequest(
+      fullName: widget.fullName,
+      email: widget.email,
+      password: passwordController.text,
+      confirmPassword: confirmPasswordController.text,
+      // include company/location only for manager (or other non-customer roles)
+      companyName: widget.companyName,
+      locationLatitude: widget.locationLatitude,
+      locationLongitude: widget.locationLongitude,
+    );
+
+    context.read<SignUpCubit>().register(request);
   }
 
   @override
@@ -106,7 +129,7 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
           const SizedBox(height: 30),
           const SignUpHeader(),
           const SizedBox(height: 20),
-          const CustomStepper(currentStep: 2),
+          CustomStepper(currentStep: 2, showRoleStep: !widget.skipRoleStep),
           const SizedBox(height: 30),
 
           Expanded(
@@ -116,14 +139,18 @@ class _SignUpPasswordScreenState extends State<SignUpPasswordScreen> {
                   showDialog(
                     context: context,
                     barrierDismissible: false,
-                    builder: (_) => centeredCupertinoLoader(color: AppColors.white),
+                    builder: (_) =>
+                        centeredCupertinoLoader(color: AppColors.white),
                   );
                 } else if (state is SignUpSuccess) {
                   Navigator.pushNamedAndRemoveUntil(
                     context,
                     Routes.signUpConfirmation,
                     (route) => false,
-                    arguments: state.email,
+                    arguments: {
+                      'email': state.email,
+                      'skipRoleStep': widget.skipRoleStep,
+                    },
                   );
                 } else if (state is SignUpFailure) {
                   if (Navigator.canPop(context)) Navigator.pop(context);

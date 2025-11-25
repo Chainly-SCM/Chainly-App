@@ -6,12 +6,18 @@ class PersonalInfoFields extends StatelessWidget {
   final TextEditingController emailController;
   final TextEditingController fullNameController;
   final TextEditingController companyNameController;
+  final TextEditingController? phoneController;
+  final bool showCompany;
+  final bool showPhone;
 
   const PersonalInfoFields({
     super.key,
     required this.emailController,
     required this.fullNameController,
     required this.companyNameController,
+    this.phoneController,
+    this.showCompany = true,
+    this.showPhone = false,
   });
 
   @override
@@ -36,11 +42,20 @@ class PersonalInfoFields extends StatelessWidget {
           controller: fullNameController,
         ),
         const SizedBox(height: 16),
-        CustomTextFormField(
-          hintText: "Company Name",
-          prefixIcon: AppImages.company,
-          controller: companyNameController,
-        ),
+        if (showPhone && phoneController != null) ...[
+          CustomTextFormField(
+            hintText: "Phone",
+            prefixIcon: AppImages.phone,
+            controller: phoneController!,
+          ),
+        ],
+        if (showCompany) ...[
+          CustomTextFormField(
+            hintText: "Company Name",
+            prefixIcon: AppImages.company,
+            controller: companyNameController,
+          ),
+        ],
       ],
     );
   }
