@@ -1,4 +1,5 @@
 import 'package:chainly/Core/Theme/app_colors.dart';
+import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -42,14 +43,22 @@ class LoginDialogsHandler {
 
         // Check if context is still valid before navigation
         if (context.mounted) {
-          debugPrint('🔐 LoginDialogsHandler: navigating to NavBar (root)');
+          debugPrint('🔐 LoginDialogsHandler: deciding which NavBar to open');
+          // determine role stored during signup or profile and navigate accordingly
+          final role = CacheHelper.getString(key: CacheConstants.userRole);
+          final targetRoute = (role != null && role.toLowerCase() == 'customer')
+              ? Routes.customerNavBar
+              : Routes.managerNavBar;
+          debugPrint(
+            '🔐 LoginDialogsHandler: navigating to $targetRoute (root)',
+          );
           // Navigate to navBar using the root navigator and clear all previous routes
-          rootNav.pushNamedAndRemoveUntil(Routes.navBar, (route) => false);
+          rootNav.pushNamedAndRemoveUntil(targetRoute, (route) => false);
         }
       } catch (e) {
         // If navigation fails, try alternative approach
         if (context.mounted) {
-          Navigator.of(context).pushReplacementNamed(Routes.navBar);
+          Navigator.of(context).pushReplacementNamed(Routes.managerNavBar);
         }
       } finally {
         // Reset flag after navigation attempt

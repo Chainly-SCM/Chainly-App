@@ -3,29 +3,41 @@ class SignUpRequest {
   final String email;
   final String password;
   final String confirmPassword;
-  final String companyName;
-  final double locationLatitude;
-  final double locationLongitude;
+
+  // Manager fields
+  final String? companyName;
+  final double? locationLatitude;
+  final double? locationLongitude;
+
+  // Customer fields
+  final String? phone;
 
   SignUpRequest({
     required this.fullName,
     required this.email,
     required this.password,
     required this.confirmPassword,
-    required this.companyName,
-    required this.locationLatitude,
-    required this.locationLongitude,
+    this.companyName,
+    this.locationLatitude,
+    this.locationLongitude,
+    this.phone,
   });
 
   Map<String, dynamic> toJson() {
-    return {
+    // force the map type to accept nullable values
+    final Map<String, dynamic> data = {
       "fullName": fullName,
       "email": email,
       "password": password,
       "confirmPassword": confirmPassword,
-      "companyName": companyName,
-      "locationLatitude": locationLatitude,
-      "locationLongitude": locationLongitude,
     };
+
+    if (companyName != null) data["companyName"] = companyName;
+    if (locationLatitude != null) data["locationLatitude"] = locationLatitude;
+    if (locationLongitude != null) data["locationLongitude"] = locationLongitude;
+
+    if (phone != null) data["phone"] = phone;
+
+    return data;
   }
 }

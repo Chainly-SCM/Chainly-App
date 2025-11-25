@@ -3,12 +3,17 @@ class ApiConstants {
   static const String apiBaseUrl = "https://chainly.azurewebsites.net/api/";
   //================================Auth =============================//
   static const String login = "Authentication/login";
-  static const String register = "Authentication/register";
+  static const String managerRegister = "Authentication/register";
   static const String forgotPassword = "Authentication/forget-password";
   static const String validateOtp = "Authentication/validate-otp";
   static const String changePassword = "Authentication/reset-password";
   static const String refreshToken = "Authentication/refreshToken";
   static const String logout = "Authentication/logout";
+  static const String getManagerProfile = "Users/me";
+  //-----------------------Customer Auth-----------------------//
+  static const String customerRegister = "Authentication/customer/register";
+  static const String getCustomerProfile = "Customers/me";
+
 
   //================================Video Prediction Feature =============================//
   static const String videoProcess = "http://20.51.117.96:8000/process-video/";
@@ -62,5 +67,4 @@ class ApiConstants {
   static const String getSupplierById = "Suppliers/"; //supplierId
   static const String importSuppliers = "Suppliers/import-suppliers";
   //================================Users =============================//
-  static const String getUserProfile = "Users/me";
 }

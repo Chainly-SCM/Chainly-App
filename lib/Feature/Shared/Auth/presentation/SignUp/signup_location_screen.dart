@@ -5,6 +5,7 @@ class SignUpLocationScreen extends StatefulWidget {
   final String email;
   final String fullName;
   final String companyName;
+  final bool skipRoleStep;
 
   const SignUpLocationScreen({
     super.key,
@@ -12,6 +13,7 @@ class SignUpLocationScreen extends StatefulWidget {
     required this.email,
     required this.fullName,
     required this.companyName,
+    this.skipRoleStep = false,
   });
 
   @override
@@ -149,6 +151,7 @@ class _SignUpLocationScreenState extends State<SignUpLocationScreen> {
           'email': widget.email,
           'fullName': widget.fullName,
           'companyName': widget.companyName,
+          'skipRoleStep': widget.skipRoleStep,
           'locationLatitude': currentPosition!.latitude,
           'locationLongitude': currentPosition!.longitude,
         },
@@ -175,9 +178,9 @@ class _SignUpLocationScreenState extends State<SignUpLocationScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: const BackButton(color: Colors.black),
-        title:  Text(
+        title: Text(
           "Location",
-          style:AppTextStyles.urbanist20Bold(color: Colors.black),
+          style: AppTextStyles.urbanist20Bold(color: Colors.black),
         ),
         centerTitle: true,
         backgroundColor: Colors.white,

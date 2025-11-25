@@ -28,8 +28,8 @@ class ForgretPasswordRepo {
 
       return ForgetPasswordResponse.fromJson(response.data);
     } on DioException catch (e) {
-      ApiExceptions.handleError(e);
-      throw ApiError(message: e.toString());
+      final apiError = ApiExceptions.handleError(e);
+      throw apiError;
     } catch (e) {
       throw ApiError(message: e.toString());
     }

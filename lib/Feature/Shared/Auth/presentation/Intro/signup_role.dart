@@ -3,7 +3,6 @@ import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Config/routes/routes.dart';
 
-
 class SignUpRoleScreen extends StatefulWidget {
   const SignUpRoleScreen({super.key});
 
@@ -24,6 +23,12 @@ class _SignUpRoleScreenState extends State<SignUpRoleScreen> {
 
   void _onContinue() {
     if (selectedRole != null && activeStep < totalSteps - 1) {
+      // If user chose Customer, go to the customer-specific registration
+      if (selectedRole == 'Customer') {
+        Navigator.pushNamed(context, Routes.registerCustomer);
+        return;
+      }
+
       setState(() {
         activeStep++;
       });

@@ -12,17 +12,20 @@ class OtpRepo {
   Future<OtpResponse> validateOtp(OtpRequest request) async {
     try {
       final response = await apiService.post(
-        ApiConstants.validateOtp, 
+        ApiConstants.validateOtp,
         data: request.toJson(),
       );
       if (response.data != null) {
         return OtpResponse.fromJson(response.data);
       } else {
-        return OtpResponse(message: "OTP validated successfully", success: true);
+        return OtpResponse(
+          message: "OTP validated successfully",
+          success: true,
+        );
       }
     } on DioException catch (e) {
-      ApiExceptions.handleError(e);
-      throw ApiError(message: e.toString());
+      final apiError = ApiExceptions.handleError(e);
+      throw apiError;
     } catch (e) {
       throw ApiError(message: e.toString());
     }
