@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import '../../data/repos/order_tracking_repo.dart';
 import '../../data/models/tracking_model.dart';
+import 'package:chainly/Core/utils/enums.dart';
 
 part 'order_tracking_state.dart';
 
@@ -10,10 +11,13 @@ class OrderTrackingCubit extends Cubit<OrderTrackingState> {
 
   OrderTrackingCubit(this.repository) : super(OrderTrackingInitial());
 
-  Future<void> fetchTrackings(int orderId) async {
+  Future<void> fetchTrackings(int orderId, {required UserRole userRole}) async {
     emit(OrderTrackingLoading());
     try {
-      final items = await repository.getOrderTracking(orderId);
+      final items = await repository.getOrderTracking(
+        orderId,
+        userRole: userRole,
+      );
       emit(OrderTrackingLoaded(items));
     } catch (e) {
       emit(OrderTrackingError(e.toString()));

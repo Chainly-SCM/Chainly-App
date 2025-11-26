@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
+import 'package:chainly/Core/utils/enums.dart';
 
 class OrderCard extends StatelessWidget {
   final OrderItem order;
@@ -10,6 +11,7 @@ class OrderCard extends StatelessWidget {
   final bool showFullCode;
   final bool showCode;
   final EdgeInsetsGeometry padding;
+  final UserRole userRole;
 
   const OrderCard({
     super.key,
@@ -20,6 +22,7 @@ class OrderCard extends StatelessWidget {
     this.showFullCode = false,
     this.showCode = true,
     this.padding = const EdgeInsets.all(12),
+    this.userRole = UserRole.manager,
   });
 
   @override
@@ -62,15 +65,17 @@ class OrderCard extends StatelessWidget {
                       style: AppTextStyles.urbanist16Bold(fontSize: 14),
                     ),
 
-                    // code (optional)
-                    if (showCode) ...[
+                    // Manager View: Code
+                    if (userRole == UserRole.manager && showCode) ...[
                       const SizedBox(height: 4),
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 200),
                         child: Text(
                           showFullCode
                               ? order.code
-                              : (order.code.length > 15 ? order.code.substring(0, 15) + '...' : order.code),
+                              : (order.code.length > 15
+                                    ? '${order.code.substring(0, 15)}...'
+                                    : order.code),
                           style: AppTextStyles.urbanist14Regular().copyWith(
                             color: Colors.grey.shade600,
                           ),
@@ -78,12 +83,16 @@ class OrderCard extends StatelessWidget {
                       ),
                     ],
 
-                    // company name (optional, nullable safe)
-                    if (showCompany && (order.companyName ?? '').isNotEmpty) ...[
-                      const SizedBox(height: 6),
+                    // Customer View: Company Name
+                    if (userRole == UserRole.customer &&
+                        showCompany &&
+                        (order.companyName ?? '').isNotEmpty) ...[
+                      const SizedBox(height: 4),
                       Text(
                         order.companyName ?? '',
-                        style: AppTextStyles.urbanist12Regular().copyWith(color: Colors.grey.shade500),
+                        style: AppTextStyles.urbanist14Regular().copyWith(
+                          color: Colors.grey.shade600,
+                        ),
                       ),
                     ],
                   ],

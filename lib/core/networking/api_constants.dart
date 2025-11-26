@@ -14,7 +14,6 @@ class ApiConstants {
   static const String customerRegister = "Authentication/customer/register";
   static const String getCustomerProfile = "Customers/me";
 
-
   //================================Video Prediction Feature =============================//
   static const String videoProcess = "http://20.51.117.96:8000/process-video/";
   static const String downloadVideoWithId =
@@ -60,7 +59,10 @@ class ApiConstants {
   static const String chatbotTrackOrder = "Orders/:code/update";
   //================================Order Feature=============================//
   static const String getAllOrders = "Orders";
+  static const String getCustomerOrders = "Orders/customer";
   static const String getOrderTracking = "Orders/{orderId}/tracking";
+  static const String getCustomerOrderTracking =
+      "Orders/{orderId}/customer/tracking";
   static const String importOrders = "Orders/import";
   //================================Suppliers Feature=============================//
   static const String getAllSuppliers = "Suppliers";

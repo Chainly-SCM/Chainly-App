@@ -2,6 +2,7 @@ import 'package:chainly/Core/networking/api_constants.dart';
 import 'package:chainly/Core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
+import 'package:chainly/Core/utils/enums.dart';
 import 'package:dio/dio.dart';
 
 class OrdersRepository {
@@ -12,6 +13,7 @@ class OrdersRepository {
   /// Get all orders
   /// Optional `search` to filter by order code or id, and `status` to filter by order status.
   Future<OrdersResponse> getAllOrders({
+    required UserRole userRole,
     int page = 1,
     int pageSize = 10,
     String? search,
@@ -31,21 +33,57 @@ class OrdersRepository {
         queryParameters['status'] = status;
       }
 
+      final endpoint = userRole == UserRole.customer
+          ? ApiConstants.getCustomerOrders
+          : ApiConstants.getAllOrders;
+
       final response = await apiService.get(
-        ApiConstants.getAllOrders,
+        endpoint,
         queryParameters: queryParameters,
       );
 
-      return OrdersResponse.fromJson(response.data);
+      if (response.data is List) {
+        final allItems = (response.data as List)
+            .map((e) => OrderItem.fromJson(e as Map<String, dynamic>))
+            .toList();
+
+        // Client-side pagination
+        final totalCount = allItems.length;
+        final totalPages = (totalCount / pageSize).ceil();
+        final startIndex = (page - 1) * pageSize;
+        final endIndex = (startIndex + pageSize).clamp(0, totalCount);
+
+        final paginatedItems = startIndex < totalCount
+            ? allItems.sublist(startIndex, endIndex)
+            : <OrderItem>[];
+
+        return OrdersResponse(
+          totalCount: totalCount,
+          pageNumber: page,
+          pageSize: pageSize,
+          totalPages: totalPages > 0 ? totalPages : 1,
+          items: paginatedItems,
+        );
+      } else {
+        return OrdersResponse.fromJson(response.data);
+      }
     } on DioException catch (e) {
       throw Exception(e.response?.data['message'] ?? 'Failed to fetch orders');
     }
   }
 
   /// Get tracking entries for an order
-  Future<List<TrackingEntry>> getOrderTracking(int orderId) async {
+  Future<List<TrackingEntry>> getOrderTracking(
+    int orderId, {
+    required UserRole userRole,
+  }) async {
     try {
-      final endpoint = '${ApiConstants.getOrderById}/$orderId/tracking';
+      final endpoint = userRole == UserRole.customer
+          ? ApiConstants.getCustomerOrderTracking.replaceAll(
+              '{orderId}',
+              orderId.toString(),
+            )
+          : '${ApiConstants.getOrderById}/$orderId/tracking';
       final response = await apiService.get(endpoint);
 
       // response.data may be a JSON object with trackings or a list directly

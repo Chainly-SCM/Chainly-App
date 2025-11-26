@@ -15,8 +15,7 @@ class AppPagination extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (totalPages <= 1) return const SizedBox.shrink();
-
+    // Always show pagination, even with 1 page
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),

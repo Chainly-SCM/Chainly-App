@@ -21,7 +21,8 @@ class OrdersResponse {
       pageNumber: json['pageNumber'] ?? 0,
       pageSize: json['pageSize'] ?? 0,
       totalPages: json['totalPages'] ?? 0,
-      items: (json['items'] as List<dynamic>?)
+      items:
+          (json['items'] as List<dynamic>?)
               ?.map((e) => OrderItem.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
@@ -69,38 +70,40 @@ class OrderItem {
       company = json['customer_name'] as String?;
     } else if (json.containsKey('company')) {
       final v = json['company'];
-      if (v is String) company = v;
-      else if (v is Map && v['name'] != null) company = v['name'] as String?;
+      if (v is String)
+        company = v;
+      else if (v is Map && v['name'] != null)
+        company = v['name'] as String?;
     } else {
       company = null;
     }
 
     return OrderItem(
       id: json['id'] ?? 0,
-      orderId: json['orderId'] ?? 0,
+      orderId: json['orderId'] ?? json['id'] ?? 0,
       code: json['code'] ?? '',
       lastStatus: json['lastStatus'] ?? '',
-      trackings: (json['trackings'] as List<dynamic>?)
+      trackings:
+          (json['trackings'] as List<dynamic>?)
               ?.map((e) => TrackingEntry.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
       companyName: company,
     );
   }
-Map<String, dynamic> toJson() {
-  final Map<String, dynamic> map = {
-    'id': id,
-    'orderId': orderId,
-    'code': code,
-    'lastStatus': lastStatus,
-    'trackings': trackings.map((e) => e.toJson()).toList(),
-  };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> map = {
+      'id': id,
+      'orderId': orderId,
+      'code': code,
+      'lastStatus': lastStatus,
+      'trackings': trackings.map((e) => e.toJson()).toList(),
+    };
 
-  if (companyName != null) {
-    map['companyName'] = companyName;
+    if (companyName != null) {
+      map['companyName'] = companyName;
+    }
+
+    return map;
   }
-
-  return map;
-}
-
 }
