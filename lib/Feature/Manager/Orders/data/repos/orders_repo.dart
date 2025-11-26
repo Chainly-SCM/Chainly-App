@@ -43,9 +43,27 @@ class OrdersRepository {
       );
 
       if (response.data is List) {
-        final allItems = (response.data as List)
+        var allItems = (response.data as List)
             .map((e) => OrderItem.fromJson(e as Map<String, dynamic>))
             .toList();
+
+        // Client-side filtering by search
+        if (search != null && search.isNotEmpty) {
+          allItems = allItems.where((item) {
+            final searchLower = search.toLowerCase();
+            return item.code.toLowerCase().contains(searchLower) ||
+                item.orderId.toString().contains(searchLower) ||
+                (item.companyName?.toLowerCase().contains(searchLower) ??
+                    false);
+          }).toList();
+        }
+
+        // Client-side filtering by status
+        if (status != null && status.isNotEmpty) {
+          allItems = allItems.where((item) {
+            return item.lastStatus.toLowerCase() == status.toLowerCase();
+          }).toList();
+        }
 
         // Client-side pagination
         final totalCount = allItems.length;

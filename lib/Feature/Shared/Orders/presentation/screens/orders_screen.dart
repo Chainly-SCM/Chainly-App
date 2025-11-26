@@ -156,7 +156,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 _loadOrders();
               },
             ),
-            verticalSpace(50),
+            verticalSpace(10),
           ],
         ),
       ),
