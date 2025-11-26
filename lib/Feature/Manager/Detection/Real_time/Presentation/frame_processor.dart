@@ -12,7 +12,6 @@ import 'package:chainly/Feature/Manager/Detection/Real_time/services/yolo_detect
 import 'package:flutter/material.dart';
 import 'package:image/image.dart' as img;
 
-
 class FrameProcessor {
   final YoloDetector cartonDetector;
   final YoloDetector defectDetector;
@@ -34,18 +33,28 @@ class FrameProcessor {
   Future<ProcessedFrame> processFrame(CameraImage cameraImage) async {
     frameIndex++;
 
+    // Debug: frame start
+    // ignore: avoid_print
+    print('📌FrameProcessor: starting frame $frameIndex');
+
     final image = _convertCameraImage(cameraImage);
     final detections = <ProductDetection>[];
 
     // YOLO carton
     final cartonBoxes = cartonDetector.detect(image);
 
+    // Debug: carton detections
+    // ignore: avoid_print
+    print(
+      'FrameProcessor: frame $frameIndex cartonBoxes=${cartonBoxes.length}',
+    );
+
     if (cartonBoxes.isEmpty) {
       await _handleDisappearedProducts();
       return ProcessedFrame(image, detections);
     }
 
-    final framePng = _cameraImageToPng(cameraImage);
+    // (debug) optionally save PNG of entire frame: use _cameraImageToPng(cameraImage)
 
     for (final cartonBox in cartonBoxes) {
       if (cartonBox.confidence < ModelConstants.cartonConf) continue;
@@ -64,6 +73,12 @@ class FrameProcessor {
           .where((d) => d.confidence >= ModelConstants.defectConf)
           .toList();
 
+      // Debug: defect detections for this carton
+      // ignore: avoid_print
+      print(
+        'FrameProcessor: frame $frameIndex carton defectBoxes=${defectBoxes.length} valid=${validDefects.length}',
+      );
+
       // Global defect boxes
       final globalDefectBoxes = validDefects
           .map(
@@ -81,6 +96,11 @@ class FrameProcessor {
 
       // QR
       final qrCode = await qrDetector.detectQR(crop);
+      // Debug: QR read
+      // ignore: avoid_print
+      print(
+        'FrameProcessor: frame $frameIndex QR result=$qrCode statusNow=$statusNow defectCount=$defectCount',
+      );
       if (qrCode == null) continue;
 
       // Track update
@@ -102,6 +122,12 @@ class FrameProcessor {
           defectBoxes: globalDefectBoxes,
           status: finalStatus,
         ),
+      );
+
+      // Debug: added detection
+      // ignore: avoid_print
+      print(
+        'FrameProcessor: frame $frameIndex added detection qr=$qrCode finalStatus=$finalStatus',
       );
     }
 
@@ -187,19 +213,84 @@ class FrameProcessor {
     final width = cameraImage.width;
     final height = cameraImage.height;
     final image = img.Image(width: width, height: height);
-    final plane = cameraImage.planes[0];
+
+    final planes = cameraImage.planes;
+
+    // If only one plane, assume it's already a grayscale or RGB-like buffer
+    if (planes.length == 1) {
+      final plane = planes[0];
+      final bytes = plane.bytes;
+      for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+          final index = y * width + x;
+          if (index >= bytes.length) continue;
+          final gray = bytes[index];
+          image.setPixelRgb(x, y, gray, gray, gray);
+        }
+      }
+      return image;
+    }
+
+    // YUV420 (most Android devices) - handle rowStride and pixelStride
+    final planeY = planes[0];
+    final planeU = planes.length > 1 ? planes[1] : null;
+    final planeV = planes.length > 2 ? planes[2] : null;
+
+    final yBytes = planeY.bytes;
+    final yRowStride = planeY.bytesPerRow;
+    final yPixelStride = planeY.bytesPerPixel ?? 1;
+
+    final uBytes = planeU?.bytes;
+    final vBytes = planeV?.bytes;
+    final uRowStride = planeU?.bytesPerRow ?? 0;
+    final vRowStride = planeV?.bytesPerRow ?? 0;
+    final uPixelStride = planeU?.bytesPerPixel ?? 1;
+    final vPixelStride = planeV?.bytesPerPixel ?? 1;
 
     for (int y = 0; y < height; y++) {
+      final uvRow = (y / 2).floor();
       for (int x = 0; x < width; x++) {
-        final index = y * width + x;
-        final gray = plane.bytes[index];
-        image.setPixelRgb(x, y, gray, gray, gray);
+        try {
+          final yIndex = y * yRowStride + x * yPixelStride;
+          final yp = yBytes[yIndex] & 0xff;
+
+          // uv indices
+          final uvCol = (x / 2).floor();
+          int uIndex = uvRow * uRowStride + uvCol * uPixelStride;
+          int vIndex = uvRow * vRowStride + uvCol * vPixelStride;
+
+          int up = 128;
+          int vp = 128;
+          if (uBytes != null && uIndex < uBytes.length)
+            up = uBytes[uIndex] & 0xff;
+          if (vBytes != null && vIndex < vBytes.length)
+            vp = vBytes[vIndex] & 0xff;
+
+          // YUV -> RGB
+          final double yD = yp.toDouble();
+          final double uD = up - 128.0;
+          final double vD = vp - 128.0;
+
+          int r = (yD + 1.402 * vD).round();
+          int g = (yD - 0.344136 * uD - 0.714136 * vD).round();
+          int b = (yD + 1.772 * uD).round();
+
+          r = r.clamp(0, 255);
+          g = g.clamp(0, 255);
+          b = b.clamp(0, 255);
+
+          image.setPixelRgb(x, y, r, g, b);
+        } catch (e) {
+          // if we get out-of-range indexing, skip pixel
+          continue;
+        }
       }
     }
 
     return image;
   }
 
+  // ignore: unused_element
   Uint8List _cameraImageToPng(CameraImage cameraImage) {
     final image = _convertCameraImage(cameraImage);
     return Uint8List.fromList(img.encodePng(image));

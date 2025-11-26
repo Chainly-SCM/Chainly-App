@@ -9,6 +9,7 @@ import 'package:chainly/Feature/Manager/Detection/Real_time/services/yolo_detect
 import 'package:flutter/material.dart';
 import 'package:camera/camera.dart';
 import 'package:uuid/uuid.dart';
+
 class DefectDetectionScreen extends StatefulWidget {
   const DefectDetectionScreen({super.key});
 
@@ -69,11 +70,18 @@ class _DefectDetectionScreenState extends State<DefectDetectionScreen> {
     _cameraController!.startImageStream(_processImage);
 
     final previewSize = _cameraController!.value.previewSize!;
-    final screenSize =
-        MediaQueryData.fromWindow(WidgetsBinding.instance.window).size;
+    final screenSize = MediaQueryData.fromWindow(
+      WidgetsBinding.instance.window,
+    ).size;
 
     _scaleX = screenSize.width / previewSize.height;
     _scaleY = screenSize.height / previewSize.width;
+
+    // Debug: print preview and scale values
+    // ignore: avoid_print
+    print(
+      'DefectDetectionScreen: previewSize=${previewSize.width}x${previewSize.height} screen=${screenSize.width}x${screenSize.height} scaleX=$_scaleX scaleY=$_scaleY',
+    );
 
     setState(() {});
   }
@@ -83,7 +91,19 @@ class _DefectDetectionScreenState extends State<DefectDetectionScreen> {
 
     _isProcessing = true;
     try {
+      // Debug: announce processing start
+      // ignore: avoid_print
+      print(
+        'DefectDetectionScreen: calling processFrame (processor frameIndex=${_processor?.frameIndex})',
+      );
+
       final frame = await _processor!.processFrame(image);
+
+      // Debug: report detections
+      // ignore: avoid_print
+      print(
+        'DefectDetectionScreen: processed frame (processor frameIndex=${_processor?.frameIndex}) detections=${frame.detections.length}',
+      );
       if (mounted) {
         setState(() {
           _currentFrame = frame;
@@ -106,9 +126,7 @@ class _DefectDetectionScreenState extends State<DefectDetectionScreen> {
   @override
   Widget build(BuildContext context) {
     if (_cameraController == null || !_cameraController!.value.isInitialized) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     return Scaffold(

@@ -1,7 +1,7 @@
 // lib/widgets/detection_painter.dart
 import 'package:chainly/Feature/Manager/Detection/Real_time/models/product_detection.dart';
+import 'package:chainly/Feature/Manager/Detection/Real_time/services/models_constant.dart';
 import 'package:flutter/material.dart';
-
 
 class DetectionPainter extends CustomPainter {
   final List<ProductDetection> detections;
@@ -32,6 +32,21 @@ class DetectionPainter extends CustomPainter {
         ..strokeWidth = 2;
 
       canvas.drawRect(rect, boxPaint);
+
+      if (ModelConstants.debugYoloShapes) {
+        // ignore: avoid_print
+        print(
+          'DetectionPainter: drawing rect for qr=${detection.qrCode} status=${detection.status} rect=$rect',
+        );
+      }
+
+      // draw center marker to help visibility
+      final center = Offset(
+        (rect.left + rect.right) / 2,
+        (rect.top + rect.bottom) / 2,
+      );
+      final centerPaint = Paint()..color = Colors.yellow;
+      canvas.drawCircle(center, 4, centerPaint);
 
       final textPainter = TextPainter(
         text: TextSpan(

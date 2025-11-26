@@ -30,19 +30,33 @@ class YoloDetector {
   YoloDetector({required this.modelPath, required this.confidenceThreshold});
 
   Future<void> initialize() async {
-    _interpreter = await Interpreter.fromAsset(modelPath);
+    try {
+      _interpreter = await Interpreter.fromAsset(modelPath);
 
-    if (ModelConstants.debugYoloShapes) {
-      final outputs = _interpreter!.getOutputTensors();
-      for (final t in outputs) {
-        // ignore: avoid_print
-        print('YOLO OUTPUT: name=${t.name}, shape=${t.shape}, type=${t.type}');
+      if (ModelConstants.debugYoloShapes) {
+        final outputs = _interpreter!.getOutputTensors();
+        for (final t in outputs) {
+          // ignore: avoid_print
+          print(
+            '✅ YOLO OUTPUT: name=${t.name}, shape=${t.shape}, type=${t.type}',
+          );
+        }
       }
+    } catch (e) {
+      // ignore: avoid_print
+      print('❌ YoloDetector.initialize ERROR for $modelPath: $e');
+      _interpreter = null;
     }
   }
 
   List<DetectionBox> detect(img.Image image) {
-    if (_interpreter == null) return [];
+    if (_interpreter == null) {
+      // ignore: avoid_print
+      print(
+        'YoloDetector.detect called but interpreter is null for $modelPath',
+      );
+      return [];
+    }
 
     // نفترض الـ input: [1, H, W, 3] و H = W = inputSize
     final inputShape = _interpreter!.getInputTensor(0).shape;
@@ -61,7 +75,7 @@ class YoloDetector {
       if (ModelConstants.debugYoloShapes) {
         // ignore: avoid_print
         print(
-          'Unexpected YOLO output shape: $outputShape (expected [1, 5, 8400]).',
+          '❌ Unexpected YOLO output shape: $outputShape (expected [1, 5, 8400]).',
         );
       }
       return [];
