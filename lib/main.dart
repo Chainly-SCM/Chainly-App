@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:developer' as developer;
 import 'dart:async';
+import 'package:camera/camera.dart';
+
+List<CameraDescription> cameras = [];
 
 void main() {
   // Catch all uncaught errors
@@ -13,6 +16,13 @@ void main() {
     () async {
       try {
         WidgetsFlutterBinding.ensureInitialized();
+        WidgetsFlutterBinding.ensureInitialized();
+
+        try {
+          cameras = await availableCameras();
+        } catch (e) {
+          print('Error: $e');
+        }
 
         // Add error handling for Flutter framework errors
         FlutterError.onError = (FlutterErrorDetails details) {
