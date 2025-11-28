@@ -13,14 +13,11 @@ export 'package:geocoding/geocoding.dart';
 export 'package:chainly/Core/networking/api_service.dart';
 export 'package:chainly/Core/networking/api_constants.dart';
 
-
-
-
 export 'package:chainly/Feature/Manager/Home/presentation/screens/home_screen.dart';
 export 'package:chainly/Feature/Manager/Suppliers/presentation/screens/suppliers_screen.dart';
 export 'package:chainly/Feature/Manager/Detection/presentation/screens/video_analysis_screen.dart';
 
-export 'package:chainly/Feature/Manager/Orders/presentation/screens/orders_screen.dart';
+export 'package:chainly/Feature/Shared/Orders/presentation/screens/orders_screen.dart';
 export 'package:chainly/Feature/Manager/Orders/presentation/screens/filter_screen.dart';
 export 'package:chainly/Feature/Manager/Orders/presentation/widgets/input_box.dart';
 export 'package:chainly/Feature/Manager/Orders/presentation/widgets/section_title.dart';

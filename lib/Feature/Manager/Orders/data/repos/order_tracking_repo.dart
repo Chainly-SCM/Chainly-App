@@ -1,6 +1,7 @@
 import 'package:chainly/Core/networking/api_constants.dart';
 import 'package:chainly/Core/networking/api_service.dart';
 import '../../data/models/tracking_model.dart';
+import 'package:chainly/Core/utils/enums.dart';
 import 'package:dio/dio.dart';
 
 class OrderTrackingRepository {
@@ -8,9 +9,17 @@ class OrderTrackingRepository {
 
   OrderTrackingRepository(this.apiService);
 
-  Future<List<TrackingEntry>> getOrderTracking(int orderId) async {
+  Future<List<TrackingEntry>> getOrderTracking(
+    int orderId, {
+    required UserRole userRole,
+  }) async {
     try {
-      final endpoint = '${ApiConstants.getOrderById}/$orderId/tracking';
+      final endpoint = userRole == UserRole.customer
+          ? ApiConstants.getCustomerOrderTracking.replaceAll(
+              '{orderId}',
+              orderId.toString(),
+            )
+          : '${ApiConstants.getOrderById}/$orderId/tracking';
       final response = await apiService.get(endpoint);
 
       final data = response.data;

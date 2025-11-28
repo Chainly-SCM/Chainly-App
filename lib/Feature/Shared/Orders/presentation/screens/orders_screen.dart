@@ -3,16 +3,24 @@ import 'dart:async';
 import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Core/helpers/spcaing.dart';
 import 'package:chainly/Core/utils/app_pagination_widget.dart';
-import 'package:chainly/Feature/Manager/Orders/presentation/widgets/add_order_button.dart';
+import 'package:chainly/Core/utils/enums.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
-import '../../../../Shared/widgets/order_card.dart';
-import '../widgets/search_filter_row.dart';
+import 'package:chainly/Feature/Shared/widgets/order_card.dart';
+import 'package:chainly/Feature/Manager/Orders/presentation/widgets/search_filter_row.dart';
+import 'package:chainly/Feature/Shared/Orders/presentation/screens/order_details_screen.dart';
 
 class OrdersScreen extends StatefulWidget {
-  const OrdersScreen({super.key});
+  final UserRole userRole;
+  final Widget? floatingActionButton;
+
+  const OrdersScreen({
+    super.key,
+    required this.userRole,
+    this.floatingActionButton,
+  });
 
   @override
   State<OrdersScreen> createState() => _OrdersScreenState();
@@ -25,6 +33,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
   final TextEditingController _searchController = TextEditingController();
   String? selectedStatus;
   Timer? _debounce;
+
   @override
   void initState() {
     super.initState();
@@ -37,6 +46,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
   void _loadOrders() {
     context.read<OrdersCubit>().getAllOrders(
+      userRole: widget.userRole,
       page: currentPage,
       pageSize: pageSize,
       search: _searchController.text.isNotEmpty ? _searchController.text : null,
@@ -77,11 +87,11 @@ class _OrdersScreenState extends State<OrdersScreen> {
               child: BlocBuilder<OrdersCubit, OrdersState>(
                 builder: (context, state) {
                   if (state is OrdersLoading) {
-                   return Center(
-                        child: CupertinoActivityIndicator(
-                          color: AppColors.primary,
-                        ),
-                      );
+                    return Center(
+                      child: CupertinoActivityIndicator(
+                        color: AppColors.primary,
+                      ),
+                    );
                   }
 
                   if (state is OrdersError) {
@@ -94,14 +104,16 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
                     // update pagination info from response
                     WidgetsBinding.instance.addPostFrameCallback((_) {
-                      setState(() {
-                        totalPages = ordersResponse.totalPages > 0
-                            ? ordersResponse.totalPages
-                            : 1;
-                        currentPage = ordersResponse.pageNumber > 0
-                            ? ordersResponse.pageNumber
-                            : currentPage;
-                      });
+                      if (mounted) {
+                        setState(() {
+                          totalPages = ordersResponse.totalPages > 0
+                              ? ordersResponse.totalPages
+                              : 1;
+                          currentPage = ordersResponse.pageNumber > 0
+                              ? ordersResponse.pageNumber
+                              : currentPage;
+                        });
+                      }
                     });
 
                     if (items.isEmpty) {
@@ -111,7 +123,21 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     return ListView.separated(
                       itemCount: items.length,
                       separatorBuilder: (_, __) => const SizedBox(height: 10),
-                      itemBuilder: (_, index) => OrderCard(order: items[index]),
+                      itemBuilder: (_, index) => OrderCard(
+                        order: items[index],
+                        userRole: widget.userRole,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => OrderDetailsScreen(
+                                order: items[index],
+                                userRole: widget.userRole,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
                     );
                   }
 
@@ -121,7 +147,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
               ),
             ),
             // Pagination controls
-            if (totalPages > 1) verticalSpace(20),
+            verticalSpace(20),
             AppPagination(
               currentPage: currentPage,
               totalPages: totalPages,
@@ -130,11 +156,11 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 _loadOrders();
               },
             ),
-            verticalSpace(50),
+            verticalSpace(10),
           ],
         ),
       ),
-      floatingActionButton: const AddOrderButton(),
+      floatingActionButton: widget.floatingActionButton,
     );
   }
 

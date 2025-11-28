@@ -2,7 +2,7 @@ import 'package:chainly/Config/token_storage.dart';
 import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Feature/Customer/Home/Presentation/Screens/home_screen.dart';
 import 'package:chainly/Feature/Customer/Notifications/presentation/screens/customer_notifications_screen.dart';
-import 'package:chainly/Feature/Customer/Orders/presentation/screens/customer_orders_screen.dart';
+import 'package:chainly/Feature/Customer/Notifications/presentation/screens/customer_notifications_screen.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/forget_password_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/login_repo.dart';
@@ -55,6 +55,9 @@ import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Feature/Shared/Onboarding/onboarding.dart';
 import 'package:chainly/Feature/Manager/Orders/data/repos/orders_repo.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
+import 'package:chainly/Feature/Shared/Orders/presentation/screens/orders_screen.dart';
+import 'package:chainly/Core/utils/enums.dart';
+import 'package:chainly/Feature/Manager/Orders/presentation/widgets/add_order_button.dart';
 
 class AppRouter {
   Route<dynamic> generateRoute(RouteSettings settings) {
@@ -241,7 +244,10 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (context) => OrdersCubit(getIt<OrdersRepository>()),
-            child: OrdersScreen(),
+            child: OrdersScreen(
+              userRole: UserRole.manager,
+              floatingActionButton: const AddOrderButton(),
+            ),
           ),
         );
       case Routes.supplies:
@@ -413,7 +419,12 @@ class AppRouter {
       case Routes.customerHome:
         return MaterialPageRoute(builder: (_) => const CustomerHomeScreen());
       case Routes.customerOrders:
-        return MaterialPageRoute(builder: (_) => const CustomerOrdersScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => OrdersCubit(getIt<OrdersRepository>()),
+            child: OrdersScreen(userRole: UserRole.customer),
+          ),
+        );
       case Routes.customerNotifications:
         return MaterialPageRoute(
           builder: (_) => const CustomerNotificationsScreen(),
