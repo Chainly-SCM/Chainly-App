@@ -13,11 +13,18 @@ class DetectionBox {
 }
 
 ///
-/// This YoloDetector is adapted to a TFLite model with output shape:
+/// This YoloDetector is adapted to a TFLite model whose output shape was inspected
+/// from Python as something like:
 ///   [1, 5, 8400]
+/// or possibly:
+///   [1, 8400, 5]
+///
 /// where:
 ///   5     = [x_center, y_center, width, height, confidence]
 ///   8400  = number of candidate boxes
+///
+/// We read the output as a flat Float32List and then reshape it ourselves,
+/// to avoid nested-list shape issues and RangeErrors from tflite_flutter.
 ///
 /// If you export a different model with another output shape,
 /// you must adjust `detect()` and `_parseYoloOutput()` accordingly.
@@ -58,52 +65,83 @@ class YoloDetector {
       return [];
     }
 
-    // نفترض الـ input: [1, H, W, 3] و H = W = inputSize
+    // ========== 1) Prepare input ==========
     final inputShape = _interpreter!.getInputTensor(0).shape;
-    // inputShape expected to be 4D: [1, H, W, 3] (NHWC) or [1, 3, H, W] (NCHW)
+    // Expected 4D: NHWC [1,H,W,3] or NCHW [1,3,H,W]
     final bool isNCHW = inputShape.length == 4 && inputShape[1] == 3;
     final int inputSize = isNCHW ? inputShape[2] : inputShape[1];
-    final resized = img.copyResize(image, width: inputSize, height: inputSize);
 
+    final resized = img.copyResize(image, width: inputSize, height: inputSize);
     final input = _imageToByteListFloat32(resized, inputShape);
 
-    // ====== OUTPUT SHAPE: [1, 5, 8400] ======
+    // ========== 2) Inspect output shape ==========
     final outputTensor = _interpreter!.getOutputTensor(0);
-    final outputShape = outputTensor.shape; // [1, 5, 8400]
+    final outputShape = outputTensor.shape; // e.g. [1, 5, 8400] or [1, 8400, 5]
 
-    if (outputShape.length != 3 || outputShape[0] != 1 || outputShape[1] != 5) {
-      if (ModelConstants.debugYoloShapes) {
-        // ignore: avoid_print
-        print(
-          '❌ Unexpected YOLO output shape: $outputShape (expected [1, 5, 8400]).',
-        );
-      }
+    if (ModelConstants.debugYoloShapes) {
+      // ignore: avoid_print
+      print('YOLO outputShape = $outputShape');
+    }
+
+    if (outputShape.length != 3 || outputShape[0] != 1) {
+      // ignore: avoid_print
+      print(
+        '❌ Unexpected YOLO outputShape (rank != 3 or batch != 1): '
+        '$outputShape',
+      );
       return [];
     }
 
-    final numAttrs = outputShape[1]; // 5
-    final numBoxes = outputShape[2]; // 8400
+    // نسمح بحالتين:
+    //  [1, 5, 8400]  => attrsFirst = true
+    //  [1, 8400, 5]  => attrsFirst = false
+    late int numAttrs;
+    late int numBoxes;
+    late bool attrsFirst;
 
-    // نبني output كـ [1][5][8400]
-    final output = List.generate(
-      1,
-      (_) => List.generate(numAttrs, (_) => List<double>.filled(numBoxes, 0)),
-    );
+    if (outputShape[1] == 5) {
+      // [1, 5, 8400]
+      attrsFirst = true;
+      numAttrs = outputShape[1]; // 5
+      numBoxes = outputShape[2];
+    } else if (outputShape[2] == 5) {
+      // [1, 8400, 5]
+      attrsFirst = false;
+      numAttrs = outputShape[2]; // 5
+      numBoxes = outputShape[1];
+    } else {
+      // ignore: avoid_print
+      print('❌ YOLO outputShape does not contain attrs=5: $outputShape');
+      return [];
+    }
 
-    _interpreter!.run(input, output);
+    // ========== 3) Flat output buffer instead of nested lists ==========
+    final int flatLength = numAttrs * numBoxes;
+    final outputFlat = Float32List(flatLength);
 
-    // نحوله لـ [numBoxes][numAttrs] = [8400][5]
-    final List<List<double>> detectionsRaw = List.generate(
+    _interpreter!.run(input, outputFlat);
+
+    // ========== 4) Reshape flat buffer to [numBoxes][numAttrs] ==========
+    final detectionsRaw = List.generate(
       numBoxes,
       (_) => List<double>.filled(numAttrs, 0),
     );
 
-    for (int b = 0; b < numBoxes; b++) {
+    for (int box = 0; box < numBoxes; box++) {
       for (int a = 0; a < numAttrs; a++) {
-        detectionsRaw[b][a] = output[0][a][b];
+        int flatIndex;
+        if (attrsFirst) {
+          // layout: [1, 5, 8400] => [attr, box]
+          flatIndex = a * numBoxes + box;
+        } else {
+          // layout: [1, 8400, 5] => [box, attr]
+          flatIndex = box * numAttrs + a;
+        }
+        detectionsRaw[box][a] = outputFlat[flatIndex];
       }
     }
 
+    // ========== 5) Convert to DetectionBox ==========
     return _parseYoloOutput(
       detectionsRaw,
       image.width,
@@ -112,20 +150,22 @@ class YoloDetector {
     );
   }
 
-  // Builds a Float32List matching the interpreter input tensor shape.
-  // Accepts either NHWC ([1, H, W, 3]) or NCHW ([1, 3, H, W]).
-  Float32List _imageToByteListFloat32(img.Image image, List<int> inputShape) {
+  /// Build a Float32List matching the interpreter input tensor shape.
+  /// Accepts either NHWC ([1, H, W, 3]) or NCHW ([1, 3, H, W]).
+  Float32List _imageToByteListFloat32(img.Image image, List<int> inputShape) 
+  {
     if (inputShape.length != 4) {
       // Fallback: assume NHWC with square input
       final int size = image.width;
       final buffer = Float32List(1 * size * size * 3);
       int idx = 0;
-      for (int y = 0; y < size; y++) {
+      for (int y = 0; y < size; y++) 
+      {
         for (int x = 0; x < size; x++) {
           final p = image.getPixel(x, y);
-          final r = (p.r) / 255.0;
-          final g = (p.g) / 255.0;
-          final b = (p.b) / 255.0;
+          final r = p.r / 255.0;
+          final g = p.g / 255.0;
+          final b = p.b / 255.0;
           buffer[idx++] = r;
           buffer[idx++] = g;
           buffer[idx++] = b;
@@ -140,19 +180,26 @@ class YoloDetector {
     final buffer = Float32List(numElements);
 
     if (isNCHW) {
-      // layout: [1, C, H, W] -> fill channel-first
+      // layout: [1, C, H, W] -> channel-first
       int idx = 0;
       for (int c = 0; c < 3; c++) {
         for (int y = 0; y < inputSize; y++) {
           for (int x = 0; x < inputSize; x++) {
             final p = image.getPixel(x, y);
-            final value = (c == 0 ? p.r : (c == 1 ? p.g : p.b)) / 255.0;
+            final double value;
+            if (c == 0) {
+              value = p.r / 255.0;
+            } else if (c == 1) {
+              value = p.g / 255.0;
+            } else {
+              value = p.b / 255.0;
+            }
             buffer[idx++] = value;
           }
         }
       }
     } else {
-      // NHWC: [1, H, W, C] -> fill row-major with channels last
+      // NHWC: [1, H, W, C] -> row-major, channels-last
       int idx = 0;
       for (int y = 0; y < inputSize; y++) {
         for (int x = 0; x < inputSize; x++) {

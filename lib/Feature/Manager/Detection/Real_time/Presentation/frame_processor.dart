@@ -216,6 +216,17 @@ class FrameProcessor {
 
     final planes = cameraImage.planes;
 
+    // Some CameraImage instances (e.g. when the buffer was abandoned)
+    // may contain no planes. Guard against that and return an empty
+    // (black) image instead of throwing a RangeError when indexing.
+    if (planes.isEmpty) {
+      // ignore: avoid_print
+      print(
+        'FrameProcessor: cameraImage contains no planes, returning empty image',
+      );
+      return image;
+    }
+
     // If only one plane, assume it's already a grayscale or RGB-like buffer
     if (planes.length == 1) {
       final plane = planes[0];
