@@ -110,7 +110,10 @@ class _DetectionScreenState extends State<DetectionScreen> {
                       ),
                     ),
                   ),
-                   Expanded(
+                   
+                  
+                  const SizedBox(width: 12),
+                  Expanded(
                     child: GestureDetector(
                       onTap: () {
                         Navigator.push(
@@ -127,7 +130,6 @@ class _DetectionScreenState extends State<DetectionScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 12),
                 ],
               ),
 

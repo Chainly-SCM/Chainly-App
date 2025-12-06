@@ -14,6 +14,11 @@ class ManagerNavBar extends StatefulWidget {
 class _ManagerNavBarState extends State<ManagerNavBar> {
   int _selectedIndex = 0;
 
+  // Lazily create navigators to avoid building heavy screens (e.g., Detection)
+  // until the user actually opens the tab. This prevents init logic from
+  // running offstage and reduces chances of native crashes on cold start.
+  final List<Widget?> _tabNavigators = List<Widget?>.filled(5, null);
+
   final List<String> _initialRoutes = [
     Routes.home,
     Routes.orders,
@@ -45,17 +50,23 @@ class _ManagerNavBarState extends State<ManagerNavBar> {
     }
   }
 
+  Widget _buildNavigator(int index) {
+    // Lazily instantiate the navigator for this tab
+    _tabNavigators[index] ??= Navigator(
+      key: _navigatorKeys[index],
+      onGenerateInitialRoutes: (_, initialRoute) {
+        return [AppRouter().generateRoute(RouteSettings(name: initialRoute))];
+      },
+      initialRoute: _initialRoutes[index],
+      onGenerateRoute: AppRouter().generateRoute,
+    );
+    return _tabNavigators[index]!;
+  }
+
   Widget _buildOffstageNavigator(int index) {
     return Offstage(
       offstage: _selectedIndex != index,
-      child: Navigator(
-        key: _navigatorKeys[index],
-        onGenerateInitialRoutes: (_, initialRoute) {
-          return [AppRouter().generateRoute(RouteSettings(name: initialRoute))];
-        },
-        initialRoute: _initialRoutes[index],
-        onGenerateRoute: AppRouter().generateRoute,
-      ),
+      child: _buildNavigator(index),
     );
   }
 

@@ -11,6 +11,9 @@ class LoginDialogsHandler {
   static bool _isNavigating = false;
 
   static void handleLoginState(BuildContext context, LoginState state) async {
+    // Skip handling if the widget tree that triggered this listener was already disposed
+    if (!context.mounted) return;
+
     if (state is LoginLoading) {
       debugPrint('🔐 LoginDialogsHandler: showing loading dialog (root)');
       showDialog(
