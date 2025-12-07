@@ -1,0 +1,90 @@
+import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
+import 'package:flutter/material.dart';
+
+class CustomerTrackingCard extends StatelessWidget {
+  final String title;
+  final String status;
+  final List<Widget> fields;
+  final Function()? onOpenMap;
+  final VoidCallback? onEdit;
+  const CustomerTrackingCard({
+    super.key,
+    required this.title,
+    required this.status,
+    required this.fields,
+    this.onOpenMap,
+    this.onEdit,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xffF0F0F0),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Theme(
+        data: ThemeData().copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          iconColor: Colors.black,
+          collapsedIconColor: Colors.black,
+          tilePadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          title: Row(
+            children: [
+              Image.asset(
+                AppImages.location,
+                width: 20,
+                height: 20,
+                color: Colors.black54,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  title.length > 20 ? '${title.substring(0, 20)}...' : title,
+                  style: AppTextStyles.urbanist14Medium(),
+                ),
+              ),
+              if (onEdit != null)
+                IconButton(
+                  icon: const Icon(Icons.edit, size: 18),
+                  onPressed: onEdit,
+                ),
+            ],
+          ),
+          children: [
+            Container(
+              margin: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.grey.withOpacity(0.1),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  ...fields,
+                  const SizedBox(height: 12),
+                  if (onOpenMap != null)
+                    CustomButton(
+                      imagePath: AppImages.location,
+                      fontsize: 18,
+                      text: 'Open location in map',
+                      onPressed: onOpenMap!,
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

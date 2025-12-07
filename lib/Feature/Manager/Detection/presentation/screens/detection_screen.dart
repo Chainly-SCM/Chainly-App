@@ -88,7 +88,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                       },
                       child: _actionCard(
                         image: AppImages.upload,
-                        text: "Upload a video to analyse",
+                        text: "Upload Video",
                       ),
                     ),
                   ),
@@ -110,8 +110,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                       ),
                     ),
                   ),
-                   
-                  
+
                   const SizedBox(width: 12),
                   Expanded(
                     child: GestureDetector(
@@ -119,14 +118,13 @@ class _DetectionScreenState extends State<DetectionScreen> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) =>
-                                const RealTimeDashboard(),
+                            builder: (context) => const RealTimeDashboard(),
                           ),
                         );
                       },
                       child: _actionCard(
                         image: AppImages.upload,
-                        text: "ٌReal-time Detection",
+                        text: "ٌReal-time ",
                       ),
                     ),
                   ),
