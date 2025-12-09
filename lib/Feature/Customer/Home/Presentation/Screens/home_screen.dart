@@ -1,6 +1,7 @@
 import 'package:chainly/Feature/Shared/widgets/order_card.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/config/cache/cache_const.dart';
+import 'package:chainly/Core/helpers/exports.dart' hide CacheConstants;
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 
 class CustomerHomeScreen extends StatelessWidget {
@@ -42,6 +43,7 @@ class CustomerHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final userName = CacheHelper.getString(key: CacheConstants.userName);
     final orders = _mockOrders();
     final chats = _mockChats();
 
@@ -62,7 +64,9 @@ class CustomerHomeScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      'Welcome back, Hamada',
+                      userName != null
+                          ? 'Welcome back, $userName'
+                          : 'Welcome back!',
                       style: AppTextStyles.Title,
                     ),
                   ),

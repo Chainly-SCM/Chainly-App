@@ -5,8 +5,8 @@ import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/login_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/login/login_response_model.dart';
 import 'package:dio/dio.dart';
 import 'dart:async';
-import 'package:chainly/Config/cache/cache_const.dart';
-import 'package:chainly/Config/cache/cache_helper.dart';
+import 'package:chainly/config/cache/cache_const.dart';
+import 'package:chainly/config/cache/cache_helper.dart';
 import 'package:chainly/Core/networking/api_constants.dart';
 import 'package:chainly/Core/networking/api_service.dart';
 import 'package:chainly/Core/di/dependency_injection.dart';
@@ -47,6 +47,12 @@ class LoginCubit extends Cubit<LoginState> {
           refreshExpiry: refreshExpiry,
           remember: rememberMe,
         );
+
+        // Persist the user's name for later use on the home screens
+        final fullName = response.fullName?.trim();
+        if (fullName != null && fullName.isNotEmpty) {
+          await CacheHelper.set(key: CacheConstants.userName, value: fullName);
+        }
         // Determine actual role from backend using the saved token.
         try {
           final api = getIt<ApiService>();

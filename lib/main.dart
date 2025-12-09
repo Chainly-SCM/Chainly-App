@@ -35,7 +35,8 @@ void main() {
           developer.log('CacheHelper initialized successfully');
         } catch (e) {
           developer.log('CacheHelper init failed: $e');
-          // Continue without cache for now
+          runApp(ErrorApp('CacheHelper initialization failed: $e'));
+          return;
         }
 
         try {

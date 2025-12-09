@@ -41,15 +41,14 @@ class CustomEndDrawer extends StatelessWidget {
             ),
           ),
 
-          // 🔹 Items
-          _drawerItem(
-            Icons.smart_toy_outlined,
-            "Chatbot",
-            onTap: () {
-              Navigator.pop(context);
-              Navigator.pushNamed(context, Routes.chatBot);
-            },
-          ),
+          // _drawerItem(
+          //   Icons.smart_toy_outlined,
+          //   "Chatbot",
+          //   onTap: () {
+          //     Navigator.pop(context);
+          //     Navigator.pushNamed(context, Routes.chatBot);
+          //   },
+          // ),
           _drawerItem(
             Icons.qr_code_scanner,
             "Scanner",
