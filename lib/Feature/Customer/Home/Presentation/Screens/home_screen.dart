@@ -95,7 +95,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     final orders = state.ordersResponse.items
                         .where(
                           (order) =>
-                              order.lastStatus.toLowerCase() == 'intransit',
+                              order.lastStatus.toLowerCase() == '2',
                         )
                         .toList();
                     if (orders.isEmpty) {
