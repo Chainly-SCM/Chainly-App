@@ -50,13 +50,13 @@ class AppTextStyles {
 
   static const TextStyle buttonText = TextStyle(
     fontSize: 18,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w400,
     color: Colors.white,
   );
 
   static const TextStyle welcomeTitle = TextStyle(
-    fontSize: 24,
-    fontWeight: FontWeight.bold,
+    fontSize: 22,
+    fontWeight: FontWeight.w400,
     fontFamily: 'Lufga',
   );
 
@@ -73,6 +73,23 @@ class AppTextStyles {
       color: color ?? AppColors.black,
     );
   }
+
+  static TextStyle urbanist18Medium({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
+      fontSize: fontSize ?? 18,
+      fontWeight: FontWeight.w500,
+      color: color ?? AppColors.black,
+    );
+  }
+
+  static TextStyle urbanist14Medium({Color? color, double? fontSize}) {
+    return GoogleFonts.urbanist(
+      fontSize: fontSize ?? 14,
+      fontWeight: FontWeight.w500,
+      color: color ?? AppColors.black,
+    );
+  }
+  
 
   static TextStyle urbanist28Bold({Color? color, double? fontSize}) {
     return GoogleFonts.urbanist(
@@ -106,7 +123,6 @@ class AppTextStyles {
     );
   }
 
-  
   static TextStyle urbanist23Regular({Color? color, double? fontSize}) {
     return GoogleFonts.urbanist(
       fontSize: fontSize ?? 23,
@@ -187,18 +203,10 @@ class AppTextStyles {
     );
   }
 
-  static TextStyle urbanist14Medium({Color? color, double? fontSize}) {
+  static TextStyle urbanistMedium500w({Color? color, double? fontSize}) {
     return GoogleFonts.urbanist(
       fontSize: fontSize ?? 14,
-      fontWeight: FontWeight.w500,
-      color: color ?? AppColors.black,
-    );
-  }
-
-  static TextStyle urbanist18Medium({Color? color, double? fontSize}) {
-    return GoogleFonts.urbanist(
-      fontSize: fontSize ?? 18,
-      fontWeight: FontWeight.w500,
+      fontWeight: FontWeight.w400,
       color: color ?? AppColors.black,
     );
   }

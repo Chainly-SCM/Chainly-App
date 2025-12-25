@@ -106,13 +106,11 @@ class _DemandItemState extends State<DemandItem> {
                                 ? Icons.trending_down
                                 : Icons.trending_flat,
                             color:
-                                prediction.predicted_change_percentage.abs() >
-                                    15
-                                ? Colors.red.shade400
-                                : prediction.predicted_change_percentage.abs() >
-                                      10
-                                ? Colors.orange.shade400
-                                : Colors.teal.shade300,
+                            prediction.predicted_change_percentage > 0
+                                ? Colors.green
+                                : prediction.predicted_change_percentage < 0
+                                ? Colors.red
+                                : Colors.grey,
                           ),
                           const SizedBox(width: 8),
                           Expanded(

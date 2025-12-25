@@ -95,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 /// Welcome Text
                 Text(
-                  userName != null ? "Welcome, $userName!" : "Welcome!",
+                  userName != null ? "Welcome, $userName!" : "Welcome",
                   style: AppTextStyles.welcomeHome,
                 ),
                 Text(
@@ -105,7 +105,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 verticalSpace(20),
 
                 /// Insights
-                Text("Today's Insights", style: AppTextStyles.urbanist18Bold()),
+                Text(
+                  "Today's Insights",
+                  style: AppTextStyles.urbanist14Regular(fontSize: 14),
+                ),
                 const SizedBox(height: 12),
                 BlocBuilder<InsightsCubit, InsightsState>(
                   builder: (context, state) {

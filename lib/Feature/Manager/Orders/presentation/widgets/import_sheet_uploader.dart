@@ -82,7 +82,7 @@ Future<void> pickAndUploadFile(BuildContext context) async {
           style: AppTextStyles.urbanist16Bold(color: AppColors.primary),
         ),
         content: SingleChildScrollView(
-          child: Text(message, style: AppTextStyles.urbanist14Medium()),
+          child: Text(message, style: AppTextStyles.urbanist12Medium()),
         ),
         actions: [
           TextButton(
@@ -90,7 +90,7 @@ Future<void> pickAndUploadFile(BuildContext context) async {
                 Navigator.of(dialogContext, rootNavigator: true).pop(),
             child: Text(
               'OK',
-              style: AppTextStyles.urbanist14Medium(color: AppColors.primary),
+              style: AppTextStyles.urbanist12Medium(color: AppColors.primary),
             ),
           ),
         ],

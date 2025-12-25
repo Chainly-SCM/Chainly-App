@@ -43,7 +43,7 @@ class CustomerTrackingCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   title.length > 20 ? '${title.substring(0, 20)}...' : title,
-                  style: AppTextStyles.urbanist14Medium(),
+                  style: AppTextStyles.urbanist20Regular(),
                 ),
               ),
               if (onEdit != null)

@@ -141,7 +141,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               alignment: Alignment.centerLeft,
               child: Text(
                 'Tracking',
-                style: AppTextStyles.urbanist14Medium(color: AppColors.black),
+                style: AppTextStyles.urbanist12Medium(color: AppColors.black),
               ),
             ),
             const SizedBox(height: 16),

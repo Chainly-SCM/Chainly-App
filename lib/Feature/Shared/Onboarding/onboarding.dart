@@ -42,7 +42,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               const SizedBox(height: 16),
               Text(
                 'Your supply chain, synced in real time—from\nsourcing to delivery',
-                style: AppTextStyles.urbanist14Medium(
+                style: AppTextStyles.urbanist20Regular(
                   color: AppColors.white,
                   fontSize: 16,
                 ),

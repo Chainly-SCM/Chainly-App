@@ -181,7 +181,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                           return Center(
                             child: Text(
                               "No insights available yet",
-                              style: AppTextStyles.urbanist14Medium(
+                              style: AppTextStyles.urbanist18Medium(
                                 fontSize: 18,
                                 color: Colors.black54,
                               ),
@@ -230,7 +230,10 @@ class _DetectionScreenState extends State<DetectionScreen> {
                                 ),
                                 title: Text(
                                   'Based on "${report.videoName}"',
-                                  style: AppTextStyles.urbanist14Medium(),
+                                  style: AppTextStyles.urbanist18Medium(
+                                    fontSize: 14
+
+                                  ),
                                 ),
                                 subtitle: Text(
                                   '${formatDateForDisplay(report.reportDate)} · \n',
