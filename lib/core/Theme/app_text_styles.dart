@@ -115,7 +115,7 @@ class AppTextStyles {
     );
   }
 
-  ///////////////////////
+  ///////////////////////old///////////////////
   static const TextStyle Title = TextStyle(
     fontSize: 25,
     fontWeight: FontWeight.w500,
