@@ -1,5 +1,6 @@
 import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 
 class OnBoardingScreen extends StatefulWidget {
   const OnBoardingScreen({super.key});
@@ -35,17 +36,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             children: <Widget>[
               SizedBox(height: MediaQuery.of(context).padding.top + 300),
               const Spacer(),
-              const Text('Optimize.', style: AppTextStyles.headline),
-              const Text('Track.', style: AppTextStyles.headline),
-              const Text('Strengthen.', style: AppTextStyles.headline),
-
-              const SizedBox(height: 16),
+              Text(
+                "Optimize.\nTrack.\nStrengthen.",
+                style: AppTextStyles.fontH0(color: AppColors.white),
+              ),
+              verticalSpace(4),
               Text(
                 'Your supply chain, synced in real time—from\nsourcing to delivery',
-                style: AppTextStyles.urbanist20Regular(
-                  color: AppColors.white,
-                  fontSize: 16,
-                ),
+                style: AppTextStyles.body3(color: AppColors.white),
               ),
               const Spacer(),
               AnimatedSwitcher(
@@ -61,7 +59,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                     ? _buildFinalButton()
                     : _buildSlidingButton(context),
               ),
-              const SizedBox(height: 10),
+              verticalSpace(10),
             ],
           ),
         ),
@@ -150,7 +148,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       alignment: Alignment.centerRight,
       child: GestureDetector(
         onTap: () {
-          
           Navigator.pushNamed(context, Routes.selectRole);
         },
         child: Container(
@@ -181,9 +178,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           children: [
             Text(
               'Get Started',
-              style: AppTextStyles.urbanist16Bold(color: AppColors.primary),
+              style: AppTextStyles.body3SemiBold(color: AppColors.primary),
             ),
-            const SizedBox(width: 8),
+            horizontalSpace(4),
             Icon(Icons.arrow_forward, color: AppColors.primary),
           ],
         ),
