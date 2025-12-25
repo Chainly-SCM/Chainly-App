@@ -1,17 +1,124 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'app_colors.dart';
 
 class AppTextStyles {
-  static const TextStyle headline = TextStyle(
-    color: Colors.white,
-    fontFamily: 'Lufga',
-    fontSize: 32,
-  );
+  //--------------Lufga----------------
+
+  static TextStyle fontH0({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: 'Lufga',
+      fontWeight: FontWeight.w500,
+      fontSize: fontSize?.sp ?? 32.sp,
+    );
+  }
+
+  static TextStyle fontH1({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: 'Lufga',
+      fontWeight: FontWeight.w500,
+      fontSize: fontSize?.sp ?? 24.sp,
+    );
+  }
+
+  static TextStyle fontH2({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: 'Lufga',
+      fontWeight: FontWeight.w500,
+      fontSize: fontSize?.sp ?? 22.sp,
+    );
+  }
+
+  static TextStyle fontH3({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: 'Lufga',
+      fontWeight: FontWeight.w500,
+      fontSize: fontSize?.sp ?? 20.sp,
+    );
+  }
+
+  //--------------Urbanist----------------
+  static TextStyle body1({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w400,
+      fontSize: fontSize?.sp ?? 18.sp,
+    );
+  }
+
+  static TextStyle body1SemiBold({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w600,
+      fontSize: fontSize?.sp ?? 18.sp,
+    );
+  }
+
+  static TextStyle body2({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w400,
+      fontSize: fontSize?.sp ?? 16.sp,
+    );
+  }
+
+  static TextStyle body2SemiBold({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w600,
+      fontSize: fontSize?.sp ?? 16.sp,
+    );
+  }
+
+  static TextStyle body3({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w400,
+      fontSize: fontSize?.sp ?? 14.sp,
+    );
+  }
+
+  static TextStyle body3SemiBold({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w600,
+      fontSize: fontSize?.sp ?? 14.sp,
+    );
+  }
+
+  static TextStyle fontTagline({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w400,
+      fontSize: fontSize?.sp ?? 12.sp,
+    );
+  }
+
+  static TextStyle fontTiny({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w400,
+      fontSize: fontSize?.sp ?? 10.sp,
+    );
+  }
+
+  ///////////////////////
   static const TextStyle Title = TextStyle(
     fontSize: 25,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeight.w500,
     color: Colors.black87,
     fontFamily: 'Lufga',
   );
@@ -56,13 +163,13 @@ class AppTextStyles {
 
   static const TextStyle welcomeTitle = TextStyle(
     fontSize: 22,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w500,
     fontFamily: 'Lufga',
   );
 
   static const TextStyle welcomeHome = TextStyle(
     fontSize: 22,
-    fontWeight: FontWeight.w400,
+    fontWeight: FontWeight.w500,
     fontFamily: 'Lufga',
   );
   // Urbanist Text Styles
@@ -89,7 +196,6 @@ class AppTextStyles {
       color: color ?? AppColors.black,
     );
   }
-  
 
   static TextStyle urbanist28Bold({Color? color, double? fontSize}) {
     return GoogleFonts.urbanist(
