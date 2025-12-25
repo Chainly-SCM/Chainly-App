@@ -1,5 +1,6 @@
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/Core/helpers/exports.dart' hide CacheConstants;
+import 'package:chainly/config/cache/cache_const.dart';
 import 'package:chainly/Core/helpers/spcaing.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_cubit.dart';
@@ -51,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _fetchUserName() async {
-    final name = CacheHelper.getString(key: 'userName');
+    final name = CacheHelper.getString(key: CacheConstants.userName);
     setState(() {
       userName = name;
     });
@@ -60,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-   
+
     final route = ModalRoute.of(context);
     if (!_hasAutoLoaded && route != null && route.isCurrent) {
       _loadHomeData();
@@ -94,7 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 /// Welcome Text
                 Text(
-                  userName != null ? "Welcome, $userName!" : "Welcome!",
+                  userName != null ? "Welcome, $userName!" : "Welcome",
                   style: AppTextStyles.welcomeHome,
                 ),
                 Text(
@@ -104,7 +105,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 verticalSpace(20),
 
                 /// Insights
-                Text("Today's Insights", style: AppTextStyles.urbanist18Bold()),
+                Text(
+                  "Today's Insights",
+                  style: AppTextStyles.urbanist14Regular(fontSize: 14),
+                ),
                 const SizedBox(height: 12),
                 BlocBuilder<InsightsCubit, InsightsState>(
                   builder: (context, state) {

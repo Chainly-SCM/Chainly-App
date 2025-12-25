@@ -92,7 +92,7 @@ class AnalysisComplete extends StatelessWidget {
                       ),
                       child: Text(
                         "Back to Home",
-                        style: AppTextStyles.urbanist14Medium(
+                        style: AppTextStyles.urbanist18Medium(
                           color: AppColors.primary,
                         ),
                       ),

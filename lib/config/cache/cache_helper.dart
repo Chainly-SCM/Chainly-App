@@ -4,13 +4,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 class CacheHelper {
   static late SharedPreferences _prefs;
   static const _storage = FlutterSecureStorage();
+  static bool _initialized = false;
 
   static init() async {
     _prefs = await SharedPreferences.getInstance();
+    _initialized = true;
   }
 
   ///set the value of the key in the shared preferences
   static Future<void> set({required String key, required dynamic value}) async {
+    if (!_initialized) {throw StateError(
+        'CacheHelper has not been initialized. Call CacheHelper.init() first.',
+      );
+    }
     if (value is String) {
       await _prefs.setString(key, value);
     } else if (value is int) {
@@ -28,30 +34,65 @@ class CacheHelper {
 
   ///get the value of the key from the shared preferences
   static String? getString({required String key}) {
+    if (!_initialized) {
+      throw StateError(
+        'CacheHelper has not been initialized. Call CacheHelper.init() first.',
+      );
+    }
     return _prefs.getString(key);
   }
 
   static bool? getBool({required String key}) {
+    if (!_initialized) {
+      throw StateError(
+        'CacheHelper has not been initialized. Call CacheHelper.init() first.',
+      );
+    }
     return _prefs.getBool(key);
   }
 
   static int? getInt({required String key}) {
+    if (!_initialized) {
+      throw StateError(
+        'CacheHelper has not been initialized. Call CacheHelper.init() first.',
+      );
+    }
     return _prefs.getInt(key);
   }
 
   static double? getDouble({required String key}) {
+    if (!_initialized) {
+      throw StateError(
+        'CacheHelper has not been initialized. Call CacheHelper.init() first.',
+      );
+    }
     return _prefs.getDouble(key);
   }
 
   static List<String>? getStringList({required String key}) {
+    if (!_initialized) {
+      throw StateError(
+        'CacheHelper has not been initialized. Call CacheHelper.init() first.',
+      );
+    }
     return _prefs.getStringList(key);
   }
 
   static Future<bool> delete({required String key}) async {
+    if (!_initialized) {
+      throw StateError(
+        'CacheHelper has not been initialized. Call CacheHelper.init() first.',
+      );
+    }
     return await _prefs.remove(key);
   }
 
   static Future<bool> clearAllData() async {
+    if (!_initialized) {
+      throw StateError(
+        'CacheHelper has not been initialized. Call CacheHelper.init() first.',
+      );
+    }
     return await _prefs.clear();
   }
 

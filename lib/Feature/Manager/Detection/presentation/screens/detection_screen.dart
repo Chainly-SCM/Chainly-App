@@ -88,7 +88,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                       },
                       child: _actionCard(
                         image: AppImages.upload,
-                        text: "Upload a video to analyse",
+                        text: "Upload Video",
                       ),
                     ),
                   ),
@@ -110,8 +110,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                       ),
                     ),
                   ),
-                   
-                  
+
                   const SizedBox(width: 12),
                   Expanded(
                     child: GestureDetector(
@@ -119,14 +118,13 @@ class _DetectionScreenState extends State<DetectionScreen> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) =>
-                                const RealTimeDashboard(),
+                            builder: (context) => const RealTimeDashboard(),
                           ),
                         );
                       },
                       child: _actionCard(
                         image: AppImages.upload,
-                        text: "ٌReal-time Detection",
+                        text: "ٌReal-time ",
                       ),
                     ),
                   ),
@@ -183,7 +181,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                           return Center(
                             child: Text(
                               "No insights available yet",
-                              style: AppTextStyles.urbanist14Medium(
+                              style: AppTextStyles.urbanist18Medium(
                                 fontSize: 18,
                                 color: Colors.black54,
                               ),
@@ -232,7 +230,10 @@ class _DetectionScreenState extends State<DetectionScreen> {
                                 ),
                                 title: Text(
                                   'Based on "${report.videoName}"',
-                                  style: AppTextStyles.urbanist14Medium(),
+                                  style: AppTextStyles.urbanist18Medium(
+                                    fontSize: 14
+
+                                  ),
                                 ),
                                 subtitle: Text(
                                   '${formatDateForDisplay(report.reportDate)} · \n',

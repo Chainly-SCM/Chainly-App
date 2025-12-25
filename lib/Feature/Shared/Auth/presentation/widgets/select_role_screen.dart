@@ -18,6 +18,7 @@ class _SelectRoleScreenState extends State<SelectRoleScreen> {
 
   void _onContinue() async {
     if (selectedRole == null) return;
+    await CacheHelper.init();
     await CacheHelper.set(
       key: CacheConstants.userRole,
       value: selectedRole!.toLowerCase(),

@@ -1,7 +1,8 @@
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/sign_up_repo.dart';
 import 'package:dio/dio.dart';
 import 'package:chainly/Core/networking/api_error.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/Core/helpers/exports.dart' hide CacheConstants;
+import 'package:chainly/config/cache/cache_const.dart';
 import '../../../data/models/Signup/sign_up_request_model.dart';
 import '../../../data/models/Signup/customer_sign_up_request.dart';
 
@@ -16,8 +17,8 @@ class SignUpCubit extends Cubit<SignUpState> {
     try {
       final response = await signUpRepo.register(request);
       await CacheHelper.set(
-        key: CacheConstants.userFirstName,
-        value: request.fullName.split(" ").first,
+        key: CacheConstants.userName,
+        value: request.fullName,
       );
       // persist role for later navigation/login decisions (manager registration)
       await CacheHelper.set(key: CacheConstants.userRole, value: 'Manager');
@@ -69,8 +70,8 @@ class SignUpCubit extends Cubit<SignUpState> {
     try {
       final response = await signUpRepo.registerCustomer(request);
       await CacheHelper.set(
-        key: CacheConstants.userFirstName,
-        value: request.fullName.split(" ").first,
+        key: CacheConstants.userName,
+        value: request.fullName,
       );
       // persist role for later navigation/login decisions (customer registration)
       await CacheHelper.set(key: CacheConstants.userRole, value: 'Customer');

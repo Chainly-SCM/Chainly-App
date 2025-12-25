@@ -27,7 +27,7 @@ class AddOrderButton extends StatelessWidget {
             children: [
               Icon(Icons.file_upload_outlined, color: Colors.teal, size: 20),
               SizedBox(width: 8),
-              Text('Import Sheet', style: AppTextStyles.urbanist14Medium()),
+              Text('Import Sheet', style: AppTextStyles.urbanist12Medium()),
             ],
           ),
         ),

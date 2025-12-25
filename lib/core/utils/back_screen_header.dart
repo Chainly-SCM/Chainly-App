@@ -31,7 +31,7 @@ class BackScreenHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Text(
           text,
-          style: AppTextStyles.urbanist14Medium(
+          style: AppTextStyles.urbanist20Regular(
             color: Colors.black,
             fontSize: 20,
           ),

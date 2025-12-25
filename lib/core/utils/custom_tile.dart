@@ -33,7 +33,7 @@ class CustomTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   title,
-                  style: AppTextStyles.urbanist14Medium(color: Colors.black54),
+                  style: AppTextStyles.urbanist18Medium(color: Colors.black54),
                 ),
               ),
             ],
