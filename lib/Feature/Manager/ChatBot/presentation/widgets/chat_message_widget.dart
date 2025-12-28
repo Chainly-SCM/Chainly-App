@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/ChatBot/presentation/widgets/bot_icon.dart';
 
 class ChatMessageWidget extends StatelessWidget {
@@ -29,7 +29,7 @@ class ChatMessageWidget extends StatelessWidget {
             color: const Color(0xff2bb9a3),
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Text(text, style: const TextStyle(color: Colors.white)),
+          child: Text(text, style: AppTextStyles.body3(color: Colors.white)),
         ),
         const SizedBox(width: 6),
         CircleAvatar(
@@ -52,7 +52,7 @@ class ChatMessageWidget extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(20),
             ),
             child: _buildFormattedText(),
           ),
@@ -92,7 +92,7 @@ class ChatMessageWidget extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
                       line.trim(),
-                      style: const TextStyle(fontSize: 14),
+                      style: AppTextStyles.body3(color: Colors.black),
                     ),
                   );
                 }
@@ -102,6 +102,10 @@ class ChatMessageWidget extends StatelessWidget {
         ],
       );
     }
-    return Text(text, style: const TextStyle(fontSize: 14), softWrap: true);
+    return Text(
+      text,
+      style: AppTextStyles.body3(color: Colors.black),
+      softWrap: true,
+    );
   }
 }

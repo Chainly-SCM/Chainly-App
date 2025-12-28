@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/order_state.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/chat_message_handler.dart';
@@ -177,15 +177,11 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
   }
 
   Widget _buildEmptyState() {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.only(bottom: 80),
       child: Text(
         "Chatbot \nConversation",
-        style: TextStyle(
-          fontSize: 25,
-          fontWeight: FontWeight.w400,
-          color: Colors.black,
-        ),
+        style: AppTextStyles.fontH3(fontSize: 25, color: AppColors.black800),
       ),
     );
   }

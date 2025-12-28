@@ -15,7 +15,8 @@ class AppImages {
   static const String factorSVG = "assets/icons/Shared/factor.svg";
   static const String productSVG = "assets/icons/Shared/product.svg";
   static const String byeSVG = "assets/icons/Shared/bye.svg";
-  ///////
+  static const String historySVG = "assets/icons/Shared/history.svg";
+  static const String recordSVG = "assets/icons/Shared/record.svg";
   static const String appleFilled = "assets/icons/apple_filled.png";
   static const String apple = "assets/icons/apple.png";
   static const String company = "assets/icons/company.png";

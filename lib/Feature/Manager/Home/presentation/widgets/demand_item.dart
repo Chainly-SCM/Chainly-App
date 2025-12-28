@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Home/data/models/prediction/prediction_model.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_state.dart';

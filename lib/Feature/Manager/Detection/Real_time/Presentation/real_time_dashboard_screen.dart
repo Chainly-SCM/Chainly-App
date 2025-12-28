@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Detection/Real_time/Presentation/defect_detection_screen.dart';
 import 'package:chainly/Feature/Manager/Detection/Real_time/Presentation/results_screen.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/custom_buttons.dart';

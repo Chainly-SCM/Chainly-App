@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/ChatBot/data/models/chat_history.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/app_header.dart';
 

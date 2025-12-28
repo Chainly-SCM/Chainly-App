@@ -1,5 +1,5 @@
-import 'package:chainly/Core/Theme/app_images.dart';
-import 'package:chainly/Core/utils/custom_text_field.dart';
+import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:flutter/material.dart';
 
 class SupplyInfoHeader extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 import 'package:chainly/Feature/Manager/Orders/data/repos/orders_repo.dart';
-import 'package:chainly/Core/utils/enums.dart';
+import 'package:chainly/core/utils/enums.dart';
 import 'package:equatable/equatable.dart';
 
 part 'orders_state.dart';

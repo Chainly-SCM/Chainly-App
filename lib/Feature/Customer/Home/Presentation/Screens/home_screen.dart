@@ -3,10 +3,10 @@ import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
-import 'package:chainly/Core/utils/enums.dart';
+import 'package:chainly/core/utils/enums.dart';
 import 'package:chainly/Feature/Shared/Orders/presentation/screens/order_details_screen.dart';
 import 'package:flutter_svg/svg.dart';
 

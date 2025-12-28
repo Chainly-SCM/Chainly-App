@@ -1,7 +1,7 @@
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/sign_up_repo.dart';
 import 'package:dio/dio.dart';
-import 'package:chainly/Core/networking/api_error.dart';
-import 'package:chainly/Core/helpers/exports.dart' hide CacheConstants;
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/helpers/exports.dart' hide CacheConstants;
 import 'package:chainly/config/cache/cache_const.dart';
 import '../../../data/models/Signup/sign_up_request_model.dart';
 import '../../../data/models/Signup/customer_sign_up_request.dart';

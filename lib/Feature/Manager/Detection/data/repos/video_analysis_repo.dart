@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/video_process/video_processing_reponse.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/video_process/video_upload_response.dart';
 import 'package:dio/dio.dart';

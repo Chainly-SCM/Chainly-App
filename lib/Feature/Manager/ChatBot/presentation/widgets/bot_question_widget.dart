@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/chat_message_handler.dart';
 import 'package:chainly/Feature/Manager/ChatBot/utils/chat_message_formatter.dart';
 import 'package:chainly/Feature/Manager/ChatBot/presentation/widgets/bot_icon.dart';
@@ -26,10 +26,7 @@ class BotQuestionWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  "How can I help you today?",
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
-                ),
+                Text("How can I help you today?", style: AppTextStyles.body3()),
                 const SizedBox(height: 10),
                 Wrap(
                   spacing: 8,
@@ -43,10 +40,16 @@ class BotQuestionWidget extends StatelessWidget {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.grey.shade200,
+                          color: AppColors.black50,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Text(opt, style: const TextStyle(fontSize: 13)),
+                        child: Text(
+                          opt,
+                          style: AppTextStyles.body3(
+                            color: AppColors.black400,
+                            fontSize: 13,
+                          ),
+                        ),
                       ),
                     );
                   }).toList(),

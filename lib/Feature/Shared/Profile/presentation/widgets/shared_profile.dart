@@ -1,9 +1,9 @@
-import 'package:chainly/Core/Theme/app_images.dart';
+import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/app_info_card.dart';
-import 'package:chainly/Core/utils/info_rectangle.dart';
-import 'package:chainly/Core/utils/profile_image_picker.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/app_info_card.dart';
+import 'package:chainly/core/utils/info_rectangle.dart';
+import 'package:chainly/core/utils/profile_image_picker.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/Screens/change_password.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/cubit/profile_cubit.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/widgets/personal_info.dart';

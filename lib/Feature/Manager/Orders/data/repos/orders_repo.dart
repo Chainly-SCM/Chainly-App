@@ -1,8 +1,8 @@
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
-import 'package:chainly/Core/utils/enums.dart';
+import 'package:chainly/core/utils/enums.dart';
 import 'package:dio/dio.dart';
 
 class OrdersRepository {

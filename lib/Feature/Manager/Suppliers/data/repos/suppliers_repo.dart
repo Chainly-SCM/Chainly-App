@@ -1,5 +1,5 @@
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/supplier_model.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/supplier_detail_model.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/material_model.dart';

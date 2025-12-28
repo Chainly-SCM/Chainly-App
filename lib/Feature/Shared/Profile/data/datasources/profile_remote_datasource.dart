@@ -1,5 +1,5 @@
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Shared/Profile/data/models/profile_model.dart';
 import 'package:chainly/Config/cache/cache_const.dart';
 import 'package:chainly/Config/cache/cache_helper.dart';

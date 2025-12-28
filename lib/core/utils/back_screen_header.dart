@@ -1,4 +1,4 @@
-import 'package:chainly/Core/Theme/app_text_styles.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:flutter/material.dart';
 

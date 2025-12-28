@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';

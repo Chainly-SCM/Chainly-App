@@ -1,4 +1,4 @@
-import 'package:chainly/Core/Theme/app_images.dart';
+import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Scanner/presentation/screens/location_picker_screen.dart';
 import 'package:flutter/material.dart';

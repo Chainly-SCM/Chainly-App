@@ -1,4 +1,4 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/section_title.dart';
 import 'package:flutter/material.dart';

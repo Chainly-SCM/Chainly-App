@@ -1,8 +1,8 @@
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/utils/app_pagination_widget.dart';
-import 'package:chainly/Core/utils/search_widget.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
+import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/Feature/Manager/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import '../widgets/supplies_header_widget.dart';
 import '../widgets/supplies_table_header_widget.dart';
 import '../widgets/supply_item_widget.dart';

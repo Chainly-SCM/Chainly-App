@@ -1,12 +1,12 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/screen_header.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/Feature/Shared/Profile/data/datasources/profile_local_datasource.dart';
 import 'package:chainly/Feature/Shared/Profile/data/datasources/profile_remote_datasource.dart';
 import 'package:chainly/Feature/Shared/Profile/data/repositories/profile_repository.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/cubit/profile_cubit.dart';
-import 'package:chainly/Core/networking/api_service.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/widgets/shared_profile.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

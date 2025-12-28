@@ -1,7 +1,7 @@
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Config/token_storage.dart';
 import 'package:chainly/Config/cache/cache_helper.dart';
-import 'package:chainly/Core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/Feature/Shared/Auth/utils/logout_handler.dart';
 import 'package:gap/gap.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart'

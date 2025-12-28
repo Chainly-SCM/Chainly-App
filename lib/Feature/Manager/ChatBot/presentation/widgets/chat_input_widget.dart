@@ -1,4 +1,6 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/Theme/app_images.dart';
+import 'package:flutter_svg/svg.dart';
 
 class ChatInputWidget extends StatelessWidget {
   final TextEditingController controller;
@@ -20,33 +22,56 @@ class ChatInputWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(25),
-          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              spreadRadius: 2,
+              blurRadius: 3,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ),
         child: Row(
           children: [
+            const SizedBox(width: 5),
             Expanded(
               child: TextField(
+                cursorColor: AppColors.primary,
                 controller: controller,
                 decoration: InputDecoration(
                   hintText: _getHintText(),
+                  hintStyle: AppTextStyles.body3(color: AppColors.grey),
                   border: InputBorder.none,
                 ),
               ),
             ),
-            IconButton(
-              onPressed: () {},
-              icon: const Icon(Icons.mic_none_outlined, color: Colors.grey),
+            const SizedBox(width: 5),
+            GestureDetector(
+              onTap: () {},
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: Color(0xffDAF1EE),
+                  borderRadius: BorderRadius.all(Radius.circular(20)),
+                ),
+                padding: const EdgeInsets.all(16),
+                child: SvgPicture.asset(
+                  AppImages.recordSVG,
+                  width: 20,
+                  height: 20,
+                ),
+              ),
             ),
+            const SizedBox(width: 8),
             GestureDetector(
               onTap: onSend,
               child: Container(
                 decoration: const BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(20)),
                   color: Color(0xffDAF1EE),
-                  shape: BoxShape.circle,
                 ),
-                padding: const EdgeInsets.all(8),
-                child: Image.asset(AppImages.send, width: 25, height: 25),
+                padding: const EdgeInsets.all(16),
+                child: Image.asset(AppImages.send, width: 20, height: 20),
               ),
             ),
           ],

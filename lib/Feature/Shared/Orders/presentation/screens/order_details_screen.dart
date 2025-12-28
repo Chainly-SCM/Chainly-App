@@ -1,16 +1,16 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/helpers/exports.dart' hide AppColors;
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/di/dependency_injection.dart' hide getIt;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/order_tracking_cubit.dart';
-import 'package:chainly/Core/utils/location_viewer_screen.dart';
-import 'package:chainly/Core/utils/enums.dart';
+import 'package:chainly/core/utils/location_viewer_screen.dart';
+import 'package:chainly/core/utils/enums.dart';
 
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/expandable_location.dart';
 

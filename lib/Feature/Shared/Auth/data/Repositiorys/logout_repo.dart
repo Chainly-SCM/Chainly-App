@@ -1,5 +1,5 @@
 import 'package:chainly/Config/token_storage.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 
 class LogoutRepo {
   final ApiService apiService;

@@ -1,7 +1,7 @@
 import 'package:chainly/chainly_app.dart';
 import 'package:chainly/Config/cache/cache_const.dart';
 import 'package:chainly/Config/cache/cache_helper.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:developer' as developer;

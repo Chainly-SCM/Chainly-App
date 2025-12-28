@@ -1,7 +1,7 @@
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/Theme/app_images.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/Theme/app_images.dart';
 import 'package:flutter_svg/svg.dart';
 
 class CustomerNotificationsScreen extends StatelessWidget {
