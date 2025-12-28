@@ -1,6 +1,8 @@
 import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/Feature/Manager/Orders/presentation/widgets/status_badge.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
+import 'package:flutter_svg/svg.dart';
 
 class SimpleTrackingItem extends StatelessWidget {
   final String location;
@@ -25,20 +27,20 @@ class SimpleTrackingItem extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Image.asset(
-                      AppImages.location,
+                    SvgPicture.asset(
+                      AppImages.locationSVG,
                       width: 20,
                       height: 20,
-                      color: Colors.black54,
                     ),
-                    const SizedBox(width: 8),
+                    horizontalSpace(8),
                     Expanded(
                       child: Text(
                         location,
-                        style: AppTextStyles.urbanist14Medium(),
+                        style: AppTextStyles.body3(color: AppColors.black800),
                       ),
                     ),
                   ],
@@ -48,16 +50,14 @@ class SimpleTrackingItem extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 28),
                   child: Text(
                     date,
-                    style: AppTextStyles.urbanist12Regular(
-                      color: Colors.grey.shade600,
-                    ),
+                    style: AppTextStyles.body3(color: AppColors.black400),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 12),
-          StatusBadge(status: status),
+          horizontalSpace(12),
+          buildStatusBadge(status),
         ],
       ),
     );

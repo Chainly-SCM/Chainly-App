@@ -168,6 +168,8 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                             AppPagination(
                               currentPage: resp.pageNumber,
                               totalPages: resp.totalPages,
+                              totalCount: resp.totalCount,
+                              pageSize: resp.pageSize,
                               onPageChanged: (p) => _loadPage(page: p),
                             ),
                           ],

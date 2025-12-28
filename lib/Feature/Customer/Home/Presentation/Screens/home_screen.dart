@@ -158,25 +158,20 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Recent chats',
-                      style: AppTextStyles.urbanist16SemiBold(),
-                    ),
+                    Text('Recent chats', style: AppTextStyles.body1()),
                     GestureDetector(
                       onTap: () {
                         Navigator.pushNamed(context, '/customer/chats');
                       },
                       child: Text(
                         'see all',
-                        style: AppTextStyles.urbanist14Regular().copyWith(
-                          color: Colors.grey,
-                        ),
+                        style: AppTextStyles.body3(color: AppColors.black700),
                       ),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 12),
+                verticalSpace(16),
 
                 Column(
                   children: chats.map((text) {
@@ -189,13 +184,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFDAF1EE),
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: BorderRadius.circular(20),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Container(
-                              padding: const EdgeInsets.all(8),
+                              padding: const EdgeInsets.all(12),
                               decoration: const BoxDecoration(
                                 color: Colors.white,
                                 shape: BoxShape.circle,
@@ -206,11 +201,13 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                                 height: 20,
                               ),
                             ),
-                            const SizedBox(width: 12),
+                            horizontalSpace(12),
                             Expanded(
                               child: Text(
                                 text,
-                                style: AppTextStyles.urbanist14Regular(),
+                                style: AppTextStyles.body3(
+                                  color: AppColors.black600,
+                                ),
                               ),
                             ),
                           ],

@@ -1,7 +1,6 @@
 import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:flutter/material.dart';
-import 'status_badge.dart';
 
 class ExpandableLocation extends StatelessWidget {
   final String title;
@@ -44,10 +43,11 @@ class ExpandableLocation extends StatelessWidget {
               Expanded(
                 child: Text(
                   title.length > 20 ? '${title.substring(0, 20)}...' : title,
-                  style: AppTextStyles.urbanist12Medium(),
+                  style: AppTextStyles.body1(),
                 ),
               ),
-              StatusBadge(status: status),
+              const SizedBox(width: 8),
+              StatusBadge(status),
               if (onEdit != null)
                 IconButton(
                   icon: const Icon(Icons.edit, size: 18),
@@ -90,6 +90,41 @@ class ExpandableLocation extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget StatusBadge(String status) {
+    Color backgroundColor;
+    Color textColor;
+
+    switch (status.toLowerCase()) {
+      case 'completed':
+      case 'delivered':
+        backgroundColor = Colors.green.withOpacity(0.1);
+        textColor = Colors.green;
+        break;
+      case 'pending':
+      case 'processing':
+        backgroundColor = Colors.orange.withOpacity(0.1);
+        textColor = Colors.orange;
+        break;
+      case 'cancelled':
+        backgroundColor = Colors.red.withOpacity(0.1);
+        textColor = Colors.red;
+        break;
+      default:
+        backgroundColor = Colors.blue.withOpacity(0.1);
+        textColor = Colors.blue;
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: backgroundColor,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: textColor.withOpacity(0.2)),
+      ),
+      child: Text(status, style: AppTextStyles.body3(color: textColor)),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:chainly/Core/Theme/app_colors.dart';
 import 'package:chainly/Core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 import 'package:chainly/Core/di/dependency_injection.dart';
@@ -15,6 +16,7 @@ import 'package:chainly/Feature/Manager/Orders/presentation/widgets/expandable_l
 
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/info_field.dart';
 import 'package:chainly/Feature/Customer/Orders/presentation/widgets/simple_tracking_item.dart';
+import 'package:flutter_svg/svg.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   final OrderItem order;
@@ -45,83 +47,37 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             verticalSpace(50),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade200,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.arrow_back,
-                          color: Colors.black,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      'Order Details',
-                      style: AppTextStyles.urbanist18Bold(),
-                    ),
-                  ],
-                ),
-                if (widget.userRole == UserRole.manager)
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade200,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.edit,
-                      color: Colors.black,
-                      size: 20,
-                    ),
-                  ),
-                // Placeholder to balance the header
-              ],
+              children: [BackScreenHeader(context, text: 'Order Details')],
             ),
 
-            const SizedBox(height: 16),
+            verticalSpace(20),
 
             // Order Info Section
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(16),
+                color: AppColors.black50,
+                borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Image.asset(
-                        AppImages.order,
-                        width: 24,
-                        height: 24,
-                        color: Colors.black54,
-                      ),
-                      const SizedBox(width: 8),
-                      const Text(
+                      SvgPicture.asset(AppImages.productSVG),
+                      horizontalSpace(10),
+                      Text(
                         'Order Information',
-                        style: TextStyle(
-                          color: Color(0xFF666666),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                        ),
+                        style: AppTextStyles.body3(color: AppColors.black800),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
+                  verticalSpace(10),
                   // Field 1: Order ID (Manager) or Company Name (Customer)
                   if (widget.userRole == UserRole.manager)
                     InfoField(text: widget.order.orderId.toString())
@@ -132,7 +88,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       imageColor: Colors.grey,
                     ),
 
-                  const SizedBox(height: 12),
+                  verticalSpace(2),
 
                   // Field 2: Public Code
                   InfoField(
@@ -144,18 +100,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ],
               ),
             ),
-
-            const SizedBox(height: 24),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                'Tracking',
-                style: AppTextStyles.urbanist12Medium(color: AppColors.black),
-              ),
+            verticalSpace(24),
+            //<<<<<<<<<<<<<<<<<<<<<<<<< Tracking section >>>>>>>>>>>>>>>>>>>>>>>>>>
+            Text(
+              'Tracking',
+              style: AppTextStyles.body1(color: AppColors.black900),
             ),
-            const SizedBox(height: 16),
+            verticalSpace(15),
 
-            // trackings handled by cubit
             Expanded(
               child: BlocProvider(
                 create: (_) => getIt<OrderTrackingCubit>(),
@@ -193,6 +145,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       }
 
                       return ListView(
+                        padding: EdgeInsets.zero,
                         children: items.map((t) {
                           // For customers: show simple tracking item
                           if (widget.userRole == UserRole.customer) {

@@ -19,8 +19,14 @@ Widget centeredCupertinoLoader({Color? color, double size = 30}) {
 }
 
 /// Build status badge
-Widget buildStatusBadge(String status) {
-  final Map<String, Color> colors = _statusToColors(status);
+Widget buildStatusBadge(
+  String status, {
+  bool isActive = true,
+  int fontSize = 12,
+}) {
+  final Map<String, Color> colors = isActive
+      ? _statusToColors(status)
+      : {'bg': Colors.grey.shade200, 'text': Colors.black};
 
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -31,6 +37,7 @@ Widget buildStatusBadge(String status) {
     child: Text(
       status,
       style: AppTextStyles.fontTagline(
+        fontSize: fontSize.toDouble(),
         color: (colors['text'] ?? Colors.black).withOpacity(0.95),
       ),
     ),
@@ -40,16 +47,16 @@ Widget buildStatusBadge(String status) {
 Map<String, Color> _statusToColors(String status) {
   switch (status.toLowerCase()) {
     case 'delivered':
-      return {'bg': Colors.green.shade100, 'text': Colors.green.shade700};
+      return {'bg': Color(0xFFDAF1EE), 'text': AppColors.black800};
     case 'cancelled':
-      return {'bg': Colors.red.shade100, 'text': Colors.red.shade700};
+      return {'bg': Color(0xffFFC6C6), 'text': AppColors.black800};
     case 'pending':
-      return {'bg': Colors.purple.shade100, 'text': Colors.purple.shade700};
+      return {'bg': Color(0xFFFFC297), 'text': AppColors.black800};
     case 'intransit':
-    case 'in_transit':
-      // UI color like your design (light mint background + teal text)
-      return {'bg': const Color(0xFFD6EFF9), 'text': const Color(0xFF2CA5A9)};
+      return {'bg': const Color(0xFFD6EFF9), 'text':AppColors.black800};
+    case 'shipped':
+      return {'bg': const Color(0xFFFFEEBB), 'text':AppColors.black800};
     default:
-      return {'bg': Colors.grey.shade200, 'text': Colors.black};
+      return {'bg': Colors.grey.shade200, 'text': AppColors.black800};
   }
 }

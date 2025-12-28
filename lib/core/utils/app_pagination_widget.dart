@@ -7,16 +7,16 @@ class AppPagination extends StatelessWidget {
   final int currentPage;
   final int totalPages;
   final ValueChanged<int> onPageChanged;
-  final int? totalCount;
-  final int? pageSize;
+  final int totalCount;
+  final int pageSize;
 
   const AppPagination({
     super.key,
     required this.currentPage,
     required this.totalPages,
     required this.onPageChanged,
-    this.totalCount,
-    this.pageSize,
+    required this.totalCount,
+    required this.pageSize,
   });
 
   @override
@@ -62,10 +62,8 @@ class AppPagination extends StatelessWidget {
         ),
 
         // Results count text
-        if (totalCount != null && pageSize != null) ...[
-          verticalSpace(12),
-          _buildResultsText(),
-        ],
+        verticalSpace(12),
+        _buildResultsText(),
       ],
     );
   }
@@ -174,10 +172,8 @@ class AppPagination extends StatelessWidget {
   }
 
   Widget _buildResultsText() {
-    if (totalCount == null || pageSize == null) return const SizedBox.shrink();
-
-    final startResult = ((currentPage - 1) * pageSize!) + 1;
-    final endResult = (currentPage * pageSize!).clamp(0, totalCount!);
+    final startResult = ((currentPage - 1) * pageSize) + 1;
+    final endResult = (currentPage * pageSize).clamp(0, totalCount);
 
     return Text(
       'showing $startResult :: $endResult results out of $totalCount',

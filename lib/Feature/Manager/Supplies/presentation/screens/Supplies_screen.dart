@@ -17,6 +17,7 @@ class SuppliesScreen extends StatefulWidget {
 class _SuppliesScreenState extends State<SuppliesScreen> {
   int currentPage = 1;
   String searchQuery = '';
+  final int pageSize = 10;
   final TextEditingController _searchCtrl = TextEditingController();
 
   @override
@@ -78,7 +79,14 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                         : [];
 
                     if (data.isEmpty) {
-                      return  Center(child: Text('No Supplies found',style:  AppTextStyles.urbanist16Regular(color: AppColors.grey),));
+                      return Center(
+                        child: Text(
+                          'No Supplies found',
+                          style: AppTextStyles.urbanist16Regular(
+                            color: AppColors.grey,
+                          ),
+                        ),
+                      );
                     }
 
                     return ListView.separated(
@@ -102,15 +110,19 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                 builder: (context, state) {
                   int totalPages = 1;
                   int currentPage = 1;
+                  int totalCount = 0;
 
                   if (state is MaterialsLoaded) {
                     totalPages = state.totalPages;
+                    totalCount = state.totalCount;
                     currentPage = context.read<AllMaterialsCubit>().currentPage;
                   }
 
                   return AppPagination(
                     currentPage: currentPage,
                     totalPages: totalPages,
+                    totalCount: totalCount,
+                    pageSize: 10,
                     onPageChanged: (page) {
                       setState(() => currentPage = page);
                       _fetchPage(page: page, query: searchQuery);

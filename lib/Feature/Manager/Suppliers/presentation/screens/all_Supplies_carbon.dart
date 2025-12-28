@@ -23,6 +23,7 @@ class AllSuppliesCarbon extends StatefulWidget {
 class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
   int currentPage = 1;
   int totalPages = 1;
+  int totalCount = 0;
   bool _loading = true;
   String? _error;
   List<MaterialItem> _items = [];
@@ -62,6 +63,7 @@ class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
       setState(() {
         currentPage = resp.pageNumber;
         totalPages = resp.totalPages;
+        totalCount = resp.totalCount;
         _items = resp.items;
         _loading = false;
       });
@@ -124,9 +126,7 @@ class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
                       ),
 
                       if (_loading)
-                        Expanded(
-                          child: centeredCupertinoLoader(),
-                        )
+                        Expanded(child: centeredCupertinoLoader())
                       else if (_error != null)
                         Expanded(child: Center(child: Text('Error: $_error')))
                       else ...[
@@ -148,6 +148,8 @@ class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
                         AppPagination(
                           currentPage: currentPage,
                           totalPages: totalPages,
+                          totalCount: totalCount,
+                          pageSize: pageSize,
                           onPageChanged: (p) => _loadPage(p),
                         ),
                       ],
