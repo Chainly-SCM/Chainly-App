@@ -23,25 +23,27 @@ class SearchBarWidget extends StatelessWidget {
         color: AppColors.black50,
         borderRadius: BorderRadius.circular(16),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 12),
-      child: Row(
-        children: [
-          SvgPicture.asset(AppImages.searchSVG, height: 20, width: 20),
-          const SizedBox(width: 8),
-          Expanded(
-            child: TextField(
-              cursorColor: AppColors.primary,
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Row(
+          children: [
+            SvgPicture.asset(AppImages.searchSVG, height: 20, width: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: TextField(
+                cursorColor: AppColors.primary,
 
-              controller: controller,
-              onChanged: onSearchChanged,
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                hintText: searchOnText,
-                hintStyle: AppTextStyles.body3(),
+                controller: controller,
+                onChanged: onSearchChanged,
+                decoration: InputDecoration(
+                  border: InputBorder.none,
+                  hintText: searchOnText,
+                  hintStyle: AppTextStyles.body3(),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

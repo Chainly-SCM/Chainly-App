@@ -77,8 +77,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 _loadOrders();
               },
             ),
-            const SizedBox(height: 20),
+            verticalSpace(15),
             Text("Orders", style: AppTextStyles.body1()),
+            verticalSpace(16),
             // Orders list driven by OrdersCubit
             Expanded(
               child: BlocBuilder<OrdersCubit, OrdersState>(
@@ -87,6 +88,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     return Center(
                       child: CupertinoActivityIndicator(
                         color: AppColors.primary,
+                        radius: 15,
                       ),
                     );
                   }
@@ -114,10 +116,16 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     });
 
                     if (items.isEmpty) {
-                      return const Center(child: Text('No orders found'));
+                      return Center(
+                        child: Text(
+                          'No orders found',
+                          style: AppTextStyles.body1(),
+                        ),
+                      );
                     }
 
                     return ListView.separated(
+                      padding: EdgeInsets.zero,
                       itemCount: items.length,
                       separatorBuilder: (_, __) => const SizedBox(height: 10),
                       itemBuilder: (_, index) => OrderCard(

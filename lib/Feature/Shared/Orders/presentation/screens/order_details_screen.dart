@@ -1,5 +1,6 @@
 import 'package:chainly/Core/Theme/app_colors.dart';
 import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 import 'package:chainly/Core/di/dependency_injection.dart';
@@ -36,19 +37,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    // trackings will be loaded by the cubit when the BlocProvider is created in build
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            const SizedBox(height: 40),
-            // Header with optional Edit button
+            verticalSpace(50),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
