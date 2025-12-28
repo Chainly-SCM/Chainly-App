@@ -1,36 +1,30 @@
 import 'package:chainly/Feature/Shared/widgets/order_card.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
+import 'package:chainly/Core/utils/enums.dart';
+import 'package:chainly/Feature/Shared/Orders/presentation/screens/order_details_screen.dart';
 import 'package:chainly/config/cache/cache_const.dart';
 import 'package:chainly/Core/helpers/exports.dart' hide CacheConstants;
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 
-class CustomerHomeScreen extends StatelessWidget {
+class CustomerHomeScreen extends StatefulWidget {
   const CustomerHomeScreen({super.key});
 
-  List<OrderItem> _mockOrders() {
-    return [
-      OrderItem(
-        id: 1,
-        orderId: 345567,
-        code: 'bd9444eb-9f49-4ec6',
-        lastStatus: 'InTransit',
-        companyName: 'Company’s Name',
-      ),
-      OrderItem(
-        id: 2,
-        orderId: 345568,
-        code: 'bd9444eb-9f49-4ec7',
-        lastStatus: 'InTransit',
-        companyName: 'Company’s Name',
-      ),
-      OrderItem(
-        id: 3,
-        orderId: 345569,
-        code: 'bd9444eb-9f49-4ec8',
-        lastStatus: 'InTransit',
-        companyName: 'Company’s Name',
-      ),
-    ];
+  @override
+  State<CustomerHomeScreen> createState() => _CustomerHomeScreenState();
+}
+
+class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<OrdersCubit>().getAllOrders(
+      userRole: UserRole.customer,
+      status: 'InTransit',
+    );
   }
 
   // messages chatbot مؤقته
@@ -84,7 +78,7 @@ class CustomerHomeScreen extends StatelessWidget {
                   ),
                   GestureDetector(
                     onTap: () {
-                      Navigator.pushNamed(context, '/customer/orders');
+                      Navigator.pushNamed(context, Routes.customerOrders);
                     },
                     child: Text(
                       'see all',
@@ -98,27 +92,51 @@ class CustomerHomeScreen extends StatelessWidget {
 
               const SizedBox(height: 12),
 
-              Column(
-                children: orders.map((order) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: OrderCard(
-                      order: order,
-                      // Customer opens track/details screen — no bloc here
-                      onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          '/customer/track',
-                          arguments: order,
+              BlocBuilder<OrdersCubit, OrdersState>(
+                builder: (context, state) {
+                  if (state is OrdersLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (state is OrdersError) {
+                    return Center(child: Text(state.message));
+                  } else if (state is OrdersLoaded) {
+                    final orders = state.ordersResponse.items
+                        .where(
+                          (order) =>
+                              order.lastStatus.toLowerCase() == '2',
+                        )
+                        .toList();
+                    if (orders.isEmpty) {
+                      return const Center(child: Text('No active orders'));
+                    }
+                    return Column(
+                      children: orders.map((order) {
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: OrderCard(
+                            order: order,
+                            // Customer opens track/details screen — no bloc here
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => OrderDetailsScreen(
+                                    order: order,
+                                    userRole: UserRole.customer,
+                                  ),
+                                ),
+                              );
+                            },
+                            showCompany: true,
+                            showCode: false,
+                            showFullCode: false,
+                            padding: const EdgeInsets.all(12),
+                          ),
                         );
-                      },
-                      showCompany: true,
-                      showCode: false,
-                      showFullCode: false,
-                      padding: const EdgeInsets.all(12),
-                    ),
-                  );
-                }).toList(),
+                      }).toList(),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
               ),
 
               const SizedBox(height: 20),

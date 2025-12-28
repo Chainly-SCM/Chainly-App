@@ -137,15 +137,14 @@ class OrderCard extends StatelessWidget {
   Map<String, Color> _statusToColors(String status) {
     switch (status.toLowerCase()) {
       case 'delivered':
-        return {'bg': Colors.green.shade100, 'text': Colors.green.shade700};
+        return {'bg': const Color(0xFFDAF1EE), 'text': const Color(0xFF0D7C66)};
       case 'cancelled':
-        return {'bg': Colors.red.shade100, 'text': Colors.red.shade700};
+        return {'bg': const Color(0xFFFFC6C6), 'text': const Color(0xFFD32F2F)};
       case 'pending':
-        return {'bg': Colors.purple.shade100, 'text': Colors.purple.shade700};
+        return {'bg': const Color(0xFFCBC9FF), 'text': const Color(0xFF5B4FC7)};
       case 'intransit':
       case 'in_transit':
-        // UI color like your design (light mint background + teal text)
-        return {'bg': const Color(0xFFD6EFF9), 'text': const Color(0xFF2CA5A9)};
+        return {'bg': const Color(0xFFD6EFF9), 'text': const Color(0xFF1E88A8)};
       default:
         return {'bg': Colors.grey.shade200, 'text': Colors.black};
     }

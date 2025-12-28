@@ -83,7 +83,24 @@ class OrdersRepository {
           items: paginatedItems,
         );
       } else {
-        return OrdersResponse.fromJson(response.data);
+        final originalResponse = OrdersResponse.fromJson(response.data);
+        var items = originalResponse.items;
+
+        // Client-side filtering by status for paginated response
+        if (status != null && status.isNotEmpty) {
+          items = items.where((item) {
+            return item.lastStatus.toLowerCase() == status.toLowerCase();
+          }).toList();
+        }
+
+        // Return new response with filtered items
+        return OrdersResponse(
+          totalCount: originalResponse.totalCount,
+          pageNumber: originalResponse.pageNumber,
+          pageSize: originalResponse.pageSize,
+          totalPages: originalResponse.totalPages,
+          items: items,
+        );
       }
     } on DioException catch (e) {
       throw Exception(e.response?.data['message'] ?? 'Failed to fetch orders');
