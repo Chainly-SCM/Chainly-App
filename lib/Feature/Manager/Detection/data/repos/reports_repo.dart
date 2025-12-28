@@ -1,6 +1,8 @@
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:dio/dio.dart';
 
 class ReportsRepository {
@@ -22,9 +24,9 @@ class ReportsRepository {
 
       return StoreSessionResponse.fromJson(response.data);
     } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to store session ID',
-      );
+      throw ApiExceptions.handleError(e);
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 
@@ -56,7 +58,9 @@ class ReportsRepository {
 
       return ReportsResponse.fromJson(response.data);
     } on DioException catch (e) {
-      throw Exception(e.response?.data['message'] ?? 'Failed to fetch reports');
+      throw ApiExceptions.handleError(e);
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 
@@ -77,9 +81,9 @@ class ReportsRepository {
 
       return Report.fromJson(reportData);
     } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch report details',
-      );
+      throw ApiExceptions.handleError(e);
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 }

@@ -2,6 +2,8 @@ import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:chainly/core/utils/enums.dart';
 import 'package:dio/dio.dart';
 
@@ -86,7 +88,9 @@ class OrdersRepository {
         return OrdersResponse.fromJson(response.data);
       }
     } on DioException catch (e) {
-      throw Exception(e.response?.data['message'] ?? 'Failed to fetch orders');
+      throw ApiExceptions.handleError(e);
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 
@@ -123,9 +127,9 @@ class OrdersRepository {
 
       return [];
     } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch order tracking',
-      );
+      throw ApiExceptions.handleError(e);
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 }

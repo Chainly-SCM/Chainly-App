@@ -15,39 +15,45 @@ class BotQuestionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         botIcon(),
-        const SizedBox(width: 8),
+        const SizedBox(width: 16),
         Flexible(
           child: Container(
-            padding: const EdgeInsets.all(12),
+            width: 270,
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(25),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text("How can I help you today?", style: AppTextStyles.body3()),
+                Text(
+                  "How can I help you today?",
+                  style: AppTextStyles.body3(color: AppColors.black800),
+                ),
                 const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: options.map((opt) {
-                    return GestureDetector(
-                      onTap: () => _handleOptionTap(opt),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.black50,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          opt,
-                          style: AppTextStyles.body3(
-                            color: AppColors.black400,
-                            fontSize: 13,
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: GestureDetector(
+                        onTap: () => _handleOptionTap(opt),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 15,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.black50,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          child: Text(
+                            opt,
+                            style: AppTextStyles.body3(
+                              color: AppColors.black400,
+                            ),
                           ),
                         ),
                       ),
