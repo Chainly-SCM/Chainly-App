@@ -127,7 +127,7 @@ class OrderCard extends StatelessWidget {
       ),
       child: Text(
         status,
-        style: AppTextStyles.urbanist14Medium(
+        style: AppTextStyles.urbanist12Medium(
           color: (colors['text'] ?? Colors.black).withOpacity(0.95),
         ),
       ),

@@ -233,7 +233,7 @@ class _ProductionLineScreenContentState
               ),
               title: Text(
                 "Success",
-                style: AppTextStyles.urbanist14Medium(color: Colors.green),
+                style: AppTextStyles.urbanist12Medium(color: Colors.green),
               ),
               content: const Text("Production line created successfully."),
               actions: [
@@ -248,7 +248,7 @@ class _ProductionLineScreenContentState
                   },
                   child: Text(
                     "OK",
-                    style: AppTextStyles.urbanist14Medium(
+                    style: AppTextStyles.urbanist12Medium(
                       color: AppColors.primary,
                     ),
                   ),
@@ -272,9 +272,9 @@ class _ProductionLineScreenContentState
           icon: const Icon(Icons.add, color: AppColors.grey, size: 24),
           label: Text(
             "Create New Production Line",
-            style: AppTextStyles.urbanist14Medium(
+            style: AppTextStyles.urbanist12Medium(
               color: AppColors.primary,
-              fontSize: 16,
+              fontSize: 14
             ),
           ),
         ),
@@ -293,9 +293,9 @@ class _ProductionLineScreenContentState
         backgroundColor: AppColors.white,
         title: Text(
           "Create Production Line",
-          style: AppTextStyles.urbanist14Medium(
+          style: AppTextStyles.urbanist12Medium(
             color: AppColors.primary,
-            fontSize: 16,
+            fontSize: 14,
           ),
         ),
         content: Form(
@@ -325,7 +325,7 @@ class _ProductionLineScreenContentState
             onPressed: () => Navigator.pop(dialogContext),
             child: Text(
               "Cancel",
-              style: AppTextStyles.urbanist14Medium(color: AppColors.grey),
+              style: AppTextStyles.urbanist12Medium(color: AppColors.grey),
             ),
           ),
           ElevatedButton(
@@ -347,7 +347,7 @@ class _ProductionLineScreenContentState
             },
             child: Text(
               "Create",
-              style: AppTextStyles.urbanist14Medium(color: AppColors.white),
+              style: AppTextStyles.urbanist12Medium(color: AppColors.white),
             ),
           ),
         ],

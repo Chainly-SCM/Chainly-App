@@ -46,7 +46,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            const SizedBox(height: 20),
+            const SizedBox(height: 40),
             // Header with optional Edit button
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -150,7 +150,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               alignment: Alignment.centerLeft,
               child: Text(
                 'Tracking',
-                style: AppTextStyles.urbanist18Medium(color: AppColors.black),
+                style: AppTextStyles.urbanist12Medium(color: AppColors.black),
               ),
             ),
             Expanded(

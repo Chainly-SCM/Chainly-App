@@ -6,6 +6,9 @@ import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
 import 'package:chainly/Core/utils/enums.dart';
 import 'package:chainly/Feature/Shared/Orders/presentation/screens/order_details_screen.dart';
+import 'package:chainly/config/cache/cache_const.dart';
+import 'package:chainly/Core/helpers/exports.dart' hide CacheConstants;
+import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 
 class CustomerHomeScreen extends StatefulWidget {
   const CustomerHomeScreen({super.key});
@@ -34,6 +37,8 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final userName = CacheHelper.getString(key: CacheConstants.userName);
+    final orders = _mockOrders();
     final chats = _mockChats();
 
     return Scaffold(
@@ -53,7 +58,9 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Welcome back, Hamada',
+                      userName != null
+                          ? 'Welcome back, $userName'
+                          : 'Welcome back!',
                       style: AppTextStyles.Title,
                     ),
                   ),

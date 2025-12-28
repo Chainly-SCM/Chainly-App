@@ -203,7 +203,7 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                   children: [
                     Text(
                       "All Generated Insights",
-                      style: AppTextStyles.urbanist14Medium(fontSize: 18),
+                      style: AppTextStyles.urbanist18Medium(),
                     ),
                     if (startDate != null || endDate != null)
                       Container(
@@ -287,8 +287,7 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                     child: Center(
                       child: Text(
                         "No insights available",
-                        style: AppTextStyles.urbanist14Medium(
-                          fontSize: 18,
+                        style: AppTextStyles.urbanist18Medium(
                           color: Colors.grey,
                         ),
                       ),
