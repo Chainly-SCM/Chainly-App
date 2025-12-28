@@ -37,8 +37,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
   @override
   void initState() {
     super.initState();
-    // Fetch orders when the screen is initialized
-    // Use addPostFrameCallback to ensure context.read is available
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _loadOrders();
     });
@@ -67,7 +65,6 @@ class _OrdersScreenState extends State<OrdersScreen> {
             SearchFilterRow(
               controller: _searchController,
               onSearchChanged: (value) {
-                // debounce search
                 _debounce?.cancel();
                 _debounce = Timer(const Duration(milliseconds: 500), () {
                   currentPage = 1;
@@ -81,7 +78,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
               },
             ),
             const SizedBox(height: 20),
-            Text("Orders", style: AppTextStyles.urbanist18Bold()),
+            Text("Orders", style: AppTextStyles.body1()),
             // Orders list driven by OrdersCubit
             Expanded(
               child: BlocBuilder<OrdersCubit, OrdersState>(

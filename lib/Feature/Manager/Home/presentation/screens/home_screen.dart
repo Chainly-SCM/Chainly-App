@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _fetchUserName();
+    fetchUserName();
     _loadHomeData();
     _hasAutoLoaded = true;
   }
@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<void> _fetchUserName() async {
+  Future<void> fetchUserName() async {
     final name = CacheHelper.getString(key: CacheConstants.userName);
     setState(() {
       userName = name;

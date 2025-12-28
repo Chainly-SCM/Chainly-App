@@ -1,4 +1,5 @@
 import 'package:chainly/Core/utils/search_widget.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:flutter/material.dart';
 import '../screens/filter_screen.dart';
 
@@ -47,8 +48,8 @@ class SearchFilterRow extends StatelessWidget {
         height: 40,
         width: 40,
         decoration: BoxDecoration(
-          color: Colors.grey.shade200,
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.black50,
+          borderRadius: BorderRadius.circular(16),
         ),
         child: Icon(icon, color: Colors.black),
       ),

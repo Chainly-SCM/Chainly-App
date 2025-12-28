@@ -6,6 +6,16 @@ class AppImages {
   static const String manager = "assets/images/manager.png";
 
   // 📌 Icons
+  static const String searchSVG = "assets/icons/Shared/search.svg";
+  static const String filterSVG = "assets/icons/Shared/filter.svg";
+  static const String leftSVG = "assets/icons/Shared/left.svg";
+  static const String rightSVG = "assets/icons/Shared/right.svg";
+  static const String hashSVG = "assets/icons/Shared/hash.svg";
+  static const String locationSVG = "assets/icons/Shared/location.svg";
+  static const String factorSVG = "assets/icons/Shared/factor.svg";
+  static const String productSVG = "assets/icons/Shared/product.svg";
+  static const String byeSVG = "assets/icons/Shared/bye.svg";
+  ///////
   static const String appleFilled = "assets/icons/apple_filled.png";
   static const String apple = "assets/icons/apple.png";
   static const String company = "assets/icons/company.png";

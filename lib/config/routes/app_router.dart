@@ -415,15 +415,17 @@ class AppRouter {
 
       //=========================== Customer Screens =====================
       case Routes.customerNavBar:
-        return MaterialPageRoute(builder: (_) => const CustomerNavBar());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => OrdersCubit(getIt<OrdersRepository>()),
+            child: const CustomerNavBar(),
+          ),
+        );
       case Routes.customerHome:
         return MaterialPageRoute(builder: (_) => const CustomerHomeScreen());
       case Routes.customerOrders:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => OrdersCubit(getIt<OrdersRepository>()),
-            child: OrdersScreen(userRole: UserRole.customer),
-          ),
+          builder: (_) => OrdersScreen(userRole: UserRole.customer),
         );
       case Routes.customerNotifications:
         return MaterialPageRoute(

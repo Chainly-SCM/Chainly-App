@@ -1,5 +1,8 @@
 import 'package:chainly/Core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class SearchBarWidget extends StatelessWidget {
   final String searchOnText;
@@ -15,15 +18,15 @@ class SearchBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 44,
+      height: 40,
       decoration: BoxDecoration(
-        color: AppColors.textFieldBackground,
-        borderRadius: BorderRadius.circular(14),
+        color: AppColors.black50,
+        borderRadius: BorderRadius.circular(16),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
-          const Icon(Icons.search, color: Colors.grey, size: 20),
+          SvgPicture.asset(AppImages.searchSVG, height: 20, width: 20),
           const SizedBox(width: 8),
           Expanded(
             child: TextField(
@@ -34,6 +37,7 @@ class SearchBarWidget extends StatelessWidget {
               decoration: InputDecoration(
                 border: InputBorder.none,
                 hintText: searchOnText,
+                hintStyle: AppTextStyles.body3(),
               ),
             ),
           ),
