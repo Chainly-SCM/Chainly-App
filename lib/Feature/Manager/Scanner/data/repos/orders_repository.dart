@@ -1,6 +1,6 @@
 // package:chainly/feature/scanner/data/orders_repository.dart
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Scanner/data/models/order_status_model.dart';
 import 'package:chainly/Feature/Manager/Scanner/data/models/create_order_tracking_request.dart';
 import 'package:chainly/Feature/Manager/Scanner/data/models/create_order_tracking_response.dart';

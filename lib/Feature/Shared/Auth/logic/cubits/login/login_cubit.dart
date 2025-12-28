@@ -7,9 +7,9 @@ import 'package:dio/dio.dart';
 import 'dart:async';
 import 'package:chainly/config/cache/cache_const.dart';
 import 'package:chainly/config/cache/cache_helper.dart';
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
 
 part 'login_state.dart';
 

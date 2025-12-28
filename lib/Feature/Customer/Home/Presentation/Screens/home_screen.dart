@@ -1,39 +1,41 @@
 import 'package:chainly/Feature/Shared/widgets/order_card.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/config/cache/cache_const.dart';
-import 'package:chainly/Core/helpers/exports.dart' hide CacheConstants;
-import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
+import 'package:chainly/core/utils/enums.dart';
+import 'package:chainly/Feature/Shared/Orders/presentation/screens/order_details_screen.dart';
+import 'package:flutter_svg/svg.dart';
 
-class CustomerHomeScreen extends StatelessWidget {
+class CustomerHomeScreen extends StatefulWidget {
   const CustomerHomeScreen({super.key});
 
-  List<OrderItem> _mockOrders() {
-    return [
-      OrderItem(
-        id: 1,
-        orderId: 345567,
-        code: 'bd9444eb-9f49-4ec6',
-        lastStatus: 'InTransit',
-        companyName: 'Company’s Name',
-      ),
-      OrderItem(
-        id: 2,
-        orderId: 345568,
-        code: 'bd9444eb-9f49-4ec7',
-        lastStatus: 'InTransit',
-        companyName: 'Company’s Name',
-      ),
-      OrderItem(
-        id: 3,
-        orderId: 345569,
-        code: 'bd9444eb-9f49-4ec8',
-        lastStatus: 'InTransit',
-        companyName: 'Company’s Name',
-      ),
-    ];
+  @override
+  State<CustomerHomeScreen> createState() => _CustomerHomeScreenState();
+}
+
+class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+  String? userName;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<OrdersCubit>().getAllOrders(
+      userRole: UserRole.customer,
+      status: 'InTransit',
+    );
   }
 
-  // messages chatbot مؤقته
+  Future<void> fetchUserName() async {
+    final name = CacheHelper.getString(key: CacheConstants.userName);
+    setState(() {
+      userName = name;
+    });
+  }
+
   List<String> _mockChats() {
     return [
       'Quia inventore qui autem debitis dolor suscipit quae.',
@@ -41,156 +43,183 @@ class CustomerHomeScreen extends StatelessWidget {
     ];
   }
 
+  _loadHomeData() {
+    context.read<OrdersCubit>().getAllOrders(
+      userRole: UserRole.customer,
+      status: 'InTransit',
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final userName = CacheHelper.getString(key: CacheConstants.userName);
-    final orders = _mockOrders();
     final chats = _mockChats();
 
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          child: ListView(
-            children: [
-              const SizedBox(height: 16),
+    return RefreshIndicator(
+      displacement: 50,
+      backgroundColor: AppColors.primary,
 
-              const SizedBox(height: 12),
+      color: AppColors.white,
+      onRefresh: () async {
+        _loadHomeData();
+      },
 
-              // Header
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      userName != null
-                          ? 'Welcome back, $userName'
-                          : 'Welcome back!',
-                      style: AppTextStyles.Title,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 18),
+            child: ListView(
+              children: [
+                verticalSpace(16),
+                Row(
+                  children: [
+                    Text('Welcome back, ', style: AppTextStyles.fontH1()),
+                    Text(userName ?? '', style: AppTextStyles.fontH1()),
+                    SvgPicture.asset(
+                      "assets/icons/Shared/bye.svg",
+                      width: 24,
+                      height: 24,
                     ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 18),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Your active orders',
-                    style: AppTextStyles.urbanist16SemiBold(),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.pushNamed(context, '/customer/orders');
-                    },
-                    child: Text(
-                      'see all',
-                      style: AppTextStyles.urbanist14Regular().copyWith(
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 12),
-
-              Column(
-                children: orders.map((order) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: OrderCard(
-                      order: order,
-                      // Customer opens track/details screen — no bloc here
+                  ],
+                ),
+                verticalSpace(24),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Your active orders', style: AppTextStyles.body1()),
+                    GestureDetector(
                       onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          '/customer/track',
-                          arguments: order,
-                        );
+                        Navigator.pushNamed(context, Routes.customerOrders);
                       },
-                      showCompany: true,
-                      showCode: false,
-                      showFullCode: false,
-                      padding: const EdgeInsets.all(12),
-                    ),
-                  );
-                }).toList(),
-              ),
-
-              const SizedBox(height: 20),
-
-              // Recent chats header
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Recent chats',
-                    style: AppTextStyles.urbanist16SemiBold(),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.pushNamed(context, '/customer/chats');
-                    },
-                    child: Text(
-                      'see all',
-                      style: AppTextStyles.urbanist14Regular().copyWith(
-                        color: Colors.grey,
+                      child: Text(
+                        'see all',
+                        style: AppTextStyles.body3(color: AppColors.black700),
                       ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
+                verticalSpace(16),
 
-              const SizedBox(height: 12),
-
-              Column(
-                children: chats.map((text) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 14,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFDAF1EE),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Image(
-                              image: AssetImage(AppImages.ai),
-                              width: 20,
-                              height: 20,
-                            ),
+                BlocBuilder<OrdersCubit, OrdersState>(
+                  builder: (context, state) {
+                    if (state is OrdersLoading) {
+                      return centeredCupertinoLoader();
+                    } else if (state is OrdersError) {
+                      return Center(child: Text(state.message));
+                    } else if (state is OrdersLoaded) {
+                      final orders = state.ordersResponse.items
+                          .where(
+                            (order) =>
+                                order.lastStatus.toLowerCase() == 'intransit',
+                          )
+                          .toList();
+                      if (orders.isEmpty) {
+                        return Center(
+                          child: Text(
+                            'No active orders',
+                            style: AppTextStyles.body1(),
                           ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              text,
-                              style: AppTextStyles.urbanist14Regular(),
+                        );
+                      }
+                      return Column(
+                        children: orders.map((order) {
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: OrderCard(
+                              order: order,
+                              userRole: UserRole.customer,
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => OrderDetailsScreen(
+                                      order: order,
+                                      userRole: UserRole.customer,
+                                    ),
+                                  ),
+                                );
+                              },
+                              showCompany: true,
+                              showCode: false,
+                              showFullCode: false,
+                              padding: const EdgeInsets.all(12),
                             ),
-                          ),
-                        ],
+                          );
+                        }).toList(),
+                      );
+                    }
+                    return const SizedBox.shrink();
+                  },
+                ),
+
+                verticalSpace(20),
+
+                // Recent chats header
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('Recent chats', style: AppTextStyles.body1()),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pushNamed(context, '/customer/chats');
+                      },
+                      child: Text(
+                        'see all',
+                        style: AppTextStyles.body3(color: AppColors.black700),
                       ),
                     ),
-                  );
-                }).toList(),
-              ),
+                  ],
+                ),
 
-              const SizedBox(height: 120),
-            ],
+                verticalSpace(16),
+
+                Column(
+                  children: chats.map((text) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 14,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFDAF1EE),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Image(
+                                image: AssetImage(AppImages.ai),
+                                width: 20,
+                                height: 20,
+                              ),
+                            ),
+                            horizontalSpace(12),
+                            Expanded(
+                              child: Text(
+                                text,
+                                style: AppTextStyles.body3(
+                                  color: AppColors.black600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+
+                const SizedBox(height: 120),
+              ],
+            ),
           ),
         ),
       ),

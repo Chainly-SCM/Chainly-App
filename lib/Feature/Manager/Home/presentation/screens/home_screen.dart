@@ -1,8 +1,8 @@
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart' hide CacheConstants;
+import 'package:chainly/core/helpers/exports.dart' hide CacheConstants;
 import 'package:chainly/config/cache/cache_const.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/Feature/Manager/Home/logic/insights_cubit.dart/insights_cubit.dart';
@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _fetchUserName();
+    fetchUserName();
     _loadHomeData();
     _hasAutoLoaded = true;
   }
@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<void> _fetchUserName() async {
+  Future<void> fetchUserName() async {
     final name = CacheHelper.getString(key: CacheConstants.userName);
     setState(() {
       userName = name;

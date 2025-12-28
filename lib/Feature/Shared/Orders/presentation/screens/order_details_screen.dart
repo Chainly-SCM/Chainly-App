@@ -1,17 +1,22 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/helpers/exports.dart' hide AppColors;
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/di/dependency_injection.dart' hide getIt;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/order_tracking_cubit.dart';
-import 'package:chainly/Core/utils/location_viewer_screen.dart';
-import 'package:chainly/Core/utils/enums.dart';
+import 'package:chainly/core/utils/location_viewer_screen.dart';
+import 'package:chainly/core/utils/enums.dart';
 
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/expandable_location.dart';
+
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/info_field.dart';
+import 'package:chainly/Feature/Customer/Orders/presentation/widgets/simple_tracking_item.dart';
+import 'package:flutter_svg/svg.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   final OrderItem order;
@@ -34,85 +39,45 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    // trackings will be loaded by the cubit when the BlocProvider is created in build
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 40),
-            // Header with optional Edit button
+            verticalSpace(50),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade200,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(Icons.arrow_back, color: Colors.black),
-                  ),
-                ),
-                Text('Order Details', style: AppTextStyles.urbanist18Bold()),
-                if (widget.userRole == UserRole.manager)
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade200,
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.edit,
-                      color: Colors.black,
-                      size: 20,
-                    ),
-                  )
-                else
-                  const SizedBox(
-                    width: 40,
-                  ), // Placeholder to balance the header
-              ],
+              children: [BackScreenHeader(context, text: 'Order Details')],
             ),
 
-            const SizedBox(height: 16),
+            verticalSpace(20),
 
             // Order Info Section
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(16),
+                color: AppColors.black50,
+                borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Image.asset(
-                        AppImages.order,
-                        width: 24,
-                        height: 24,
-                        color: Colors.black54,
-                      ),
-                      const SizedBox(width: 8),
-                      const Text(
+                      SvgPicture.asset(AppImages.productSVG),
+                      horizontalSpace(10),
+                      Text(
                         'Order Information',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15,
-                        ),
+                        style: AppTextStyles.body3(color: AppColors.black800),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 12),
+                  verticalSpace(10),
                   // Field 1: Order ID (Manager) or Company Name (Customer)
                   if (widget.userRole == UserRole.manager)
                     InfoField(text: widget.order.orderId.toString())
@@ -123,7 +88,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       imageColor: Colors.grey,
                     ),
 
-                  const SizedBox(height: 12),
+                  verticalSpace(2),
 
                   // Field 2: Public Code
                   InfoField(
@@ -135,18 +100,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ],
               ),
             ),
-
-            const SizedBox(height: 24),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                'Tracking',
-                style: AppTextStyles.urbanist12Medium(color: AppColors.black),
-              ),
+            verticalSpace(24),
+            //<<<<<<<<<<<<<<<<<<<<<<<<< Tracking section >>>>>>>>>>>>>>>>>>>>>>>>>>
+            Text(
+              'Tracking',
+              style: AppTextStyles.body1(color: AppColors.black900),
             ),
-            const SizedBox(height: 16),
+            verticalSpace(15),
 
-            // trackings handled by cubit
             Expanded(
               child: BlocProvider(
                 create: (_) => getIt<OrderTrackingCubit>(),
@@ -184,8 +145,20 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       }
 
                       return ListView(
+                        padding: EdgeInsets.zero,
                         children: items.map((t) {
-                          // Build fields based on role
+                          // For customers: show simple tracking item
+                          if (widget.userRole == UserRole.customer) {
+                            return SimpleTrackingItem(
+                              location: t.location.isNotEmpty
+                                  ? t.location
+                                  : 'User\'s Location',
+                              date: t.timestamp,
+                              status: t.status,
+                            );
+                          }
+
+                          // For managers: show expandable location with details
                           List<Widget> fields = [
                             InfoField(text: t.timestamp, image: AppImages.date),
                             const SizedBox(height: 8),
@@ -195,17 +168,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                   'Unknown',
                               image: AppImages.face,
                             ),
+                            const SizedBox(height: 8),
+                            InfoField(
+                              text: t.notes ?? 'No notes',
+                              image: AppImages.notes,
+                            ),
                           ];
-
-                          if (widget.userRole == UserRole.manager) {
-                            fields.addAll([
-                              const SizedBox(height: 8),
-                              InfoField(
-                                text: t.notes ?? 'No notes',
-                                image: AppImages.notes,
-                              ),
-                            ]);
-                          }
 
                           return ExpandableLocation(
                             title: t.location.isNotEmpty

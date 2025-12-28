@@ -1,13 +1,13 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/format_date.dart';
-import 'package:chainly/Core/utils/screen_header.dart';
+import 'package:chainly/core/helpers/format_date.dart';
+import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/Feature/Manager/Detection/Real_time/Presentation/real_time_dashboard_screen.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/screens/filter_screen.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/screens/product_line_screen.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 class DetectionScreen extends StatefulWidget {
   const DetectionScreen({super.key});

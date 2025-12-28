@@ -36,13 +36,9 @@ class ChatMessageHandler {
     Function(Map<String, String>) addMessage,
   ) {
     final codeStr = message.trim();
-    if (!_isValidOrderCode(codeStr)) {
-      print("🤖 [ChatMessageHandler] Invalid order code: $message");
-      addMessage({
-        "role": "bot",
-        "text":
-            "❌ Please enter a valid order ID (letters and numbers allowed). For example: 12345 or AB12CD",
-      });
+    if (codeStr.isEmpty) {
+      print("🤖 [ChatMessageHandler] Empty order code");
+      addMessage({"role": "bot", "text": "Please enter a valid order ID."});
       setContext(null); // Reset context on error
     } else {
       print("🤖 [ChatMessageHandler] Tracking order for code: $codeStr");

@@ -1,5 +1,5 @@
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
 import 'package:dio/dio.dart';
 

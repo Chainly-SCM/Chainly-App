@@ -1,5 +1,5 @@
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import '../widgets/supply_info_header.dart';
 import '../widgets/suppliers_card.dart';

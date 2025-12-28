@@ -1,7 +1,7 @@
 // personal_info_validator.dart
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/Core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
 
 class PersonalInfoValidator {
   static bool validate({

@@ -1,9 +1,9 @@
-import 'package:chainly/Core/networking/api_error.dart';
-import 'package:chainly/Core/networking/api_exceptions.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/otp/otp_request.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/otp/otp_response.dart';
 import 'package:dio/dio.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 
 class OtpRepo {
   final ApiService apiService;

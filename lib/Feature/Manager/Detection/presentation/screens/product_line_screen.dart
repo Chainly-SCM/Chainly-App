@@ -1,9 +1,9 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/back_screen_header.dart';
-import 'package:chainly/Core/utils/custom_text_field.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/custom_text_field.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/product_line/product_line_cubit.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';

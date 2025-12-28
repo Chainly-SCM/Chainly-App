@@ -1,7 +1,7 @@
 
 
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Home/data/models/insights/insights_model.dart';
 import 'package:dio/dio.dart';
 

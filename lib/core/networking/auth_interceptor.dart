@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:chainly/Config/token_storage.dart';
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:dio/dio.dart';
 
 /// Dio interceptor that adds Authorization header and handles token refresh.

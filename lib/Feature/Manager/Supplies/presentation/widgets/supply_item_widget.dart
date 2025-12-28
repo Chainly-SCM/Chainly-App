@@ -1,5 +1,5 @@
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Supplies/data/models/materials/material_item.dart';
 
 class SupplyItemWidget extends StatelessWidget {

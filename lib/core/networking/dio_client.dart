@@ -1,6 +1,6 @@
-import 'package:chainly/Core/helpers/token_helper.dart';
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/auth_interceptor.dart';
+import 'package:chainly/core/helpers/token_helper.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/auth_interceptor.dart';
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 

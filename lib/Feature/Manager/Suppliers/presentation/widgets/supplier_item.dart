@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/screens/SupplierInfo.dart';
 
 class SupplierItem extends StatelessWidget {

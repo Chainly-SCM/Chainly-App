@@ -1,6 +1,6 @@
 import 'package:camera/camera.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/video_analysis_repo.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';

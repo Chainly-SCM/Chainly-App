@@ -1,6 +1,6 @@
 import 'package:chainly/Config/token_storage.dart';
-import 'package:chainly/Core/networking/api_service.dart';
-import 'package:chainly/Core/networking/dio_client.dart';
+import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/core/networking/dio_client.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/forget_password_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/login_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/logout_repo.dart';

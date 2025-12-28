@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/app_pagination_widget.dart';
-import 'package:chainly/Core/utils/back_screen_header.dart';
-import 'package:chainly/Core/utils/search_widget.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/demand_item.dart';
@@ -20,6 +20,8 @@ class AllRisingDemandsScreen extends StatefulWidget {
 class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
   int currentPage = 1;
   int totalPages = 1;
+  int totalCount = 0;
+  final int pageSize = 10;
   final TextEditingController _searchController = TextEditingController();
   Timer? _debounce;
 
@@ -35,7 +37,7 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
     }
     context.read<ForecastingCubit>().getAllProducts(
       pageNumber: currentPage,
-      pageSize: 10,
+      pageSize: pageSize,
       search: _searchController.text,
     );
   }
@@ -70,13 +72,17 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
             final newPage = state.productsResponse.pageNumber > 0
                 ? state.productsResponse.pageNumber
                 : currentPage;
+            final newCount = state.productsResponse.totalCount;
 
-            if (newTotal != totalPages || newPage != currentPage) {
+            if (newTotal != totalPages ||
+                newPage != currentPage ||
+                newCount != totalCount) {
               WidgetsBinding.instance.addPostFrameCallback((_) {
                 if (mounted) {
                   setState(() {
                     totalPages = newTotal;
                     currentPage = newPage;
+                    totalCount = newCount;
                   });
                 }
               });
@@ -144,6 +150,8 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
                   AppPagination(
                     currentPage: currentPage,
                     totalPages: displayTotalPages,
+                    totalCount: totalCount,
+                    pageSize: pageSize,
                     onPageChanged: (page) {
                       setState(() => currentPage = page);
                       _loadProducts();

@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/show_custom_dialog.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/back_screen_header.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';

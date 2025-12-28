@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'package:chainly/Core/Theme/app_colors.dart';
-import 'package:chainly/Core/Theme/app_images.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_images.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 

@@ -1,7 +1,7 @@
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/validate_otp_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/otp/otp_request.dart';
 import 'package:dio/dio.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 part 'otp_state.dart';
 
 class OtpCubit extends Cubit<OtpState> {

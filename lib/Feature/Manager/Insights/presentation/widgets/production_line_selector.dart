@@ -1,6 +1,6 @@
 // widgets/production_line_selector.dart
-import 'package:chainly/Core/Theme/app_colors.dart';
-import 'package:chainly/Core/Theme/app_text_styles.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
 import 'package:flutter/material.dart';
 

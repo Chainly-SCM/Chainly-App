@@ -1,4 +1,4 @@
-import 'package:chainly/Core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_error.dart';
 import 'package:dio/dio.dart';
 
 class ApiExceptions {
@@ -50,16 +50,38 @@ class ApiExceptions {
     switch (error.type) {
       case DioExceptionType.connectionTimeout:
         return ApiError(
-          message: "Connection timeout. Please check your internet connection",
+          message: "Connection timeout. Please check your internet connection.",
         );
       case DioExceptionType.sendTimeout:
-        return ApiError(message: "Request timeout. Please try again");
-      case DioExceptionType.receiveTimeout:
-        return ApiError(message: "Response timeout. Please try again");
-      default:
         return ApiError(
-          message: "An unexpected error occurred. Please try again",
+          message: "Request send timeout. Please try again later.",
         );
+      case DioExceptionType.receiveTimeout:
+        return ApiError(
+          message: "Response receive timeout. Please try again later.",
+        );
+      case DioExceptionType.connectionError:
+        return ApiError(
+          message:
+              "No internet connection. Please check your Wi-Fi or mobile data.",
+        );
+      case DioExceptionType.badCertificate:
+        return ApiError(
+          message: "Security certificate error. Please contact support.",
+        );
+      case DioExceptionType.cancel:
+        return ApiError(message: "Request was cancelled.");
+      case DioExceptionType.unknown:
+        if (error.error != null &&
+            error.error.toString().contains('SocketException')) {
+          return ApiError(
+            message:
+                "No internet connection. Please check your Wi-Fi or mobile data.",
+          );
+        }
+        return ApiError(message: defaultMessage);
+      default:
+        return ApiError(message: defaultMessage);
     }
   }
 }

@@ -1,7 +1,7 @@
 // personal_info_form.dart
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/Theme/app_images.dart';
-import 'package:chainly/Core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/widgets/personal_info_fields.dart';
 import 'package:flutter/material.dart';

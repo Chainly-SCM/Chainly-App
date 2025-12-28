@@ -1,5 +1,5 @@
 import 'package:chainly/Config/token_storage.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Customer/Home/Presentation/Screens/home_screen.dart';
 import 'package:chainly/Feature/Customer/Notifications/presentation/screens/customer_notifications_screen.dart';
 import 'package:chainly/Feature/Customer/Notifications/presentation/screens/customer_notifications_screen.dart';
@@ -56,7 +56,7 @@ import 'package:chainly/Feature/Shared/Onboarding/onboarding.dart';
 import 'package:chainly/Feature/Manager/Orders/data/repos/orders_repo.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
 import 'package:chainly/Feature/Shared/Orders/presentation/screens/orders_screen.dart';
-import 'package:chainly/Core/utils/enums.dart';
+import 'package:chainly/core/utils/enums.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/add_order_button.dart';
 
 class AppRouter {
@@ -415,15 +415,17 @@ class AppRouter {
 
       //=========================== Customer Screens =====================
       case Routes.customerNavBar:
-        return MaterialPageRoute(builder: (_) => const CustomerNavBar());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => OrdersCubit(getIt<OrdersRepository>()),
+            child: const CustomerNavBar(),
+          ),
+        );
       case Routes.customerHome:
         return MaterialPageRoute(builder: (_) => const CustomerHomeScreen());
       case Routes.customerOrders:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => OrdersCubit(getIt<OrdersRepository>()),
-            child: OrdersScreen(userRole: UserRole.customer),
-          ),
+          builder: (_) => OrdersScreen(userRole: UserRole.customer),
         );
       case Routes.customerNotifications:
         return MaterialPageRoute(

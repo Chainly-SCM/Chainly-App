@@ -1,13 +1,13 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/helpers/exports.dart' hide AppColors;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:dio/dio.dart';
 import 'dart:convert';
-import 'package:chainly/Core/di/dependency_injection.dart';
-import 'package:chainly/Core/networking/api_service.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/di/dependency_injection.dart' hide getIt;
+import 'package:chainly/core/networking/api_service.dart' hide ApiService;
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 /// Helper function to pick an Excel sheet and upload it to Orders/import.
 /// Shows progress and a dialog with the server `message` field.

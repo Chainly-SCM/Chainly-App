@@ -1,17 +1,17 @@
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/Theme/app_text_styles.dart';
-import 'package:chainly/Core/helpers/show_custom_dialog.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/back_screen_header.dart';
-import 'package:chainly/Core/utils/custom_password_field.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/custom_password_field.dart';
 // custom_text_field not needed: email is passed from previous screen
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Profile/data/datasources/profile_local_datasource.dart';
 import 'package:chainly/Feature/Shared/Profile/data/datasources/profile_remote_datasource.dart';
 import 'package:chainly/Feature/Shared/Profile/data/repositories/profile_repository.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/cubit/change_password_cubit.dart';
-import 'package:chainly/Core/networking/api_service.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

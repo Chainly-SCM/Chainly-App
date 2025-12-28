@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 
 class AnalysisProgress extends StatelessWidget {
   final double progress; 

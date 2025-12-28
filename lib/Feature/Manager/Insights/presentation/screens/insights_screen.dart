@@ -1,6 +1,6 @@
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/back_screen_header.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Manager/Insights/data/models/report_summary_model.dart';
 import 'package:chainly/Feature/Manager/Insights/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
@@ -13,7 +13,7 @@ import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/prod
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 class InsightsScreen extends StatefulWidget {
   final int? productionLineId;

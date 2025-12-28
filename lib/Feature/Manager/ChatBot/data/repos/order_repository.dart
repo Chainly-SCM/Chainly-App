@@ -1,6 +1,8 @@
 // repos/report_summary_repo.dart
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:dio/dio.dart';
 
 class OrderRepository {
@@ -23,15 +25,9 @@ class OrderRepository {
         return response.data?.toString() ?? 'No response available';
       }
     } on DioException catch (e) {
-      String errorMessage;
-      if (e.response?.data is String) {
-        errorMessage = e.response?.data ?? 'Failed to track order';
-      } else if (e.response?.data is Map<String, dynamic>) {
-        errorMessage = e.response?.data['message'] ?? 'Failed to track order';
-      } else {
-        errorMessage = 'Failed to track order';
-      }
-      throw Exception(errorMessage);
+      throw ApiExceptions.handleError(e);
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 }

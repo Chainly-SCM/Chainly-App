@@ -1,5 +1,5 @@
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/otp/otp_request.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/forget_password/forget_password_cubit.dart';

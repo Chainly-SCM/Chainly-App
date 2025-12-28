@@ -1,3 +1,5 @@
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
 class InfoField extends StatelessWidget {
@@ -21,7 +23,6 @@ class InfoField extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: Colors.grey.shade300),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -42,7 +43,7 @@ class InfoField extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(fontSize: 14, color: Colors.black87),
+              style: AppTextStyles.body3(color: AppColors.black400),
             ),
           ),
         ],

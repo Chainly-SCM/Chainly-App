@@ -1,9 +1,9 @@
 import 'package:chainly/Feature/Shared/Nav_bar/nav_item.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/Core/Theme/app_images.dart';
+import 'package:chainly/core/Theme/app_images.dart' hide AppImages;
 import 'package:chainly/Config/routes/app_router.dart';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 
 class CustomerNavBar extends StatefulWidget {
   const CustomerNavBar({super.key});

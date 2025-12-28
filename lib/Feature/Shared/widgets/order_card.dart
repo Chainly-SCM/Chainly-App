@@ -1,7 +1,10 @@
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
-import 'package:chainly/Core/utils/enums.dart';
+import 'package:chainly/core/utils/enums.dart';
+import 'package:flutter_svg/svg.dart';
 
 class OrderCard extends StatelessWidget {
   final OrderItem order;
@@ -28,42 +31,37 @@ class OrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(20),
       onTap: onTap,
       child: Container(
         padding: padding,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.black100, width: 1),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // Left side: icon + texts
             Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(color: Colors.grey.shade300, width: 1),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: AppColors.black100, width: 1),
                   ),
-                  child: Image.asset(
-                    AppImages.order,
-                    width: 24,
-                    height: 24,
-                    color: Colors.black54,
+                  child: SvgPicture.asset(
+                    AppImages.productSVG,
+                    width: 20,
+                    height: 20,
                   ),
                 ),
-                const SizedBox(width: 12),
+                horizontalSpace(16),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      '#${order.orderId}',
-                      style: AppTextStyles.urbanist16Bold(fontSize: 14),
-                    ),
+                    Text('#${order.orderId}', style: AppTextStyles.body2()),
 
                     // Manager View: Code
                     if (userRole == UserRole.manager && showCode) ...[
@@ -76,9 +74,7 @@ class OrderCard extends StatelessWidget {
                               : (order.code.length > 15
                                     ? '${order.code.substring(0, 15)}...'
                                     : order.code),
-                          style: AppTextStyles.urbanist14Regular().copyWith(
-                            color: Colors.grey.shade600,
-                          ),
+                          style: AppTextStyles.body3(color: AppColors.black400),
                         ),
                       ),
                     ],
@@ -90,9 +86,7 @@ class OrderCard extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         order.companyName ?? '',
-                        style: AppTextStyles.urbanist14Regular().copyWith(
-                          color: Colors.grey.shade600,
-                        ),
+                        style: AppTextStyles.body3(color: AppColors.black400),
                       ),
                     ],
                   ],
@@ -103,7 +97,7 @@ class OrderCard extends StatelessWidget {
             // Right side: status badge + optional trailing actions
             Row(
               children: [
-                _buildStatusBadge(order.lastStatus),
+                buildStatusBadge(order.lastStatus),
                 if (trailingActions != null) ...[
                   const SizedBox(width: 8),
                   ...trailingActions!,
@@ -114,40 +108,5 @@ class OrderCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Widget _buildStatusBadge(String status) {
-    final Map<String, Color> colors = _statusToColors(status);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: colors['bg'],
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Text(
-        status,
-        style: AppTextStyles.urbanist12Medium(
-          color: (colors['text'] ?? Colors.black).withOpacity(0.95),
-        ),
-      ),
-    );
-  }
-
-  Map<String, Color> _statusToColors(String status) {
-    switch (status.toLowerCase()) {
-      case 'delivered':
-        return {'bg': Colors.green.shade100, 'text': Colors.green.shade700};
-      case 'cancelled':
-        return {'bg': Colors.red.shade100, 'text': Colors.red.shade700};
-      case 'pending':
-        return {'bg': Colors.purple.shade100, 'text': Colors.purple.shade700};
-      case 'intransit':
-      case 'in_transit':
-        // UI color like your design (light mint background + teal text)
-        return {'bg': const Color(0xFFD6EFF9), 'text': const Color(0xFF2CA5A9)};
-      default:
-        return {'bg': Colors.grey.shade200, 'text': Colors.black};
-    }
   }
 }

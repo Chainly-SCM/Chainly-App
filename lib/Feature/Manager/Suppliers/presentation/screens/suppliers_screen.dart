@@ -2,15 +2,15 @@ import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supplier_
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/header_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/utils/app_pagination_widget.dart';
-import 'package:chainly/Core/utils/search_widget.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
+import 'package:chainly/core/utils/search_widget.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/add_button.dart';
 import 'package:chainly/Feature/Manager/Suppliers/logic/Suppliers_Cubit/suppliers_cubit.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/repos/suppliers_repo.dart';
-import 'package:chainly/Core/networking/api_service.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
 
 class SuppliersScreen extends StatefulWidget {
   const SuppliersScreen({super.key});
@@ -168,6 +168,8 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                             AppPagination(
                               currentPage: resp.pageNumber,
                               totalPages: resp.totalPages,
+                              totalCount: resp.totalCount,
+                              pageSize: resp.pageSize,
                               onPageChanged: (p) => _loadPage(page: p),
                             ),
                           ],

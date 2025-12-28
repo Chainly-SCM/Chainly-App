@@ -42,6 +42,15 @@ class AppTextStyles {
     );
   }
 
+  static TextStyle fontRegular({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: 'Lufga',
+      fontWeight: FontWeight.w400,
+      fontSize: fontSize?.sp ?? 16.sp,
+    );
+  }
+
   //--------------Urbanist----------------
   static TextStyle body1({Color? color, double? fontSize}) {
     return TextStyle(
