@@ -11,7 +11,9 @@ import 'package:chainly/Core/utils/enums.dart';
 import 'package:chainly/Core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/expandable_location.dart';
+
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/info_field.dart';
+import 'package:chainly/Feature/Customer/Orders/presentation/widgets/simple_tracking_item.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   final OrderItem order;
@@ -50,18 +52,29 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade200,
-                      shape: BoxShape.circle,
+                Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade200,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.arrow_back,
+                          color: Colors.black,
+                        ),
+                      ),
                     ),
-                    child: const Icon(Icons.arrow_back, color: Colors.black),
-                  ),
+                    const SizedBox(width: 12),
+                    Text(
+                      'Order Details',
+                      style: AppTextStyles.urbanist18Bold(),
+                    ),
+                  ],
                 ),
-                Text('Order Details', style: AppTextStyles.urbanist18Bold()),
                 if (widget.userRole == UserRole.manager)
                   Container(
                     padding: const EdgeInsets.all(8),
@@ -74,11 +87,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       color: Colors.black,
                       size: 20,
                     ),
-                  )
-                else
-                  const SizedBox(
-                    width: 40,
-                  ), // Placeholder to balance the header
+                  ),
+                // Placeholder to balance the header
               ],
             ),
 
@@ -106,8 +116,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       const Text(
                         'Order Information',
                         style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 15,
+                          color: Color(0xFF666666),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
@@ -185,7 +196,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                       return ListView(
                         children: items.map((t) {
-                          // Build fields based on role
+                          // For customers: show simple tracking item
+                          if (widget.userRole == UserRole.customer) {
+                            return SimpleTrackingItem(
+                              location: t.location.isNotEmpty
+                                  ? t.location
+                                  : 'User\'s Location',
+                              date: t.timestamp,
+                              status: t.status,
+                            );
+                          }
+
+                          // For managers: show expandable location with details
                           List<Widget> fields = [
                             InfoField(text: t.timestamp, image: AppImages.date),
                             const SizedBox(height: 8),
@@ -195,17 +217,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                   'Unknown',
                               image: AppImages.face,
                             ),
+                            const SizedBox(height: 8),
+                            InfoField(
+                              text: t.notes ?? 'No notes',
+                              image: AppImages.notes,
+                            ),
                           ];
-
-                          if (widget.userRole == UserRole.manager) {
-                            fields.addAll([
-                              const SizedBox(height: 8),
-                              InfoField(
-                                text: t.notes ?? 'No notes',
-                                image: AppImages.notes,
-                              ),
-                            ]);
-                          }
 
                           return ExpandableLocation(
                             title: t.location.isNotEmpty

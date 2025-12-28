@@ -11,16 +11,20 @@ class StatusBadge extends StatelessWidget {
 
     switch (status) {
       case "Delivered":
-        bgColor = Colors.green.shade100;
-        textColor = Colors.green;
+        bgColor = const Color(0xFFDAF1EE);
+        textColor = const Color(0xFF0D7C66);
         break;
       case "Pending":
-        bgColor = Colors.purple.shade100;
-        textColor = Colors.purple;
+        bgColor = const Color(0xFFCBC9FF);
+        textColor = const Color(0xFF5B4FC7);
         break;
       case "InTransit":
-        bgColor = Colors.blue.shade100;
-        textColor = Colors.blue;
+        bgColor = const Color(0xFFD6EFF9);
+        textColor = const Color(0xFF1E88A8);
+        break;
+      case "Cancelled":
+        bgColor = const Color(0xFFFFC6C6);
+        textColor = const Color(0xFFD32F2F);
         break;
       default:
         bgColor = Colors.grey.shade300;
