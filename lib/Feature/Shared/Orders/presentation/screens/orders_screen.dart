@@ -29,6 +29,7 @@ class OrdersScreen extends StatefulWidget {
 class _OrdersScreenState extends State<OrdersScreen> {
   int currentPage = 1;
   int totalPages = 1;
+  int totalCount = 0;
   final int pageSize = 10;
   final TextEditingController _searchController = TextEditingController();
   String? selectedStatus;
@@ -111,6 +112,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                           currentPage = ordersResponse.pageNumber > 0
                               ? ordersResponse.pageNumber
                               : currentPage;
+                          totalCount = ordersResponse.totalCount;
                         });
                       }
                     });
@@ -156,6 +158,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
             AppPagination(
               currentPage: currentPage,
               totalPages: totalPages,
+              totalCount: totalCount,
+              pageSize: pageSize,
               onPageChanged: (page) {
                 setState(() => currentPage = page);
                 _loadOrders();
