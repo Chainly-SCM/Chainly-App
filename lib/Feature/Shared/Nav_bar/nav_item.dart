@@ -39,7 +39,7 @@ class NavItem extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              label.length > 8 ? '${label.substring(0, 8)}...' : label,
+              label,
               style: AppTextStyles.fontTiny().copyWith(
                 color: isSelected
                     ? AppColors.primary

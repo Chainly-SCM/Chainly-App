@@ -82,115 +82,115 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Scaffold(
         backgroundColor: Colors.white,
         endDrawer: const CustomEndDrawer(),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                /// Header
-                const HomeHeader(),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              verticalSpace(30),
 
-                verticalSpace(15),
+              /// Header
+              const HomeHeader(),
 
-                /// Welcome Text
-                Text(
-                  userName != null ? "Welcome $userName," : "Welcome,",
-                  style: AppTextStyles.fontRegular(fontSize: 22),
-                ),
-                Text(
-                  "Ready to manage smarter?",
-                  style: AppTextStyles.fontRegular(fontSize: 22),
-                ),
-                verticalSpace(20),
+              verticalSpace(15),
 
-                /// Insights
-                Text("Today's Insights", style: AppTextStyles.body1Medium()),
-                const SizedBox(height: 12),
-                BlocBuilder<InsightsCubit, InsightsState>(
-                  builder: (context, state) {
-                    if (state is InsightsLoading) {
-                      return centeredCupertinoLoader();
-                    } else if (state is InsightsSuccess) {
-                      return InsightsSection(insights: state.insights);
-                    } else if (state is InsightsFailure) {
-                      return Center(child: Text(state.errorMessage));
-                    }
+              /// Welcome Text
+              Text(
+                userName != null ? "Welcome $userName," : "Welcome,",
+                style: AppTextStyles.fontRegular(fontSize: 22),
+              ),
+              Text(
+                "Ready to manage smarter?",
+                style: AppTextStyles.fontRegular(fontSize: 22),
+              ),
+              verticalSpace(20),
 
-                    // Fallback
-                    return InsightsSection(insights: null);
-                  },
-                ),
-                verticalSpace(20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("Rising Demands", style: AppTextStyles.body1Medium()),
-                    Builder(
-                      builder: (context) {
-                        final cubit = context.read<ForecastingCubit>();
-                        return TextButton(
-                          onPressed: () {
-                            Navigator.pushNamed(
-                              context,
-                              Routes.allrisingDemand,
-                            ).then((_) {
-                              cubit.getTopProducts(3);
-                            });
-                          },
-                          child: Text(
-                            "See All",
-                            style: AppTextStyles.body3Medium(
-                              color: AppColors.black700,
-                            ),
+              /// Insights
+              Text("Today's Insights", style: AppTextStyles.body1Medium()),
+              const SizedBox(height: 12),
+              BlocBuilder<InsightsCubit, InsightsState>(
+                builder: (context, state) {
+                  if (state is InsightsLoading) {
+                    return centeredCupertinoLoader();
+                  } else if (state is InsightsSuccess) {
+                    return InsightsSection(insights: state.insights);
+                  } else if (state is InsightsFailure) {
+                    return Center(child: Text(state.errorMessage));
+                  }
+
+                  // Fallback
+                  return InsightsSection(insights: null);
+                },
+              ),
+              verticalSpace(20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text("Rising Demands", style: AppTextStyles.body1Medium()),
+                  Builder(
+                    builder: (context) {
+                      final cubit = context.read<ForecastingCubit>();
+                      return TextButton(
+                        onPressed: () {
+                          Navigator.pushNamed(
+                            context,
+                            Routes.allrisingDemand,
+                          ).then((_) {
+                            cubit.getTopProducts(3);
+                          });
+                        },
+                        child: Text(
+                          "See All",
+                          style: AppTextStyles.body3Medium(
+                            color: AppColors.black700,
                           ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-                verticalSpace(5),
-
-                /// Rising Demands
-                BlocBuilder<ForecastingCubit, ForecastingState>(
-                  builder: (context, state) {
-                    final cubit = context.read<ForecastingCubit>();
-                    final products = cubit.products;
-
-                    if (state is LoadingProducts && products.isEmpty) {
-                      return centeredCupertinoLoader();
-                    }
-
-                    if (products.isNotEmpty) {
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          verticalSpace(5),
-                          ...products
-                              .take(3)
-                              .map(
-                                (p) => DemandItem(
-                                  title: p.name,
-                                  stock: "In-Stock: ${p.stock}",
-                                  productId: p.id.toString(),
-                                  onTap: () =>
-                                      cubit.predictOneProduct(p.id.toString()),
-                                ),
-                              ),
-                          verticalSpace(70),
-                        ],
+                        ),
                       );
-                    }
+                    },
+                  ),
+                ],
+              ),
+              verticalSpace(5),
 
-                    if (state is ProductsError) {
-                      return Center(child: Text(state.message));
-                    }
+              /// Rising Demands
+              BlocBuilder<ForecastingCubit, ForecastingState>(
+                builder: (context, state) {
+                  final cubit = context.read<ForecastingCubit>();
+                  final products = cubit.products;
 
-                    return const SizedBox.shrink();
-                  },
-                ),
-              ],
-            ),
+                  if (state is LoadingProducts && products.isEmpty) {
+                    return centeredCupertinoLoader();
+                  }
+
+                  if (products.isNotEmpty) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        verticalSpace(5),
+                        ...products
+                            .take(3)
+                            .map(
+                              (p) => DemandItem(
+                                title: p.name,
+                                stock: "In-Stock: ${p.stock}",
+                                productId: p.id.toString(),
+                                onTap: () =>
+                                    cubit.predictOneProduct(p.id.toString()),
+                              ),
+                            ),
+                        verticalSpace(70),
+                      ],
+                    );
+                  }
+
+                  if (state is ProductsError) {
+                    return Center(child: Text(state.message));
+                  }
+
+                  return const SizedBox.shrink();
+                },
+              ),
+            ],
           ),
         ),
       ),

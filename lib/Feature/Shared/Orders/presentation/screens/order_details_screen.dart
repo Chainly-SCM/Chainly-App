@@ -48,12 +48,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+
           children: [
-            verticalSpace(50),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [BackScreenHeader(context, text: 'Order Details')],
-            ),
+            verticalSpace(30),
+            BackScreenHeader(context, text: 'Order Details'),
 
             verticalSpace(20),
 

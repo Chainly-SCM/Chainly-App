@@ -3,6 +3,7 @@ import 'package:chainly/Config/token_storage.dart';
 import 'package:chainly/Config/cache/cache_helper.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/Feature/Shared/Auth/utils/logout_handler.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:gap/gap.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart'
     as ShowCustomDialog;
@@ -26,17 +27,13 @@ class CustomEndDrawer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // 🔹 Header
-          const DrawerHeader(
+          DrawerHeader(
             decoration: BoxDecoration(color: Color(0xffD9F0EB)),
             child: Align(
               alignment: Alignment.bottomLeft,
               child: Text(
                 "More",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black87,
-                ),
+                style: AppTextStyles.body1Medium(color: AppColors.turquoise500),
               ),
             ),
           ),
@@ -87,7 +84,7 @@ class CustomEndDrawer extends StatelessWidget {
       leading: Icon(icon, color: Colors.teal),
       title: Text(
         title,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        style: AppTextStyles.body3Medium(color: AppColors.black600),
       ),
       onTap: onTap,
     );

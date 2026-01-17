@@ -13,7 +13,6 @@ import 'package:chainly/Feature/Manager/Suppliers/data/repos/suppliers_repo.dart
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 
-
 class SupplierInfoScreen extends StatefulWidget {
   final int supplierId;
 
@@ -50,7 +49,7 @@ class _SupplierInfoScreenState extends State<SupplierInfoScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              verticalSpace(10),
+              verticalSpace(30),
               BackScreenHeader(context, text: 'Supplier Information'),
               verticalSpace(20),
               Row(
@@ -68,11 +67,11 @@ class _SupplierInfoScreenState extends State<SupplierInfoScreen> {
               BlocBuilder<SupplierDetailCubit, SupplierDetailState>(
                 builder: (context, state) {
                   if (state is SupplierDetailLoading) {
-                  return Center(
-                        child: CupertinoActivityIndicator(
-                          color: AppColors.primary,
-                        ),
-                      );
+                    return Center(
+                      child: CupertinoActivityIndicator(
+                        color: AppColors.primary,
+                      ),
+                    );
                   }
 
                   if (state is SupplierDetailError) {
@@ -105,14 +104,20 @@ class _SupplierInfoScreenState extends State<SupplierInfoScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.teal.shade50,
+        color: AppColors.turquoise100,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         children: [
           Image.asset(imagePath, height: 14, width: 14),
           const SizedBox(width: 4),
-          Text(label, style: const TextStyle(color: Colors.teal, fontSize: 13)),
+          Text(
+            label,
+            style: AppTextStyles.body3Medium(
+              color: AppColors.turquoise500,
+              fontSize: 14,
+            ),
+          ),
         ],
       ),
     );

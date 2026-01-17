@@ -1,5 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_state.dart';
@@ -37,8 +38,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            verticalSpace(40),
-            ScreenHeader(text: "Scan Your Package"),
+            verticalSpace(30),
+            BackScreenHeader(context, text: "Scan Your Package"),
             const SizedBox(height: 30),
 
             /// Location picker

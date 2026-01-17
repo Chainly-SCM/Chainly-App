@@ -19,7 +19,7 @@ class InsightCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 110,
+      constraints: const BoxConstraints(minHeight: 120),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(20),
@@ -27,6 +27,7 @@ class InsightCard extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Container(
             decoration: const BoxDecoration(
@@ -42,14 +43,19 @@ class InsightCard extends StatelessWidget {
               color: color,
             ),
           ),
-          const Spacer(),
-          Text(
-            value,
-            style: AppTextStyles.body1Medium(color: AppColors.black500),
-          ),
-          Text(
-            label,
-            style: AppTextStyles.fontTagline(color: AppColors.black600),
+          const SizedBox(height: 10),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                value,
+                style: AppTextStyles.body1Medium(color: AppColors.black500),
+              ),
+              Text(
+                label,
+                style: AppTextStyles.fontTagline(color: AppColors.black600),
+              ),
+            ],
           ),
         ],
       ),

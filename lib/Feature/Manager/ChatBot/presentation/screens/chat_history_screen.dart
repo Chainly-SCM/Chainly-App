@@ -14,7 +14,6 @@ class ChatHistoryScreen extends StatelessWidget {
       child: Scaffold(
         body: Column(
           children: [
-            verticalSpace(50),
             BackScreenHeader(context, text: "Chats History"),
             Expanded(
               child: ChatStorage.sessions.isEmpty

@@ -1,4 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Supplies/logic/supplies_cubit/suppliers_cubit.dart';
 import '../widgets/supply_info_header.dart';
@@ -70,6 +71,7 @@ class _SupplyInfoScreenState extends State<SupplyInfoScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              verticalSpace(10),
               SupplyInfoHeader(
                 title: widget.name,
                 searchCtrl: _searchCtrl,
@@ -133,10 +135,12 @@ class _SupplyInfoScreenState extends State<SupplyInfoScreen> {
                         : [];
 
                     if (data.isEmpty) {
-                      return  Center(
+                      return Center(
                         child: Text(
                           'No Suppliers for this Supply',
-                          style: AppTextStyles.urbanist16Regular(color: AppColors.grey),
+                          style: AppTextStyles.urbanist16Regular(
+                            color: AppColors.grey,
+                          ),
                         ),
                       );
                     }

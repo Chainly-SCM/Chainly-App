@@ -4,7 +4,7 @@ import 'package:chainly/core/helpers/spcaing.dart';
 
 Widget actionCard({required String image, required String text}) {
   return Container(
-    height: 110,
+    // height: 110, // Removed fixed height to avoid overflow
     padding: const EdgeInsets.all(10),
     decoration: BoxDecoration(
       color: Colors.teal.shade50,

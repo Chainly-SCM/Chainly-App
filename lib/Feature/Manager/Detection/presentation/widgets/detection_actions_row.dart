@@ -9,53 +9,56 @@ class DetectionActionsRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      const ProductionLineScreen(isUploadMode: true),
-                ),
-              );
-            },
-            child: actionCard(image: AppImages.upload, text: "Upload Video"),
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Expanded(
+            child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const ProductionLineScreen(isUploadMode: true),
+                  ),
+                );
+              },
+              child: actionCard(image: AppImages.upload, text: "Upload Video"),
+            ),
           ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      const ProductionLineScreen(isUploadMode: false),
-                ),
-              );
-            },
-            child: actionCard(image: AppImages.record, text: "Record Video"),
+          const SizedBox(width: 12),
+          Expanded(
+            child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const ProductionLineScreen(isUploadMode: false),
+                  ),
+                );
+              },
+              child: actionCard(image: AppImages.record, text: "Record Video"),
+            ),
           ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: GestureDetector(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const RealTimeDashboard(),
-                ),
-              );
-            },
-            child: actionCard(image: AppImages.upload, text: "Real-time "),
+          const SizedBox(width: 12),
+          Expanded(
+            child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const RealTimeDashboard(),
+                  ),
+                );
+              },
+              child: actionCard(image: AppImages.upload, text: "Real-time "),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

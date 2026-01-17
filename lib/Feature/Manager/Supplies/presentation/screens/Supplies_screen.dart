@@ -47,7 +47,7 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              verticalSpace(20),
+              verticalSpace(30),
 
               SearchBarWidget(
                 searchOnText: 'Search Supplies...',

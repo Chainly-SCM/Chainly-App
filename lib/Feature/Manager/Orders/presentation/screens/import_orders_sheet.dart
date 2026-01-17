@@ -18,7 +18,7 @@ class ImportingOrderSheetScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          verticalSpace(50),
+          verticalSpace(30),
           BackScreenHeader(context, text: "Import Order Sheet"),
           verticalSpace(20),
           CustomTile(
@@ -37,7 +37,7 @@ class ImportingOrderSheetScreen extends StatelessWidget {
           verticalSpace(20),
           CustomButton(
             text: "Import Sheet",
-            
+
             onPressed: () {
               pickAndUploadFile(context);
             },

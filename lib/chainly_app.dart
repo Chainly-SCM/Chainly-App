@@ -16,9 +16,7 @@ class ChainlyApp extends StatelessWidget {
         theme: ThemeData(scaffoldBackgroundColor: AppColors.background),
         onGenerateRoute: AppRouter().generateRoute,
         initialRoute: Routes.onboarding,
-        builder: (context, child) {
-          return SafeArea(top: true, bottom: false, child: child!);
-        },
+        
         // Add fallback route in case of navigation issues
         onUnknownRoute: (settings) {
           return MaterialPageRoute(

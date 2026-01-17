@@ -97,7 +97,7 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                verticalSpace(50),
+                verticalSpace(30),
                 CustomBackScreenWithSearch(
                   title: "All Rising Demands",
                   searchHintText: "Search products...",
