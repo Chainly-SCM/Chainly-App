@@ -13,7 +13,6 @@ import 'package:chainly/Feature/Manager/Suppliers/data/repos/suppliers_repo.dart
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 
-
 class SupplierInfoScreen extends StatefulWidget {
   final int supplierId;
 
@@ -45,56 +44,57 @@ class _SupplierInfoScreenState extends State<SupplierInfoScreen> {
     return BlocProvider.value(
       value: cubit,
       child: Scaffold(
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 20),
-              BackScreenHeader(context, text: 'Supplier Information'),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  buildOutlinedButtonWithImage(
-                    AppImages.Facility,
-                    "Weaving & dyeing plant",
-                  ),
-                  horizontalSpace(10),
-                  buildOutlinedButtonWithImage(AppImages.sector, "Textiles"),
-                ],
-              ),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BackScreenHeader(context, text: 'Supplier Information'),
+                verticalSpace(20),
+                Row(
+                  children: [
+                    buildOutlinedButtonWithImage(
+                      AppImages.Facility,
+                      "Weaving & dyeing plant",
+                    ),
+                    horizontalSpace(10),
+                    buildOutlinedButtonWithImage(AppImages.sector, "Textiles"),
+                  ],
+                ),
 
-              const SizedBox(height: 20),
-              BlocBuilder<SupplierDetailCubit, SupplierDetailState>(
-                builder: (context, state) {
-                  if (state is SupplierDetailLoading) {
-                  return Center(
+                const SizedBox(height: 20),
+                BlocBuilder<SupplierDetailCubit, SupplierDetailState>(
+                  builder: (context, state) {
+                    if (state is SupplierDetailLoading) {
+                      return Center(
                         child: CupertinoActivityIndicator(
                           color: AppColors.primary,
                         ),
                       );
-                  }
+                    }
 
-                  if (state is SupplierDetailError) {
-                    return Center(child: Text('Error: ${state.message}'));
-                  }
+                    if (state is SupplierDetailError) {
+                      return Center(child: Text('Error: ${state.message}'));
+                    }
 
-                  if (state is SupplierDetailLoaded) {
-                    final s = state.supplier;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SupplierInfoWidget(detail: s),
-                        const SizedBox(height: 20),
-                        SuppliesCarbonCard(),
-                      ],
-                    );
-                  }
+                    if (state is SupplierDetailLoaded) {
+                      final s = state.supplier;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SupplierInfoWidget(detail: s),
+                          const SizedBox(height: 20),
+                          SuppliesCarbonCard(),
+                        ],
+                      );
+                    }
 
-                  return const SizedBox.shrink();
-                },
-              ),
-            ],
+                    return const SizedBox.shrink();
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -105,14 +105,20 @@ class _SupplierInfoScreenState extends State<SupplierInfoScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.teal.shade50,
+        color: AppColors.turquoise100,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
         children: [
           Image.asset(imagePath, height: 14, width: 14),
           const SizedBox(width: 4),
-          Text(label, style: const TextStyle(color: Colors.teal, fontSize: 13)),
+          Text(
+            label,
+            style: AppTextStyles.body3Medium(
+              color: AppColors.turquoise500,
+              fontSize: 14,
+            ),
+          ),
         ],
       ),
     );

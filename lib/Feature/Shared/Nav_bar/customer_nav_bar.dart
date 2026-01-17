@@ -137,7 +137,7 @@ class _CustomerNavBarState extends State<CustomerNavBar> {
                               onTap: () => _onItemTapped(2),
                             ),
                             NavItem(
-                              imagePath: AppImages.name,
+                              imagePath: AppImages.person,
                               label: "Profile",
                               isSelected: _selectedIndex == 3,
                               onTap: () => _onItemTapped(3),

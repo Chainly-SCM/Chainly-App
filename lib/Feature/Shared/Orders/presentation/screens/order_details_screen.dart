@@ -44,171 +44,173 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            verticalSpace(50),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [BackScreenHeader(context, text: 'Order Details')],
-            ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
 
-            verticalSpace(20),
+            children: [
+              BackScreenHeader(context, text: 'Order Details'),
 
-            // Order Info Section
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppColors.black50,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      SvgPicture.asset(AppImages.productSVG),
-                      horizontalSpace(10),
-                      Text(
-                        'Order Information',
-                        style: AppTextStyles.body3(color: AppColors.black800),
-                      ),
-                    ],
-                  ),
-                  verticalSpace(10),
-                  // Field 1: Order ID (Manager) or Company Name (Customer)
-                  if (widget.userRole == UserRole.manager)
-                    InfoField(text: widget.order.orderId.toString())
-                  else
-                    InfoField(
-                      text: widget.order.companyName ?? 'N/A',
-                      image: AppImages.Facility,
-                      imageColor: Colors.grey,
+              verticalSpace(20),
+
+              // Order Info Section
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppColors.black50,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        SvgPicture.asset(AppImages.productSVG),
+                        horizontalSpace(10),
+                        Text(
+                          'Order Information',
+                          style: AppTextStyles.body3(color: AppColors.black800),
+                        ),
+                      ],
                     ),
+                    verticalSpace(10),
+                    // Field 1: Order ID (Manager) or Company Name (Customer)
+                    if (widget.userRole == UserRole.manager)
+                      InfoField(text: widget.order.orderId.toString())
+                    else
+                      InfoField(
+                        text: widget.order.companyName ?? 'N/A',
+                        image: AppImages.Facility,
+                        imageColor: Colors.grey,
+                      ),
 
-                  verticalSpace(2),
+                    verticalSpace(2),
 
-                  // Field 2: Public Code
-                  InfoField(
-                    text: widget.order.code.isNotEmpty
-                        ? widget.order.code
-                        : 'N/A',
-                    icon: Icons.tag, // Added icon for code
-                  ),
-                ],
-              ),
-            ),
-            verticalSpace(24),
-            //<<<<<<<<<<<<<<<<<<<<<<<<< Tracking section >>>>>>>>>>>>>>>>>>>>>>>>>>
-            Text(
-              'Tracking',
-              style: AppTextStyles.body1(color: AppColors.black900),
-            ),
-            verticalSpace(15),
-
-            Expanded(
-              child: BlocProvider(
-                create: (_) => getIt<OrderTrackingCubit>(),
-                child: BlocBuilder<OrderTrackingCubit, OrderTrackingState>(
-                  builder: (context, state) {
-                    // request trackings once after first build so provider creation doesn't throw
-                    WidgetsBinding.instance.addPostFrameCallback((_) {
-                      if (!_trackingsRequested) {
-                        _trackingsRequested = true;
-                        context.read<OrderTrackingCubit>().fetchTrackings(
-                          widget.order.orderId,
-                          userRole: widget.userRole,
-                        );
-                      }
-                    });
-                    if (state is OrderTrackingLoading) {
-                      return centeredCupertinoLoader();
-                    }
-
-                    if (state is OrderTrackingError) {
-                      return Center(child: Text(state.message));
-                    }
-
-                    if (state is OrderTrackingLoaded) {
-                      final items = state.items;
-                      if (items.isEmpty) {
-                        // fallback to show the order.lastStatus if no detailed trackings
-                        // We construct a simple view for this case
-                        return ExpandableLocation(
-                          title: 'Current Status',
-                          status: widget.order.lastStatus,
-                          fields: [], // No details
-                          onOpenMap: null,
-                        );
-                      }
-
-                      return ListView(
-                        padding: EdgeInsets.zero,
-                        children: items.map((t) {
-                          // For customers: show simple tracking item
-                          if (widget.userRole == UserRole.customer) {
-                            return SimpleTrackingItem(
-                              location: t.location.isNotEmpty
-                                  ? t.location
-                                  : 'User\'s Location',
-                              date: t.timestamp,
-                              status: t.status,
-                            );
-                          }
-
-                          // For managers: show expandable location with details
-                          List<Widget> fields = [
-                            InfoField(text: t.timestamp, image: AppImages.date),
-                            const SizedBox(height: 8),
-                            InfoField(
-                              text:
-                                  t.updatedBy?['fullName']?.toString() ??
-                                  'Unknown',
-                              image: AppImages.face,
-                            ),
-                            const SizedBox(height: 8),
-                            InfoField(
-                              text: t.notes ?? 'No notes',
-                              image: AppImages.notes,
-                            ),
-                          ];
-
-                          return ExpandableLocation(
-                            title: t.location.isNotEmpty
-                                ? t.location
-                                : t.timestamp,
-                            status: t.status,
-                            fields: fields,
-                            onOpenMap:
-                                (widget.userRole == UserRole.manager &&
-                                    t.latitude != null &&
-                                    t.longitude != null)
-                                ? () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) => LocationViewerScreen(
-                                          latitude: t.latitude!,
-                                          longitude: t.longitude!,
-                                          title: t.location,
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                : null,
-                          );
-                        }).toList(),
-                      );
-                    }
-
-                    return const SizedBox.shrink();
-                  },
+                    // Field 2: Public Code
+                    InfoField(
+                      text: widget.order.code.isNotEmpty
+                          ? widget.order.code
+                          : 'N/A',
+                      icon: Icons.tag, // Added icon for code
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ],
+              verticalSpace(24),
+              //<<<<<<<<<<<<<<<<<<<<<<<<< Tracking section >>>>>>>>>>>>>>>>>>>>>>>>>>
+              Text(
+                'Tracking',
+                style: AppTextStyles.body1(color: AppColors.black900),
+              ),
+              verticalSpace(15),
+
+              Expanded(
+                child: BlocProvider(
+                  create: (_) => getIt<OrderTrackingCubit>(),
+                  child: BlocBuilder<OrderTrackingCubit, OrderTrackingState>(
+                    builder: (context, state) {
+                      // request trackings once after first build so provider creation doesn't throw
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (!_trackingsRequested) {
+                          _trackingsRequested = true;
+                          context.read<OrderTrackingCubit>().fetchTrackings(
+                            widget.order.orderId,
+                            userRole: widget.userRole,
+                          );
+                        }
+                      });
+                      if (state is OrderTrackingLoading) {
+                        return centeredCupertinoLoader();
+                      }
+
+                      if (state is OrderTrackingError) {
+                        return Center(child: Text(state.message));
+                      }
+
+                      if (state is OrderTrackingLoaded) {
+                        final items = state.items;
+                        if (items.isEmpty) {
+                          // fallback to show the order.lastStatus if no detailed trackings
+                          // We construct a simple view for this case
+                          return ExpandableLocation(
+                            title: 'Current Status',
+                            status: widget.order.lastStatus,
+                            fields: [], // No details
+                            onOpenMap: null,
+                          );
+                        }
+
+                        return ListView(
+                          padding: EdgeInsets.zero,
+                          children: items.map((t) {
+                            // For customers: show simple tracking item
+                            if (widget.userRole == UserRole.customer) {
+                              return SimpleTrackingItem(
+                                location: t.location.isNotEmpty
+                                    ? t.location
+                                    : 'User\'s Location',
+                                date: t.timestamp,
+                                status: t.status,
+                              );
+                            }
+
+                            // For managers: show expandable location with details
+                            List<Widget> fields = [
+                              InfoField(
+                                text: t.timestamp,
+                                image: AppImages.date,
+                              ),
+                              const SizedBox(height: 8),
+                              InfoField(
+                                text:
+                                    t.updatedBy?['fullName']?.toString() ??
+                                    'Unknown',
+                                image: AppImages.face,
+                              ),
+                              const SizedBox(height: 8),
+                              InfoField(
+                                text: t.notes ?? 'No notes',
+                                image: AppImages.notes,
+                              ),
+                            ];
+
+                            return ExpandableLocation(
+                              title: t.location.isNotEmpty
+                                  ? t.location
+                                  : t.timestamp,
+                              status: t.status,
+                              fields: fields,
+                              onOpenMap:
+                                  (widget.userRole == UserRole.manager &&
+                                      t.latitude != null &&
+                                      t.longitude != null)
+                                  ? () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => LocationViewerScreen(
+                                            latitude: t.latitude!,
+                                            longitude: t.longitude!,
+                                            title: t.location,
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  : null,
+                            );
+                          }).toList(),
+                        );
+                      }
+
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

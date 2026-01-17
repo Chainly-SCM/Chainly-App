@@ -61,6 +61,15 @@ class AppTextStyles {
     );
   }
 
+  static TextStyle body1Medium({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w500,
+      fontSize: fontSize?.sp ?? 18.sp,
+    );
+  }
+
   static TextStyle body1SemiBold({Color? color, double? fontSize}) {
     return TextStyle(
       color: color ?? Colors.black,
@@ -97,6 +106,15 @@ class AppTextStyles {
     );
   }
 
+  static TextStyle body3Medium({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w500,
+      fontSize: fontSize?.sp ?? 14.sp,
+    );
+  }
+
   static TextStyle body3SemiBold({Color? color, double? fontSize}) {
     return TextStyle(
       color: color ?? Colors.black,
@@ -111,6 +129,15 @@ class AppTextStyles {
       color: color ?? Colors.black,
       fontFamily: GoogleFonts.urbanist().fontFamily,
       fontWeight: FontWeight.w400,
+      fontSize: fontSize?.sp ?? 12.sp,
+    );
+  }
+
+  static TextStyle fontTaglineMedium({Color? color, double? fontSize}) {
+    return TextStyle(
+      color: color ?? Colors.black,
+      fontFamily: GoogleFonts.urbanist().fontFamily,
+      fontWeight: FontWeight.w500,
       fontSize: fontSize?.sp ?? 12.sp,
     );
   }

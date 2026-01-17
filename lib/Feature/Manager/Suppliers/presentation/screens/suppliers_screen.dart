@@ -1,5 +1,6 @@
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supplier_item.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/header_row.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/core/helpers/exports.dart';
@@ -57,10 +58,9 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
     return BlocProvider.value(
       value: cubit,
       child: Scaffold(
-        backgroundColor: Colors.white,
         body: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

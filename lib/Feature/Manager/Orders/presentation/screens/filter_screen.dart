@@ -30,7 +30,7 @@ class _FilterScreenState extends State<FilterScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            verticalSpace(50),
+            verticalSpace(30),
             Padding(
               padding: const EdgeInsets.only(right: 30),
               child: BackScreenHeader(context, text: 'Filter By'),

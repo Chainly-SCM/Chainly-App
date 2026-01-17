@@ -53,10 +53,12 @@ Map<String, Color> _statusToColors(String status) {
     case 'pending':
       return {'bg': Color(0xFFFFC297), 'text': AppColors.black800};
     case 'intransit':
-      return {'bg': const Color(0xFFD6EFF9), 'text':AppColors.black800};
+      return {'bg': const Color(0xFFD6EFF9), 'text': AppColors.black800};
     case 'shipped':
-      return {'bg': const Color(0xFFFFEEBB), 'text':AppColors.black800};
+      return {'bg': const Color(0xFFFFEEBB), 'text': AppColors.black800};
     default:
       return {'bg': Colors.grey.shade200, 'text': AppColors.black800};
   }
 }
+
+

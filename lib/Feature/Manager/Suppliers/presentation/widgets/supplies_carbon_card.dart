@@ -70,8 +70,8 @@ class _SuppliesCarbonCardState extends State<SuppliesCarbonCard> {
                     children: [
                       Text(
                         'Supplies & Carbon Footprint ',
-                        style: AppTextStyles.urbanist16Regular(
-                          color: Colors.black54,
+                        style: AppTextStyles.body3Medium(
+                          color: AppColors.black600,
                         ),
                       ),
                       horizontalSpace(5),
@@ -86,8 +86,8 @@ class _SuppliesCarbonCardState extends State<SuppliesCarbonCard> {
                         },
                         child: Text(
                           "See All",
-                          style: AppTextStyles.urbanist16Bold(
-                            color: Colors.teal,
+                          style: AppTextStyles.fontTagline(
+                            color: AppColors.black600,
                           ),
                         ),
                       ),

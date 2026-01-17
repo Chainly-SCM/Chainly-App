@@ -36,7 +36,10 @@ class SupplyItemWidget extends StatelessWidget {
                 (item.name ?? 'Unknown').length > 20
                     ? '${(item.name ?? 'Unknown').substring(0, 20)}...'
                     : (item.name ?? 'Unknown'),
-                style: textTheme.bodyMedium?.copyWith(fontSize: 14),
+                style: AppTextStyles.body1Medium(
+                  color: AppColors.black500,
+                  fontSize: 14,
+                ),
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,
               ),
@@ -46,7 +49,7 @@ class SupplyItemWidget extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.teal.shade50,
+                color: AppColors.turquoise100,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -56,10 +59,9 @@ class SupplyItemWidget extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     item.carbonFootprint ?? '—',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: Colors.teal,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                    style: AppTextStyles.body3Medium(
+                      color: AppColors.turquoise500,
+                      fontSize: 14,
                     ),
                   ),
                 ],

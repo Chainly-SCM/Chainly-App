@@ -1,7 +1,7 @@
 import 'package:chainly/core/helpers/exports.dart';
 
 class AnalysisProgress extends StatelessWidget {
-  final double progress; 
+  final double progress;
   final String stage;
 
   const AnalysisProgress({
@@ -30,7 +30,7 @@ class AnalysisProgress extends StatelessWidget {
                       width: 120,
                       height: 120,
                       child: CircularProgressIndicator(
-                        value: value, 
+                        value: value,
                         strokeWidth: 8,
                         backgroundColor: Colors.grey.shade200,
                         valueColor: const AlwaysStoppedAnimation<Color>(
@@ -62,15 +62,30 @@ class AnalysisProgress extends StatelessWidget {
             const SizedBox(height: 20),
 
             Text(
-              "Analysing your video....",
-              style: AppTextStyles.urbanist14Regular(color: AppColors.primary),
+              progress >= 100
+                  ? "Preparing your video....\nthis will take a few minutes"
+                  : "Analysing your video....",
+              style: AppTextStyles.body1Medium(color: AppColors.primary),
             ),
 
-            const SizedBox(height: 8),
-            Text(
-              "Progress: ${progress.toStringAsFixed(0)}%",
-              style: AppTextStyles.urbanist14Regular(color: AppColors.primary),
-            ),
+            // if (stage.isNotEmpty) ...[
+            //   const SizedBox(height: 4),
+            //   Text(
+            //     stage,
+            //     style: AppTextStyles.urbanist12Regular(
+            //       color: AppColors.primary.withOpacity(0.7),
+            //     ),
+            //   ),
+            // ],
+            if (progress < 100) ...[
+              const SizedBox(height: 8),
+              Text(
+                "Progress: ${progress.toStringAsFixed(0)}%",
+                style: AppTextStyles.urbanist14Regular(
+                  color: AppColors.primary,
+                ),
+              ),
+            ],
           ],
         ),
       ),

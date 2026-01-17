@@ -1,6 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart' hide SupplierItem;
 import 'package:chainly/Feature/Manager/Supplies/data/models/suppliers/supplier_item.dart';
-import 'suppliers_pagination.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'supplier_item_widget.dart';
 
 class SuppliersCard extends StatelessWidget {
@@ -8,8 +8,8 @@ class SuppliersCard extends StatelessWidget {
   final int currentPage;
   final int totalPages;
   final Function(int) onPageChanged;
-  final VoidCallback onSortToggle; 
-  final String sortOrder;          
+  final VoidCallback onSortToggle;
+  final String sortOrder;
 
   const SuppliersCard({
     super.key,
@@ -71,10 +71,12 @@ class SuppliersCard extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             // ---- Pagination ----
-            SuppliersPagination(
+            AppPagination(
               currentPage: currentPage,
               totalPages: totalPages,
               onPageChanged: onPageChanged,
+              totalCount: 10,
+              pageSize: 10,
             ),
           ],
         ),
