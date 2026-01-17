@@ -97,15 +97,15 @@ class _OrdersScreenState extends State<OrdersScreen> {
                         ),
                       );
                     }
-      
+
                     if (state is OrdersError) {
                       return Center(child: Text(state.message));
                     }
-      
+
                     if (state is OrdersLoaded) {
                       final ordersResponse = state.ordersResponse;
                       final items = ordersResponse.items;
-      
+
                       // update pagination info from response
                       WidgetsBinding.instance.addPostFrameCallback((_) {
                         if (mounted) {
@@ -120,7 +120,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                           });
                         }
                       });
-      
+
                       if (items.isEmpty) {
                         return Center(
                           child: Text(
@@ -129,7 +129,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                           ),
                         );
                       }
-      
+
                       return ListView.separated(
                         padding: EdgeInsets.zero,
                         itemCount: items.length,
@@ -151,7 +151,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                         ),
                       );
                     }
-      
+
                     // Initial / fallback
                     return const SizedBox.shrink();
                   },
@@ -164,7 +164,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 totalPages: totalPages,
                 totalCount: totalCount,
                 pageSize: pageSize,
-      
+
                 onPageChanged: (page) {
                   setState(() => currentPage = page);
                   _loadOrders();

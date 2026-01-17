@@ -1,3 +1,4 @@
+import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/Feature/Manager/Home/data/models/insights/insights_model.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/insight_card.dart';
@@ -5,7 +6,7 @@ import 'package:flutter/material.dart';
 
 class InsightsSection extends StatelessWidget {
   final InsightsModel? insights;
-  
+
   const InsightsSection({super.key, this.insights});
 
   @override
@@ -13,10 +14,10 @@ class InsightsSection extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xffEAEAEA)),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.black50, width: 1.5),
       ),
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.all(10),
       child: Column(
         children: [
           Row(
@@ -24,7 +25,7 @@ class InsightsSection extends StatelessWidget {
               Expanded(
                 flex: 6,
                 child: InsightCard(
-                  color: Colors.blue.shade100,
+                  color: AppColors.insightBlue,
                   imagePath: AppImages.done,
                   value: insights?.deliveredOrders.toString() ?? "0",
                   label: "Delivered Orders",
@@ -34,7 +35,7 @@ class InsightsSection extends StatelessWidget {
               Expanded(
                 flex: 4,
                 child: InsightCard(
-                  color: Colors.purple.shade100,
+                  color: AppColors.insightPurple,
                   imagePath: AppImages.cancelled,
                   value: insights?.cancelledOrders.toString() ?? "0",
                   label: "Cancelled",
@@ -48,7 +49,7 @@ class InsightsSection extends StatelessWidget {
               Expanded(
                 flex: 1,
                 child: InsightCard(
-                  color: Colors.orange.shade100,
+                  color: AppColors.insightOrange,
                   imagePath: AppImages.pending,
                   value: insights?.pendingOrders.toString() ?? "0",
                   label: "Pending orders",
@@ -58,7 +59,7 @@ class InsightsSection extends StatelessWidget {
               Expanded(
                 flex: 2,
                 child: InsightCard(
-                  color: Colors.pink.shade100,
+                  color: AppColors.insightPink,
                   imagePath: AppImages.order,
                   value: insights?.totalPlacedOrders.toString() ?? "0",
                   label: "Total placed orders",

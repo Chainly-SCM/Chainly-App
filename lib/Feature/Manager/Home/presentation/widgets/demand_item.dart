@@ -40,21 +40,18 @@ class _DemandItemState extends State<DemandItem> {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xffEAEAEA)),
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.black50, width: 1),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              widget.title,
-              style: AppTextStyles.urbanist16Bold(fontSize: 14),
-            ),
+            Text(widget.title, style: AppTextStyles.body3SemiBold()),
             const SizedBox(height: 4),
             Text(
               widget.stock,
-              style: AppTextStyles.urbanist12Regular(color: Colors.black54),
+              style: AppTextStyles.fontTaglineMedium(color: AppColors.black600),
             ),
             if (showMessage) ...[
               const SizedBox(height: 8),
@@ -94,7 +91,9 @@ class _DemandItemState extends State<DemandItem> {
                     return Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.teal.shade50,
+                        color: prediction.predicted_change_percentage > 0
+                            ? AppColors.turquoise50
+                            : Colors.red.shade50,
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
@@ -105,8 +104,7 @@ class _DemandItemState extends State<DemandItem> {
                                 : prediction.predicted_change_percentage < 0
                                 ? Icons.trending_down
                                 : Icons.trending_flat,
-                            color:
-                            prediction.predicted_change_percentage > 0
+                            color: prediction.predicted_change_percentage > 0
                                 ? Colors.green
                                 : prediction.predicted_change_percentage < 0
                                 ? Colors.red
@@ -116,8 +114,8 @@ class _DemandItemState extends State<DemandItem> {
                           Expanded(
                             child: Text(
                               _formatPredictionMessage(prediction),
-                              style: AppTextStyles.urbanist14Regular(
-                                color: Colors.black87,
+                              style: AppTextStyles.body3Medium(
+                                color: AppColors.black600,
                               ),
                             ),
                           ),

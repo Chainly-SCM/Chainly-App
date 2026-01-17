@@ -28,6 +28,11 @@ class AppColors {
   static const Color turquoise800 = Color(0xFF1C4A45);
   static const Color turquoise900 = Color(0xFF1A6761);
   static const Color turquoise950 = Color(0xFF071211);
+  //======================> Insight Colors <======================
+  static const Color insightBlue = Color(0xFFC5DEF1);
+  static const Color insightPurple = Color(0xFFD2D0FB);
+  static const Color insightOrange = Color(0xFFF8D9C3);
+  static const Color insightPink = Color(0xFFF3C8E1);
 
   //======================> old <======================
   static const Color background = Color(0xFFFFFFFF);

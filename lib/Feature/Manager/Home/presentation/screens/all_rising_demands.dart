@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/core/utils/app_pagination_widget.dart';
-import 'package:chainly/core/utils/back_screen_header.dart';
-import 'package:chainly/core/utils/search_widget.dart';
+import 'package:chainly/core/utils/custom_back_screen_with_search.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/demand_item.dart';
@@ -97,38 +97,36 @@ class _AllRisingDemandsScreenState extends State<AllRisingDemandsScreen> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                verticalSpace(40),
-                BackScreenHeader(context, text: "All Rising Demands"),
-                verticalSpace(15),
-                SearchBarWidget(
-                  searchOnText: "Search products...",
+                verticalSpace(50),
+                CustomBackScreenWithSearch(
+                  title: "All Rising Demands",
+                  searchHintText: "Search products...",
+                  searchController: _searchController,
                   onSearchChanged: _onSearchChanged,
-                  controller: _searchController,
                 ),
-                verticalSpace(2),
 
+                verticalSpace(10),
                 // Products List
                 Expanded(
                   child: Builder(
                     builder: (_) {
                       if (state is LoadingProducts) {
-                        return Center(
-                          child: CupertinoActivityIndicator(
-                            color: AppColors.primary,
-                          ),
-                        );
+                        return centeredCupertinoLoader();
                       }
 
                       if (products.isEmpty) {
-                        return const Center(
+                        return Center(
                           child: Text(
                             "No products found",
-                            style: TextStyle(fontSize: 16),
+                            style: AppTextStyles.body3Medium(
+                              color: AppColors.black600,
+                            ),
                           ),
                         );
                       }
 
                       return ListView.builder(
+                        padding: EdgeInsets.zero,
                         itemCount: products.length,
                         itemBuilder: (context, index) {
                           final product = products[index];

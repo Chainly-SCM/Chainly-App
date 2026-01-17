@@ -4,6 +4,14 @@ class AppImages {
   static const String customer = "assets/images/customer.png";
   static const String employee = "assets/images/employee.png";
   static const String manager = "assets/images/manager.png";
+  // 📌 navBar icons
+  static const String detectionSvg = "assets/images/navBar/detection.svg";
+  static const String notificationSvg = "assets/images/navBar/notification.svg";
+  static const String personSvg = "assets/images/navBar/person.svg";
+  static const String homeSvg = "assets/images/navBar/home.svg";
+  static const String orderSvg = "assets/images/navBar/order.svg";
+  static const String suppliesSvg = "assets/images/navBar/supplies.svg";
+  static const String suppliersSvg = "assets/images/navBar/suppliers.svg";
 
   // 📌 Icons
   static const String searchSVG = "assets/icons/Shared/search.svg";

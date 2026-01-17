@@ -1,4 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:flutter_svg/svg.dart';
 
 class NavItem extends StatelessWidget {
   final String imagePath;
@@ -19,30 +20,31 @@ class NavItem extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 60,
-        height: 60,
+        width: 65,
+        height: 65,
         decoration: isSelected
             ? BoxDecoration(
-                color: Color(0xFFDAF1EE),
-                borderRadius: BorderRadius.circular(12),
+                color: AppColors.turquoise100,
+                borderRadius: BorderRadius.circular(16),
               )
             : null,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
+            SvgPicture.asset(
               imagePath,
-              width: 26,
-              height: 26,
-              color: isSelected ? AppColors.iconSelected : AppColors.black,
+              width: 24,
+              height: 24,
+              colorFilter: isSelected
+                  ? ColorFilter.mode(AppColors.primary, BlendMode.srcIn)
+                  : ColorFilter.mode(AppColors.iconUnselected, BlendMode.srcIn),
             ),
             const SizedBox(height: 4),
             Text(
               label.length > 8 ? '${label.substring(0, 8)}...' : label,
-              style: TextStyle(
-                fontSize: 10,
+              style: AppTextStyles.fontTiny().copyWith(
                 color: isSelected
-                    ? AppColors.iconSelected
+                    ? AppColors.primary
                     : AppColors.iconUnselected,
               ),
             ),

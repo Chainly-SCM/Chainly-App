@@ -1,3 +1,4 @@
+import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -21,7 +22,7 @@ class InsightCard extends StatelessWidget {
       height: 110,
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
       ),
       padding: const EdgeInsets.all(12),
       child: Column(
@@ -30,7 +31,7 @@ class InsightCard extends StatelessWidget {
           Container(
             decoration: const BoxDecoration(
               color: Colors.white,
-              shape: BoxShape.circle,
+              borderRadius: BorderRadius.all(Radius.circular(16)),
             ),
             padding: const EdgeInsets.all(8),
             child: Image.asset(
@@ -42,10 +43,13 @@ class InsightCard extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          Text(value, style: AppTextStyles.urbanist20Bold(color: Colors.black)),
+          Text(
+            value,
+            style: AppTextStyles.body1Medium(color: AppColors.black500),
+          ),
           Text(
             label,
-            style: AppTextStyles.urbanist12Regular(color: Colors.black54),
+            style: AppTextStyles.fontTagline(color: AppColors.black600),
           ),
         ],
       ),
