@@ -125,8 +125,6 @@ class VideoAnalysisScreen extends StatelessWidget {
                           ],
                         ),
                       );
-                    } else if (state is VideoAnalysisUploading) {
-                      return Center(child: centeredCupertinoLoader());
                     } else if (state is VideoAnalysisProcessing) {
                       return AnalysisProgress(
                         progress: state.status.progress,
@@ -136,8 +134,18 @@ class VideoAnalysisScreen extends StatelessWidget {
                       // Store session ID and then navigate
                       _storeSessionIdAndNavigate(context, state);
                       return Center(
-                        child: CupertinoActivityIndicator(
-                          color: AppColors.primary,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            centeredCupertinoLoader(),
+                            verticalSpace(10),
+                            Text(
+                              "Preparing your video....",
+                              style: AppTextStyles.urbanist16SemiBold(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ],
                         ),
                       );
                     } else if (state is VideoAnalysisError) {
