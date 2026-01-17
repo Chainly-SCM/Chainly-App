@@ -40,15 +40,12 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              verticalSpace(30),
-
               SearchBarWidget(
                 searchOnText: 'Search Supplies...',
                 onSearchChanged: (value) {

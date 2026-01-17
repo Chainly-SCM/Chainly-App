@@ -1,13 +1,13 @@
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/screens/filter_screen.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/all_insights/insight_list_tile.dart';
-import 'package:chainly/Feature/Manager/Detection/presentation/widgets/all_insights/insights_pagination.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/all_insights/insights_search_filter.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/all_insights/insights_status_views.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -109,9 +109,9 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        body: Padding(
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: BlocBuilder<ReportsCubit, ReportsState>(
             builder: (context, state) {
@@ -120,7 +120,6 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
               );
               return Column(
                 children: [
-                  verticalSpace(30),
                   InsightsSearchFilter(
                     onFilterTap: _openFilterScreen,
                     onClearFilters: _clearFilters,
@@ -132,9 +131,9 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                     children: [
                       Text(
                         "All Generated Insights",
-                        style: AppTextStyles.urbanist18Medium(),
+                        style: AppTextStyles.body1Medium(),
                       ),
-                      verticalSpace(20),
+                      verticalSpace(30),
                       if (startDate != null || endDate != null)
                         Container(
                           padding: const EdgeInsets.symmetric(
@@ -170,6 +169,8 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                       ),
                     ),
                   ],
+
+                  verticalSpace(20),
 
                   // Reports List
                   if (state is GetReportsLoading && currentPage == 1)
@@ -210,7 +211,7 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                   // Pagination controls
                   if (state is GetReportsSuccess &&
                       state.reportsResponse.totalPages > 1)
-                    InsightsPagination(
+                    AppPagination(
                       currentPage: currentPage,
                       totalPages: state.reportsResponse.totalPages,
                       onPageChanged: (page) {
@@ -219,6 +220,8 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
                         });
                         _loadReports();
                       },
+                      totalCount: state.reportsResponse.totalCount,
+                      pageSize: state.reportsResponse.pageSize,
                     ),
                 ],
               );

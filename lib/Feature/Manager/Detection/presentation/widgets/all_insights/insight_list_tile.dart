@@ -28,7 +28,7 @@ class InsightListTile extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.teal.shade50),
+        border: Border.all(color: AppColors.black100),
       ),
       child: ListTile(
         leading: Container(

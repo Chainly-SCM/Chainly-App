@@ -60,118 +60,119 @@ class _OrdersScreenState extends State<OrdersScreen> {
         FocusScope.of(context).unfocus();
       },
       child: Scaffold(
-        backgroundColor: Colors.white,
-        body: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              verticalSpace(30),
-              SearchFilterRow(
-                controller: _searchController,
-                onSearchChanged: (value) {
-                  _debounce?.cancel();
-                  _debounce = Timer(const Duration(milliseconds: 500), () {
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SearchFilterRow(
+                  controller: _searchController,
+                  onSearchChanged: (value) {
+                    _debounce?.cancel();
+                    _debounce = Timer(const Duration(milliseconds: 500), () {
+                      currentPage = 1;
+                      _loadOrders();
+                    });
+                  },
+                  onFilterApplied: (status) {
+                    selectedStatus = status;
                     currentPage = 1;
                     _loadOrders();
-                  });
-                },
-                onFilterApplied: (status) {
-                  selectedStatus = status;
-                  currentPage = 1;
-                  _loadOrders();
-                },
-              ),
-              verticalSpace(15),
-              Text("Orders", style: AppTextStyles.body1()),
-              verticalSpace(16),
-              // Orders list driven by OrdersCubit
-              Expanded(
-                child: BlocBuilder<OrdersCubit, OrdersState>(
-                  builder: (context, state) {
-                    if (state is OrdersLoading) {
-                      return Center(
-                        child: CupertinoActivityIndicator(
-                          color: AppColors.primary,
-                          radius: 15,
-                        ),
-                      );
-                    }
-
-                    if (state is OrdersError) {
-                      return Center(child: Text(state.message));
-                    }
-
-                    if (state is OrdersLoaded) {
-                      final ordersResponse = state.ordersResponse;
-                      final items = ordersResponse.items;
-
-                      // update pagination info from response
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (mounted) {
-                          setState(() {
-                            totalPages = ordersResponse.totalPages > 0
-                                ? ordersResponse.totalPages
-                                : 1;
-                            currentPage = ordersResponse.pageNumber > 0
-                                ? ordersResponse.pageNumber
-                                : currentPage;
-                            totalCount = ordersResponse.totalCount;
-                          });
-                        }
-                      });
-
-                      if (items.isEmpty) {
+                  },
+                ),
+                verticalSpace(15),
+                Text("Orders", style: AppTextStyles.body1()),
+                verticalSpace(16),
+                // Orders list driven by OrdersCubit
+                Expanded(
+                  child: BlocBuilder<OrdersCubit, OrdersState>(
+                    builder: (context, state) {
+                      if (state is OrdersLoading) {
                         return Center(
-                          child: Text(
-                            'No orders found',
-                            style: AppTextStyles.body1(),
+                          child: CupertinoActivityIndicator(
+                            color: AppColors.primary,
+                            radius: 15,
                           ),
                         );
                       }
 
-                      return ListView.separated(
-                        padding: EdgeInsets.zero,
-                        itemCount: items.length,
-                        separatorBuilder: (_, __) => const SizedBox(height: 10),
-                        itemBuilder: (_, index) => OrderCard(
-                          order: items[index],
-                          userRole: widget.userRole,
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => OrderDetailsScreen(
-                                  order: items[index],
-                                  userRole: widget.userRole,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      );
-                    }
+                      if (state is OrdersError) {
+                        return Center(child: Text(state.message));
+                      }
 
-                    // Initial / fallback
-                    return const SizedBox.shrink();
+                      if (state is OrdersLoaded) {
+                        final ordersResponse = state.ordersResponse;
+                        final items = ordersResponse.items;
+
+                        // update pagination info from response
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (mounted) {
+                            setState(() {
+                              totalPages = ordersResponse.totalPages > 0
+                                  ? ordersResponse.totalPages
+                                  : 1;
+                              currentPage = ordersResponse.pageNumber > 0
+                                  ? ordersResponse.pageNumber
+                                  : currentPage;
+                              totalCount = ordersResponse.totalCount;
+                            });
+                          }
+                        });
+
+                        if (items.isEmpty) {
+                          return Center(
+                            child: Text(
+                              'No orders found',
+                              style: AppTextStyles.body1(),
+                            ),
+                          );
+                        }
+
+                        return ListView.separated(
+                          padding: EdgeInsets.zero,
+                          itemCount: items.length,
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 10),
+                          itemBuilder: (_, index) => OrderCard(
+                            order: items[index],
+                            userRole: widget.userRole,
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => OrderDetailsScreen(
+                                    order: items[index],
+                                    userRole: widget.userRole,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        );
+                      }
+
+                      // Initial / fallback
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                ),
+                // Pagination controls
+                verticalSpace(20),
+                AppPagination(
+                  currentPage: currentPage,
+                  totalPages: totalPages,
+                  totalCount: totalCount,
+                  pageSize: pageSize,
+
+                  onPageChanged: (page) {
+                    setState(() => currentPage = page);
+                    _loadOrders();
                   },
                 ),
-              ),
-              // Pagination controls
-              verticalSpace(20),
-              AppPagination(
-                currentPage: currentPage,
-                totalPages: totalPages,
-                totalCount: totalCount,
-                pageSize: pageSize,
-
-                onPageChanged: (page) {
-                  setState(() => currentPage = page);
-                  _loadOrders();
-                },
-              ),
-              verticalSpace(10),
-            ],
+                verticalSpace(10),
+              ],
+            ),
           ),
         ),
         floatingActionButton: widget.floatingActionButton,
