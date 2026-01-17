@@ -131,13 +131,13 @@ class _CustomerNavBarState extends State<CustomerNavBar> {
                         Row(
                           children: [
                             NavItem(
-                              imagePath: AppImages.notificationSvg,
+                              imagePath: AppImages.notification,
                               label: "Notification",
                               isSelected: _selectedIndex == 2,
                               onTap: () => _onItemTapped(2),
                             ),
                             NavItem(
-                              imagePath: AppImages.personSvg,
+                              imagePath: AppImages.person,
                               label: "Profile",
                               isSelected: _selectedIndex == 3,
                               onTap: () => _onItemTapped(3),

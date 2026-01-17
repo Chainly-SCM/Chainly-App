@@ -40,7 +40,6 @@ class AppImages {
   static const String search = "assets/icons/search.png";
   static const String home = "assets/icons/home.png";
   static const String order = "assets/icons/order.png";
-
   static const String suppliers = "assets/icons/suppliers.png";
   static const String supplies = "assets/icons/supplies.png";
   //===================cv features===================

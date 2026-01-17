@@ -106,31 +106,31 @@ class _ManagerNavBarState extends State<ManagerNavBar> {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 NavItem(
-                  imagePath: AppImages.homeSvg,
+                  imagePath: AppImages.home,
                   label: "Home",
                   isSelected: _selectedIndex == 0,
                   onTap: () => _onItemTapped(0),
                 ),
                 NavItem(
-                  imagePath: AppImages.orderSvg,
+                  imagePath: AppImages.order,
                   label: "Orders",
                   isSelected: _selectedIndex == 1,
                   onTap: () => _onItemTapped(1),
                 ),
                 NavItem(
-                  imagePath: AppImages.suppliesSvg,
+                  imagePath: AppImages.supplies,
                   label: "Supplies",
                   isSelected: _selectedIndex == 2,
                   onTap: () => _onItemTapped(2),
                 ),
                 NavItem(
-                  imagePath: AppImages.suppliersSvg,
+                  imagePath: AppImages.suppliers,
                   label: "Suppliers",
                   isSelected: _selectedIndex == 3,
                   onTap: () => _onItemTapped(3),
                 ),
                 NavItem(
-                  imagePath: AppImages.detectionSvg,
+                  imagePath: AppImages.defected,
                   label: "Detection",
                   isSelected: _selectedIndex == 4,
                   onTap: () => _onItemTapped(4),

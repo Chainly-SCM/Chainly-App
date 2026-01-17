@@ -1,6 +1,8 @@
+import 'package:chainly/Feature/Manager/Orders/presentation/widgets/info_field.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:flutter/material.dart';
 
 class CustomTile extends StatelessWidget {
@@ -30,33 +32,25 @@ class CustomTile extends StatelessWidget {
                 color: AppColors.darkGrey,
               ),
               const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  title,
-                  style: AppTextStyles.urbanist18Medium(color: Colors.black54),
-                ),
+              Text(
+                title,
+                style: AppTextStyles.body3Medium(color: AppColors.black600),
               ),
             ],
           ),
           children: [
-            Container(
-              width: double.infinity,
-              margin: const EdgeInsets.all(12),
+            Padding(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.grey.withOpacity(0.1),
-                    blurRadius: 5,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: children,
+                children: [
+                  InfoField(text: "The file must be an Excel file (xlsx/xls)."),
+                  verticalSpace(8),
+                  InfoField(
+                    text:
+                        "Required columns (order is important):\nOrderId  \nCode  \nPhone  \nEmail",
+                  ),
+                ],
               ),
             ),
           ],

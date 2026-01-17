@@ -31,13 +31,11 @@ class NavItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(
+            Image.asset(
               imagePath,
               width: 24,
               height: 24,
-              colorFilter: isSelected
-                  ? ColorFilter.mode(AppColors.primary, BlendMode.srcIn)
-                  : ColorFilter.mode(AppColors.iconUnselected, BlendMode.srcIn),
+              color: isSelected ? AppColors.primary : AppColors.iconUnselected,
             ),
             const SizedBox(height: 4),
             Text(
