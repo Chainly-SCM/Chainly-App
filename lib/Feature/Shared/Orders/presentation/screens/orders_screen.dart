@@ -66,7 +66,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              verticalSpace(50),
+              verticalSpace(10),
               SearchFilterRow(
                 controller: _searchController,
                 onSearchChanged: (value) {

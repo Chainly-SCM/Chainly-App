@@ -58,34 +58,57 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
       value: cubit,
       child: Scaffold(
         backgroundColor: Colors.white,
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SearchBarWidget(
-                  searchOnText: 'Search suppliers...',
-                  controller: _searchCtrl,
-                  onSearchChanged: (v) {
-                    search = v;
-                    _loadPage(page: 1);
-                  },
-                ),
-                const SizedBox(height: 12),
-                const HeaderRow(),
-                const Divider(thickness: 1, height: 24),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SearchBarWidget(
+                searchOnText: 'Search suppliers...',
+                controller: _searchCtrl,
+                onSearchChanged: (v) {
+                  search = v;
+                  _loadPage(page: 1);
+                },
+              ),
+              const SizedBox(height: 12),
+              const HeaderRow(),
+              const Divider(thickness: 1, height: 24),
 
-                Expanded(
-                  child: BlocBuilder<SuppliersCubit, SuppliersState>(
-                    builder: (context, state) {
-                      if (state is SuppliersLoading) {
-                        return centeredCupertinoLoader();
-                      }
+              Expanded(
+                child: BlocBuilder<SuppliersCubit, SuppliersState>(
+                  builder: (context, state) {
+                    if (state is SuppliersLoading) {
+                      return centeredCupertinoLoader();
+                    }
 
-                      if (state is SuppliersError) {
-                        // Wrap the error view in a RefreshIndicator so the
-                        // user can pull-to-refresh when an error occurs.
+                    if (state is SuppliersError) {
+                      // Wrap the error view in a RefreshIndicator so the
+                      // user can pull-to-refresh when an error occurs.
+                      return RefreshIndicator(
+                        displacement: 50,
+                        backgroundColor: AppColors.primary,
+                        color: AppColors.white,
+                        onRefresh: () async => _loadPage(page: currentPage),
+                        child: ListView(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          children: [
+                            SizedBox(
+                              height: 300,
+                              child: Center(
+                                child: Text('Error: ${state.message}'),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+
+                    if (state is SuppliersLoaded) {
+                      final resp = state.response;
+                      final suppliers = resp.items;
+
+                      if (suppliers.isEmpty) {
                         return RefreshIndicator(
                           displacement: 50,
                           backgroundColor: AppColors.primary,
@@ -97,7 +120,12 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                               SizedBox(
                                 height: 300,
                                 child: Center(
-                                  child: Text('Error: ${state.message}'),
+                                  child: Text(
+                                    'No suppliers found',
+                                    style: AppTextStyles.urbanist16Regular(
+                                      color: AppColors.grey,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
@@ -105,83 +133,52 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                         );
                       }
 
-                      if (state is SuppliersLoaded) {
-                        final resp = state.response;
-                        final suppliers = resp.items;
-
-                        if (suppliers.isEmpty) {
-                          return RefreshIndicator(
-                            displacement: 50,
-                            backgroundColor: AppColors.primary,
-                            color: AppColors.white,
-                            onRefresh: () async => _loadPage(page: currentPage),
-                            child: ListView(
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              children: [
-                                SizedBox(
-                                  height: 300,
-                                  child: Center(
-                                    child: Text(
-                                      'No suppliers found',
-                                      style: AppTextStyles.urbanist16Regular(
-                                        color: AppColors.grey,
-                                      ),
-                                    ),
-                                  ),
+                      return Column(
+                        children: [
+                          Expanded(
+                            child: RefreshIndicator(
+                              displacement: 50,
+                              backgroundColor: AppColors.primary,
+                              color: AppColors.white,
+                              onRefresh: () async =>
+                                  _loadPage(page: currentPage),
+                              child: ListView.separated(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                itemCount: suppliers.length,
+                                separatorBuilder: (_, __) => const Divider(
+                                  thickness: 0.8,
+                                  height: 28,
+                                  color: Colors.grey,
                                 ),
-                              ],
-                            ),
-                          );
-                        }
-
-                        return Column(
-                          children: [
-                            Expanded(
-                              child: RefreshIndicator(
-                                displacement: 50,
-                                backgroundColor: AppColors.primary,
-                                color: AppColors.white,
-                                onRefresh: () async =>
-                                    _loadPage(page: currentPage),
-                                child: ListView.separated(
-                                  physics:
-                                      const AlwaysScrollableScrollPhysics(),
-                                  itemCount: suppliers.length,
-                                  separatorBuilder: (_, __) => const Divider(
-                                    thickness: 0.8,
-                                    height: 28,
-                                    color: Colors.grey,
-                                  ),
-                                  itemBuilder: (context, index) {
-                                    final s = suppliers[index];
-                                    return SupplierItem(
-                                      id: s.id,
-                                      name: s.name,
-                                      distance: s.distance,
-                                    );
-                                  },
-                                ),
+                                itemBuilder: (context, index) {
+                                  final s = suppliers[index];
+                                  return SupplierItem(
+                                    id: s.id,
+                                    name: s.name,
+                                    distance: s.distance,
+                                  );
+                                },
                               ),
                             ),
+                          ),
 
-                            const SizedBox(height: 10),
-                            AppPagination(
-                              currentPage: resp.pageNumber,
-                              totalPages: resp.totalPages,
-                              totalCount: resp.totalCount,
-                              pageSize: resp.pageSize,
-                              onPageChanged: (p) => _loadPage(page: p),
-                            ),
-                          ],
-                        );
-                      }
+                          const SizedBox(height: 10),
+                          AppPagination(
+                            currentPage: resp.pageNumber,
+                            totalPages: resp.totalPages,
+                            totalCount: resp.totalCount,
+                            pageSize: resp.pageSize,
+                            onPageChanged: (p) => _loadPage(page: p),
+                          ),
+                        ],
+                      );
+                    }
 
-                      return const SizedBox.shrink();
-                    },
-                  ),
+                    return const SizedBox.shrink();
+                  },
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
         floatingActionButton: const AddSupplierButton(),

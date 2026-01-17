@@ -178,207 +178,209 @@ class _AllInsightsScreenState extends State<AllInsightsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: BlocBuilder<ReportsCubit, ReportsState>(
-          builder: (context, state) {
-            print(
-              '🏗️ AllInsights: BlocBuilder state changed to: ${state.runtimeType}',
-            );
-            if (state is GetReportsSuccess) {
+    return SafeArea(
+      child: Scaffold(
+        body: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: BlocBuilder<ReportsCubit, ReportsState>(
+            builder: (context, state) {
               print(
-                '📊 AllInsights: Success state with ${state.reportsResponse.reports.length} reports',
+                '🏗️ AllInsights: BlocBuilder state changed to: ${state.runtimeType}',
               );
-            } else if (state is ReportsError) {
-              print('❌ AllInsights: Error state: ${state.message}');
-            }
-            return Column(
-              children: [
-                const SizedBox(height: 30),
-                _buildSearchFilterRow(),
-                const SizedBox(height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "All Generated Insights",
-                      style: AppTextStyles.urbanist18Medium(),
-                    ),
-                    if (startDate != null || endDate != null)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary.withOpacity(0.1),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          'Filtered',
-                          style: TextStyle(
-                            color: AppColors.primary,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
+              if (state is GetReportsSuccess) {
+                print(
+                  '📊 AllInsights: Success state with ${state.reportsResponse.reports.length} reports',
+                );
+              } else if (state is ReportsError) {
+                print('❌ AllInsights: Error state: ${state.message}');
+              }
+              return Column(
+                children: [
+                  const SizedBox(height: 30),
+                  _buildSearchFilterRow(),
+                  const SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        "All Generated Insights",
+                        style: AppTextStyles.urbanist18Medium(),
                       ),
-                  ],
-                ),
-                if (startDate != null || endDate != null) ...[
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      _getFilterText(),
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.grey.shade600,
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                  ),
-                ],
-
-                // Reports List
-                if (state is GetReportsLoading && currentPage == 1)
-                  const Expanded(
-                    child: Center(
-                      child: CupertinoActivityIndicator(
-                        color: AppColors.primary,
-                      ),
-                    ),
-                  )
-                else if (state is ReportsError)
-                  Expanded(
-                    child: Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            Icons.error_outline,
-                            color: Colors.red,
-                            size: 48,
+                      if (startDate != null || endDate != null)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
                           ),
-                          const SizedBox(height: 16),
-                          Text(
-                            'Error fetching reports',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            state.message,
-                            style: const TextStyle(color: Colors.red),
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 16),
-                          ElevatedButton(
-                            onPressed: _loadReports,
-                            child: const Text("Try Again"),
-                          ),
-                        ],
-                      ),
-                    ),
-                  )
-                else if (state is GetReportsSuccess &&
-                    state.reportsResponse.reports.isEmpty)
-                  Expanded(
-                    child: Center(
-                      child: Text(
-                        "No insights available",
-                        style: AppTextStyles.urbanist18Medium(
-                          color: Colors.grey,
-                        ),
-                      ),
-                    ),
-                  )
-                else
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: state is GetReportsSuccess
-                          ? state.reportsResponse.reports.length
-                          : 0,
-                      itemBuilder: (context, index) {
-                        if (state is! GetReportsSuccess) {
-                          return const SizedBox.shrink();
-                        }
-
-                        final report = state.reportsResponse.reports[index];
-
-                        // Debug print to see what data we're getting
-                        print(
-                          '📊 Report data: ID=${report.reportId}, VideoName=${report.videoName}, TotalProducts=${report.totalProducts}, DefectiveCount=${report.defectiveCount}, ProductionLine=${report.productionLine.lineName}',
-                        );
-
-                        // Handle cases where defect data might be missing
-                        final hasDefectData = report.totalProducts > 0;
-                        final defectRate = hasDefectData
-                            ? _safeDefectRateText(
-                                report.defectiveCount,
-                                report.totalProducts,
-                              )
-                            : 'N/A';
-
-                        return Container(
-                          height: 80,
-                          margin: const EdgeInsets.only(bottom: 12),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: Colors.teal.shade50),
+                            color: AppColors.primary.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          child: ListTile(
-                            leading: Container(
-                              width: 40,
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: hasDefectData
-                                    ? (report.defectiveCount > 0
-                                          ? Colors.red.withOpacity(0.2)
-                                          : Colors.green.withOpacity(0.2))
-                                    : Colors.green.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.all(7),
-                                child: Image.asset(AppImages.insights),
-                              ),
+                          child: Text(
+                            'Filtered',
+                            style: TextStyle(
+                              color: AppColors.primary,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
                             ),
-                            title: Text(
-                              'Based on "${report.videoName}"',
-                              style: AppTextStyles.urbanist14Medium(),
-                            ),
-                            subtitle: Text(
-                              formatDateForDisplay(report.reportDate),
-                            ),
-
-                            onTap: () {
-                              Navigator.pushNamed(
-                                context,
-                                Routes.oneInsightDetails,
-                                arguments: report.reportId,
-                              );
-                            },
                           ),
-                        );
-                      },
+                        ),
+                    ],
+                  ),
+                  if (startDate != null || endDate != null) ...[
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        _getFilterText(),
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.grey.shade600,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
 
-                // Loading indicator at bottom when loading more
-                if (state is GetReportsLoading && currentPage > 1)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16.0),
-                    child: centeredCupertinoLoader(color: AppColors.primary),
-                  ),
+                  // Reports List
+                  if (state is GetReportsLoading && currentPage == 1)
+                    const Expanded(
+                      child: Center(
+                        child: CupertinoActivityIndicator(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                    )
+                  else if (state is ReportsError)
+                    Expanded(
+                      child: Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.error_outline,
+                              color: Colors.red,
+                              size: 48,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Error fetching reports',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              state.message,
+                              style: const TextStyle(color: Colors.red),
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 16),
+                            ElevatedButton(
+                              onPressed: _loadReports,
+                              child: const Text("Try Again"),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  else if (state is GetReportsSuccess &&
+                      state.reportsResponse.reports.isEmpty)
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          "No insights available",
+                          style: AppTextStyles.urbanist18Medium(
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ),
+                    )
+                  else
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: state is GetReportsSuccess
+                            ? state.reportsResponse.reports.length
+                            : 0,
+                        itemBuilder: (context, index) {
+                          if (state is! GetReportsSuccess) {
+                            return const SizedBox.shrink();
+                          }
 
-                // Pagination controls
-                if (state is GetReportsSuccess &&
-                    state.reportsResponse.totalPages > 1)
-                  _buildPaginationControls(state.reportsResponse.totalPages),
-              ],
-            );
-          },
+                          final report = state.reportsResponse.reports[index];
+
+                          // Debug print to see what data we're getting
+                          print(
+                            '📊 Report data: ID=${report.reportId}, VideoName=${report.videoName}, TotalProducts=${report.totalProducts}, DefectiveCount=${report.defectiveCount}, ProductionLine=${report.productionLine.lineName}',
+                          );
+
+                          // Handle cases where defect data might be missing
+                          final hasDefectData = report.totalProducts > 0;
+                          final defectRate = hasDefectData
+                              ? _safeDefectRateText(
+                                  report.defectiveCount,
+                                  report.totalProducts,
+                                )
+                              : 'N/A';
+
+                          return Container(
+                            height: 80,
+                            margin: const EdgeInsets.only(bottom: 12),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: Colors.teal.shade50),
+                            ),
+                            child: ListTile(
+                              leading: Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: hasDefectData
+                                      ? (report.defectiveCount > 0
+                                            ? Colors.red.withOpacity(0.2)
+                                            : AppColors.turquoise500)
+                                      : AppColors.turquoise100,
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(7),
+                                  child: Image.asset(AppImages.insights),
+                                ),
+                              ),
+                              title: Text(
+                                'Based on "${report.videoName}"',
+                                style: AppTextStyles.urbanist14Medium(),
+                              ),
+                              subtitle: Text(
+                                formatDateForDisplay(report.reportDate),
+                              ),
+
+                              onTap: () {
+                                Navigator.pushNamed(
+                                  context,
+                                  Routes.oneInsightDetails,
+                                  arguments: report.reportId,
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+
+                  // Loading indicator at bottom when loading more
+                  if (state is GetReportsLoading && currentPage > 1)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 16.0),
+                      child: centeredCupertinoLoader(color: AppColors.primary),
+                    ),
+
+                  // Pagination controls
+                  if (state is GetReportsSuccess &&
+                      state.reportsResponse.totalPages > 1)
+                    _buildPaginationControls(state.reportsResponse.totalPages),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

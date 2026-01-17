@@ -50,9 +50,9 @@ class _SupplierInfoScreenState extends State<SupplierInfoScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 20),
+              verticalSpace(10),
               BackScreenHeader(context, text: 'Supplier Information'),
-              const SizedBox(height: 20),
+              verticalSpace(20),
               Row(
                 children: [
                   buildOutlinedButtonWithImage(

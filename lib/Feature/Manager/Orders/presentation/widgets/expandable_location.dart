@@ -1,5 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 
 class ExpandableLocation extends StatelessWidget {
@@ -47,7 +48,7 @@ class ExpandableLocation extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              StatusBadge(status),
+              buildStatusBadge(status),
               if (onEdit != null)
                 IconButton(
                   icon: const Icon(Icons.edit, size: 18),

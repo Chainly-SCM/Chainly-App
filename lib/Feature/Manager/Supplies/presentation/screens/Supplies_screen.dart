@@ -1,9 +1,9 @@
 import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/app_pagination_widget.dart';
 import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/Feature/Manager/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
-import '../widgets/supplies_header_widget.dart';
 import '../widgets/supplies_table_header_widget.dart';
 import '../widgets/supply_item_widget.dart';
 
@@ -47,7 +47,8 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 20),
+              verticalSpace(20),
+
               SearchBarWidget(
                 searchOnText: 'Search Supplies...',
                 onSearchChanged: (value) {
@@ -55,10 +56,13 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                   _fetchPage(page: 1, query: value.trim());
                 },
               ),
+              verticalSpace(25),
+              Text(
+                'Supplies',
+                style: AppTextStyles.body1Medium(color: AppColors.black500),
+              ),
+              verticalSpace(25),
 
-              const SizedBox(height: 20),
-              const SuppliesHeaderWidget(),
-              const SizedBox(height: 30),
               const SuppliesTableHeaderWidget(),
               const Divider(thickness: 1, height: 20),
 

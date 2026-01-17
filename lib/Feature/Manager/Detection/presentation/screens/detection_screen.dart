@@ -1,13 +1,11 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/core/helpers/format_date.dart';
-import 'package:chainly/core/utils/screen_header.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/report/report_cubit.dart';
-import 'package:chainly/Feature/Manager/Detection/Real_time/Presentation/real_time_dashboard_screen.dart';
-import 'package:chainly/Feature/Manager/Detection/presentation/screens/filter_screen.dart';
-import 'package:chainly/Feature/Manager/Detection/presentation/screens/product_line_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
+import 'package:chainly/Feature/Manager/Detection/presentation/widgets/detection_actions_row.dart';
+import 'package:chainly/Feature/Manager/Detection/presentation/widgets/recent_insights_header.dart';
+import 'package:chainly/Feature/Manager/Detection/presentation/widgets/report_item.dart';
 
 class DetectionScreen extends StatefulWidget {
   const DetectionScreen({super.key});
@@ -69,97 +67,19 @@ class _DetectionScreenState extends State<DetectionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ScreenHeader(text: "Defect Detection"),
-              const SizedBox(height: 24),
-              // Upload / Record row
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const ProductionLineScreen(isUploadMode: true),
-                          ),
-                        );
-                      },
-                      child: _actionCard(
-                        image: AppImages.upload,
-                        text: "Upload Video",
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) =>
-                                const ProductionLineScreen(isUploadMode: false),
-                          ),
-                        );
-                      },
-                      child: _actionCard(
-                        image: AppImages.record,
-                        text: "Record Video",
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const RealTimeDashboard(),
-                          ),
-                        );
-                      },
-                      child: _actionCard(
-                        image: AppImages.upload,
-                        text: "ٌReal-time ",
-                      ),
-                    ),
-                  ),
-                ],
+              verticalSpace(10),
+              Text(
+                'Defect Detection',
+                style: AppTextStyles.body1Medium(color: AppColors.black500),
               ),
+              verticalSpace(15),
+              // Upload / Record row
+              const DetectionActionsRow(),
 
               const SizedBox(height: 24),
 
               // Header row
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text(
-                    "Last Generated Insights",
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.black87,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Navigator.pushNamed(context, Routes.allInsights);
-                    },
-                    child: const Text(
-                      "See All",
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.teal,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              const RecentInsightsHeader(),
 
               const SizedBox(height: 12),
 
@@ -192,62 +112,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                         return ListView.builder(
                           itemCount: reports.length,
                           itemBuilder: (context, index) {
-                            final report = reports[index];
-
-                            // Safe defect rate calculation
-                            final totalProducts = report.totalProducts;
-                            final defectiveCount = report.defectiveCount;
-                            final defectRateText = totalProducts > 0
-                                ? (defectiveCount / totalProducts * 100)
-                                      .toStringAsFixed(1)
-                                : '0.0';
-
-                            return Container(
-                              margin: const EdgeInsets.only(bottom: 8),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: Colors.grey.shade200),
-                              ),
-                              child: ListTile(
-                                leading: Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                    color: defectiveCount > 0
-                                        ? Colors.red.withOpacity(0.2)
-                                        : Colors.teal.shade50,
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(7),
-                                    child: Image.asset(
-                                      AppImages.insights,
-                                      fit: BoxFit.cover,
-                                      width: 10,
-                                      height: 10,
-                                    ),
-                                  ),
-                                ),
-                                title: Text(
-                                  'Based on "${report.videoName}"',
-                                  style: AppTextStyles.urbanist18Medium(
-                                    fontSize: 14
-
-                                  ),
-                                ),
-                                subtitle: Text(
-                                  '${formatDateForDisplay(report.reportDate)} · \n',
-                                  // 'Defect Rate: $defectRateText%',
-                                ),
-                                onTap: () {
-                                  Navigator.pushNamed(
-                                    context,
-                                    Routes.oneInsightDetails,
-                                    arguments: report.reportId,
-                                  );
-                                },
-                              ),
-                            );
+                            return ReportItem(report: reports[index]);
                           },
                         );
                       } else if (reportState is ReportsError) {
@@ -294,40 +159,6 @@ class _DetectionScreenState extends State<DetectionScreen> {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _actionCard({required String image, required String text}) {
-    return Container(
-      height: 110,
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: Colors.teal.shade50,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Image.asset(
-              image,
-              width: 21,
-              height: 21,
-              fit: BoxFit.contain,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            text,
-            style: const TextStyle(fontSize: 14, color: Color(0xFF3EA397)),
-          ),
-        ],
       ),
     );
   }
