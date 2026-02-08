@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/screens/import_orders_sheet.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/screens/import_suppliers_sheet.dart';
 
@@ -27,7 +27,7 @@ class AddOrderButton extends StatelessWidget {
             children: [
               Icon(Icons.file_upload_outlined, color: Colors.teal, size: 20),
               SizedBox(width: 8),
-              Text('Import Sheet', style: AppTextStyles.urbanist14Medium()),
+              Text('Import Sheet', style: AppTextStyles.urbanist12Medium()),
             ],
           ),
         ),

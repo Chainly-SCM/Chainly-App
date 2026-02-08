@@ -1,5 +1,6 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/ChatBot/presentation/screens/chat_history_screen.dart';
+import 'package:flutter_svg/svg.dart';
 
 class ChatHeaderWidget extends StatelessWidget {
   const ChatHeaderWidget({super.key});
@@ -10,19 +11,7 @@ class ChatHeaderWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildBackButton(context),
-          const Text(
-            "Chatbot",
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-              height: 1.3,
-              color: AppColors.primary,
-            ),
-          ),
-          _buildHistoryButton(context),
-        ],
+        children: [_buildBackButton(context), _buildHistoryButton(context)],
       ),
     );
   }
@@ -40,7 +29,7 @@ class ChatHeaderWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(15),
         ),
         padding: const EdgeInsets.all(8),
-        child: const Icon(Icons.arrow_back, color: AppColors.primary, size: 22),
+        child: Icon(Icons.arrow_back, color: AppColors.primary, size: 22),
       ),
     );
   }
@@ -62,8 +51,8 @@ class ChatHeaderWidget extends StatelessWidget {
           color: const Color(0xffDAF1EE),
           borderRadius: BorderRadius.circular(15),
         ),
-        padding: const EdgeInsets.all(8),
-        child: const Icon(Icons.history, size: 22, color: AppColors.primary),
+        padding: EdgeInsets.all(8),
+        child: SvgPicture.asset(AppImages.historySVG),
       ),
     );
   }

@@ -1,9 +1,10 @@
 import 'dart:io';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/show_custom_dialog.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/back_screen_header.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
@@ -112,10 +113,7 @@ class VideoAnalysisScreen extends StatelessWidget {
                         child: Column(
                           children: [
                             verticalSpace(320),
-
-                            CupertinoActivityIndicator(
-                              color: AppColors.primary,
-                            ),
+                            centeredCupertinoLoader(),
 
                             verticalSpace(10),
                             Text(
@@ -127,12 +125,6 @@ class VideoAnalysisScreen extends StatelessWidget {
                           ],
                         ),
                       );
-                    } else if (state is VideoAnalysisUploading) {
-                      return Center(
-                        child: CupertinoActivityIndicator(
-                          color: AppColors.primary,
-                        ),
-                      );
                     } else if (state is VideoAnalysisProcessing) {
                       return AnalysisProgress(
                         progress: state.status.progress,
@@ -141,9 +133,19 @@ class VideoAnalysisScreen extends StatelessWidget {
                     } else if (state is VideoAnalysisCompleted) {
                       // Store session ID and then navigate
                       _storeSessionIdAndNavigate(context, state);
-                       return Center(
-                        child: CupertinoActivityIndicator(
-                          color: AppColors.primary,
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            centeredCupertinoLoader(),
+                            verticalSpace(10),
+                            Text(
+                              "Preparing your video....",
+                              style: AppTextStyles.urbanist16SemiBold(
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ],
                         ),
                       );
                     } else if (state is VideoAnalysisError) {

@@ -1,6 +1,6 @@
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/utils/screen_header.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/video_player.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/custom_buttons.dart';
 
@@ -92,7 +92,7 @@ class AnalysisComplete extends StatelessWidget {
                       ),
                       child: Text(
                         "Back to Home",
-                        style: AppTextStyles.urbanist14Medium(
+                        style: AppTextStyles.urbanist18Medium(
                           color: AppColors.primary,
                         ),
                       ),

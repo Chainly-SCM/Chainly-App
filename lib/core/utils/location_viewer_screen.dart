@@ -1,6 +1,6 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
 // import spacing helper removed (not used here)
-import 'package:chainly/Core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 

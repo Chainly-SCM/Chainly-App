@@ -1,5 +1,5 @@
-
 part of 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
+
 class RoleOption extends StatelessWidget {
   final String role;
   final String iconPath;
@@ -33,9 +33,7 @@ class RoleOption extends StatelessWidget {
             const SizedBox(width: 12),
             Text(
               role,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
+              style: AppTextStyles.body1Medium().copyWith(
                 color: isSelected ? AppColors.primary : Colors.black,
               ),
             ),

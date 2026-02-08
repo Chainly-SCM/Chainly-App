@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/chat_message_handler.dart';
 import 'package:chainly/Feature/Manager/ChatBot/utils/chat_message_formatter.dart';
 import 'package:chainly/Feature/Manager/ChatBot/presentation/widgets/bot_icon.dart';
@@ -15,38 +15,47 @@ class BotQuestionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         botIcon(),
-        const SizedBox(width: 8),
+        const SizedBox(width: 16),
         Flexible(
           child: Container(
-            padding: const EdgeInsets.all(12),
+            width: 270,
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(25),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
+                Text(
                   "How can I help you today?",
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                  style: AppTextStyles.body3(color: AppColors.black800),
                 ),
                 const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: options.map((opt) {
-                    return GestureDetector(
-                      onTap: () => _handleOptionTap(opt),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 8,
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: GestureDetector(
+                        onTap: () => _handleOptionTap(opt),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 15,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.black50,
+                            borderRadius: BorderRadius.circular(15),
+                          ),
+                          child: Text(
+                            opt,
+                            style: AppTextStyles.body3(
+                              color: AppColors.black400,
+                            ),
+                          ),
                         ),
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade200,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(opt, style: const TextStyle(fontSize: 13)),
                       ),
                     );
                   }).toList(),

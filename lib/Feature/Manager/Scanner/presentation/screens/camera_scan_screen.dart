@@ -1,5 +1,5 @@
 // package:chainly/feature/scanner/presentation/pages/camera_scan_screen.dart
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class CameraScanScreen extends StatefulWidget {

@@ -1,5 +1,7 @@
-import 'package:chainly/Core/utils/search_widget.dart';
+import 'package:chainly/core/utils/search_widget.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import '../screens/filter_screen.dart';
 
 class SearchFilterRow extends StatelessWidget {
@@ -34,23 +36,37 @@ class SearchFilterRow extends StatelessWidget {
             );
             if (selected != null) onFilterApplied?.call(selected);
           },
-          icon: Icons.filter_list,
+          iconPath: AppImages.filterSVG,
         ),
       ],
     );
   }
 
-  Widget buildIconButton({VoidCallback? onTap, required IconData icon}) {
+  Widget buildIconButton({
+    VoidCallback? onTap,
+    required String iconPath,
+    Color? color,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         height: 40,
         width: 40,
         decoration: BoxDecoration(
-          color: Colors.grey.shade200,
-          borderRadius: BorderRadius.circular(12),
+          color: AppColors.black50,
+          borderRadius: BorderRadius.circular(16),
         ),
-        child: Icon(icon, color: Colors.black),
+        child: Center(
+          child: SizedBox(
+            height: 20,
+            width: 20,
+            child: SvgPicture.asset(
+              iconPath,
+              color: color ?? Colors.black,
+              fit: BoxFit.contain,
+            ),
+          ),
+        ),
       ),
     );
   }

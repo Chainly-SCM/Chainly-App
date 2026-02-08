@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
-import 'package:chainly/Core/helpers/show_custom_dialog.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/video_analysis/video_analysis_cubit.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/video_analysis/video_analysis_state.dart';

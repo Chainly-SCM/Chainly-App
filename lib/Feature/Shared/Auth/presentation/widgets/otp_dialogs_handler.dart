@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/show_custom_dialog.dart';
+import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
@@ -25,7 +25,7 @@ class OtpDialogsHandler {
         isSuccess: true,
         autoPopDialog: true,
         onPressed: () {
-          Navigator.pushNamed(context, Routes.navBar, arguments: email);
+          Navigator.pushNamed(context, Routes.managerNavBar, arguments: email);
         },
       );
     } else if (state is OtpFailure) {

@@ -4,8 +4,27 @@ class AppImages {
   static const String customer = "assets/images/customer.png";
   static const String employee = "assets/images/employee.png";
   static const String manager = "assets/images/manager.png";
+  // 📌 navBar icons
+  static const String detectionSvg = "assets/images/navBar/detection.svg";
+  static const String notificationSvg = "assets/images/navBar/notification.svg";
+  static const String personSvg = "assets/images/navBar/person.svg";
+  static const String homeSvg = "assets/images/navBar/home.svg";
+  static const String orderSvg = "assets/images/navBar/order.svg";
+  static const String suppliesSvg = "assets/images/navBar/supplies.svg";
+  static const String suppliersSvg = "assets/images/navBar/suppliers.svg";
 
   // 📌 Icons
+  static const String searchSVG = "assets/icons/Shared/search.svg";
+  static const String filterSVG = "assets/icons/Shared/filter.svg";
+  static const String leftSVG = "assets/icons/Shared/left.svg";
+  static const String rightSVG = "assets/icons/Shared/right.svg";
+  static const String hashSVG = "assets/icons/Shared/hash.svg";
+  static const String locationSVG = "assets/icons/Shared/location.svg";
+  static const String factorSVG = "assets/icons/Shared/factor.svg";
+  static const String productSVG = "assets/icons/Shared/product.svg";
+  static const String byeSVG = "assets/icons/Shared/bye.svg";
+  static const String historySVG = "assets/icons/Shared/history.svg";
+  static const String recordSVG = "assets/icons/Shared/record.svg";
   static const String appleFilled = "assets/icons/apple_filled.png";
   static const String apple = "assets/icons/apple.png";
   static const String company = "assets/icons/company.png";
@@ -21,7 +40,6 @@ class AppImages {
   static const String search = "assets/icons/search.png";
   static const String home = "assets/icons/home.png";
   static const String order = "assets/icons/order.png";
-
   static const String suppliers = "assets/icons/suppliers.png";
   static const String supplies = "assets/icons/supplies.png";
   //===================cv features===================
@@ -53,4 +71,5 @@ class AppImages {
   // default person avatar image lives under assets/images
   static const String defaultPerson = "assets/images/default_person.png";
   static const String camera = "assets/icons/camera.png";
+  static const String phone = "assets/icons/person.png";
 }

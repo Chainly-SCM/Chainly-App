@@ -1,9 +1,9 @@
-import 'package:chainly/Core/networking/api_error.dart';
-import 'package:chainly/Core/networking/api_exceptions.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/otp/otp_request.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/otp/otp_response.dart';
 import 'package:dio/dio.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 
 class OtpRepo {
   final ApiService apiService;
@@ -12,17 +12,20 @@ class OtpRepo {
   Future<OtpResponse> validateOtp(OtpRequest request) async {
     try {
       final response = await apiService.post(
-        ApiConstants.validateOtp, 
+        ApiConstants.validateOtp,
         data: request.toJson(),
       );
       if (response.data != null) {
         return OtpResponse.fromJson(response.data);
       } else {
-        return OtpResponse(message: "OTP validated successfully", success: true);
+        return OtpResponse(
+          message: "OTP validated successfully",
+          success: true,
+        );
       }
     } on DioException catch (e) {
-      ApiExceptions.handleError(e);
-      throw ApiError(message: e.toString());
+      final apiError = ApiExceptions.handleError(e);
+      throw apiError;
     } catch (e) {
       throw ApiError(message: e.toString());
     }

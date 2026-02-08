@@ -1,6 +1,6 @@
 // repos/report_summary_repo.dart
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Insights/data/models/report_summary_model.dart';
 import 'package:dio/dio.dart';
 

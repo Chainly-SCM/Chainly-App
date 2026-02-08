@@ -1,8 +1,10 @@
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/supplier_model.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/supplier_detail_model.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/material_model.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:dio/dio.dart';
 
 class SuppliersRepository {
@@ -37,9 +39,9 @@ class SuppliersRepository {
         response.data as Map<String, dynamic>,
       );
     } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch suppliers',
-      );
+      throw ApiExceptions.handleError(e);
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 
@@ -55,9 +57,9 @@ class SuppliersRepository {
 
       return SupplierDetail.fromJson(supplierJson as Map<String, dynamic>);
     } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch supplier detail',
-      );
+      throw ApiExceptions.handleError(e);
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 
@@ -86,9 +88,9 @@ class SuppliersRepository {
 
       return MaterialsResponse.fromJson(payload);
     } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch materials',
-      );
+      throw ApiExceptions.handleError(e);
+    } catch (e) {
+      throw ApiError(message: e.toString());
     }
   }
 }

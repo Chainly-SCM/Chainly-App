@@ -1,9 +1,9 @@
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/utils/app_pagination_widget.dart';
-import 'package:chainly/Core/utils/search_widget.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
+import 'package:chainly/core/utils/search_widget.dart';
 import 'package:chainly/Feature/Manager/Supplies/logic/all_supplies_cubit/all_materials_cubit.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
-import '../widgets/supplies_header_widget.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import '../widgets/supplies_table_header_widget.dart';
 import '../widgets/supply_item_widget.dart';
 
@@ -17,6 +17,7 @@ class SuppliesScreen extends StatefulWidget {
 class _SuppliesScreenState extends State<SuppliesScreen> {
   int currentPage = 1;
   String searchQuery = '';
+  final int pageSize = 10;
   final TextEditingController _searchCtrl = TextEditingController();
 
   @override
@@ -39,14 +40,12 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 20),
               SearchBarWidget(
                 searchOnText: 'Search Supplies...',
                 onSearchChanged: (value) {
@@ -54,10 +53,13 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                   _fetchPage(page: 1, query: value.trim());
                 },
               ),
+              verticalSpace(25),
+              Text(
+                'Supplies',
+                style: AppTextStyles.body1Medium(color: AppColors.black500),
+              ),
+              verticalSpace(25),
 
-              const SizedBox(height: 20),
-              const SuppliesHeaderWidget(),
-              const SizedBox(height: 30),
               const SuppliesTableHeaderWidget(),
               const Divider(thickness: 1, height: 20),
 
@@ -78,7 +80,14 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                         : [];
 
                     if (data.isEmpty) {
-                      return  Center(child: Text('No Supplies found',style:  AppTextStyles.urbanist16Regular(color: AppColors.grey),));
+                      return Center(
+                        child: Text(
+                          'No Supplies found',
+                          style: AppTextStyles.urbanist16Regular(
+                            color: AppColors.grey,
+                          ),
+                        ),
+                      );
                     }
 
                     return ListView.separated(
@@ -102,15 +111,19 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
                 builder: (context, state) {
                   int totalPages = 1;
                   int currentPage = 1;
+                  int totalCount = 0;
 
                   if (state is MaterialsLoaded) {
                     totalPages = state.totalPages;
+                    totalCount = state.totalCount;
                     currentPage = context.read<AllMaterialsCubit>().currentPage;
                   }
 
                   return AppPagination(
                     currentPage: currentPage,
                     totalPages: totalPages,
+                    totalCount: totalCount,
+                    pageSize: 10,
                     onPageChanged: (page) {
                       setState(() => currentPage = page);
                       _fetchPage(page: page, query: searchQuery);

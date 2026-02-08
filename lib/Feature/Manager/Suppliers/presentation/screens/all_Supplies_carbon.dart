@@ -1,17 +1,17 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
-import 'package:chainly/Core/Theme/app_text_styles.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/app_pagination_widget.dart';
-import 'package:chainly/Core/utils/back_screen_header.dart';
-import 'package:chainly/Core/utils/search_widget.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/app_pagination_widget.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/search_widget.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supply_item.dart';
 import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:chainly/Feature/Manager/Suppliers/data/repos/suppliers_repo.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/material_model.dart';
-import 'package:chainly/Core/networking/api_service.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
 
 class AllSuppliesCarbon extends StatefulWidget {
   const AllSuppliesCarbon({super.key});
@@ -23,6 +23,7 @@ class AllSuppliesCarbon extends StatefulWidget {
 class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
   int currentPage = 1;
   int totalPages = 1;
+  int totalCount = 0;
   bool _loading = true;
   String? _error;
   List<MaterialItem> _items = [];
@@ -62,6 +63,7 @@ class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
       setState(() {
         currentPage = resp.pageNumber;
         totalPages = resp.totalPages;
+        totalCount = resp.totalCount;
         _items = resp.items;
         _loading = false;
       });
@@ -124,9 +126,7 @@ class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
                       ),
 
                       if (_loading)
-                        Expanded(
-                          child: centeredCupertinoLoader(),
-                        )
+                        Expanded(child: centeredCupertinoLoader())
                       else if (_error != null)
                         Expanded(child: Center(child: Text('Error: $_error')))
                       else ...[
@@ -148,6 +148,8 @@ class _AllSuppliesCarbonState extends State<AllSuppliesCarbon> {
                         AppPagination(
                           currentPage: currentPage,
                           totalPages: totalPages,
+                          totalCount: totalCount,
+                          pageSize: pageSize,
                           onPageChanged: (p) => _loadPage(p),
                         ),
                       ],

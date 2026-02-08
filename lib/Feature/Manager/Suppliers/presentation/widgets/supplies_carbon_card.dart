@@ -1,15 +1,15 @@
-import 'package:chainly/Core/Theme/app_colors.dart';
-import 'package:chainly/Core/Theme/app_images.dart';
-import 'package:chainly/Core/Theme/app_text_styles.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
+import 'package:chainly/core/Theme/app_colors.dart';
+import 'package:chainly/core/Theme/app_images.dart';
+import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/screens/all_Supplies_carbon.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supply_item.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/material_model.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/repos/suppliers_repo.dart';
-import 'package:chainly/Core/networking/api_service.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/networking/api_service.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 class SuppliesCarbonCard extends StatefulWidget {
   const SuppliesCarbonCard({super.key});
@@ -70,8 +70,8 @@ class _SuppliesCarbonCardState extends State<SuppliesCarbonCard> {
                     children: [
                       Text(
                         'Supplies & Carbon Footprint ',
-                        style: AppTextStyles.urbanist16Regular(
-                          color: Colors.black54,
+                        style: AppTextStyles.body3Medium(
+                          color: AppColors.black600,
                         ),
                       ),
                       horizontalSpace(5),
@@ -86,8 +86,8 @@ class _SuppliesCarbonCardState extends State<SuppliesCarbonCard> {
                         },
                         child: Text(
                           "See All",
-                          style: AppTextStyles.urbanist16Bold(
-                            color: Colors.teal,
+                          style: AppTextStyles.fontTagline(
+                            color: AppColors.black600,
                           ),
                         ),
                       ),

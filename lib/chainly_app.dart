@@ -1,6 +1,6 @@
 import 'package:chainly/Config/routes/app_router.dart';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ChainlyApp extends StatelessWidget {
@@ -16,6 +16,7 @@ class ChainlyApp extends StatelessWidget {
         theme: ThemeData(scaffoldBackgroundColor: AppColors.background),
         onGenerateRoute: AppRouter().generateRoute,
         initialRoute: Routes.onboarding,
+        
         // Add fallback route in case of navigation issues
         onUnknownRoute: (settings) {
           return MaterialPageRoute(

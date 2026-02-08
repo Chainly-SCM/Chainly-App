@@ -1,7 +1,8 @@
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/networking/api_error.dart';
-import 'package:chainly/Core/networking/api_exceptions.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/Signup/sign_up_request_model.dart';
+import 'package:chainly/Feature/Shared/Auth/data/models/Signup/customer_sign_up_request.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/Signup/sign_up_response_model.dart';
 import 'package:dio/dio.dart';
 
@@ -11,15 +12,29 @@ class SignUpRepo {
 
   Future<SignUpResponse> register(SignUpRequest request) async {
     try {
-      final response = await apiService.post(
-        ApiConstants.register,
-        data: request.toJson(),
+      final response = await apiService.postFormData(
+        ApiConstants.managerRegister,
+        data: FormData.fromMap(request.toJson()),
       );
       return SignUpResponse.fromJson(response.data);
     } on DioException catch (e) {
-      // Ensure the error is handled and a non-nullable result is not omitted.
-      ApiExceptions.handleError(e);
+      final apiError = ApiExceptions.handleError(e);
+      throw apiError;
+    } catch (e) {
       throw ApiError(message: e.toString());
+    }
+  }
+
+  Future<SignUpResponse> registerCustomer(CustomerSignUpRequest request) async {
+    try {
+      final response = await apiService.postFormData(
+        ApiConstants.customerRegister,
+        data: FormData.fromMap(request.toJson()),
+      );
+      return SignUpResponse.fromJson(response.data);
+    } on DioException catch (e) {
+      final apiError = ApiExceptions.handleError(e);
+      throw apiError;
     } catch (e) {
       throw ApiError(message: e.toString());
     }

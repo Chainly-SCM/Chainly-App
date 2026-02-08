@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Suppliers/logic/Suppliers_Cubit/suppliers_cubit.dart';
 
 class HeaderRow extends StatelessWidget {

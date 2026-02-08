@@ -1,6 +1,8 @@
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Shared/Profile/data/models/profile_model.dart';
+import 'package:chainly/Config/cache/cache_const.dart';
+import 'package:chainly/Config/cache/cache_helper.dart';
 
 class ProfileRemoteDataSource {
   final ApiService apiService;
@@ -8,9 +10,42 @@ class ProfileRemoteDataSource {
   ProfileRemoteDataSource(this.apiService);
 
   Future<ProfileModel> fetchProfile() async {
-    final response = await apiService.get(ApiConstants.getUserProfile);
-    // response.data expected to be a Map<String, dynamic>
-    return ProfileModel.fromJson(response.data);
+    // Prefer role-based endpoint selection when role is cached
+    try {
+      final role = CacheHelper.getString(key: CacheConstants.userRole);
+      if (role != null && role.toLowerCase().contains('customer')) {
+        final resp = await apiService.get(ApiConstants.getCustomerProfile);
+        if (resp.data != null && resp.data is Map<String, dynamic>) {
+          return ProfileModel.fromJson(resp.data);
+        }
+        throw Exception('Customer profile endpoint returned invalid data');
+      }
+
+      if (role != null && role.toLowerCase().contains('manager')) {
+        final resp = await apiService.get(ApiConstants.getManagerProfile);
+        if (resp.data != null && resp.data is Map<String, dynamic>) {
+          return ProfileModel.fromJson(resp.data);
+        }
+        throw Exception('Manager profile endpoint returned invalid data');
+      }
+    } catch (e) {
+      // If reading cache or calling role-specific endpoint failed, fall back to trying both endpoints
+    }
+
+    // Fallback: try manager first then customer
+    try {
+      final response = await apiService.get(ApiConstants.getManagerProfile);
+      if (response.data != null && response.data is Map<String, dynamic>) {
+        return ProfileModel.fromJson(response.data);
+      }
+    } catch (_) {}
+
+    final resp2 = await apiService.get(ApiConstants.getCustomerProfile);
+    if (resp2.data != null && resp2.data is Map<String, dynamic>) {
+      return ProfileModel.fromJson(resp2.data);
+    }
+
+    throw Exception('Failed to fetch profile from known endpoints');
   }
 
   /// Call change password endpoint

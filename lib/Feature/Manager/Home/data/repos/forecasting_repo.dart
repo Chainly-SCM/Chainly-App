@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Home/data/models/prediction/prediction_model.dart';
 import 'package:chainly/Feature/Manager/Home/data/models/prediction/product_model.dart';
 import 'package:dio/dio.dart';

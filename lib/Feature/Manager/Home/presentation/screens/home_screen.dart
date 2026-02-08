@@ -1,7 +1,8 @@
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/exports.dart' hide CacheConstants;
+import 'package:chainly/config/cache/cache_const.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_state.dart';
 import 'package:chainly/Feature/Manager/Home/logic/insights_cubit.dart/insights_cubit.dart';
@@ -28,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _fetchUserName();
+    fetchUserName();
     _loadHomeData();
     _hasAutoLoaded = true;
   }
@@ -50,8 +51,8 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<void> _fetchUserName() async {
-    final name = CacheHelper.getString(key: 'userName');
+  Future<void> fetchUserName() async {
+    final name = CacheHelper.getString(key: CacheConstants.userName);
     setState(() {
       userName = name;
     });
@@ -60,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-   
+
     final route = ModalRoute.of(context);
     if (!_hasAutoLoaded && route != null && route.isCurrent) {
       _loadHomeData();
@@ -87,6 +88,8 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                verticalSpace(10),
+
                 /// Header
                 const HomeHeader(),
 
@@ -94,17 +97,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 /// Welcome Text
                 Text(
-                  userName != null ? "Welcome, $userName!" : "Welcome!",
-                  style: AppTextStyles.welcomeHome,
+                  userName != null ? "Welcome $userName," : "Welcome,",
+                  style: AppTextStyles.fontRegular(fontSize: 22),
                 ),
                 Text(
                   "Ready to manage smarter?",
-                  style: AppTextStyles.welcomeHome,
+                  style: AppTextStyles.fontRegular(fontSize: 22),
                 ),
                 verticalSpace(20),
 
                 /// Insights
-                Text("Today's Insights", style: AppTextStyles.urbanist18Bold()),
+                Text("Today's Insights", style: AppTextStyles.body1Medium()),
                 const SizedBox(height: 12),
                 BlocBuilder<InsightsCubit, InsightsState>(
                   builder: (context, state) {
@@ -124,10 +127,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      "Rising Demands",
-                      style: AppTextStyles.urbanist18Bold(),
-                    ),
+                    Text("Rising Demands", style: AppTextStyles.body1Medium()),
                     Builder(
                       builder: (context) {
                         final cubit = context.read<ForecastingCubit>();
@@ -142,10 +142,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           },
                           child: Text(
                             "See All",
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.teal,
-                              fontWeight: FontWeight.w600,
+                            style: AppTextStyles.body3Medium(
+                              color: AppColors.black700,
                             ),
                           ),
                         );

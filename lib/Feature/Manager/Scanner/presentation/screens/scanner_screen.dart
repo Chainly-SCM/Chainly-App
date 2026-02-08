@@ -1,6 +1,7 @@
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/screen_header.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/core/utils/screen_header.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_state.dart';
 import 'package:chainly/Feature/Manager/Scanner/data/models/order_status_model.dart';
@@ -9,7 +10,7 @@ import '../widgets/location_button.dart';
 import '../widgets/notes_field.dart';
 import '../widgets/status_dropdown.dart';
 import '../widgets/start_scan_button.dart';
-import 'package:chainly/Core/helpers/ui_helpers.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 
 class ScannerScreen extends StatefulWidget {
   const ScannerScreen({super.key});
@@ -37,8 +38,8 @@ class _ScannerScreenState extends State<ScannerScreen> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            verticalSpace(40),
-            ScreenHeader(text: "Scan Your Package"),
+            verticalSpace(30),
+            BackScreenHeader(context, text: "Scan Your Package"),
             const SizedBox(height: 30),
 
             /// Location picker

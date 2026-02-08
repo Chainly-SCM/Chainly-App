@@ -1,7 +1,7 @@
-import 'package:chainly/Core/networking/api_constants.dart';
-import 'package:chainly/Core/networking/api_error.dart';
-import 'package:chainly/Core/networking/api_exceptions.dart';
-import 'package:chainly/Core/networking/api_service.dart';
+import 'package:chainly/core/networking/api_constants.dart';
+import 'package:chainly/core/networking/api_error.dart';
+import 'package:chainly/core/networking/api_exceptions.dart';
+import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/forget_password/forget_password_model.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/forget_password/forget_password_response.dart';
 import 'package:dio/dio.dart';
@@ -28,8 +28,8 @@ class ForgretPasswordRepo {
 
       return ForgetPasswordResponse.fromJson(response.data);
     } on DioException catch (e) {
-      ApiExceptions.handleError(e);
-      throw ApiError(message: e.toString());
+      final apiError = ApiExceptions.handleError(e);
+      throw apiError;
     } catch (e) {
       throw ApiError(message: e.toString());
     }

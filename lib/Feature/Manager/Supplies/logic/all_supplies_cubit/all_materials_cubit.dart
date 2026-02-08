@@ -10,6 +10,7 @@ class AllMaterialsCubit extends Cubit<MaterialsState> {
 
   int currentPage = 1;
   int totalPages = 1;
+  int totalCount = 0;
   bool _hasMore = true;
   final List<MaterialItem> _materials = [];
   String _sortOrder = 'asc'; // <--- NEW
@@ -49,12 +50,14 @@ class AllMaterialsCubit extends Cubit<MaterialsState> {
     }
     currentPage = pageNumber;
     totalPages = result.totalPages;
+    totalCount = result.totalCount;
     _hasMore = currentPage < totalPages;
 
     emit(
       MaterialsLoaded(
         data: List.unmodifiable(_materials),
         totalPages: totalPages,
+        totalCount: totalCount,
         sortOrder: _sortOrder,
       ),
     );

@@ -1,4 +1,4 @@
-import 'package:chainly/Core/helpers/exports.dart';
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/order_cubit.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/order_state.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/chat_message_handler.dart';
@@ -153,12 +153,14 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
                       if (_messages.isEmpty) _buildEmptyState(),
                       if (_messages.isEmpty)
                         BotQuestionWidget(onOptionSelected: _onOptionSelected),
-                      if (_messages.isNotEmpty) const SizedBox(height: 15),
-                      for (var msg in _messages)
-                        ChatMessageWidget(
-                          text: msg["text"] ?? "",
-                          isUser: msg["role"] == "user",
-                        ),
+                      if (_messages.isNotEmpty) ...[
+                        const SizedBox(height: 15),
+                        for (var msg in _messages)
+                          ChatMessageWidget(
+                            text: msg["text"] ?? "",
+                            isUser: msg["role"] == "user",
+                          ),
+                      ],
                       if (_isBotTyping) const TypingIndicator(),
                     ],
                   ),
@@ -177,15 +179,11 @@ class _ChatBotScreenState extends State<ChatBotScreen> {
   }
 
   Widget _buildEmptyState() {
-    return const Padding(
-      padding: EdgeInsets.only(bottom: 80),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 40),
       child: Text(
         "Chatbot \nConversation",
-        style: TextStyle(
-          fontSize: 25,
-          fontWeight: FontWeight.w400,
-          color: Colors.black,
-        ),
+        style: AppTextStyles.fontH3(fontSize: 25, color: AppColors.black800),
       ),
     );
   }

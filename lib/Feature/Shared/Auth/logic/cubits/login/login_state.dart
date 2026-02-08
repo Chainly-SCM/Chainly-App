@@ -17,7 +17,6 @@ class LoginSuccess extends LoginState {
   final LoginResponse response;
   LoginSuccess(this.response);
 }
-
 class LoginFailure extends LoginState {
   final String error;
   LoginFailure(this.error);

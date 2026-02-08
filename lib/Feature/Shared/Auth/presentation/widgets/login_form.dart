@@ -1,9 +1,10 @@
-import 'package:chainly/Core/helpers/exports.dart';
-import 'package:chainly/Core/helpers/spcaing.dart';
-import 'package:chainly/Core/utils/custom_text_field.dart';
+import 'package:chainly/core/helpers/exports.dart';
+import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/utils/custom_text_field.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/login/login_cubit.dart';
 import 'package:chainly/Config/routes/routes.dart';
+// Role selection moved to a separate screen: SelectRoleScreen
 
 class LoginForm extends StatefulWidget {
   final TextEditingController emailController;
@@ -28,10 +29,17 @@ class _LoginFormState extends State<LoginForm> {
     final password = widget.passwordController.text.trim();
 
     if (email.isNotEmpty && password.isNotEmpty) {
+      // Save selected role to cache so post-login navigation can read it
+      // Read selected role from cache (selected on the pre-login screen).
+      final roleFromCache = CacheHelper.getString(key: CacheConstants.userRole);
+      final isCustomer =
+          (roleFromCache != null && roleFromCache.toLowerCase() == 'customer');
+
       context.read<LoginCubit>().login(
         email,
         password,
         rememberMe: _rememberMe,
+        isCustomer: isCustomer,
       );
     } else {
       ScaffoldMessenger.of(
@@ -72,6 +80,9 @@ class _LoginFormState extends State<LoginForm> {
           onChanged: (v) => setState(() => _rememberMe = v),
         ),
         verticalSpace(20),
+        //row to check if he is customer or manager
+        // Role selection is handled on a separate screen before login.
+        const SizedBox.shrink(),
 
         /// Login button
         CustomButton(
@@ -114,18 +125,38 @@ class _LoginFormState extends State<LoginForm> {
         // ),
         // const SizedBox(height: 30),
 
-        /// Sign Up navigation
+        /// Sign Up navigation (use cached role if available)
         Padding(
           padding: const EdgeInsets.only(bottom: 20.0),
           child: CustomAuthText(
             normalText: "Don't have an account?",
             actionText: "Create an account",
             onActionTap: () {
-              Navigator.pushNamed(
-                context,
-                Routes.signUpRole,
-                arguments: "Manager",
+              final roleFromCache = CacheHelper.getString(
+                key: CacheConstants.userRole,
               );
+
+              if (roleFromCache == null || roleFromCache.isEmpty) {
+                // Fallback to the old role-selection screen if nothing in cache
+                Navigator.pushNamed(context, Routes.signUpRole);
+                return;
+              }
+
+              final roleLower = roleFromCache.toLowerCase();
+
+              if (roleLower == 'customer') {
+                Navigator.pushNamed(
+                  context,
+                  Routes.registerCustomer,
+                  arguments: {'skipRoleStep': true},
+                );
+              } else {
+                Navigator.pushNamed(
+                  context,
+                  Routes.signUpPersonalInfo,
+                  arguments: {'role': roleFromCache, 'skipRoleStep': true},
+                );
+              }
             },
           ),
         ),

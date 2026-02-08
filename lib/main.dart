@@ -1,11 +1,14 @@
 import 'package:chainly/chainly_app.dart';
 import 'package:chainly/Config/cache/cache_const.dart';
 import 'package:chainly/Config/cache/cache_helper.dart';
-import 'package:chainly/Core/di/dependency_injection.dart';
+import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:developer' as developer;
 import 'dart:async';
+import 'package:camera/camera.dart';
+
+List<CameraDescription> cameras = [];
 
 void main() {
   // Catch all uncaught errors
@@ -13,6 +16,13 @@ void main() {
     () async {
       try {
         WidgetsFlutterBinding.ensureInitialized();
+        WidgetsFlutterBinding.ensureInitialized();
+
+        try {
+          cameras = await availableCameras();
+        } catch (e) {
+          print('Error: $e');
+        }
 
         // Add error handling for Flutter framework errors
         FlutterError.onError = (FlutterErrorDetails details) {
@@ -25,7 +35,8 @@ void main() {
           developer.log('CacheHelper initialized successfully');
         } catch (e) {
           developer.log('CacheHelper init failed: $e');
-          // Continue without cache for now
+          runApp(ErrorApp('CacheHelper initialization failed: $e'));
+          return;
         }
 
         try {
