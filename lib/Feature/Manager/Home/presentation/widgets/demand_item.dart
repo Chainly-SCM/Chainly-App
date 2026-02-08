@@ -155,6 +155,6 @@ class _DemandItemState extends State<DemandItem> {
   String _formatPredictionMessage(PredictionResponse prediction) {
     final percentage = prediction.predicted_change_percentage;
 
-    return "The demand is expected to ${percentage > 0 ? "increase" : "decrease"} by ${percentage.abs().toStringAsFixed(1)}% tomorrow";
+    return "The demand is expected to ${percentage > 0 ? "increase" : "decrease"} by ${percentage.abs().toStringAsFixed(1)}% this week.";
   }
 }
