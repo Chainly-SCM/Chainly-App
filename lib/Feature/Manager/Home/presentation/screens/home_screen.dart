@@ -88,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                verticalSpace(20),
+                verticalSpace(10),
 
                 /// Header
                 const HomeHeader(),
