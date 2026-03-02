@@ -1,5 +1,4 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:flutter_svg/svg.dart';
 
 class NavItem extends StatelessWidget {
   final String imagePath;
@@ -17,34 +16,44 @@ class NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return AnimatedTap(
       onTap: onTap,
-      child: Container(
+      scaleDown: 0.9,
+      child: AnimatedContainer(
+        duration: AppAnimations.fast,
+        curve: AppAnimations.defaultCurve,
         width: 65,
         height: 65,
-        decoration: isSelected
-            ? BoxDecoration(
-                color: AppColors.turquoise100,
-                borderRadius: BorderRadius.circular(16),
-              )
-            : null,
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.turquoise100 : Colors.transparent,
+          borderRadius: BorderRadius.circular(16),
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              imagePath,
-              width: 24,
-              height: 24,
-              color: isSelected ? AppColors.primary : AppColors.iconUnselected,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: AppTextStyles.fontTiny().copyWith(
+            AnimatedScale(
+              scale: isSelected ? 1.1 : 1.0,
+              duration: AppAnimations.fast,
+              curve: AppAnimations.snappyCurve,
+              child: Image.asset(
+                imagePath,
+                width: 24,
+                height: 24,
                 color: isSelected
                     ? AppColors.primary
                     : AppColors.iconUnselected,
               ),
+            ),
+            const SizedBox(height: 4),
+            AnimatedDefaultTextStyle(
+              duration: AppAnimations.fast,
+              style: AppTextStyles.fontTiny().copyWith(
+                color: isSelected
+                    ? AppColors.primary
+                    : AppColors.iconUnselected,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+              ),
+              child: Text(label),
             ),
           ],
         ),

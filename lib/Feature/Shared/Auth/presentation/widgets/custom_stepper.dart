@@ -26,24 +26,63 @@ class CustomStepper extends StatelessWidget {
 
         return Row(
           children: [
-            CircleAvatar(
-              radius: 16,
-              backgroundColor: isCompleted || isActive
-                  ? AppColors.primary
-                  : Colors.grey.shade300,
-              child: Text(
-                "${displayIndex + 1}",
-                style: TextStyle(
-                  color: isCompleted || isActive ? Colors.white : Colors.black,
-                  fontWeight: FontWeight.bold,
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOutCubic,
+              child: AnimatedScale(
+                scale: isActive ? 1.15 : 1.0,
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeOutBack,
+                child: CircleAvatar(
+                  radius: 16,
+                  backgroundColor: isCompleted || isActive
+                      ? AppColors.primary
+                      : Colors.grey.shade300,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    child: isCompleted
+                        ? Icon(
+                            Icons.check,
+                            key: const ValueKey('check'),
+                            color: Colors.white,
+                            size: 18,
+                          )
+                        : Text(
+                            "${displayIndex + 1}",
+                            key: ValueKey(displayIndex),
+                            style: TextStyle(
+                              color: isCompleted || isActive
+                                  ? Colors.white
+                                  : Colors.black,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                  ),
                 ),
               ),
             ),
             if (displayIndex != displaySteps - 1)
-              Container(
-                width: 50,
-                height: 4,
-                color: isCompleted ? AppColors.primary : Colors.grey,
+              Stack(
+                children: [
+                  Container(
+                    width: 50,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 400),
+                    curve: Curves.easeOutCubic,
+                    width: isCompleted ? 50 : 0,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ],
               ),
           ],
         );
