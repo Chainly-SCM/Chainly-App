@@ -14,7 +14,7 @@ import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/expandable_location.dart';
 
-import 'package:chainly/Feature/Manager/Orders/presentation/widgets/info_field.dart';
+import 'package:chainly/core/utils/info_field.dart';
 import 'package:chainly/Feature/Customer/Orders/presentation/widgets/simple_tracking_item.dart';
 import 'package:flutter_svg/svg.dart';
 

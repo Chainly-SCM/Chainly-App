@@ -6,12 +6,14 @@ class AppInfoCard extends StatelessWidget {
   final String cardValue;
   final String cardTitle;
   final String imagePath;
+  final List<Widget> children;
 
   const AppInfoCard({
     super.key,
     required this.cardValue,
     required this.cardTitle,
     required this.imagePath,
+    required this.children,
   });
 
   @override
@@ -52,19 +54,11 @@ class AppInfoCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 12),
-
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Text(cardValue, style: AppTextStyles.urbanist14Regular()),
-            ),
+            Column(children: children),
           ],
         ),
       ),
     );
   }
 }
+

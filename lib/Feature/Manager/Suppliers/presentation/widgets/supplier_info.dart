@@ -1,7 +1,7 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/core/utils/location_viewer_screen.dart';
-import 'package:chainly/Feature/Manager/Orders/presentation/widgets/info_field.dart';
+import 'package:chainly/core/utils/info_field.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/supplier_detail_model.dart';
 
 class SupplierInfoWidget extends StatelessWidget {

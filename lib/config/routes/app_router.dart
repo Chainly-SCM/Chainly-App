@@ -384,8 +384,8 @@ class AppRouter {
         );
 
       case Routes.oneInsightDetails:
-        int? reportId;
-        reportId = settings.arguments as int;
+        final reportId =
+            (settings.arguments as int?) ?? 1; // fallback for UI testing
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (_) => getIt<ReportsCubit>(),

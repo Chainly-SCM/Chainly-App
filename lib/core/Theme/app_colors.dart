@@ -33,7 +33,10 @@ class AppColors {
   static const Color insightPurple = Color(0xFFD2D0FB);
   static const Color insightOrange = Color(0xFFF8D9C3);
   static const Color insightPink = Color(0xFFF3C8E1);
-
+  static const Color insightRed = Color(0xFFFF383C);
+  static const Color insightGreen = Color(0xFF4CAF50);
+  static const Color redBackground = Color(0xFFFFE1E1);
+  
   //======================> old <======================
   static const Color background = Color(0xFFFFFFFF);
   static const Color lightGrey = Color(0xFFF2F2F2);

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_images.dart';
-import '../widgets/info_field.dart';
+import '../../../../../core/utils/info_field.dart';
 import '../widgets/expandable_location.dart';
 
 class LocationWidget extends StatelessWidget {

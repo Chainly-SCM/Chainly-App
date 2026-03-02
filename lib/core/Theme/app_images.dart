@@ -44,6 +44,9 @@ class AppImages {
   static const String supplies = "assets/icons/supplies.png";
   //===================cv features===================
   static const String insights = "assets/icons/insights.png";
+  static const String flawless = "assets/icons/flawless.png";
+  static const String report = "assets/icons/report.png";
+  static const String summary = "assets/icons/summary.png";
   static const String detection = "assets/icons/detection.png";
   static const String upload = "assets/icons/upload.png";
   static const String record = "assets/icons/record.png";
