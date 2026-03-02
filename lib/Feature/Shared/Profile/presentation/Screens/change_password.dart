@@ -2,8 +2,8 @@ import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
-import 'package:chainly/core/utils/back_screen_header.dart';
-import 'package:chainly/core/utils/custom_password_field.dart';
+import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
+import 'package:chainly/Feature/Shared/utils/custom_password_field.dart';
 // custom_text_field not needed: email is passed from previous screen
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Profile/data/datasources/profile_local_datasource.dart';

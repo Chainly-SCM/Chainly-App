@@ -1,5 +1,5 @@
 import 'package:chainly/core/Theme/app_images.dart';
-import 'package:chainly/core/utils/custom_text_field.dart';
+import 'package:chainly/Feature/Shared/utils/custom_text_field.dart';
 import 'package:flutter/material.dart';
 
 class PasswordFields extends StatelessWidget {
@@ -25,7 +25,8 @@ class PasswordFields extends StatelessWidget {
           prefixIcon: AppImages.lock,
           isObsecureText: isObscureText,
           controller: passwordController,
-          hasSuffixIcon: true, suffixIcon: GestureDetector(
+          hasSuffixIcon: true,
+          suffixIcon: GestureDetector(
             onTap: onToggleObscure,
             child: Icon(
               isObscureText ? Icons.visibility_off : Icons.visibility,

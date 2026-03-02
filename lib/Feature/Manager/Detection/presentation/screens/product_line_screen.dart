@@ -1,8 +1,8 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
-import 'package:chainly/core/utils/back_screen_header.dart';
-import 'package:chainly/core/utils/custom_text_field.dart';
+import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
+import 'package:chainly/Feature/Shared/utils/custom_text_field.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/product_line/product_line_cubit.dart';
@@ -75,10 +75,10 @@ class _ProductionLineScreenContentState
               children: [
                 verticalSpace(40),
 
-                BackScreenHeader(context,
-                    text: widget.isUploadMode
-                        ? "Upload Video"
-                        : "Record Video"),
+                BackScreenHeader(
+                  context,
+                  text: widget.isUploadMode ? "Upload Video" : "Record Video",
+                ),
                 verticalSpace(20),
                 Text(
                   widget.isUploadMode
@@ -274,7 +274,7 @@ class _ProductionLineScreenContentState
             "Create New Production Line",
             style: AppTextStyles.urbanist12Medium(
               color: AppColors.primary,
-              fontSize: 14
+              fontSize: 14,
             ),
           ),
         ),

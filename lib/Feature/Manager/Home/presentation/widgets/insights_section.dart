@@ -1,6 +1,6 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_images.dart';
-import 'package:chainly/core/utils/animations/animations.dart';
+import 'package:chainly/core/animations/animations.dart';
 import 'package:chainly/Feature/Manager/Home/data/models/insights/insights_model.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/insight_card.dart';
 import 'package:flutter/material.dart';

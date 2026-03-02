@@ -15,7 +15,7 @@ export 'package:chainly/core/networking/api_constants.dart';
 
 // Animation utilities
 export 'package:flutter_animate/flutter_animate.dart';
-export 'package:chainly/core/utils/animations/animations.dart';
+export 'package:chainly/core/animations/animations.dart';
 
 export 'package:chainly/Feature/Manager/Home/presentation/screens/home_screen.dart';
 export 'package:chainly/Feature/Manager/Suppliers/presentation/screens/suppliers_screen.dart';

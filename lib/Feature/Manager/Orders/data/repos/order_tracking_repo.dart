@@ -1,7 +1,7 @@
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import '../../data/models/tracking_model.dart';
-import 'package:chainly/core/utils/enums.dart';
+import 'package:chainly/Feature/Shared/utils/enums.dart';
 import 'package:dio/dio.dart';
 
 class OrderTrackingRepository {

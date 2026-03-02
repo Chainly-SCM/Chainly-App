@@ -56,7 +56,7 @@ import 'package:chainly/Feature/Shared/Onboarding/onboarding.dart';
 import 'package:chainly/Feature/Manager/Orders/data/repos/orders_repo.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
 import 'package:chainly/Feature/Shared/Orders/presentation/screens/orders_screen.dart';
-import 'package:chainly/core/utils/enums.dart';
+import 'package:chainly/Feature/Shared/utils/enums.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/add_order_button.dart';
 
 class AppRouter {

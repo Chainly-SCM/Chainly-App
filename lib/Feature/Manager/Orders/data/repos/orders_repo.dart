@@ -4,7 +4,7 @@ import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.d
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
 import 'package:chainly/core/networking/api_error.dart';
 import 'package:chainly/core/networking/api_exceptions.dart';
-import 'package:chainly/core/utils/enums.dart';
+import 'package:chainly/Feature/Shared/utils/enums.dart';
 import 'package:dio/dio.dart';
 
 class OrdersRepository {

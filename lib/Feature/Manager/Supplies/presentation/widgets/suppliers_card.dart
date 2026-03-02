@@ -1,6 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart' hide SupplierItem;
 import 'package:chainly/Feature/Manager/Supplies/data/models/suppliers/supplier_item.dart';
-import 'package:chainly/core/utils/app_pagination_widget.dart';
+import 'package:chainly/Feature/Shared/utils/app_pagination_widget.dart';
 import 'supplier_item_widget.dart';
 
 class SuppliersCard extends StatelessWidget {
