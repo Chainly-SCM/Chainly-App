@@ -32,41 +32,42 @@ The app serves **two distinct user roles** — **Manager** and **Customer** — 
 Chainly is designed with a **role-based architecture** that delivers distinct experiences for Managers and Customers:
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                          CHAINLY APP                                │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │                    SHARED FEATURES                          │   │
-│  │  • Authentication (Login, Register, Password Recovery)      │   │
-│  │  • Profile Management                                        │   │
-│  │  • Onboarding                                                │   │
-│  │  • Navigation Bar Components                                 │   │
-│  └─────────────────────────────────────────────────────────────┘   │
-│                              │                                      │
-│              ┌───────────────┴───────────────┐                     │
-│              ▼                               ▼                     │
-│  ┌───────────────────────┐       ┌───────────────────────┐        │
-│  │     👔 MANAGER        │       │     🛒 CUSTOMER       │        │
-│  ├───────────────────────┤       ├───────────────────────┤        │
-│  │ Bottom Navigation:    │       │ Bottom Navigation:    │        │
-│  │ • Home (Dashboard)    │       │ • Home                │        │
-│  │ • Orders              │       │ • Orders              │        │
-│  │ • Scanner             │       │ • 🤖 AI ChatBot       │        │
-│  │ • Suppliers           │       │ • Notifications       │        │
-│  │ • Supplies            │       │ • Profile             │        │
-│  ├───────────────────────┤       ├───────────────────────┤        │
-│  │ Features:             │       │ Features:             │        │
-│  │ • Demand Forecasting  │       │ • Order Tracking      │        │
-│  │ • AI Quality Detection│       │ • AI Assistant        │        │
-│  │ • Smart Scanner       │       │ • Push Notifications  │        │
-│  │ • Order Management    │       │ • Profile Settings    │        │
-│  │ • Supplier Directory  │       │                       │        │
-│  │ • Materials Catalog   │       │                       │        │
-│  │ • Analytics & Insights│       │                       │        │
-│  └───────────────────────┘       └───────────────────────┘        │
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
++=========================================================================+
+|                             CHAINLY APP                                 |
++=========================================================================+
+|                                                                         |
+|   +---------------------------------------------------------------+     |
+|   |                      SHARED FEATURES                          |     |
+|   |  • Authentication (Login, Register, Password Recovery)        |     |
+|   |  • Profile Management                                         |     |
+|   |  • Onboarding                                                 |     |
+|   |  • Navigation Bar Components                                  |     |
+|   +---------------------------------------------------------------+     |
+|                                 |                                       |
+|                +----------------+----------------+                      |
+|                |                                 |                      |
+|                v                                 v                      |
+|   +---------------------------+     +---------------------------+       |
+|   |      👔 MANAGER           |     |      🛒 CUSTOMER          |       |
+|   +---------------------------+     +---------------------------+       |
+|   | Bottom Navigation:        |     | Bottom Navigation:        |       |
+|   |  • Home (Dashboard)       |     |  • Home                   |       |
+|   |  • Orders                 |     |  • Orders                 |       |
+|   |  • Scanner                |     |  • AI ChatBot (center)    |       |
+|   |  • Suppliers              |     |  • Notifications          |       |
+|   |  • Supplies               |     |  • Profile                |       |
+|   +---------------------------+     +---------------------------+       |
+|   | Features:                 |     | Features:                 |       |
+|   |  • Demand Forecasting     |     |  • Order Tracking         |       |
+|   |  • AI Quality Detection   |     |  • AI Assistant           |       |
+|   |  • Smart Scanner          |     |  • Push Notifications     |       |
+|   |  • Order Management       |     |  • Profile Settings       |       |
+|   |  • Supplier Directory     |     |                           |       |
+|   |  • Materials Catalog      |     |                           |       |
+|   |  • Analytics & Insights   |     |                           |       |
+|   +---------------------------+     +---------------------------+       |
+|                                                                         |
++=========================================================================+
 ```
 
 ### 👔 Manager Role
