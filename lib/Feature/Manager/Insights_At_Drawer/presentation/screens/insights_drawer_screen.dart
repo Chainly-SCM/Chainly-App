@@ -1,6 +1,7 @@
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
-import 'package:chainly/Feature/Manager/Detection/presentation/widgets/one_insights/insights_summary_card.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/reports_list_card.dart';
+import 'package:chainly/core/utils/insights_summary_card.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/progress_indicators.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
@@ -45,7 +46,7 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
   ];
 
   final List<Report> _dummyReports = List.generate(
-    10,
+    2,
     (index) => Report(
       reportId: 1009 + index,
       videoName: 'Video Name ${1009 + index}',
@@ -178,17 +179,17 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          verticalSpace(25),
+          verticalSpace(40),
           BackScreenHeader(
             context,
             text: "Insights",
             iconPath: AppImages.filter,
             ontap: _openFilterScreen,
           ),
-          verticalSpace(30),
+          verticalSpace(20),
 
           // Production Line Selector Section
-          ProductionLineSelector(
+          ProductionLineSelectorCard(
             productLines: _dummyProductLines,
             selectedProductLine: _selectedProductLine,
             onProductLineSelected: (line) {
@@ -206,37 +207,13 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
           ),
           verticalSpace(20),
 
-          Text(
-            "Reports",
-            style: AppTextStyles.urbanist16Bold(color: AppColors.darkGrey),
-          ),
-          verticalSpace(10),
-
-          ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: _dummyReports.length,
-            itemBuilder: (context, index) {
-              return EnhancedInsightCard(report: _dummyReports[index]);
-            },
-          ),
-
-          verticalSpace(20),
-          // Dummy Pagination
-          AppPagination(
+          ReportsListCard(
+            reports: _dummyReports,
             currentPage: 1,
-            totalPages: 9,
-            onPageChanged: (page) {},
-            totalCount: 600,
-            pageSize: 10,
+            totalPages: 10,
+            onPageChanged: (int p1) {},
           ),
-          verticalSpace(10),
-          Center(
-            child: Text(
-              "showing 10 :: 20 results out of 600",
-              style: AppTextStyles.urbanist12Regular(color: Colors.grey),
-            ),
-          ),
+
           verticalSpace(20),
         ],
       ),
@@ -270,7 +247,7 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
               } else if (state is ProductionLinesError) {
                 return Text('Error: ${state.message}');
               } else if (state is ProductionLinesLoaded) {
-                return ProductionLineSelector(
+                return ProductionLineSelectorCard(
                   productLines: state.productLines,
                   selectedProductLine: _selectedProductLine,
                   onProductLineSelected: _onProductLineSelected,
