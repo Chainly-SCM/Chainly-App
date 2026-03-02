@@ -1,16 +1,8 @@
 # Chainly - Smart Supply Chain Management App
 
 <div align="center">
-  <img src="assets/images/logo.png" alt="Chainly Logo" width="200"/>
-  
-  <p><strong>An AI-powered Flutter application for comprehensive supply chain management</strong></p>
-  
-  [![Flutter](https://img.shields.io/badge/Flutter-3.8.1-blue.svg)](https://flutter.dev)
-  [![Dart](https://img.shields.io/badge/Dart-3.8.1-blue.svg)](https://dart.dev)
-  [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-green.svg)]()
-  [![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen.svg)]()
-  [![License](https://img.shields.io/badge/License-Private-red.svg)]()
-</div>
+  <img src="assets/images/Chainly.png" alt="Chainly Logo" width="200"/>
+
 
 ## 🌟 Overview
 
@@ -32,41 +24,42 @@ The app serves **two distinct user roles** — **Manager** and **Customer** — 
 Chainly is designed with a **role-based architecture** that delivers distinct experiences for Managers and Customers:
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                          CHAINLY APP                                │
-├─────────────────────────────────────────────────────────────────────┤
-│                                                                     │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │                    SHARED FEATURES                          │   │
-│  │  • Authentication (Login, Register, Password Recovery)      │   │
-│  │  • Profile Management                                        │   │
-│  │  • Onboarding                                                │   │
-│  │  • Navigation Bar Components                                 │   │
-│  └─────────────────────────────────────────────────────────────┘   │
-│                              │                                      │
-│              ┌───────────────┴───────────────┐                     │
-│              ▼                               ▼                     │
-│  ┌───────────────────────┐       ┌───────────────────────┐        │
-│  │     👔 MANAGER        │       │     🛒 CUSTOMER       │        │
-│  ├───────────────────────┤       ├───────────────────────┤        │
-│  │ Bottom Navigation:    │       │ Bottom Navigation:    │        │
-│  │ • Home (Dashboard)    │       │ • Home                │        │
-│  │ • Orders              │       │ • Orders              │        │
-│  │ • Scanner             │       │ • 🤖 AI ChatBot       │        │
-│  │ • Suppliers           │       │ • Notifications       │        │
-│  │ • Supplies            │       │ • Profile             │        │
-│  ├───────────────────────┤       ├───────────────────────┤        │
-│  │ Features:             │       │ Features:             │        │
-│  │ • Demand Forecasting  │       │ • Order Tracking      │        │
-│  │ • AI Quality Detection│       │ • AI Assistant        │        │
-│  │ • Smart Scanner       │       │ • Push Notifications  │        │
-│  │ • Order Management    │       │ • Profile Settings    │        │
-│  │ • Supplier Directory  │       │                       │        │
-│  │ • Materials Catalog   │       │                       │        │
-│  │ • Analytics & Insights│       │                       │        │
-│  └───────────────────────┘       └───────────────────────┘        │
-│                                                                     │
-└─────────────────────────────────────────────────────────────────────┘
++=========================================================================+
+|                             CHAINLY APP                                 |
++=========================================================================+
+|                                                                         |
+|   +---------------------------------------------------------------+     |
+|   |                      SHARED FEATURES                          |     |
+|   |  • Authentication (Login, Register, Password Recovery)        |     |
+|   |  • Profile Management                                         |     |
+|   |  • Onboarding                                                 |     |
+|   |  • Navigation Bar Components                                  |     |
+|   +---------------------------------------------------------------+     |
+|                                 |                                       |
+|                +----------------+----------------+                      |
+|                |                                 |                      |
+|                v                                 v                      |
+|   +---------------------------+     +---------------------------+       |
+|   |      👔 MANAGER           |     |      🛒 CUSTOMER          |       |
+|   +---------------------------+     +---------------------------+       |
+|   | Bottom Navigation:        |     | Bottom Navigation:        |       |
+|   |  • Home (Dashboard)       |     |  • Home                   |       |
+|   |  • Orders                 |     |  • Orders                 |       |
+|   |  • Scanner                |     |  • AI ChatBot (center)    |       |
+|   |  • Suppliers              |     |  • Notifications          |       |
+|   |  • Supplies               |     |  • Profile                |       |
+|   +---------------------------+     +---------------------------+       |
+|   | Features:                 |     | Features:                 |       |
+|   |  • Demand Forecasting     |     |  • Order Tracking         |       |
+|   |  • AI Quality Detection   |     |  • AI Assistant           |       |
+|   |  • Smart Scanner          |     |  • Push Notifications     |       |
+|   |  • Order Management       |     |  • Profile Settings       |       |
+|   |  • Supplier Directory     |     |                           |       |
+|   |  • Materials Catalog      |     |                           |       |
+|   |  • Analytics & Insights   |     |                           |       |
+|   +---------------------------+     +---------------------------+       |
+|                                                                         |
++=========================================================================+
 ```
 
 ### 👔 Manager Role
@@ -309,15 +302,13 @@ Explore Chainly's features through these video demonstrations:
 
 | Feature | Description | Demo |
 |---------|-------------|------|
-| 🚀 **Intro & Authentication** | App introduction, login, and registration flow | [Watch Demo](assets/videos/intro_auth.mp4) |
-| 🔮 **Demand Forecasting** | AI-powered demand predictions and product analytics | [Watch Demo](assets/videos/demand_forecasting.mp4) |
-| 🔍 **Quality Detection** | Video-based AI defect detection and reporting | [Watch Demo](assets/videos/quality_detection.mp4) |
-| 📦 **Orders Management** | Order lifecycle, tracking, and status updates | [Watch Demo](assets/videos/orders.mp4) |
-| 🏭 **Suppliers** | Supplier directory with sustainability metrics | [Watch Demo](assets/videos/Suppliers.mp4) |
-| 🤖 **AI ChatBot** | Conversational AI assistant for support | [Watch Demo](assets/videos/chatbot.mp4) |
+| 🚀 **Intro & Authentication** | App introduction, login, and registration flow | [▶️ Watch Demo](https://drive.google.com/file/d/1iZtAxplwvGl-sWYyk_0pupnaPRsF9O65/view?usp=sharing) |
+| 🔮 **Demand Forecasting** | AI-powered demand predictions and product analytics | [▶️ Watch Demo](https://drive.google.com/file/d/14Ve0_ntHw3_aKumbMI6ZDYinRVwCA-gB/view?usp=sharing) |
+| 🔍 **Quality Detection** | Video-based AI defect detection and reporting | [▶️ Watch Demo](https://drive.google.com/file/d/1fatMR_SykC_tUqbd6gWyOt_KSy5MTYD3/view?usp=sharing) |
+| 📦 **Orders Management** | Order lifecycle, tracking, and status updates | [▶️ Watch Demo](https://drive.google.com/file/d/1GGwuWxV9cNCTgyfQQMvhIKZbSs8wwBhq/view?usp=sharing) |
+| 🏭 **Suppliers** | Supplier directory with sustainability metrics | [▶️ Watch Demo](https://drive.google.com/file/d/1_gDkqiJwBLBvn5vJb1Ix_BhatSITYiG4/view?usp=sharing) |
+| 🤖 **AI ChatBot** | Conversational AI assistant for support | [▶️ Watch Demo](https://drive.google.com/file/d/1IlM7m1kUf47ngArD3Ak7aRebEjsyPbj2/view?usp=sharing) |
 
-### 📺 Full App Demo
-[▶️ Watch Complete Demo on Google Drive](https://drive.google.com/file/d/1ELwXK9YE3TGJMXD9PRWq_7IlhbmH5o2e/view?usp=sharing)
 
 ---
 
