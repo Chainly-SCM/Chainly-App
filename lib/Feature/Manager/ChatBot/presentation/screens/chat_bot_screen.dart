@@ -8,7 +8,7 @@ import 'package:chainly/Feature/Manager/ChatBot/presentation/widgets/chat_messag
 import 'package:chainly/Feature/Manager/ChatBot/presentation/widgets/bot_question_widget.dart';
 import 'package:chainly/Feature/Manager/ChatBot/presentation/widgets/typing_indicator.dart';
 import 'package:chainly/Feature/Manager/ChatBot/presentation/helpers/chat_bloc_listener_helper.dart';
-import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/reports_summary/reports_summary_cubit.dart';
 
 class ChatBotScreen extends StatefulWidget {
   const ChatBotScreen({super.key});

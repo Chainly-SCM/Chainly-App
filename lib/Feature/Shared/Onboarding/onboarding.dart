@@ -36,29 +36,84 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             children: <Widget>[
               SizedBox(height: MediaQuery.of(context).padding.top + 300),
               const Spacer(),
-              Text(
-                "Optimize.\nTrack.\nStrengthen.",
-                style: AppTextStyles.fontH0(color: AppColors.white),
+              // Animated headline text with staggered word reveal
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                        "Optimize.",
+                        style: AppTextStyles.fontH0(color: AppColors.white),
+                      )
+                      .animate()
+                      .fadeIn(duration: AppAnimations.medium, delay: 200.ms)
+                      .slideX(
+                        begin: -0.3,
+                        end: 0,
+                        duration: AppAnimations.medium,
+                        curve: AppAnimations.defaultCurve,
+                      ),
+                  Text(
+                        "Track.",
+                        style: AppTextStyles.fontH0(color: AppColors.white),
+                      )
+                      .animate()
+                      .fadeIn(duration: AppAnimations.medium, delay: 400.ms)
+                      .slideX(
+                        begin: -0.3,
+                        end: 0,
+                        duration: AppAnimations.medium,
+                        curve: AppAnimations.defaultCurve,
+                      ),
+                  Text(
+                        "Strengthen.",
+                        style: AppTextStyles.fontH0(color: AppColors.white),
+                      )
+                      .animate()
+                      .fadeIn(duration: AppAnimations.medium, delay: 600.ms)
+                      .slideX(
+                        begin: -0.3,
+                        end: 0,
+                        duration: AppAnimations.medium,
+                        curve: AppAnimations.defaultCurve,
+                      ),
+                ],
               ),
               verticalSpace(4),
               Text(
-                'Your supply chain, synced in real time—from\nsourcing to delivery',
-                style: AppTextStyles.body3(color: AppColors.white),
-              ),
+                    'Your supply chain, synced in real time—from\nsourcing to delivery',
+                    style: AppTextStyles.body3(color: AppColors.white),
+                  )
+                  .animate()
+                  .fadeIn(duration: AppAnimations.medium, delay: 800.ms)
+                  .slideY(
+                    begin: 0.2,
+                    end: 0,
+                    duration: AppAnimations.medium,
+                    curve: AppAnimations.defaultCurve,
+                  ),
               const Spacer(),
               AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                transitionBuilder: (Widget child, Animation<double> animation) {
-                  return ScaleTransition(
-                    scale: animation,
-                    alignment: Alignment.centerRight,
-                    child: child,
-                  );
-                },
-                child: _isSlidComplete
-                    ? _buildFinalButton()
-                    : _buildSlidingButton(context),
-              ),
+                    duration: const Duration(milliseconds: 300),
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                          return ScaleTransition(
+                            scale: animation,
+                            alignment: Alignment.centerRight,
+                            child: child,
+                          );
+                        },
+                    child: _isSlidComplete
+                        ? _buildFinalButton()
+                        : _buildSlidingButton(context),
+                  )
+                  .animate()
+                  .fadeIn(duration: AppAnimations.medium, delay: 1000.ms)
+                  .slideY(
+                    begin: 0.3,
+                    end: 0,
+                    duration: AppAnimations.medium,
+                    curve: AppAnimations.snappyCurve,
+                  ),
               verticalSpace(10),
             ],
           ),
@@ -113,26 +168,40 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               right: 0,
               top: 0,
               bottom: 0,
-              child: Opacity(
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 200),
                 opacity: 1.0 - dragProgress,
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
+                    // Animated pulsing arrows
                     Icon(
-                      Icons.keyboard_arrow_right,
-                      color: Colors.white70,
-                      size: 20,
-                    ),
+                          Icons.keyboard_arrow_right,
+                          color: Colors.white70,
+                          size: 20,
+                        )
+                        .animate(onPlay: (c) => c.repeat())
+                        .fadeIn(duration: 300.ms)
+                        .then(delay: 100.ms)
+                        .fadeOut(duration: 300.ms),
                     Icon(
-                      Icons.keyboard_arrow_right,
-                      color: Colors.white70,
-                      size: 20,
-                    ),
+                          Icons.keyboard_arrow_right,
+                          color: Colors.white70,
+                          size: 20,
+                        )
+                        .animate(onPlay: (c) => c.repeat())
+                        .fadeIn(duration: 300.ms, delay: 100.ms)
+                        .then(delay: 100.ms)
+                        .fadeOut(duration: 300.ms),
                     Icon(
-                      Icons.keyboard_arrow_right,
-                      color: Colors.white70,
-                      size: 20,
-                    ),
+                          Icons.keyboard_arrow_right,
+                          color: Colors.white70,
+                          size: 20,
+                        )
+                        .animate(onPlay: (c) => c.repeat())
+                        .fadeIn(duration: 300.ms, delay: 200.ms)
+                        .then(delay: 100.ms)
+                        .fadeOut(duration: 300.ms),
                   ],
                 ),
               ),
@@ -146,10 +215,11 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   Widget _buildFinalButton() {
     return Align(
       alignment: Alignment.centerRight,
-      child: GestureDetector(
+      child: AnimatedTap(
         onTap: () {
           Navigator.pushNamed(context, Routes.selectRole);
         },
+        scaleDown: 0.95,
         child: Container(
           height: _buttonHeight,
           width: _buttonContentWidth + _buttonInnerPadding * 2,
@@ -161,6 +231,11 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           child: Center(child: _buildButtonContent()),
         ),
       ),
+    ).animate().scale(
+      begin: const Offset(0.8, 0.8),
+      end: const Offset(1, 1),
+      duration: AppAnimations.normal,
+      curve: AppAnimations.bounceCurve,
     );
   }
 
@@ -171,6 +246,13 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Center(
         child: Row(

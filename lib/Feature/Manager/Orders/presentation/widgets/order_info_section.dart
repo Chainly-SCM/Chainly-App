@@ -1,6 +1,6 @@
+import 'package:chainly/Feature/Shared/utils/info_field.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_images.dart';
-import '../../../../../core/utils/info_field.dart';
 
 class OrderInfoSection extends StatelessWidget {
   final String orderId;

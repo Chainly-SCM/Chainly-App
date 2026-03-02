@@ -1,8 +1,8 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
-import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
-import 'package:chainly/core/utils/location_viewer_screen.dart';
+import 'package:chainly/Feature/Shared/utils/location_viewer_screen.dart';
 import 'package:chainly/Feature/Manager/Suppliers/logic/Suppliers_details_Cubit/supplier_detail_cubit.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/screens/all_Supplies_carbon.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supplier_info.dart';

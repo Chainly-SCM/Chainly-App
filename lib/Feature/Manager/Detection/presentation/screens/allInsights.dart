@@ -7,7 +7,7 @@ import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
-import 'package:chainly/core/utils/app_pagination_widget.dart';
+import 'package:chainly/Feature/Shared/utils/app_pagination_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

@@ -1,4 +1,4 @@
-import 'package:chainly/Feature/Shared/widgets/order_card.dart';
+import 'package:chainly/Feature/Shared/utils/order_card.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
-import 'package:chainly/core/utils/enums.dart';
+import 'package:chainly/Feature/Shared/utils/enums.dart';
 import 'package:chainly/Feature/Shared/Orders/presentation/screens/order_details_screen.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -72,22 +72,30 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               children: [
                 verticalSpace(16),
                 Row(
-                  children: [
-                    Text('Welcome back, ', style: AppTextStyles.fontH1()),
-                    Text(userName ?? '', style: AppTextStyles.fontH1()),
-                    SvgPicture.asset(
-                      "assets/icons/Shared/bye.svg",
-                      width: 24,
-                      height: 24,
+                      children: [
+                        Text('Welcome back, ', style: AppTextStyles.fontH1()),
+                        Text(userName ?? '', style: AppTextStyles.fontH1()),
+                        SvgPicture.asset(
+                          "assets/icons/Shared/bye.svg",
+                          width: 24,
+                          height: 24,
+                        ),
+                      ],
+                    )
+                    .animate()
+                    .fadeIn(duration: AppAnimations.normal)
+                    .slideX(
+                      begin: -0.1,
+                      end: 0,
+                      duration: AppAnimations.normal,
+                      curve: AppAnimations.defaultCurve,
                     ),
-                  ],
-                ),
                 verticalSpace(24),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('Your active orders', style: AppTextStyles.body1()),
-                    GestureDetector(
+                    AnimatedTap(
                       onTap: () {
                         Navigator.pushNamed(context, Routes.customerOrders);
                       },
@@ -97,7 +105,7 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                       ),
                     ),
                   ],
-                ),
+                ).animate(delay: 100.ms).fadeIn(duration: AppAnimations.normal),
                 verticalSpace(16),
 
                 BlocBuilder<OrdersCubit, OrdersState>(

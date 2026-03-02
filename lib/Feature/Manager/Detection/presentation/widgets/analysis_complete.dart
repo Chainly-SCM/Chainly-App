@@ -1,6 +1,6 @@
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/utils/screen_header.dart';
+import 'package:chainly/Feature/Shared/utils/screen_header.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/video_player.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/custom_buttons.dart';
 

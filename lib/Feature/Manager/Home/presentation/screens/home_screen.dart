@@ -90,33 +90,65 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 verticalSpace(10),
 
-                /// Header
-                const HomeHeader(),
+                /// Header - Fade in from top
+                const HomeHeader()
+                    .animate()
+                    .fadeIn(duration: AppAnimations.normal)
+                    .slideY(
+                      begin: -0.2,
+                      end: 0,
+                      duration: AppAnimations.normal,
+                      curve: AppAnimations.defaultCurve,
+                    ),
 
                 verticalSpace(15),
 
-                /// Welcome Text
+                /// Welcome Text - Staggered fade in
                 Text(
-                  userName != null ? "Welcome $userName," : "Welcome,",
-                  style: AppTextStyles.fontRegular(fontSize: 22),
-                ),
+                      userName != null ? "Welcome $userName," : "Welcome,",
+                      style: AppTextStyles.fontRegular(fontSize: 22),
+                    )
+                    .animate(delay: 100.ms)
+                    .fadeIn(duration: AppAnimations.normal)
+                    .slideX(
+                      begin: -0.1,
+                      end: 0,
+                      duration: AppAnimations.normal,
+                      curve: AppAnimations.defaultCurve,
+                    ),
                 Text(
-                  "Ready to manage smarter?",
-                  style: AppTextStyles.fontRegular(fontSize: 22),
-                ),
+                      "Ready to manage smarter?",
+                      style: AppTextStyles.fontRegular(fontSize: 22),
+                    )
+                    .animate(delay: 150.ms)
+                    .fadeIn(duration: AppAnimations.normal)
+                    .slideX(
+                      begin: -0.1,
+                      end: 0,
+                      duration: AppAnimations.normal,
+                      curve: AppAnimations.defaultCurve,
+                    ),
                 verticalSpace(20),
 
-                /// Insights
-                Text("Today's Insights", style: AppTextStyles.body1Medium()),
+                /// Insights Title
+                Text(
+                  "Today's Insights",
+                  style: AppTextStyles.body1Medium(),
+                ).animate(delay: 200.ms).fadeIn(duration: AppAnimations.normal),
                 const SizedBox(height: 12),
                 BlocBuilder<InsightsCubit, InsightsState>(
                   builder: (context, state) {
                     if (state is InsightsLoading) {
-                      return centeredCupertinoLoader();
+                      return centeredCupertinoLoader()
+                          .animate(onPlay: (c) => c.repeat())
+                          .shimmer(duration: 1500.ms);
                     } else if (state is InsightsSuccess) {
                       return InsightsSection(insights: state.insights);
                     } else if (state is InsightsFailure) {
-                      return Center(child: Text(state.errorMessage));
+                      return Center(child: Text(state.errorMessage))
+                          .animate()
+                          .fadeIn()
+                          .shake(hz: 3, offset: const Offset(5, 0));
                     }
 
                     // Fallback
@@ -125,32 +157,38 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 verticalSpace(20),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text("Rising Demands", style: AppTextStyles.body1Medium()),
-                    Builder(
-                      builder: (context) {
-                        final cubit = context.read<ForecastingCubit>();
-                        return TextButton(
-                          onPressed: () {
-                            Navigator.pushNamed(
-                              context,
-                              Routes.allrisingDemand,
-                            ).then((_) {
-                              cubit.getTopProducts(3);
-                            });
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          "Rising Demands",
+                          style: AppTextStyles.body1Medium(),
+                        ),
+                        Builder(
+                          builder: (context) {
+                            final cubit = context.read<ForecastingCubit>();
+                            return AnimatedTap(
+                              onTap: () {
+                                Navigator.pushNamed(
+                                  context,
+                                  Routes.allrisingDemand,
+                                ).then((_) {
+                                  cubit.getTopProducts(3);
+                                });
+                              },
+                              child: Text(
+                                "See All",
+                                style: AppTextStyles.body3Medium(
+                                  color: AppColors.black700,
+                                ),
+                              ),
+                            );
                           },
-                          child: Text(
-                            "See All",
-                            style: AppTextStyles.body3Medium(
-                              color: AppColors.black700,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                ),
+                        ),
+                      ],
+                    )
+                    .animate(delay: 300.ms)
+                    .fadeIn(duration: AppAnimations.normal)
+                    .slideY(begin: 0.1, end: 0),
                 verticalSpace(5),
 
                 /// Rising Demands
@@ -160,7 +198,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     final products = cubit.products;
 
                     if (state is LoadingProducts && products.isEmpty) {
-                      return centeredCupertinoLoader();
+                      return centeredCupertinoLoader()
+                          .animate(onPlay: (c) => c.repeat())
+                          .shimmer(duration: 1500.ms);
                     }
 
                     if (products.isNotEmpty) {
@@ -170,13 +210,18 @@ class _HomeScreenState extends State<HomeScreen> {
                           verticalSpace(5),
                           ...products
                               .take(3)
+                              .toList()
+                              .asMap()
+                              .entries
                               .map(
-                                (p) => DemandItem(
-                                  title: p.name,
-                                  stock: "In-Stock: ${p.stock}",
-                                  productId: p.id.toString(),
-                                  onTap: () =>
-                                      cubit.predictOneProduct(p.id.toString()),
+                                (entry) => DemandItem(
+                                  title: entry.value.name,
+                                  stock: "In-Stock: ${entry.value.stock}",
+                                  productId: entry.value.id.toString(),
+                                  index: entry.key,
+                                  onTap: () => cubit.predictOneProduct(
+                                    entry.value.id.toString(),
+                                  ),
                                 ),
                               ),
                           verticalSpace(70),
@@ -185,7 +230,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     }
 
                     if (state is ProductsError) {
-                      return Center(child: Text(state.message));
+                      return Center(child: Text(state.message))
+                          .animate()
+                          .fadeIn()
+                          .shake(hz: 3, offset: const Offset(5, 0));
                     }
 
                     return const SizedBox.shrink();

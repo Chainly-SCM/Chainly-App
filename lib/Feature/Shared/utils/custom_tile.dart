@@ -1,4 +1,4 @@
-import 'package:chainly/core/utils/info_field.dart';
+import 'package:chainly/Feature/Shared/utils/info_field.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';

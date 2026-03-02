@@ -4,19 +4,33 @@ import 'package:chainly/Feature/Manager/ChatBot/presentation/widgets/bot_icon.da
 class ChatMessageWidget extends StatelessWidget {
   final String text;
   final bool isUser;
+  final int? index; // For stagger animation
 
   const ChatMessageWidget({
     super.key,
     required this.text,
     required this.isUser,
+    this.index,
   });
 
   @override
   Widget build(BuildContext context) {
+    final delay = index != null
+        ? AppAnimations.staggerDelay * index!
+        : Duration.zero;
+
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: isUser ? _buildUserMessage() : _buildBotMessage(),
-    );
+          padding: const EdgeInsets.only(bottom: 16),
+          child: isUser ? _buildUserMessage() : _buildBotMessage(),
+        )
+        .animate(delay: delay)
+        .fadeIn(duration: AppAnimations.normal)
+        .slideX(
+          begin: isUser ? 0.2 : -0.2,
+          end: 0,
+          duration: AppAnimations.normal,
+          curve: AppAnimations.defaultCurve,
+        );
   }
 
   Widget _buildUserMessage() {

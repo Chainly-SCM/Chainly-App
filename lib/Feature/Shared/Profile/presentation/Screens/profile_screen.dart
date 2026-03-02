@@ -1,7 +1,7 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
-import 'package:chainly/core/utils/back_screen_header.dart';
-import 'package:chainly/core/utils/screen_header.dart';
+import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
+import 'package:chainly/Feature/Shared/utils/screen_header.dart';
 import 'package:chainly/Feature/Shared/Profile/data/datasources/profile_local_datasource.dart';
 import 'package:chainly/Feature/Shared/Profile/data/datasources/profile_remote_datasource.dart';
 import 'package:chainly/Feature/Shared/Profile/data/repositories/profile_repository.dart';

@@ -53,14 +53,38 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: ListView(
                   children: [
                     const SizedBox(height: 20),
-                    const Text('Login', style: AppTextStyles.Title),
+                    const Text('Login', style: AppTextStyles.Title)
+                        .animate()
+                        .fadeIn(duration: AppAnimations.normal)
+                        .slideY(
+                          begin: -0.3,
+                          end: 0,
+                          duration: AppAnimations.normal,
+                          curve: AppAnimations.defaultCurve,
+                        ),
                     const SizedBox(height: 8),
-                    const Text('Welcome back!', style: AppTextStyles.Subtitle),
+                    const Text('Welcome back!', style: AppTextStyles.Subtitle)
+                        .animate(delay: 100.ms)
+                        .fadeIn(duration: AppAnimations.normal)
+                        .slideY(
+                          begin: -0.2,
+                          end: 0,
+                          duration: AppAnimations.normal,
+                          curve: AppAnimations.defaultCurve,
+                        ),
                     const SizedBox(height: 40),
                     LoginForm(
-                      emailController: emailController,
-                      passwordController: passwordController,
-                    ),
+                          emailController: emailController,
+                          passwordController: passwordController,
+                        )
+                        .animate(delay: 200.ms)
+                        .fadeIn(duration: AppAnimations.medium)
+                        .slideY(
+                          begin: 0.1,
+                          end: 0,
+                          duration: AppAnimations.medium,
+                          curve: AppAnimations.defaultCurve,
+                        ),
                   ],
                 ),
               ),

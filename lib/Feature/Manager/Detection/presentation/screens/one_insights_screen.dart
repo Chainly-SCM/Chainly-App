@@ -2,12 +2,12 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/format_date.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
-import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/report/report_cubit.dart';
-import 'package:chainly/Feature/Manager/Detection/presentation/widgets/one_insights/insights_summary_card.dart';
-import 'package:chainly/Feature/Manager/Detection/presentation/widgets/one_insights/insights_info_card.dart';
+import 'package:chainly/Feature/Shared/utils/insights_summary_card.dart';
+import 'package:chainly/Feature/Manager/Detection/presentation/widgets/insights_info_card.dart';
 
 // ─── Toggle this to true when the API is down and you want to preview the UI ──
 const bool _kUseDummyData = true;

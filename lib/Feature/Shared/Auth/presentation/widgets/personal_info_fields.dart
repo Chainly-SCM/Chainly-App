@@ -1,5 +1,5 @@
 // personal_info_fields.dart
-import 'package:chainly/core/utils/custom_text_field.dart';
+import 'package:chainly/Feature/Shared/utils/custom_text_field.dart';
 import 'package:chainly/core/helpers/exports.dart';
 
 class PersonalInfoFields extends StatelessWidget {

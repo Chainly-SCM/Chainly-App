@@ -1,9 +1,9 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
-import 'package:chainly/core/utils/info_field.dart';
+import 'package:chainly/Feature/Shared/utils/info_field.dart';
 import 'package:chainly/core/Theme/app_images.dart';
-import 'package:chainly/core/utils/app_info_card.dart';
-import 'package:chainly/core/utils/custom_tile.dart';
+import 'package:chainly/Feature/Shared/utils/app_info_card.dart';
+import 'package:chainly/Feature/Shared/utils/custom_tile.dart';
 import 'package:flutter/material.dart';
 
 class InsightsInfoCard extends StatelessWidget {

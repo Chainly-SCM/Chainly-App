@@ -1,9 +1,9 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
-import 'package:chainly/core/utils/back_screen_header.dart';
+import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/import_suppliers_uploader.dart';
-import 'package:chainly/core/utils/custom_tile.dart';
+import 'package:chainly/Feature/Shared/utils/custom_tile.dart';
 
 class ImportingSupplierSheetScreen extends StatelessWidget {
   const ImportingSupplierSheetScreen({super.key});

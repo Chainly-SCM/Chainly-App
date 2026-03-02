@@ -1,7 +1,7 @@
+import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
-import '../Theme/app_colors.dart';
 
 class CustomTextFormField extends StatelessWidget {
   CustomTextFormField({

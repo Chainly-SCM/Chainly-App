@@ -1,7 +1,7 @@
 // widgets/defected_products_card.dart
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/Feature/Manager/Insights/data/models/report_summary_model.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/data/models/report_summary_model.dart';
 import 'package:flutter/material.dart';
 
 class DefectedProductsCard extends StatelessWidget {
