@@ -1,5 +1,5 @@
 import 'package:chainly/Feature/Manager/ChatBot/logic/order_cubit.dart';
-import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

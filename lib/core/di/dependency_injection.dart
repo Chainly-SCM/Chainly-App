@@ -12,9 +12,9 @@ import 'package:chainly/Feature/Shared/Auth/logic/cubits/login/login_cubit.dart'
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/otp_cubit/otp_cubit.dart';
 import 'package:chainly/Feature/Manager/ChatBot/data/repos/order_repository.dart';
 import 'package:chainly/Feature/Manager/ChatBot/logic/order_cubit.dart';
-import 'package:chainly/Feature/Manager/Insights/data/repos/report_summary_repo.dart';
-import 'package:chainly/Feature/Manager/Insights/logic/production_line/production_line_cubit.dart';
-import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/data/repos/report_summary_repo.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/production_line/production_line_cubit.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/Feature/Manager/Scanner/data/repos/orders_repository.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/Feature/Manager/Supplies/data/repos/materials_repository.dart';

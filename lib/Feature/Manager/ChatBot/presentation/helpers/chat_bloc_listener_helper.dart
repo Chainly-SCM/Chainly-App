@@ -1,6 +1,6 @@
 import 'package:chainly/Feature/Manager/ChatBot/logic/order_state.dart';
 import 'package:chainly/Feature/Manager/ChatBot/utils/chat_message_formatter.dart';
-import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/reports_summary/reports_summary_cubit.dart';
 
 class ChatBlocListenerHelper {
   static void handleOrderState(

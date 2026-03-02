@@ -1,4 +1,4 @@
-import 'package:chainly/Feature/Manager/Insights/data/models/report_summary_model.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/data/models/report_summary_model.dart';
 
 /// Utility class for formatting chat messages and responses
 class ChatMessageFormatter {

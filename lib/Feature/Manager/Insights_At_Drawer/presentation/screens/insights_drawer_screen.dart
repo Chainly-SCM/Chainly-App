@@ -1,19 +1,19 @@
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
-import 'package:chainly/Feature/Manager/Insights/presentation/widgets/progress_indicators.dart';
+import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
+import 'package:chainly/Feature/Manager/Detection/presentation/widgets/one_insights/insights_summary_card.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/progress_indicators.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/utils/back_screen_header.dart';
-import 'package:chainly/Feature/Manager/Insights/data/models/report_summary_model.dart';
-import 'package:chainly/Feature/Manager/Insights/logic/production_line/production_line_cubit.dart';
-import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
-import 'package:chainly/Feature/Manager/Insights/presentation/screens/insights_filter_screen.dart';
-import 'package:chainly/Feature/Manager/Insights/presentation/widgets/defected_products_card.dart';
-import 'package:chainly/Feature/Manager/Insights/presentation/widgets/error_state.dart';
-import 'package:chainly/Feature/Manager/Insights/presentation/widgets/production_line_selector.dart';
-import 'package:chainly/Feature/Manager/Detection/presentation/widgets/one_insights/insights_summary_card.dart';
-import 'package:chainly/Feature/Manager/Insights/presentation/widgets/enhanced_insight_card.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/data/models/report_summary_model.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/production_line/production_line_cubit.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/reports_summary/reports_summary_cubit.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/screens/insights_filter_screen.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/defected_products_card.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/error_state.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/production_line_selector.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/enhanced_insight_card.dart';
 import 'package:chainly/core/utils/app_pagination_widget.dart';
-import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/cupertino.dart';
@@ -22,16 +22,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 const bool _kUseDummyData = true;
 
-class InsightsScreen extends StatefulWidget {
+class InsightsScreenAtDrawer extends StatefulWidget {
   final int? productionLineId;
 
-  const InsightsScreen({super.key, this.productionLineId});
+  const InsightsScreenAtDrawer({super.key, this.productionLineId});
 
   @override
-  State<InsightsScreen> createState() => _InsightsScreenState();
+  State<InsightsScreenAtDrawer> createState() => _InsightsScreenAtDrawerState();
 }
 
-class _InsightsScreenState extends State<InsightsScreen> {
+class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
   DateTime? _startDate;
   DateTime? _endDate;
   String _startDateApi = '';

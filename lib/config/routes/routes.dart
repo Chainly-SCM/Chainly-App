@@ -26,7 +26,8 @@ class Routes {
   static const String videoAnalysis = '/videoAnalysis';
   static const String videoRecorder = '/videoRecorder';
   static const String analysisComplete = '/analysisComplete';
-  //insights
+  //insights at drawer
+  static const String insights_at_drawer = '/insights_at_drawer';
   static const String allInsights = '/allInsights';
   static const String oneInsightDetails = '/oneInsightDetails';
   //product line

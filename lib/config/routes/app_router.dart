@@ -24,9 +24,9 @@ import 'package:chainly/Feature/Manager/Detection/presentation/screens/allInsigh
 import 'package:chainly/Feature/Manager/Detection/presentation/screens/one_insights_screen.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/screens/camera_permission_screen.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/analysis_complete.dart';
-import 'package:chainly/Feature/Manager/Insights/logic/production_line/production_line_cubit.dart';
-import 'package:chainly/Feature/Manager/Insights/logic/reports_summary/reports_summary_cubit.dart';
-import 'package:chainly/Feature/Manager/Insights/presentation/screens/insights_screen.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/production_line/production_line_cubit.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/reports_summary/reports_summary_cubit.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/screens/insights_drawer_screen.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/widgets/select_role_screen.dart';
 import 'package:chainly/Feature/Shared/Nav_bar/customer_nav_bar.dart';
 import 'package:chainly/Feature/Shared/Nav_bar/manager_nav_bar.dart';
@@ -290,8 +290,8 @@ class AppRouter {
             ),
           ),
         );
-      //===================Insights==============================//
-      case Routes.insights:
+      //===================Insights At Drawer==============================//
+      case Routes.insights_at_drawer:
         final args = settings.arguments as Map<String, dynamic>?;
         final int? selectedLineId = args != null
             ? args['productionLineId'] as int?
@@ -307,7 +307,7 @@ class AppRouter {
                 create: (_) => getIt<ReportSummaryCubit>(),
               ),
             ],
-            child: InsightsScreen(productionLineId: selectedLineId),
+            child: InsightsScreenAtDrawer(productionLineId: selectedLineId),
           ),
         );
       //===================Scanner ==============================//

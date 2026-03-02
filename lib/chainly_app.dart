@@ -15,7 +15,7 @@ class ChainlyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(scaffoldBackgroundColor: AppColors.background),
         onGenerateRoute: AppRouter().generateRoute,
-        initialRoute: Routes.insights,
+        initialRoute: Routes.insights_at_drawer,
 
         // Add fallback route in case of navigation issues
         onUnknownRoute: (settings) {
