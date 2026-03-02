@@ -1,8 +1,10 @@
 # Chainly - Smart Supply Chain Management App
 
 <div align="center">
-  <img src="assets/images/Chainly.png" alt="Chainly Logo" width="200"/>
+  <img src="assets/images/Chainly.jpg" alt="Chainly Logo" width="100%"/>
+</div>
 
+---
 
 ## 🌟 Overview
 
