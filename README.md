@@ -301,8 +301,23 @@ Chainly features **professional animations** powered by `flutter_animate`:
  <img width="1280" height="720" alt="Chainly App Screenshots" src="https://github.com/user-attachments/assets/dc788c21-2e23-4c7e-b3ef-4e850a061fd0" />
 </div>
 
-## 🎬 App Demo
-[▶️ Watch Full Demo](https://drive.google.com/file/d/1ELwXK9YE3TGJMXD9PRWq_7IlhbmH5o2e/view?usp=sharing)
+---
+
+## 🎬 Feature Demos
+
+Explore Chainly's features through these video demonstrations:
+
+| Feature | Description | Demo |
+|---------|-------------|------|
+| 🚀 **Intro & Authentication** | App introduction, login, and registration flow | [Watch Demo](assets/videos/intro_auth.mp4) |
+| 🔮 **Demand Forecasting** | AI-powered demand predictions and product analytics | [Watch Demo](assets/videos/demand_forecasting.mp4) |
+| 🔍 **Quality Detection** | Video-based AI defect detection and reporting | [Watch Demo](assets/videos/quality_detection.mp4) |
+| 📦 **Orders Management** | Order lifecycle, tracking, and status updates | [Watch Demo](assets/videos/orders.mp4) |
+| 🏭 **Suppliers** | Supplier directory with sustainability metrics | [Watch Demo](assets/videos/Suppliers.mp4) |
+| 🤖 **AI ChatBot** | Conversational AI assistant for support | [Watch Demo](assets/videos/chatbot.mp4) |
+
+### 📺 Full App Demo
+[▶️ Watch Complete Demo on Google Drive](https://drive.google.com/file/d/1ELwXK9YE3TGJMXD9PRWq_7IlhbmH5o2e/view?usp=sharing)
 
 ---
 
