@@ -1,3 +1,4 @@
+import 'package:chainly/core/utils/info_field.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
@@ -83,6 +84,7 @@ class SharedProfile extends StatelessWidget {
                     cardValue: companyOrPhone,
                     cardTitle: "Company’s Name",
                     imagePath: AppImages.factory,
+                    children: [InfoField(text: companyOrPhone)],
                   ),
                 ],
               ],
