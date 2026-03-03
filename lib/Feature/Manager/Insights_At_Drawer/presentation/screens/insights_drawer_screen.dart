@@ -13,8 +13,6 @@ import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/screens/
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/defected_products_card.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/error_state.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/production_line_selector.dart';
-import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/enhanced_insight_card.dart';
-import 'package:chainly/Feature/Shared/utils/app_pagination_widget.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/cupertino.dart';
