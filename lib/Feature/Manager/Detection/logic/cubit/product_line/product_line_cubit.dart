@@ -1,5 +1,7 @@
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/product_line_repo.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:meta/meta.dart';
 
@@ -24,6 +26,8 @@ class ProductionLineCubit extends Cubit<ProductionLineState> {
       );
 
       emit(ProductionLineLoaded(response));
+    } on DioException catch (e) {
+      emit(ProductionLineError(ApiExceptions.handleError(e).message));
     } catch (e) {
       emit(ProductionLineError(e.toString()));
     }
@@ -50,6 +54,8 @@ class ProductionLineCubit extends Cubit<ProductionLineState> {
 
       // Refresh the list after creating
       await fetchProductionLines();
+    } on DioException catch (e) {
+      emit(ProductionLineError(ApiExceptions.handleError(e).message));
     } catch (e) {
       emit(ProductionLineError(e.toString()));
     }

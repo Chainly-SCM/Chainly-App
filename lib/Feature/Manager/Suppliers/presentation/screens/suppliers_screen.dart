@@ -1,6 +1,7 @@
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supplier_item.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/header_row.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/core/helpers/exports.dart';
@@ -96,8 +97,9 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                             children: [
                               SizedBox(
                                 height: 300,
-                                child: Center(
-                                  child: Text('Error: ${state.message}'),
+                                child: AppErrorWidget.fromError(
+                                  error: state.message,
+                                  onRetry: () => _loadPage(page: currentPage),
                                 ),
                               ),
                             ],

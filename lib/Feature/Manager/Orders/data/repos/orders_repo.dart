@@ -2,8 +2,7 @@ import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/tracking_model.dart';
-import 'package:chainly/core/networking/api_error.dart';
-import 'package:chainly/core/networking/api_exceptions.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/enums.dart';
 import 'package:dio/dio.dart';
 

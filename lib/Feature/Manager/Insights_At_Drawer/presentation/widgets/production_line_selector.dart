@@ -6,7 +6,7 @@ import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/prod
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
-import 'package:chainly/core/widgets/app_error_widget.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

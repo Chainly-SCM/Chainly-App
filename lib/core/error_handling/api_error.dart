@@ -1,3 +1,4 @@
+/// Represents an API error with a user-friendly [message] and optional [statusCode].
 class ApiError implements Exception {
   final String message;
   final int? statusCode;
@@ -5,7 +6,5 @@ class ApiError implements Exception {
   ApiError({required this.message, this.statusCode});
 
   @override
-  String toString() {
-    return message;
-  }
+  String toString() => message;
 }

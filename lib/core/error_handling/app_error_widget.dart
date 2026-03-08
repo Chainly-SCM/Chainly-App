@@ -1,12 +1,19 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/error_handling/app_error_type.dart';
+import 'package:chainly/core/error_handling/error_parser.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Error types for different error scenarios
-enum AppErrorType { network, server, notFound, unauthorized, general }
-
-/// A beautiful, reusable error widget for the entire app
+/// Reusable error widget with full & compact layouts.
+///
+/// Use the named factory constructors for common scenarios:
+/// - [AppErrorWidget.network] — no internet
+/// - [AppErrorWidget.server] — server-side failure
+/// - [AppErrorWidget.notFound] — 404-style
+/// - [AppErrorWidget.fromError] — from a plain error string
+/// - [AppErrorWidget.fromDioException] — from a [DioException]
 class AppErrorWidget extends StatelessWidget {
   final String? title;
   final String? message;
@@ -25,7 +32,8 @@ class AppErrorWidget extends StatelessWidget {
     this.compact = false,
   });
 
-  /// Factory constructor for network errors
+  // ───────────────────────── Named Factories ─────────────────────
+
   factory AppErrorWidget.network({
     VoidCallback? onRetry,
     bool compact = false,
@@ -39,7 +47,6 @@ class AppErrorWidget extends StatelessWidget {
     );
   }
 
-  /// Factory constructor for server errors
   factory AppErrorWidget.server({VoidCallback? onRetry, bool compact = false}) {
     return AppErrorWidget(
       title: 'Server Error',
@@ -50,7 +57,6 @@ class AppErrorWidget extends StatelessWidget {
     );
   }
 
-  /// Factory constructor for not found errors
   factory AppErrorWidget.notFound({
     String? message,
     VoidCallback? onRetry,
@@ -65,28 +71,43 @@ class AppErrorWidget extends StatelessWidget {
     );
   }
 
-  /// Factory constructor from raw error message
+  /// Build from a plain error string (non-Dio errors).
   factory AppErrorWidget.fromError({
     required String error,
     VoidCallback? onRetry,
     bool compact = false,
   }) {
-    final errorInfo = _parseError(error);
+    final info = ErrorParser.fromErrorString(error);
     return AppErrorWidget(
-      title: errorInfo.title,
-      message: errorInfo.message,
+      title: info.title,
+      message: info.message,
       onRetry: onRetry,
-      errorType: errorInfo.type,
+      errorType: info.type,
       compact: compact,
     );
   }
 
+  /// Build directly from a [DioException] — uses enum-based type checking.
+  factory AppErrorWidget.fromDioException({
+    required DioException error,
+    VoidCallback? onRetry,
+    bool compact = false,
+  }) {
+    final info = ErrorParser.fromDioException(error);
+    return AppErrorWidget(
+      title: info.title,
+      message: info.message,
+      onRetry: onRetry,
+      errorType: info.type,
+      compact: compact,
+    );
+  }
+
+  // ───────────────────────── Build ───────────────────────────────
+
   @override
   Widget build(BuildContext context) {
-    if (compact) {
-      return _buildCompact(context);
-    }
-    return _buildFull(context);
+    return compact ? _buildCompact(context) : _buildFull(context);
   }
 
   Widget _buildFull(BuildContext context) {
@@ -126,9 +147,9 @@ class AppErrorWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
-        color: _getBackgroundColor().withOpacity(0.1),
+        color: _backgroundColor.withOpacity(0.1),
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: _getBackgroundColor().withOpacity(0.3)),
+        border: Border.all(color: _backgroundColor.withOpacity(0.3)),
       ),
       child: Row(
         children: [
@@ -165,15 +186,17 @@ class AppErrorWidget extends StatelessWidget {
     );
   }
 
+  // ───────────────────────── Sub-widgets ─────────────────────────
+
   Widget _buildIcon({double size = 64}) {
     return Container(
       width: size.w,
       height: size.w,
       decoration: BoxDecoration(
-        color: _getBackgroundColor().withOpacity(0.1),
+        color: _backgroundColor.withOpacity(0.1),
         shape: BoxShape.circle,
       ),
-      child: Icon(_getIcon(), color: _getIconColor(), size: (size * 0.5).w),
+      child: Icon(_icon, color: _iconColor, size: (size * 0.5).w),
     );
   }
 
@@ -217,7 +240,9 @@ class AppErrorWidget extends StatelessWidget {
     );
   }
 
-  IconData _getIcon() {
+  // ───────────────────────── Theme Helpers ───────────────────────
+
+  IconData get _icon {
     switch (errorType) {
       case AppErrorType.network:
         return Icons.wifi_off_rounded;
@@ -232,7 +257,7 @@ class AppErrorWidget extends StatelessWidget {
     }
   }
 
-  Color _getIconColor() {
+  Color get _iconColor {
     switch (errorType) {
       case AppErrorType.network:
         return Colors.orange;
@@ -247,7 +272,7 @@ class AppErrorWidget extends StatelessWidget {
     }
   }
 
-  Color _getBackgroundColor() {
+  Color get _backgroundColor {
     switch (errorType) {
       case AppErrorType.network:
         return Colors.orange;
@@ -260,115 +285,5 @@ class AppErrorWidget extends StatelessWidget {
       case AppErrorType.general:
         return AppColors.insightRed;
     }
-  }
-
-  static _ErrorInfo _parseError(String error) {
-    final lowerError = error.toLowerCase();
-
-    // Network errors
-    if (lowerError.contains('socketexception') ||
-        lowerError.contains('connection') ||
-        lowerError.contains('network') ||
-        lowerError.contains('internet') ||
-        lowerError.contains('timeout')) {
-      return _ErrorInfo(
-        title: 'Connection Error',
-        message: 'Please check your internet connection and try again',
-        type: AppErrorType.network,
-      );
-    }
-
-    // Server errors
-    if (lowerError.contains('500') ||
-        lowerError.contains('502') ||
-        lowerError.contains('503') ||
-        lowerError.contains('server')) {
-      return _ErrorInfo(
-        title: 'Server Error',
-        message: 'Our servers are having issues. Please try again later',
-        type: AppErrorType.server,
-      );
-    }
-
-    // Not found errors
-    if (lowerError.contains('404') || lowerError.contains('not found')) {
-      return _ErrorInfo(
-        title: 'Not Found',
-        message: 'The requested data could not be found',
-        type: AppErrorType.notFound,
-      );
-    }
-
-    // Unauthorized errors
-    if (lowerError.contains('401') ||
-        lowerError.contains('403') ||
-        lowerError.contains('unauthorized') ||
-        lowerError.contains('forbidden')) {
-      return _ErrorInfo(
-        title: 'Access Denied',
-        message: 'You don\'t have permission to access this resource',
-        type: AppErrorType.unauthorized,
-      );
-    }
-
-    // Type errors (common in Flutter)
-    if (lowerError.contains('type') &&
-        lowerError.contains('is not a subtype')) {
-      return _ErrorInfo(
-        title: 'Data Error',
-        message: 'There was an issue processing the data. Please try again',
-        type: AppErrorType.server,
-      );
-    }
-
-    // General fallback
-    return _ErrorInfo(
-      title: 'Oops! Something went wrong',
-      message: 'An unexpected error occurred. Please try again',
-      type: AppErrorType.general,
-    );
-  }
-}
-
-class _ErrorInfo {
-  final String title;
-  final String message;
-  final AppErrorType type;
-
-  _ErrorInfo({required this.title, required this.message, required this.type});
-}
-
-/// Extension to easily show error snackbars
-extension ErrorSnackBar on BuildContext {
-  void showErrorSnackBar(String message, {VoidCallback? onRetry}) {
-    ScaffoldMessenger.of(this).showSnackBar(
-      SnackBar(
-        content: Row(
-          children: [
-            const Icon(Icons.error_outline, color: Colors.white, size: 20),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(message, style: const TextStyle(color: Colors.white)),
-            ),
-            if (onRetry != null)
-              TextButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(this).hideCurrentSnackBar();
-                  onRetry();
-                },
-                child: const Text(
-                  'Retry',
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
-          ],
-        ),
-        backgroundColor: AppColors.insightRed,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        margin: const EdgeInsets.all(16),
-        duration: const Duration(seconds: 4),
-      ),
-    );
   }
 }

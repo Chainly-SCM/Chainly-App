@@ -1,6 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/networking/api_error.dart';
-import 'package:chainly/core/networking/api_exceptions.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/Signup/sign_up_request_model.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/Signup/customer_sign_up_request.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/Signup/sign_up_response_model.dart';

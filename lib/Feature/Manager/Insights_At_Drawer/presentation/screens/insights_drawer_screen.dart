@@ -4,7 +4,7 @@ import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/reports_list_card.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
-import 'package:chainly/core/widgets/app_error_widget.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/data/models/report_summary_model.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/production_line/production_line_cubit.dart';

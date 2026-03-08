@@ -1,6 +1,7 @@
 import 'package:chainly/Feature/Shared/utils/order_card.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:chainly/core/helpers/exports.dart';
@@ -113,7 +114,11 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
                     if (state is OrdersLoading) {
                       return centeredCupertinoLoader();
                     } else if (state is OrdersError) {
-                      return Center(child: Text(state.message));
+                      return AppErrorWidget.fromError(
+                        error: state.message,
+                        compact: true,
+                        onRetry: () => _loadHomeData(),
+                      );
                     } else if (state is OrdersLoaded) {
                       final orders = state.ordersResponse.items
                           .where(

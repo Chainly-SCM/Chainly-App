@@ -3,8 +3,7 @@ import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/supplier_model.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/supplier_detail_model.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/models/material_model.dart';
-import 'package:chainly/core/networking/api_error.dart';
-import 'package:chainly/core/networking/api_exceptions.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:dio/dio.dart';
 
 class SuppliersRepository {

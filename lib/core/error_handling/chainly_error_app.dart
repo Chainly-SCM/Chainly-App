@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// Error screen displayed when app initialization fails
-class ErrorApp extends StatelessWidget {
+/// Error screen displayed when app initialization fails.
+class ChainlyErrorApp extends StatelessWidget {
   final String error;
 
-  const ErrorApp(this.error, {super.key});
+  const ChainlyErrorApp(this.error, {super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -2,6 +2,8 @@ import 'package:bloc/bloc.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
 import 'package:chainly/Feature/Manager/Orders/data/repos/orders_repo.dart';
 import 'package:chainly/Feature/Shared/utils/enums.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
+import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 
 part 'orders_state.dart';
@@ -30,6 +32,8 @@ class OrdersCubit extends Cubit<OrdersState> {
         status: status,
       );
       emit(OrdersLoaded(ordersResponse));
+    } on DioException catch (e) {
+      emit(OrdersError(ApiExceptions.handleError(e).message));
     } catch (e) {
       emit(OrdersError(e.toString()));
     }

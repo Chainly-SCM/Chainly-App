@@ -1,6 +1,6 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
-import 'package:chainly/core/widgets/app_error_widget.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 

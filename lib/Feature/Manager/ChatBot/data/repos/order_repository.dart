@@ -1,7 +1,6 @@
 // repos/report_summary_repo.dart
 import 'package:chainly/core/networking/api_constants.dart';
-import 'package:chainly/core/networking/api_error.dart';
-import 'package:chainly/core/networking/api_exceptions.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:dio/dio.dart';
 

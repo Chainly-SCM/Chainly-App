@@ -1,5 +1,5 @@
 // widgets/error_state.dart
-import 'package:chainly/core/widgets/app_error_widget.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:flutter/material.dart';
 
 /// Legacy error state widget - now uses AppErrorWidget internally

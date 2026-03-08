@@ -1,6 +1,7 @@
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_state.dart';
 import 'package:chainly/Feature/Manager/Scanner/data/models/order_status_model.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,7 +57,11 @@ class StatusDropdown extends StatelessWidget {
             ),
           );
         } else if (state is ScannerError) {
-          return Text('Error: ${state.message}');
+          return AppErrorWidget.fromError(
+            error: state.message,
+            compact: true,
+            onRetry: () => context.read<ScannerCubit>().fetchStatuses(),
+          );
         }
         return const SizedBox.shrink();
       },

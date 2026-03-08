@@ -1,5 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:chainly/Feature/Manager/Suppliers/data/repos/suppliers_repo.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
+import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 
 part 'suppliers_state.dart';
@@ -39,11 +41,12 @@ class SuppliersCubit extends Cubit<SuppliersState> {
       }
 
       emit(SuppliersLoaded(resp));
+    } on DioException catch (e) {
+      emit(SuppliersError(ApiExceptions.handleError(e).message));
     } catch (e) {
       emit(SuppliersError(e.toString()));
     }
   }
-
 
   Future<void> onSearchChanged(String? query) async {
     // normalize empty -> null

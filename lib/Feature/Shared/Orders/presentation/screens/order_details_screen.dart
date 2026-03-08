@@ -1,6 +1,7 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/helpers/exports.dart' hide AppColors;
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';
 import 'package:chainly/Feature/Manager/Orders/data/models/order_reponse_model.dart';
@@ -126,7 +127,15 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       }
 
                       if (state is OrderTrackingError) {
-                        return Center(child: Text(state.message));
+                        return AppErrorWidget.fromError(
+                          error: state.message,
+                          compact: true,
+                          onRetry: () =>
+                              context.read<OrderTrackingCubit>().fetchTrackings(
+                                widget.order.orderId,
+                                userRole: widget.userRole,
+                              ),
+                        );
                       }
 
                       if (state is OrderTrackingLoaded) {
