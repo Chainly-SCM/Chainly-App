@@ -27,12 +27,10 @@ class ReportSummaryRepo {
           'pageSize': pageSize,
         },
       );
-      
+
       return ReportSummaryModel.fromJson(response.data);
-    } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch report summary',
-      );
+    } on DioException {
+      rethrow;
     }
   }
 }

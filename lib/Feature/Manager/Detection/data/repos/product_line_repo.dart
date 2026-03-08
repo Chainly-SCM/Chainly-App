@@ -20,10 +20,8 @@ class ProductionLineRepo {
       );
 
       return ProductLineResponse.fromJson(response.data);
-    } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch production lines',
-      );
+    } on DioException {
+      rethrow;
     }
   }
 
@@ -38,10 +36,8 @@ class ProductionLineRepo {
       );
 
       return ProductLine.fromJson(response.data);
-    } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to create production line',
-      );
+    } on DioException {
+      rethrow;
     }
   }
 }

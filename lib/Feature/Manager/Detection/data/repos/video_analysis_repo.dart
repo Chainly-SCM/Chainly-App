@@ -127,19 +127,8 @@ class VideoAnalysisRepository {
           'Failed to upload video: ${response.statusCode} - ${response.statusMessage}',
         );
       }
-    } on DioException catch (e) {
-      String errorMessage = 'Network error uploading video: ';
-      if (e.response != null) {
-        errorMessage += 'Status ${e.response!.statusCode}';
-        if (e.response!.data != null) {
-          errorMessage += ' - ${e.response!.data}';
-        }
-      } else {
-        errorMessage += e.message ?? 'Unknown network error';
-      }
-      throw Exception(errorMessage);
-    } catch (e) {
-      throw Exception('Repository: Failed to upload video - $e');
+    } on DioException {
+      rethrow;
     }
   }
 
@@ -169,19 +158,8 @@ class VideoAnalysisRepository {
           'Failed to get status: ${response.statusCode} - ${response.statusMessage}',
         );
       }
-    } on DioException catch (e) {
-      String errorMessage = 'Network error getting status: ';
-      if (e.response != null) {
-        errorMessage += 'Status ${e.response!.statusCode}';
-        if (e.response!.data != null) {
-          errorMessage += ' - ${e.response!.data}';
-        }
-      } else {
-        errorMessage += e.message ?? 'Unknown network error';
-      }
-      throw Exception(errorMessage);
-    } catch (e) {
-      throw Exception('Repository: Failed to get processing status - $e');
+    } on DioException {
+      rethrow;
     }
   }
 

@@ -39,10 +39,8 @@ class OrderTrackingRepository {
       }
 
       return [];
-    } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch order tracking',
-      );
+    } on DioException {
+      rethrow;
     }
   }
 }

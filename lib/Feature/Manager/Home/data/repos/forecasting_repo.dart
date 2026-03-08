@@ -15,10 +15,8 @@ class ForecastingRepo {
       return (response.data as List)
           .map((item) => ProductModel.fromJson(item))
           .toList();
-    } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch top products',
-      );
+    } on DioException {
+      rethrow;
     }
   }
 
@@ -39,10 +37,8 @@ class ForecastingRepo {
         queryParameters: queryParams,
       );
       return ProductsResponse.fromJson(response.data);
-    } on DioException catch (e) {
-      throw Exception(
-        e.response?.data['message'] ?? 'Failed to fetch products',
-      );
+    } on DioException {
+      rethrow;
     }
   }
 
@@ -74,17 +70,8 @@ class ForecastingRepo {
       }
 
       return PredictionResponse.fromJson(response.data);
-    } on DioException catch (e) {
-      if (e.type == DioExceptionType.connectionError) {
-        throw Exception(
-          'Connection error: The API endpoint might be unreachable or blocked by CORS policy. ' 'Please ensure you are running in a supported environment and the API is accessible.',
-        );
-      }
-      throw Exception(
-        e.response?.data['message'] ?? 'Prediction failed: ${e.message}',
-      );
-    } catch (e) {
-      throw Exception('Failed to process prediction: $e');
+    } on DioException {
+      rethrow;
     } finally {
       dio.close(); // Clean up the Dio instance
     }
@@ -99,8 +86,8 @@ class ForecastingRepo {
         data: {'product_ids': productIds},
       );
       return PredictionResponse.fromJson(response.data);
-    } on DioException catch (e) {
-      throw Exception(e.response?.data['message'] ?? 'Batch prediction failed');
+    } on DioException {
+      rethrow;
     }
   }
 }
