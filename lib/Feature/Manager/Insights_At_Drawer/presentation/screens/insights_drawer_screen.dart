@@ -1,14 +1,16 @@
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
+import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/progress_indicators.dart';
+import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/reports_list_card.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/widgets/app_error_widget.dart';
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/data/models/report_summary_model.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/screens/insights_filter_screen.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/defected_products_card.dart';
-import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/error_state.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/production_line_selector.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
@@ -120,70 +122,11 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
           },
         ),
       ],
-      child: Scaffold(
-        body: BlocBuilder<ReportSummaryCubit, ReportSummaryState>(
-          builder: (context, state) {
-            if (state is ReportSummaryLoading) {
-              return centeredCupertinoLoader();
-            } else if (state is ReportSummaryError) {
-              return ErrorState(
-                message: state.message,
-                onRetry: _loadReportSummary,
-              );
-            } else if (state is ReportSummaryLoaded) {
-              return _buildContent(state.summary);
-            } else {
-              // Initial state - show screen with production line selector
-              return _buildInitialContent();
-            }
-          },
-        ),
-      ),
+      child: Scaffold(body: _buildContent()),
     );
   }
 
-  Widget _buildInitialContent() {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          verticalSpace(40),
-          BackScreenHeader(
-            context,
-            text: "Insights",
-            iconPath: AppImages.filter,
-            ontap: _openFilterScreen,
-          ),
-          verticalSpace(20),
-
-          // Production Line Selector Section
-          ProductionLineSelectorCard(
-            selectedProductLine: _selectedProductLine,
-            onProductLineSelected: _onProductLineSelected,
-          ),
-          verticalSpace(20),
-
-          // Show placeholder when no data is loaded yet
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: AppColors.greyLight,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Center(
-              child: Text(
-                'Select a production line to view insights',
-                style: AppTextStyles.urbanist14Regular(color: Colors.grey),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildContent(ReportSummaryModel summary) {
+  Widget _buildContent() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -198,18 +141,151 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
           ),
           verticalSpace(30),
 
-          ProgressIndicators(summary: summary),
-          verticalSpace(30),
-
+          // Production Line Selector - always visible
           ProductionLineSelectorCard(
             selectedProductLine: _selectedProductLine,
             onProductLineSelected: _onProductLineSelected,
           ),
-          const SizedBox(height: 20),
+          verticalSpace(20),
 
-          DefectedProductsCard(summary: summary),
+          // Report Summary Section - shows loading/error/data states
+          _buildReportSummarySection(),
         ],
       ),
+    );
+  }
+
+  Widget _buildReportSummarySection() {
+    return BlocBuilder<ReportSummaryCubit, ReportSummaryState>(
+      builder: (context, state) {
+        if (state is ReportSummaryInitial) {
+          // No production line selected yet
+          return _buildPlaceholder();
+        } else if (state is ReportSummaryLoading) {
+          return _buildLoadingCards();
+        } else if (state is ReportSummaryError) {
+          return _buildErrorCard(state.message);
+        } else if (state is ReportSummaryLoaded) {
+          return _buildSummaryCards(state.summary);
+        }
+        return _buildPlaceholder();
+      },
+    );
+  }
+
+  Widget _buildPlaceholder() {
+    return Container(
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: AppColors.greyLight,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Center(
+        child: Text(
+          'Select a production line to view insights',
+          style: AppTextStyles.urbanist14Regular(color: Colors.grey),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLoadingCards() {
+    return Column(
+      children: [
+        // Loading skeleton for progress indicators
+        Container(
+          height: 120,
+          decoration: BoxDecoration(
+            color: AppColors.greyLight,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: centeredCupertinoLoader(),
+        ),
+        verticalSpace(20),
+        // Loading skeleton for reports
+        Container(
+          height: 200,
+          decoration: BoxDecoration(
+            color: AppColors.greyLight,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: centeredCupertinoLoader(),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildErrorCard(String message) {
+    return AppErrorWidget.fromError(
+      error: message,
+      onRetry: _loadReportSummary,
+      compact: true,
+    );
+  }
+
+  Widget _buildSummaryCards(ReportSummaryModel summary) {
+    // TODO: Remove dummy reports when backend is ready
+    final dummyReports = [
+      Report(
+        reportId: 1001,
+        videoName: 'Inspection_Video_001.mp4',
+        totalProducts: 120,
+        defectiveCount: 8,
+        nonDefectiveCount: 112,
+        reportDate: '2026-03-08T10:30:00.000Z',
+        productionLine:
+            _selectedProductLine ??
+            ProductLine(id: 1, lineName: 'Production Line 1', description: ''),
+      ),
+      Report(
+        reportId: 1002,
+        videoName: 'Inspection_Video_002.mp4',
+        totalProducts: 95,
+        defectiveCount: 5,
+        nonDefectiveCount: 90,
+        reportDate: '2026-03-07T14:15:00.000Z',
+        productionLine:
+            _selectedProductLine ??
+            ProductLine(id: 1, lineName: 'Production Line 1', description: ''),
+      ),
+      Report(
+        reportId: 1003,
+        videoName: 'Inspection_Video_003.mp4',
+        totalProducts: 150,
+        defectiveCount: 12,
+        nonDefectiveCount: 138,
+        reportDate: '2026-03-06T09:45:00.000Z',
+        productionLine:
+            _selectedProductLine ??
+            ProductLine(id: 1, lineName: 'Production Line 1', description: ''),
+      ),
+      Report(
+        reportId: 1004,
+        videoName: 'Inspection_Video_004.mp4',
+        totalProducts: 80,
+        defectiveCount: 3,
+        nonDefectiveCount: 77,
+        reportDate: '2026-03-05T16:20:00.000Z',
+        productionLine:
+            _selectedProductLine ??
+            ProductLine(id: 1, lineName: 'Production Line 1', description: ''),
+      ),
+    ];
+
+    return Column(
+      children: [
+        ProgressIndicators(summary: summary),
+        verticalSpace(30),
+        DefectedProductsCard(summary: summary),
+        ReportsListCard(
+          reports: dummyReports,
+          currentPage: 1,
+          totalPages: 10,
+          onPageChanged: (page) {
+            // TODO: Handle pagination logic when backend is ready
+          },
+        ),
+      ],
     );
   }
 }
