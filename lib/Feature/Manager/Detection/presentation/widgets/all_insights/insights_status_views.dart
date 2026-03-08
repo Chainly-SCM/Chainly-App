@@ -1,5 +1,6 @@
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/widgets/app_error_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -26,27 +27,7 @@ class InsightsErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.error_outline, color: Colors.red, size: 48),
-          const SizedBox(height: 16),
-          Text(
-            'Error fetching reports',
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            message,
-            style: const TextStyle(color: Colors.red),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 16),
-          ElevatedButton(onPressed: onRetry, child: const Text("Try Again")),
-        ],
-      ),
-    );
+    return AppErrorWidget.fromError(error: message, onRetry: onRetry);
   }
 }
 

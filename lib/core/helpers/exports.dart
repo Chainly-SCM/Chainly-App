@@ -13,6 +13,9 @@ export 'package:geocoding/geocoding.dart';
 export 'package:chainly/core/networking/api_service.dart';
 export 'package:chainly/core/networking/api_constants.dart';
 
+// Widgets
+export 'package:chainly/core/widgets/app_error_widget.dart';
+
 // Animation utilities
 export 'package:flutter_animate/flutter_animate.dart';
 export 'package:chainly/core/animations/animations.dart';

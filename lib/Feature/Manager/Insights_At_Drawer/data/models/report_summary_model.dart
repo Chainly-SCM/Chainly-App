@@ -68,8 +68,8 @@ class DefectiveProduct {
 
   factory DefectiveProduct.fromJson(Map<String, dynamic> json) {
     return DefectiveProduct(
-      id: json['id'] ?? '',
-      detectedAt: json['detectedAt'] ?? '',
+      id: json['id']?.toString() ?? '',
+      detectedAt: json['detectedAt']?.toString() ?? '',
     );
   }
 

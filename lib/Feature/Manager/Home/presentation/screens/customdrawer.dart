@@ -59,7 +59,7 @@ class CustomEndDrawer extends StatelessWidget {
             color: AppColors.black200,
             thickness: 1,
             indent: 0,
-            endIndent: 0,
+            endIndent: 100,
           ),
           _drawerItem(
             onTap: () {
@@ -74,7 +74,7 @@ class CustomEndDrawer extends StatelessWidget {
             color: AppColors.black200,
             thickness: 1,
             indent: 0,
-            endIndent: 0,
+            endIndent: 100,
           ),
           _drawerItem(
             onTap: () {
@@ -88,7 +88,7 @@ class CustomEndDrawer extends StatelessWidget {
             color: AppColors.black200,
             thickness: 1,
             indent: 0,
-            endIndent: 0,
+            endIndent: 100,
           ),
           _drawerItem(
             iconPath: AppImages.productionLine,

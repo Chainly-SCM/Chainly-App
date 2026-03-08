@@ -1,7 +1,4 @@
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
-import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
-import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/reports_list_card.dart';
-import 'package:chainly/Feature/Shared/utils/insights_summary_card.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/progress_indicators.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
@@ -15,11 +12,8 @@ import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/production_line_selector.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-const bool _kUseDummyData = true;
 
 class InsightsScreenAtDrawer extends StatefulWidget {
   final int? productionLineId;
@@ -37,33 +31,11 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
   String _endDateApi = '';
   ProductLine? _selectedProductLine;
 
-  final List<ProductLine> _dummyProductLines = [
-    ProductLine(id: 0, lineName: 'All', description: ''),
-    ProductLine(id: 1, lineName: 'Production Line 01', description: ''),
-    ProductLine(id: 2, lineName: 'Production Line 02', description: ''),
-  ];
-
-  final List<Report> _dummyReports = List.generate(
-    2,
-    (index) => Report(
-      reportId: 1009 + index,
-      videoName: 'Video Name ${1009 + index}',
-      reportDate: '2026-02-12T10:43:00.000Z',
-      defectiveCount: 100,
-      nonDefectiveCount: 300,
-      totalProducts: 400,
-      productionLine: ProductLine(id: 1, lineName: 'PL 01', description: ''),
-    ),
-  );
-
   @override
   void initState() {
     super.initState();
-    _selectedProductLine = _dummyProductLines[0];
-    if (!_kUseDummyData) {
-      _initializeDates();
-      _loadProductionLines();
-    }
+    _initializeDates();
+    _loadProductionLines();
   }
 
   void _initializeDates() {
@@ -149,29 +121,28 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
         ),
       ],
       child: Scaffold(
-        body: _kUseDummyData
-            ? _buildDummyContent()
-            : BlocBuilder<ReportSummaryCubit, ReportSummaryState>(
-                builder: (context, state) {
-                  if (state is ReportSummaryLoading) {
-                    return centeredCupertinoLoader();
-                  } else if (state is ReportSummaryError) {
-                    return ErrorState(
-                      message: state.message,
-                      onRetry: _loadReportSummary,
-                    );
-                  } else if (state is ReportSummaryLoaded) {
-                    return _buildContent(state.summary);
-                  } else {
-                    return centeredCupertinoLoader();
-                  }
-                },
-              ),
+        body: BlocBuilder<ReportSummaryCubit, ReportSummaryState>(
+          builder: (context, state) {
+            if (state is ReportSummaryLoading) {
+              return centeredCupertinoLoader();
+            } else if (state is ReportSummaryError) {
+              return ErrorState(
+                message: state.message,
+                onRetry: _loadReportSummary,
+              );
+            } else if (state is ReportSummaryLoaded) {
+              return _buildContent(state.summary);
+            } else {
+              // Initial state - show screen with production line selector
+              return _buildInitialContent();
+            }
+          },
+        ),
       ),
     );
   }
 
-  Widget _buildDummyContent() {
+  Widget _buildInitialContent() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -188,31 +159,25 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
 
           // Production Line Selector Section
           ProductionLineSelectorCard(
-            productLines: _dummyProductLines,
             selectedProductLine: _selectedProductLine,
-            onProductLineSelected: (line) {
-              setState(() {
-                _selectedProductLine = line;
-              });
-            },
+            onProductLineSelected: _onProductLineSelected,
           ),
           verticalSpace(20),
 
-          const InsightsSummaryCard(
-            defectedCount: 100,
-            flawlessCount: 300,
-            defectPercent: 0.75,
+          // Show placeholder when no data is loaded yet
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: AppColors.greyLight,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Center(
+              child: Text(
+                'Select a production line to view insights',
+                style: AppTextStyles.urbanist14Regular(color: Colors.grey),
+              ),
+            ),
           ),
-          verticalSpace(20),
-
-          ReportsListCard(
-            reports: _dummyReports,
-            currentPage: 1,
-            totalPages: 10,
-            onPageChanged: (int p1) {},
-          ),
-
-          verticalSpace(20),
         ],
       ),
     );
@@ -236,23 +201,9 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
           ProgressIndicators(summary: summary),
           verticalSpace(30),
 
-          BlocBuilder<ProductionLinesCubit, ProductionLinesState>(
-            builder: (context, state) {
-              if (state is ProductionLinesLoading) {
-                return Center(
-                  child: CupertinoActivityIndicator(color: AppColors.primary),
-                );
-              } else if (state is ProductionLinesError) {
-                return Text('Error: ${state.message}');
-              } else if (state is ProductionLinesLoaded) {
-                return ProductionLineSelectorCard(
-                  productLines: state.productLines,
-                  selectedProductLine: _selectedProductLine,
-                  onProductLineSelected: _onProductLineSelected,
-                );
-              }
-              return const SizedBox();
-            },
+          ProductionLineSelectorCard(
+            selectedProductLine: _selectedProductLine,
+            onProductLineSelected: _onProductLineSelected,
           ),
           const SizedBox(height: 20),
 

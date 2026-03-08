@@ -10,7 +10,7 @@ class ApiConstants {
   static const String refreshToken = "Authentication/refreshToken";
   static const String logout = "Authentication/logout";
   static const String getManagerProfile = "Users/me";
-  //-----------------------Customer Auth-----------------------//
+  //=============================Customer Auth=============================//
   static const String customerRegister = "Authentication/customer/register";
   static const String getCustomerProfile = "Customers/me";
 
