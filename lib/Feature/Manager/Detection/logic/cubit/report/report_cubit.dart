@@ -1,5 +1,7 @@
 import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:meta/meta.dart';
 
@@ -20,6 +22,8 @@ class ReportsCubit extends Cubit<ReportsState> {
       );
 
       emit(StoreSessionSuccess(response));
+    } on DioException catch (e) {
+      emit(ReportsError(ApiExceptions.handleError(e).message));
     } catch (e) {
       emit(ReportsError(e.toString()));
     }
@@ -43,6 +47,8 @@ class ReportsCubit extends Cubit<ReportsState> {
       );
 
       emit(GetReportsSuccess(reportsResponse));
+    } on DioException catch (e) {
+      emit(ReportsError(ApiExceptions.handleError(e).message));
     } catch (e) {
       emit(ReportsError(e.toString()));
     }
@@ -56,6 +62,8 @@ class ReportsCubit extends Cubit<ReportsState> {
       final report = await reportsRepository.getReportById(reportId);
 
       emit(GetReportByIdSuccess(report));
+    } on DioException catch (e) {
+      emit(ReportsError(ApiExceptions.handleError(e).message));
     } catch (e) {
       emit(ReportsError(e.toString()));
     }

@@ -2,6 +2,7 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/format_date.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -47,10 +48,15 @@ class _OneInsightsScreenState extends State<OneInsightsScreen> {
           builder: (context, state) {
             if (state is GetReportByIdLoading) return centeredCupertinoLoader();
             if (state is ReportsError) {
-              return Center(child: Text('Error: ${state.message}'));
+              return AppErrorWidget.fromError(
+                error: state.message,
+                onRetry: () => context.read<ReportsCubit>().getReportById(
+                  widget.reportId!,
+                ),
+              );
             }
             if (state is GetReportByIdSuccess) return _buildBody(state);
-            return const Center(child: Text('No report data available'));
+            return AppErrorWidget.notFound(message: 'No report data available');
           },
         ),
       ),

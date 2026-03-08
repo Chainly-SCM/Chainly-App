@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/app_pagination_widget.dart';
 import 'package:chainly/Feature/Shared/utils/enums.dart';
 import 'package:flutter/cupertino.dart';
@@ -98,7 +99,10 @@ class _OrdersScreenState extends State<OrdersScreen> {
                       }
 
                       if (state is OrdersError) {
-                        return Center(child: Text(state.message));
+                        return AppErrorWidget.fromError(
+                          error: state.message,
+                          onRetry: () => _loadOrders(),
+                        );
                       }
 
                       if (state is OrdersLoaded) {

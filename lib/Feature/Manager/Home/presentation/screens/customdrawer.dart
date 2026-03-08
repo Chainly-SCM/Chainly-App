@@ -1,12 +1,9 @@
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Config/token_storage.dart';
-import 'package:chainly/Config/cache/cache_helper.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
-import 'package:chainly/Feature/Shared/Auth/utils/logout_handler.dart';
+import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
-import 'package:gap/gap.dart';
-import 'package:chainly/core/helpers/show_custom_dialog.dart'
-    as ShowCustomDialog;
+import 'package:chainly/core/helpers/spcaing.dart';
+
 import 'package:flutter/material.dart';
 
 class CustomEndDrawer extends StatelessWidget {
@@ -26,62 +23,90 @@ class CustomEndDrawer extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 🔹 Header
           DrawerHeader(
-            decoration: BoxDecoration(color: Color(0xffD9F0EB)),
+            decoration: BoxDecoration(color: AppColors.turquoise200),
             child: Align(
               alignment: Alignment.bottomLeft,
-              child: Text(
-                "More",
-                style: AppTextStyles.body1Medium(color: AppColors.turquoise500),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.more_horiz,
+                    size: 25,
+                    color: AppColors.turquoise500,
+                  ),
+                  verticalSpace(25),
+                  Text(
+                    "More",
+                    style: AppTextStyles.body1Medium(
+                      color: AppColors.turquoise500,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
 
-          // _drawerItem(
-          //   Icons.smart_toy_outlined,
-          //   "Chatbot",
-          //   onTap: () {
-          //     Navigator.pop(context);
-          //     Navigator.pushNamed(context, Routes.chatBot);
-          //   },
-          // ),
           _drawerItem(
-            Icons.qr_code_scanner,
-            "Scanner",
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.pushNamed(context, Routes.chatBot);
+            },
+            iconPath: AppImages.chatbot,
+            title: 'Chatbot',
+          ),
+
+          Divider(
+            color: AppColors.black200,
+            thickness: 1,
+            indent: 0,
+            endIndent: 100,
+          ),
+          _drawerItem(
             onTap: () {
               Navigator.pop(context);
               Navigator.pushNamed(context, Routes.codeScanner);
             },
+            iconPath: AppImages.scanner,
+            title: 'Scanner',
+          ),
+
+          Divider(
+            color: AppColors.black200,
+            thickness: 1,
+            indent: 0,
+            endIndent: 100,
           ),
           _drawerItem(
-            Icons.analytics_outlined,
-            "Insights",
             onTap: () {
               Navigator.pop(context);
-              Navigator.pushNamed(context, Routes.insights);
+              Navigator.pushNamed(context, Routes.insights_at_drawer);
             },
+            iconPath: AppImages.insights,
+            title: 'Insights',
           ),
-
-          const Spacer(),
-
+          Divider(
+            color: AppColors.black200,
+            thickness: 1,
+            indent: 0,
+            endIndent: 100,
+          ),
           _drawerItem(
-            Icons.logout,
-            "Logout",
-            onTap: () {
-              handleLogout(context);
-            },
+            iconPath: AppImages.productionLine,
+            title: "Production Lines",
           ),
-          const Gap(20),
           //const SizedBox(height: 20),
         ],
       ),
     );
   }
 
-  Widget _drawerItem(IconData icon, String title, {VoidCallback? onTap}) {
+  Widget _drawerItem({
+    required String iconPath,
+    required String title,
+    void Function()? onTap,
+  }) {
     return ListTile(
-      leading: Icon(icon, color: Colors.teal),
+      leading: Image.asset(iconPath, width: 24, height: 24),
       title: Text(
         title,
         style: AppTextStyles.body3Medium(color: AppColors.black600),

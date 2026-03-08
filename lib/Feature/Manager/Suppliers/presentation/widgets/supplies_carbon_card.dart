@@ -2,6 +2,7 @@ import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/screens/all_Supplies_carbon.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supply_item.dart';
 import 'package:flutter/material.dart';
@@ -102,12 +103,19 @@ class _SuppliesCarbonCardState extends State<SuppliesCarbonCard> {
               centeredCupertinoLoader(),
             ] else if (_error != null) ...[
               const SizedBox(height: 12),
-              Center(child: Text('Error: $_error')),
+              AppErrorWidget.fromError(
+                error: _error!,
+                compact: true,
+                onRetry: () => _loadPreview(),
+              ),
             ] else ...[
               const SizedBox(height: 12),
 
               if (_items.isEmpty)
-                Center(child: Text('No materials found'))
+                AppErrorWidget.notFound(
+                  message: 'No materials found',
+                  compact: true,
+                )
               else
                 Column(
                   mainAxisSize: MainAxisSize.min,

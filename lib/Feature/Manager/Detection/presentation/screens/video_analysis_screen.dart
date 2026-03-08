@@ -4,6 +4,7 @@ import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
@@ -149,23 +150,11 @@ class VideoAnalysisScreen extends StatelessWidget {
                         ),
                       );
                     } else if (state is VideoAnalysisError) {
-                      return Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              state.message,
-                              style: const TextStyle(color: Colors.red),
-                            ),
-                            const SizedBox(height: 12),
-                            ElevatedButton(
-                              onPressed: () {
-                                context.read<VideoAnalysisCubit>().reset();
-                              },
-                              child: const Text("Try Again"),
-                            ),
-                          ],
-                        ),
+                      return AppErrorWidget.fromError(
+                        error: state.message,
+                        onRetry: () {
+                          context.read<VideoAnalysisCubit>().reset();
+                        },
                       );
                     }
                     return const SizedBox.shrink();

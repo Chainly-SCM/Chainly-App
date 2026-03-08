@@ -11,9 +11,9 @@ class ProductLine {
 
   factory ProductLine.fromJson(Map<String, dynamic> json) {
     return ProductLine(
-      id: json['id'] ?? 0,
-      lineName: json['lineName'] ?? '',
-      description: json['description'] ?? '',
+      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      lineName: json['lineName']?.toString() ?? '',
+      description: json['description']?.toString() ?? '',
     );
   }
 
@@ -39,16 +39,20 @@ class ProductLineResponse {
   });
 
   factory ProductLineResponse.fromJson(Map<String, dynamic> json) {
+    // Helper to safely parse int from dynamic value
+    int safeInt(dynamic value, int defaultValue) {
+      if (value is int) return value;
+      if (value is String) return int.tryParse(value) ?? defaultValue;
+      return defaultValue;
+    }
+
     return ProductLineResponse(
-      totalCount: json['totalCount'] ?? 0,
-      pageNumber: json['pageNumber'] ?? 1,
-      pageSize: json['pageSize'] ?? 10,
-      totalPages: json['totalPages'] ?? 1,
-      items:
-          (json['items'] as List<dynamic>?)
-              ?.map(
-                (item) => ProductLine.fromJson(item as Map<String, dynamic>),
-              )
+      totalCount: safeInt(json['totalCount'], 0),
+      pageNumber: safeInt(json['pageNumber'], 1),
+      pageSize: safeInt(json['pageSize'], 10),
+      totalPages: safeInt(json['totalPages'], 1),
+      items: (json['items'] as List<dynamic>?)
+              ?.map((item) => ProductLine.fromJson(item as Map<String, dynamic>))
               .toList() ??
           [],
     );

@@ -3,6 +3,7 @@ import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/report/report_cubit.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/detection_actions_row.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/recent_insights_header.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/report_item.dart';
@@ -116,38 +117,14 @@ class _DetectionScreenState extends State<DetectionScreen> {
                           },
                         );
                       } else if (reportState is ReportsError) {
-                        return Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(
-                                Icons.error_outline,
-                                color: Colors.red,
-                                size: 48,
-                              ),
-                              const SizedBox(height: 16),
-                              Text(
-                                'Error fetching reports',
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                reportState.message,
-                                style: const TextStyle(color: Colors.red),
-                                textAlign: TextAlign.center,
-                              ),
-                              const SizedBox(height: 16),
-                              ElevatedButton(
-                                onPressed: () {
-                                  context.read<ReportsCubit>().getAllReports(
-                                    pageNumber: 1,
-                                    pageSize: 6,
-                                  );
-                                },
-                                child: const Text("Try Again"),
-                              ),
-                            ],
-                          ),
+                        return AppErrorWidget.fromError(
+                          error: reportState.message,
+                          onRetry: () {
+                            context.read<ReportsCubit>().getAllReports(
+                              pageNumber: 1,
+                              pageSize: 6,
+                            );
+                          },
                         );
                       }
 

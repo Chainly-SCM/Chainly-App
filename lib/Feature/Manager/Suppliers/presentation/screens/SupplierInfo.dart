@@ -1,5 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/utils/location_viewer_screen.dart';
@@ -75,7 +76,12 @@ class _SupplierInfoScreenState extends State<SupplierInfoScreen> {
                     }
 
                     if (state is SupplierDetailError) {
-                      return Center(child: Text('Error: ${state.message}'));
+                      return AppErrorWidget.fromError(
+                        error: state.message,
+                        onRetry: () => context
+                            .read<SupplierDetailCubit>()
+                            .loadSupplierDetail(widget.supplierId),
+                      );
                     }
 
                     if (state is SupplierDetailLoaded) {

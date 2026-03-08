@@ -227,6 +227,21 @@ lib/
 
 ---
 
+## 🎬 Feature Demos
+
+Explore Chainly's features through these video demonstrations:
+
+| Feature | Description | Demo |
+|---------|-------------|------|
+| 🚀 **Intro & Authentication** | App introduction, login, and registration flow | [▶️ Watch Demo](https://drive.google.com/file/d/1iZtAxplwvGl-sWYyk_0pupnaPRsF9O65/view?usp=sharing) |
+| 🔮 **Demand Forecasting** | AI-powered demand predictions and product analytics | [▶️ Watch Demo](https://drive.google.com/file/d/14Ve0_ntHw3_aKumbMI6ZDYinRVwCA-gB/view?usp=sharing) |
+| 🔍 **Quality Detection** | Video-based AI defect detection and reporting | [▶️ Watch Demo](https://drive.google.com/file/d/1fatMR_SykC_tUqbd6gWyOt_KSy5MTYD3/view?usp=sharing) |
+| 📦 **Orders Management** | Order lifecycle, tracking, and status updates | [▶️ Watch Demo](https://drive.google.com/file/d/1GGwuWxV9cNCTgyfQQMvhIKZbSs8wwBhq/view?usp=sharing) |
+| 🏭 **Suppliers** | Supplier directory with sustainability metrics | [▶️ Watch Demo](https://drive.google.com/file/d/1_gDkqiJwBLBvn5vJb1Ix_BhatSITYiG4/view?usp=sharing) |
+| 🤖 **AI ChatBot** | Conversational AI assistant for support | [▶️ Watch Demo](https://drive.google.com/file/d/1IlM7m1kUf47ngArD3Ak7aRebEjsyPbj2/view?usp=sharing) |
+
+
+---
 ## 🎨 UI/UX & Animations
 
 Chainly features **professional animations** powered by `flutter_animate`:
@@ -288,31 +303,7 @@ Chainly features **professional animations** powered by `flutter_animate`:
 | `skeletonizer` | Loading skeletons |
 | `percent_indicator` | Progress indicators |
 
----
 
-## 📸 Screenshots
-
-<div align="center">
- <img width="1280" height="720" alt="Chainly App Screenshots" src="https://github.com/user-attachments/assets/dc788c21-2e23-4c7e-b3ef-4e850a061fd0" />
-</div>
-
----
-
-## 🎬 Feature Demos
-
-Explore Chainly's features through these video demonstrations:
-
-| Feature | Description | Demo |
-|---------|-------------|------|
-| 🚀 **Intro & Authentication** | App introduction, login, and registration flow | [▶️ Watch Demo](https://drive.google.com/file/d/1iZtAxplwvGl-sWYyk_0pupnaPRsF9O65/view?usp=sharing) |
-| 🔮 **Demand Forecasting** | AI-powered demand predictions and product analytics | [▶️ Watch Demo](https://drive.google.com/file/d/14Ve0_ntHw3_aKumbMI6ZDYinRVwCA-gB/view?usp=sharing) |
-| 🔍 **Quality Detection** | Video-based AI defect detection and reporting | [▶️ Watch Demo](https://drive.google.com/file/d/1fatMR_SykC_tUqbd6gWyOt_KSy5MTYD3/view?usp=sharing) |
-| 📦 **Orders Management** | Order lifecycle, tracking, and status updates | [▶️ Watch Demo](https://drive.google.com/file/d/1GGwuWxV9cNCTgyfQQMvhIKZbSs8wwBhq/view?usp=sharing) |
-| 🏭 **Suppliers** | Supplier directory with sustainability metrics | [▶️ Watch Demo](https://drive.google.com/file/d/1_gDkqiJwBLBvn5vJb1Ix_BhatSITYiG4/view?usp=sharing) |
-| 🤖 **AI ChatBot** | Conversational AI assistant for support | [▶️ Watch Demo](https://drive.google.com/file/d/1IlM7m1kUf47ngArD3Ak7aRebEjsyPbj2/view?usp=sharing) |
-
-
----
 
 ## 🚀 Getting Started
 

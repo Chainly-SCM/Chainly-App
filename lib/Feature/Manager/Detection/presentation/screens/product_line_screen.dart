@@ -7,6 +7,7 @@ import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/product_line/product_line_cubit.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 
 // Choose production line, then go to video analysis (upload only)
@@ -180,19 +181,10 @@ class _ProductionLineScreenContentState
     child: centeredCupertinoLoader(),
   );
 
-  Widget _errorDropdown(ProductionLineError state) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        "Failed to load production lines",
-        style: TextStyle(color: Colors.red.shade600),
-      ),
-      TextButton(
-        onPressed: () =>
-            context.read<ProductionLineCubit>().fetchProductionLines(),
-        child: const Text("Retry"),
-      ),
-    ],
+  Widget _errorDropdown(ProductionLineError state) => AppErrorWidget.fromError(
+    error: state.message,
+    onRetry: () => context.read<ProductionLineCubit>().fetchProductionLines(),
+    compact: true,
   );
 
   Widget _emptyDropdown() => Container(

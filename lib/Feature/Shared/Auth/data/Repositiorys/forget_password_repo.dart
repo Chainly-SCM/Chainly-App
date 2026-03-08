@@ -1,6 +1,5 @@
 import 'package:chainly/core/networking/api_constants.dart';
-import 'package:chainly/core/networking/api_error.dart';
-import 'package:chainly/core/networking/api_exceptions.dart';
+import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/forget_password/forget_password_model.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/forget_password/forget_password_response.dart';
