@@ -42,8 +42,12 @@ class AppImages {
   static const String order = "assets/icons/order.png";
   static const String suppliers = "assets/icons/suppliers.png";
   static const String supplies = "assets/icons/supplies.png";
-  //===================cv features===================
+  //====================drawer Icons===================
+  static const String scanner = "assets/icons/scanner.png";
   static const String insights = "assets/icons/insights.png";
+  static const String chatbot = "assets/icons/ai.png";
+  static const String productionLine = "assets/icons/production_line.png";
+  //===================cv features===================
   static const String flawless = "assets/icons/flawless.png";
   static const String report = "assets/icons/report.png";
   static const String summary = "assets/icons/summary.png";
