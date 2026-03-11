@@ -13,16 +13,6 @@ class InsightListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Handle cases where defect data might be missing
-    final hasDefectData = report.totalProducts > 0;
-    // Calculate defectRate just in case we want to display it, though it wasn't used in the original tile directly except for logic
-    // final defectRate = hasDefectData
-    //     ? _safeDefectRateText(
-    //         report.defectiveCount,
-    //         report.totalProducts,
-    //       )
-    //     : 'N/A';
-
     return Container(
       height: 80,
       margin: const EdgeInsets.only(bottom: 12),
@@ -35,11 +25,7 @@ class InsightListTile extends StatelessWidget {
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: hasDefectData
-                ? (report.defectiveCount > 0
-                      ? Colors.red.withOpacity(0.2)
-                      : AppColors.turquoise500)
-                : AppColors.turquoise100,
+            color: AppColors.turquoise100,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Padding(
@@ -51,7 +37,7 @@ class InsightListTile extends StatelessWidget {
           'Based on "${report.videoName}"',
           style: AppTextStyles.urbanist14Medium(),
         ),
-        subtitle: Text(formatDateForDisplay(report.reportDate)),
+        subtitle: Text(formatDateForDisplay(report.startedAt)),
         onTap: () {
           Navigator.pushNamed(
             context,

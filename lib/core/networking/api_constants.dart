@@ -25,10 +25,10 @@ class ApiConstants {
   static const String storeSessionId =
       "Reports/store-session/:id/production-line/:productionLineId";
   //Reports
-  static const String getReportsWithId = "Reports/:reportId";
+  static const String getReportsWithId =
+      "https://chainly.azurewebsites.net/video-reports/:reportId";
   static const String getAllReports =
-      "Reports?pageNumber=1&pageSize=10&startDate=&endDate=";
-  static const String getreportSummary = "Reports/summary";
+      "https://chainly.azurewebsites.net/video-reports";
   //================================Get Insights in home =============================//
   static const String getAllInsights = "Orders/summary";
 
