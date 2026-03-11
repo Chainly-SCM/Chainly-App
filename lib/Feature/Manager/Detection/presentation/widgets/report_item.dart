@@ -12,8 +12,6 @@ class ReportItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final defectiveCount = report.defectiveCount;
-
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
@@ -25,9 +23,7 @@ class ReportItem extends StatelessWidget {
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: defectiveCount > 0
-                ? Colors.red.withOpacity(0.2)
-                : Colors.teal.shade50,
+            color: Colors.teal.shade50,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Padding(
@@ -44,7 +40,7 @@ class ReportItem extends StatelessWidget {
           'Based on "${report.videoName}"',
           style: AppTextStyles.urbanist18Medium(fontSize: 14),
         ),
-        subtitle: Text('${formatDateForDisplay(report.reportDate)} · \n'),
+        subtitle: Text(report.startedAt),
         onTap: () {
           Navigator.pushNamed(
             context,

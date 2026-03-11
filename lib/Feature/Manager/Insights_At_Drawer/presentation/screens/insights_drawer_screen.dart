@@ -229,46 +229,46 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
       Report(
         reportId: 1001,
         videoName: 'Inspection_Video_001.mp4',
+        startedAt: '08 Mar. 2026 - 10:30AM',
+        productionLineId: _selectedProductLine?.id ?? 1,
+        productionLineName:
+            _selectedProductLine?.lineName ?? 'Production Line 1',
         totalProducts: 120,
-        defectiveCount: 8,
-        nonDefectiveCount: 112,
-        reportDate: '2026-03-08T10:30:00.000Z',
-        productionLine:
-            _selectedProductLine ??
-            ProductLine(id: 1, lineName: 'Production Line 1', description: ''),
+        defectiveProducts: 8,
+        goodProducts: 112,
       ),
       Report(
         reportId: 1002,
         videoName: 'Inspection_Video_002.mp4',
+        startedAt: '07 Mar. 2026 - 02:15PM',
+        productionLineId: _selectedProductLine?.id ?? 1,
+        productionLineName:
+            _selectedProductLine?.lineName ?? 'Production Line 1',
         totalProducts: 95,
-        defectiveCount: 5,
-        nonDefectiveCount: 90,
-        reportDate: '2026-03-07T14:15:00.000Z',
-        productionLine:
-            _selectedProductLine ??
-            ProductLine(id: 1, lineName: 'Production Line 1', description: ''),
+        defectiveProducts: 5,
+        goodProducts: 90,
       ),
       Report(
         reportId: 1003,
         videoName: 'Inspection_Video_003.mp4',
+        startedAt: '06 Mar. 2026 - 09:45AM',
+        productionLineId: _selectedProductLine?.id ?? 1,
+        productionLineName:
+            _selectedProductLine?.lineName ?? 'Production Line 1',
         totalProducts: 150,
-        defectiveCount: 12,
-        nonDefectiveCount: 138,
-        reportDate: '2026-03-06T09:45:00.000Z',
-        productionLine:
-            _selectedProductLine ??
-            ProductLine(id: 1, lineName: 'Production Line 1', description: ''),
+        defectiveProducts: 12,
+        goodProducts: 138,
       ),
       Report(
         reportId: 1004,
         videoName: 'Inspection_Video_004.mp4',
+        startedAt: '05 Mar. 2026 - 04:20PM',
+        productionLineId: _selectedProductLine?.id ?? 1,
+        productionLineName:
+            _selectedProductLine?.lineName ?? 'Production Line 1',
         totalProducts: 80,
-        defectiveCount: 3,
-        nonDefectiveCount: 77,
-        reportDate: '2026-03-05T16:20:00.000Z',
-        productionLine:
-            _selectedProductLine ??
-            ProductLine(id: 1, lineName: 'Production Line 1', description: ''),
+        defectiveProducts: 3,
+        goodProducts: 77,
       ),
     ];
 

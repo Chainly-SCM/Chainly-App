@@ -58,12 +58,12 @@ class _EnhancedInsightCardState extends State<EnhancedInsightCard> {
                     children: [
                       _InfoChip(
                         icon: AppImages.company,
-                        label: widget.report.productionLine.lineName,
+                        label: widget.report.productionLineName,
                       ),
                       horizontalSpace(8),
                       _InfoChip(
                         icon: AppImages.date,
-                        label: _formatDisplayDate(widget.report.reportDate),
+                        label: _formatDisplayDate(widget.report.startedAt),
                       ),
                     ],
                   ),
@@ -72,14 +72,14 @@ class _EnhancedInsightCardState extends State<EnhancedInsightCard> {
                     children: [
                       _StatusChip(
                         icon: AppImages.defected,
-                        label: '${widget.report.defectiveCount} Defected',
+                        label: '${widget.report.defectiveProducts} Defected',
                         color: AppColors.insightRed,
                         backgroundColor: AppColors.redBackground,
                       ),
                       horizontalSpace(8),
                       _StatusChip(
                         icon: AppImages.flawless,
-                        label: '${widget.report.nonDefectiveCount} Flawless',
+                        label: '${widget.report.goodProducts} Flawless',
                         color: AppColors.turquoise500,
                         backgroundColor: AppColors.turquoise100,
                       ),

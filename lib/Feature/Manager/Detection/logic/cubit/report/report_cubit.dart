@@ -33,6 +33,7 @@ class ReportsCubit extends Cubit<ReportsState> {
   Future<void> getAllReports({
     int pageNumber = 1,
     int pageSize = 10,
+    String? search,
     String? startDate,
     String? endDate,
   }) async {
@@ -42,6 +43,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       final reportsResponse = await reportsRepository.getAllReports(
         pageNumber: pageNumber,
         pageSize: pageSize,
+        search: search,
         startDate: startDate,
         endDate: endDate,
       );

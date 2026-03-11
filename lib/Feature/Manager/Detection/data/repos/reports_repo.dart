@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
@@ -33,6 +35,7 @@ class ReportsRepository {
   Future<ReportsResponse> getAllReports({
     int pageNumber = 1,
     int pageSize = 10,
+    String? search,
     String? startDate,
     String? endDate,
   }) async {
@@ -41,6 +44,10 @@ class ReportsRepository {
         'pageNumber': pageNumber,
         'pageSize': pageSize,
       };
+
+      if (search != null && search.isNotEmpty) {
+        queryParams['search'] = search;
+      }
 
       if (startDate != null && startDate.isNotEmpty) {
         queryParams['startDate'] = startDate;
@@ -55,7 +62,11 @@ class ReportsRepository {
         queryParameters: queryParams,
       );
 
-      return ReportsResponse.fromJson(response.data);
+      final data = response.data is String
+          ? jsonDecode(response.data) as Map<String, dynamic>
+          : response.data as Map<String, dynamic>;
+
+      return ReportsResponse.fromJson(data);
     } on DioException catch (e) {
       throw ApiExceptions.handleError(e);
     } catch (e) {
@@ -72,13 +83,11 @@ class ReportsRepository {
       );
       final response = await apiService.get(endpoint);
 
-      // Extract the report object from the response
-      final reportData = response.data['report'];
-      if (reportData == null) {
-        throw Exception('Report data not found in API response');
-      }
+      final data = response.data is String
+          ? jsonDecode(response.data) as Map<String, dynamic>
+          : response.data as Map<String, dynamic>;
 
-      return Report.fromJson(reportData);
+      return Report.fromJson(data);
     } on DioException catch (e) {
       throw ApiExceptions.handleError(e);
     } catch (e) {

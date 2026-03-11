@@ -1,39 +1,42 @@
-import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
-
 class Report {
   final int reportId;
+  final String startedAt;
   final String videoName;
+  final int productionLineId;
+  final String productionLineName;
+
+  // Detail fields (available from getReportById endpoint)
   final int totalProducts;
-  final int defectiveCount;
-  final int nonDefectiveCount;
-  final String reportDate;
-  final ProductLine productionLine;
+  final int goodProducts;
+  final int defectiveProducts;
+  final double goodRatio;
+  final double defectiveRatio;
 
   Report({
     required this.reportId,
+    required this.startedAt,
     required this.videoName,
-    required this.totalProducts,
-    required this.defectiveCount,
-    required this.nonDefectiveCount,
-    required this.reportDate,
-    required this.productionLine,
+    required this.productionLineId,
+    required this.productionLineName,
+    this.totalProducts = 0,
+    this.goodProducts = 0,
+    this.defectiveProducts = 0,
+    this.goodRatio = 0,
+    this.defectiveRatio = 0,
   });
 
   factory Report.fromJson(Map<String, dynamic> json) {
     return Report(
-      reportId: json['reportId'] ?? json['id'] ?? 0, // Try both field names
-      videoName: json['videoName'] ?? '',
-      totalProducts: json['totalProducts'] ?? 0,
-      defectiveCount: json['defectiveCount'] ?? 0,
-      nonDefectiveCount: json['nonDefectiveCount'] ?? 0,
-      reportDate: json['reportDate'] ?? '',
-      productionLine: json['productionLine'] != null
-          ? ProductLine.fromJson(json['productionLine'])
-          : ProductLine(
-              id: 0,
-              lineName: 'Unknown Production Line',
-              description: '',
-            ),
+      reportId: json['reportId'] as int? ?? json['id'] as int? ?? 0,
+      startedAt: (json['startedAt'] as String?) ?? '',
+      videoName: (json['videoName'] as String?) ?? '',
+      productionLineId: json['productionLineId'] as int? ?? 0,
+      productionLineName: (json['productionLineName'] as String?) ?? '',
+      totalProducts: json['totalProducts'] as int? ?? 0,
+      goodProducts: json['goodProducts'] as int? ?? 0,
+      defectiveProducts: json['defectiveProducts'] as int? ?? 0,
+      goodRatio: (json['goodRatio'] as num?)?.toDouble() ?? 0,
+      defectiveRatio: (json['defectiveRatio'] as num?)?.toDouble() ?? 0,
     );
   }
 }
