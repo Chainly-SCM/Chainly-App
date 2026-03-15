@@ -3,7 +3,7 @@ import 'package:chainly/core/helpers/format_date.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/Config/routes/routes.dart';
-import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
+import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_model.dart';
 
 class ReportItem extends StatelessWidget {
   final Report report;

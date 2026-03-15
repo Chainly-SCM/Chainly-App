@@ -1,4 +1,4 @@
-import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
+import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_model.dart';
 
 class ReportSummaryModel {
   final int productionLineId;

@@ -1,4 +1,4 @@
-import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
+import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_model.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:dio/dio.dart';
