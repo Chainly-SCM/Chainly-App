@@ -12,22 +12,24 @@ class ReportSummaryRepo {
   ReportSummaryRepo(this.apiService);
 
   Future<ReportSummaryModel> getReportSummary({
-    required int productionLineId,
+    int? productionLineId,
     required String startDate,
     required String endDate,
     int pageNumber = 1,
     int pageSize = 10,
   }) async {
     try {
+      final Map<String, dynamic> queryParameters = {
+        'productionLineId': productionLineId?.toString() ?? '',
+        'startDate': startDate,
+        'endDate': endDate,
+        'pageNumber': pageNumber,
+        'pageSize': pageSize,
+      };
+
       final response = await apiService.get(
         ApiConstants.getInsightsForProductLine,
-        queryParameters: {
-          'productionLineId': productionLineId,
-          'startDate': startDate,
-          'endDate': endDate,
-          'pageNumber': pageNumber,
-          'pageSize': pageSize,
-        },
+        queryParameters: queryParameters,
       );
 
       final data = response.data is String

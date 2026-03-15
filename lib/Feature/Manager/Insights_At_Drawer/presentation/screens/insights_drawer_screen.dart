@@ -25,6 +25,12 @@ class InsightsScreenAtDrawer extends StatefulWidget {
 }
 
 class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
+  static final ProductLine _allProductionLine = ProductLine(
+    id: -1,
+    lineName: 'All',
+    description: 'All production lines',
+  );
+
   DateTime? _startDate;
   DateTime? _endDate;
   String _startDateApi = '';
@@ -56,18 +62,28 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
   }
 
   void _loadReportSummary({int? pageNumber}) {
-    final productionLineId =
-        _selectedProductLine?.id ?? widget.productionLineId;
+    final selectedId = _selectedProductLine?.id;
+    final int? productionLineId;
+    final bool isAllSelected;
 
-    if (productionLineId != null) {
-      _currentPage = pageNumber ?? _currentPage;
-      context.read<ReportSummaryCubit>().fetchReportSummary(
-        productionLineId: productionLineId,
-        startDate: _startDateApi,
-        endDate: _endDateApi,
-        pageNumber: _currentPage,
-      );
+    if (selectedId == null) {
+      productionLineId = widget.productionLineId;
+      isAllSelected = widget.productionLineId == null;
+    } else if (selectedId == -1) {
+      productionLineId = null;
+      isAllSelected = true;
+    } else {
+      productionLineId = selectedId;
+      isAllSelected = false;
     }
+
+    _currentPage = pageNumber ?? _currentPage;
+    context.read<ReportSummaryCubit>().fetchReportSummary(
+      productionLineId: productionLineId,
+      startDate: isAllSelected ? '' : _startDateApi,
+      endDate: isAllSelected ? '' : _endDateApi,
+      pageNumber: _currentPage,
+    );
   }
 
   void _onProductLineSelected(ProductLine? productLine) {
@@ -108,20 +124,18 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
         BlocListener<ProductionLinesCubit, ProductionLinesState>(
           listener: (context, state) {
             if (state is ProductionLinesLoaded) {
-              if (state.productLines.isNotEmpty) {
-                final initialLine = widget.productionLineId != null
-                    ? state.productLines.firstWhere(
-                        (line) => line.id == widget.productionLineId,
-                        orElse: () => state.productLines.first,
-                      )
-                    : state.productLines.first;
+              final initialLine = widget.productionLineId != null
+                  ? state.productLines.firstWhere(
+                      (line) => line.id == widget.productionLineId,
+                      orElse: () => _allProductionLine,
+                    )
+                  : _allProductionLine;
 
-                setState(() {
-                  _selectedProductLine = initialLine;
-                  _currentPage = 1;
-                });
-                _loadReportSummary(pageNumber: 1);
-              }
+              setState(() {
+                _selectedProductLine = initialLine;
+                _currentPage = 1;
+              });
+              _loadReportSummary(pageNumber: 1);
             }
           },
         ),
