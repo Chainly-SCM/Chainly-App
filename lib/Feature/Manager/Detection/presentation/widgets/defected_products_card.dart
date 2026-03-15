@@ -39,7 +39,7 @@ class DefectedProductsCard extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    color: const Color(0xFFE57373).withOpacity(0.2),
+                    color: const Color(0xFFE57373).withValues(alpha: 0.2),
                   ),
                   child: Text(
                     "$defectedProducts of $totalProducts defected",

@@ -1,12 +1,9 @@
 import 'package:chainly/Config/token_storage.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
-import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/logout_repo.dart';
 import 'package:chainly/Config/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:dio/dio.dart';
 
 /// Performs a logout flow: asks for confirmation, shows a loading
@@ -86,15 +83,17 @@ Future<void> handleLogout(BuildContext context) async {
           if (d['errors'] != null) return extract(d['errors']);
           for (final v in d.values) {
             if (v is String && v.isNotEmpty) return v;
-            if (v is Map && v['message'] != null)
+            if (v is Map && v['message'] != null) {
               return v['message'].toString();
+            }
           }
         }
         if (d is List && d.isNotEmpty) {
           final first = d.first;
           if (first is Map) {
-            if (first['description'] != null)
+            if (first['description'] != null) {
               return first['description'].toString();
+            }
             if (first['message'] != null) return first['message'].toString();
           }
           final strings = d.whereType<String>().toList();

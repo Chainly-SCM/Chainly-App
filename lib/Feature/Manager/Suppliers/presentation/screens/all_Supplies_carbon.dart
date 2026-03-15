@@ -1,9 +1,7 @@
-import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/app_pagination_widget.dart';
-import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Shared/utils/search_widget.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Suppliers/presentation/widgets/supply_item.dart';

@@ -1,4 +1,3 @@
-import 'package:chainly/core/Theme/app_colors.dart';
 // import spacing helper removed (not used here)
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:flutter/material.dart';

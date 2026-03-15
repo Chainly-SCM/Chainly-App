@@ -1,5 +1,4 @@
 // lib/screens/results/results_screen.dart
-import 'dart:io';
 
 import 'package:chainly/Feature/Manager/Detection/Real_time/services/models_constant.dart';
 import 'package:chainly/Feature/Manager/Detection/Real_time/services/database_service.dart';

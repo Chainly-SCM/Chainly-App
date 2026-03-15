@@ -34,8 +34,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              SizedBox(height: MediaQuery.of(context).padding.top + 300),
-              const Spacer(),
+              SizedBox(height: MediaQuery.of(context).padding.top),
+              const Spacer(flex: 4),
               // Animated headline text with staggered word reveal
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -152,7 +152,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         height: _buttonHeight,
         width: MediaQuery.of(context).size.width - 24.0 * 2,
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.15),
+          color: Colors.white.withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(20),
         ),
         padding: EdgeInsets.all(_buttonInnerPadding),
@@ -224,7 +224,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           height: _buttonHeight,
           width: _buttonContentWidth + _buttonInnerPadding * 2,
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.15),
+            color: Colors.white.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(20),
           ),
           padding: EdgeInsets.all(_buttonInnerPadding),
@@ -248,7 +248,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),

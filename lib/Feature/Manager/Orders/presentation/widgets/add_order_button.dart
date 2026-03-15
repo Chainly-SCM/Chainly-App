@@ -1,6 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/screens/import_orders_sheet.dart';
-import 'package:chainly/Feature/Manager/Suppliers/presentation/screens/import_suppliers_sheet.dart';
 
 class AddOrderButton extends StatelessWidget {
   const AddOrderButton({super.key});

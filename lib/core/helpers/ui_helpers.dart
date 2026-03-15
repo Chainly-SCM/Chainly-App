@@ -38,7 +38,7 @@ Widget buildStatusBadge(
       status,
       style: AppTextStyles.fontTagline(
         fontSize: fontSize.toDouble(),
-        color: (colors['text'] ?? Colors.black).withOpacity(0.95),
+        color: (colors['text'] ?? Colors.black).withValues(alpha: 0.95),
       ),
     ),
   );

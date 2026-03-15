@@ -1,7 +1,5 @@
 import 'package:chainly/core/helpers/spcaing.dart';
-import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/Theme/app_images.dart';
 import 'package:flutter_svg/svg.dart';
 
 class CustomerNotificationsScreen extends StatelessWidget {
@@ -39,7 +37,7 @@ class CustomerNotificationsScreen extends StatelessWidget {
                       highlighted: true,
                     ),
                   )
-                  .toList(),
+                  ,
               verticalSpace(12),
               Text(
                 'Yesterday, 03 Sep.',
@@ -54,7 +52,7 @@ class CustomerNotificationsScreen extends StatelessWidget {
                       highlighted: false,
                     ),
                   )
-                  .toList(),
+                  ,
               verticalSpace(16),
               // filler to push content above bottom nav
               const Spacer(),

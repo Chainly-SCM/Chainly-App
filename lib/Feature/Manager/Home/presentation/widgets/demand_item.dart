@@ -50,12 +50,12 @@ class _DemandItemState extends State<DemandItem> {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: showMessage
-                  ? AppColors.turquoise50.withOpacity(0.3)
+                  ? AppColors.turquoise50.withValues(alpha: 0.3)
                   : AppColors.white,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: showMessage
-                    ? AppColors.primary.withOpacity(0.3)
+                    ? AppColors.primary.withValues(alpha: 0.3)
                     : AppColors.black50,
                 width: showMessage ? 1.5 : 1,
               ),

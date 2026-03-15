@@ -3,7 +3,7 @@ import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Config/routes/routes.dart';
 
 class SelectRoleScreen extends StatefulWidget {
-  const SelectRoleScreen({Key? key}) : super(key: key);
+  const SelectRoleScreen({super.key});
 
   @override
   State<SelectRoleScreen> createState() => _SelectRoleScreenState();

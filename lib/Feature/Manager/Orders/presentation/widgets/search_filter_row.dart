@@ -1,8 +1,6 @@
 import 'package:chainly/Feature/Shared/utils/search_widget.dart';
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import '../screens/filter_screen.dart';
 
 class SearchFilterRow extends StatelessWidget {
   final TextEditingController? controller;

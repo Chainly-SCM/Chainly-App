@@ -17,7 +17,7 @@ class AppColors {
 
   //======================> Turquoise <======================
 
-  static const Color turquoise50 = Color(0xFFFEDF8F7);
+  static const Color turquoise50 = Color(0xfffedf8f7);
   static const Color turquoise100 = Color(0xFFDAF1EE);
   static const Color turquoise200 = Color(0xFFB3E6E4);
   static const Color turquoise300 = Color(0xFF90D5CD);

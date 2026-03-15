@@ -112,7 +112,7 @@ class ChatMessageWidget extends StatelessWidget {
                 }
                 return const SizedBox.shrink();
               })
-              .toList(),
+              ,
         ],
       );
     }

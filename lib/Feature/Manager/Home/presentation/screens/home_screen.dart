@@ -10,8 +10,6 @@ import 'package:chainly/Feature/Manager/Home/presentation/screens/customdrawer.d
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/home_header.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/insights_section.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/demand_item.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

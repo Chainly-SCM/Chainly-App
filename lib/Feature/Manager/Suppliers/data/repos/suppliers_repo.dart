@@ -24,10 +24,12 @@ class SuppliersRepository {
         'pageSize': pageSize,
       };
 
-      if (search != null && search.isNotEmpty)
+      if (search != null && search.isNotEmpty) {
         queryParameters['search'] = search;
-      if (sortType != null && sortType.isNotEmpty)
+      }
+      if (sortType != null && sortType.isNotEmpty) {
         queryParameters['sortType'] = sortType;
+      }
 
       final response = await apiService.get(
         ApiConstants.getAllSuppliers,
@@ -54,7 +56,7 @@ class SuppliersRepository {
       final data = response.data as Map<String, dynamic>;
       final supplierJson = (data['supplier'] as Map<String, dynamic>?) ?? data;
 
-      return SupplierDetail.fromJson(supplierJson as Map<String, dynamic>);
+      return SupplierDetail.fromJson(supplierJson);
     } on DioException catch (e) {
       throw ApiExceptions.handleError(e);
     } catch (e) {
@@ -74,8 +76,9 @@ class SuppliersRepository {
         'pageSize': pageSize,
       };
 
-      if (search != null && search.isNotEmpty)
+      if (search != null && search.isNotEmpty) {
         queryParameters['search'] = search;
+      }
 
       final response = await apiService.get(
         ApiConstants.getAllMaterials,

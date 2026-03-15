@@ -15,7 +15,7 @@ Widget buildSupplyItem(String name, String carbon) {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            name.length > 20 ? name.substring(0, 20) + '...' : name,
+            name.length > 20 ? '${name.substring(0, 20)}...' : name,
             style: AppTextStyles.urbanist14Regular(),
           ),
 

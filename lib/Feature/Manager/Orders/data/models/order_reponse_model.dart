@@ -70,9 +70,9 @@ class OrderItem {
       company = json['customer_name'] as String?;
     } else if (json.containsKey('company')) {
       final v = json['company'];
-      if (v is String)
+      if (v is String) {
         company = v;
-      else if (v is Map && v['name'] != null)
+      } else if (v is Map && v['name'] != null)
         company = v['name'] as String?;
     } else {
       company = null;

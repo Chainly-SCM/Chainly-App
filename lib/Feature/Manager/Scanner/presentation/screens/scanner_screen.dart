@@ -1,7 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
-import 'package:chainly/Feature/Shared/utils/screen_header.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_cubit.dart';
 import 'package:chainly/Feature/Manager/Scanner/logic/cubit/scanner_state.dart';
 import 'package:chainly/Feature/Manager/Scanner/data/models/order_status_model.dart';

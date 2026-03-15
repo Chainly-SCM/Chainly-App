@@ -70,7 +70,7 @@ class _DefectDetectionScreenState extends State<DefectDetectionScreen> {
 
     final previewSize = _cameraController!.value.previewSize!;
     final screenSize =
-        MediaQueryData.fromWindow(WidgetsBinding.instance.window).size;
+        MediaQueryData.fromView(WidgetsBinding.instance.window).size;
 
     _scaleX = screenSize.width / previewSize.height;
     _scaleY = screenSize.height / previewSize.width;

@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:dio/dio.dart';
-import 'package:equatable/equatable.dart';
 import '../../data/repos/order_tracking_repo.dart';
 import '../../data/models/tracking_model.dart';
 import 'package:chainly/Feature/Shared/utils/enums.dart';

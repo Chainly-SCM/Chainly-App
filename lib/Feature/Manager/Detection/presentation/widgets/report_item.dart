@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:chainly/core/helpers/format_date.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/Config/routes/routes.dart';

@@ -1,4 +1,3 @@
-import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/otp/otp_request.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/otp/otp_response.dart';
 import 'package:dio/dio.dart';
