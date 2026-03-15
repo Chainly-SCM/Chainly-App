@@ -64,6 +64,11 @@ class _ManagerNavBarState extends State<ManagerNavBar> {
   }
 
   Widget _buildOffstageNavigator(int index) {
+    // Keep non-selected tabs unbuilt until first open for true lazy loading.
+    if (_selectedIndex != index && _tabNavigators[index] == null) {
+      return const SizedBox.shrink();
+    }
+
     return Offstage(
       offstage: _selectedIndex != index,
       child: _buildNavigator(index),

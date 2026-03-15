@@ -16,6 +16,11 @@ class DetectionScreen extends StatefulWidget {
 }
 
 class _DetectionScreenState extends State<DetectionScreen> {
+  bool _hasHandledShouldRefresh = false;
+  bool _isFetchingReports = false;
+  DateTime? _lastReportsRequestAt;
+  static const Duration _reportsRequestCooldown = Duration(milliseconds: 700);
+
   @override
   void initState() {
     super.initState();
@@ -27,10 +32,15 @@ class _DetectionScreenState extends State<DetectionScreen> {
     super.didChangeDependencies();
 
     // Check if we should refresh (coming back from analysis)
-    final args =
-        ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
+    final rawArgs = ModalRoute.of(context)?.settings.arguments;
+    final Map<String, dynamic>? args = rawArgs is Map
+        ? rawArgs.map((key, value) => MapEntry(key.toString(), value))
+        : null;
     debugPrint('🏠 DetectionScreen didChangeDependencies - args: $args');
-    if (args != null && args['shouldRefresh'] == true) {
+    if (!_hasHandledShouldRefresh &&
+        args != null &&
+        args['shouldRefresh'] == true) {
+      _hasHandledShouldRefresh = true;
       debugPrint('🏠 Should refresh detected, waiting 1.5 seconds for API...');
       // Add a small delay to allow the API to process the new report
       Future.delayed(const Duration(milliseconds: 1500), () {
@@ -45,17 +55,44 @@ class _DetectionScreenState extends State<DetectionScreen> {
   void _loadReports() {
     // Fetch reports when the screen loads
     Future.microtask(() {
-      if (mounted) {
-        context.read<ReportsCubit>().getAllReports(pageNumber: 1, pageSize: 6);
-      }
+      _fetchReports();
     });
+  }
+
+  Future<void> _fetchReports({bool force = false}) async {
+    if (!mounted) return;
+
+    if (_isFetchingReports) {
+      debugPrint('⏭️ Skipping report fetch: request already in flight');
+      return;
+    }
+
+    final now = DateTime.now();
+    final hasRecentRequest =
+        _lastReportsRequestAt != null &&
+        now.difference(_lastReportsRequestAt!) < _reportsRequestCooldown;
+
+    if (!force && hasRecentRequest) {
+      debugPrint('⏭️ Skipping report fetch: within cooldown window');
+      return;
+    }
+
+    _isFetchingReports = true;
+    _lastReportsRequestAt = now;
+
+    try {
+      await context.read<ReportsCubit>().getAllReports(
+        pageNumber: 1,
+        pageSize: 6,
+      );
+    } finally {
+      _isFetchingReports = false;
+    }
   }
 
   Future<void> _refreshReports() async {
     debugPrint('🔄 _refreshReports called');
-    if (mounted) {
-      context.read<ReportsCubit>().getAllReports(pageNumber: 1, pageSize: 6);
-    }
+    await _fetchReports(force: true);
   }
 
   @override
@@ -120,10 +157,7 @@ class _DetectionScreenState extends State<DetectionScreen> {
                         return AppErrorWidget.fromError(
                           error: reportState.message,
                           onRetry: () {
-                            context.read<ReportsCubit>().getAllReports(
-                              pageNumber: 1,
-                              pageSize: 6,
-                            );
+                            _fetchReports(force: true);
                           },
                         );
                       }
