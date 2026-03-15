@@ -1,11 +1,15 @@
+import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
+
 class ReportSummaryModel {
   final int productionLineId;
   final int totalProducts;
   final int defectiveProductsCount;
   final int nonDefectiveProductsCount;
+  final int totalCount;
   final int pageNumber;
   final int pageSize;
   final int totalPages;
+  final List<Report> reports;
   final List<DefectiveProduct> defectiveProducts;
 
   ReportSummaryModel({
@@ -13,24 +17,67 @@ class ReportSummaryModel {
     required this.totalProducts,
     required this.defectiveProductsCount,
     required this.nonDefectiveProductsCount,
+    required this.totalCount,
     required this.pageNumber,
     required this.pageSize,
     required this.totalPages,
+    required this.reports,
     required this.defectiveProducts,
   });
 
   factory ReportSummaryModel.fromJson(Map<String, dynamic> json) {
+    final summaryJson = (json['summary'] is Map<String, dynamic>)
+        ? json['summary'] as Map<String, dynamic>
+        : json;
+
+    final items = (json['items'] as List?) ?? [];
+    final reports = items
+        .whereType<Map<String, dynamic>>()
+        .map(Report.fromJson)
+        .toList();
+
+    final derivedDefectiveProducts = reports
+        .where((report) => report.defectiveProducts > 0)
+        .map(
+          (report) => DefectiveProduct(
+            id: report.reportId.toString(),
+            detectedAt: report.startedAt,
+          ),
+        )
+        .toList();
+
+    final explicitDefectiveProducts = (json['defectiveProducts'] as List? ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map(DefectiveProduct.fromJson)
+        .toList();
+
+    final defectiveCount =
+        (summaryJson['defectiveProducts'] as num?)?.toInt() ??
+        (summaryJson['defectiveProductsCount'] as num?)?.toInt() ??
+        0;
+
+    final goodCount =
+        (summaryJson['goodProducts'] as num?)?.toInt() ??
+        (summaryJson['nonDefectiveProductsCount'] as num?)?.toInt() ??
+        0;
+
+    final totalProducts =
+        (summaryJson['totalProducts'] as num?)?.toInt() ??
+        (defectiveCount + goodCount);
+
     return ReportSummaryModel(
-      productionLineId: json['productionLineId'] ?? 0,
-      totalProducts: json['totalProducts'] ?? 0,
-      defectiveProductsCount: json['defectiveProductsCount'] ?? 0,
-      nonDefectiveProductsCount: json['nonDefectiveProductsCount'] ?? 0,
-      pageNumber: json['pageNumber'] ?? 1,
-      pageSize: json['pageSize'] ?? 10,
-      totalPages: json['totalPages'] ?? 1,
-      defectiveProducts: (json['defectiveProducts'] as List? ?? [])
-          .map((item) => DefectiveProduct.fromJson(item))
-          .toList(),
+      productionLineId: (json['productionLineId'] as num?)?.toInt() ?? 0,
+      totalProducts: totalProducts,
+      defectiveProductsCount: defectiveCount,
+      nonDefectiveProductsCount: goodCount,
+      totalCount: (json['totalCount'] as num?)?.toInt() ?? reports.length,
+      pageNumber: (json['pageNumber'] as num?)?.toInt() ?? 1,
+      pageSize: (json['pageSize'] as num?)?.toInt() ?? 10,
+      totalPages: (json['totalPages'] as num?)?.toInt() ?? 1,
+      reports: reports,
+      defectiveProducts: explicitDefectiveProducts.isNotEmpty
+          ? explicitDefectiveProducts
+          : derivedDefectiveProducts,
     );
   }
 
@@ -40,9 +87,24 @@ class ReportSummaryModel {
       'totalProducts': totalProducts,
       'defectiveProductsCount': defectiveProductsCount,
       'nonDefectiveProductsCount': nonDefectiveProductsCount,
+      'totalCount': totalCount,
       'pageNumber': pageNumber,
       'pageSize': pageSize,
       'totalPages': totalPages,
+      'items': reports
+          .map(
+            (e) => {
+              'reportId': e.reportId,
+              'videoName': e.videoName,
+              'productionLineId': e.productionLineId,
+              'productionLineName': e.productionLineName,
+              'startedAt': e.startedAt,
+              'goodProducts': e.goodProducts,
+              'defectiveProducts': e.defectiveProducts,
+              'totalProducts': e.totalProducts,
+            },
+          )
+          .toList(),
       'defectiveProducts': defectiveProducts.map((e) => e.toJson()).toList(),
     };
   }
