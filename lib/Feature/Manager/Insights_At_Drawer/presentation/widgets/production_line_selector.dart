@@ -12,6 +12,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductionLineSelectorCard extends StatelessWidget {
+  static final ProductLine _allProductionLine = ProductLine(
+    id: -1,
+    lineName: 'All',
+    description: 'All production lines',
+  );
+
   final ProductLine? selectedProductLine;
   final Function(ProductLine?) onProductLineSelected;
   final VoidCallback? onRetry;
@@ -61,9 +67,6 @@ class ProductionLineSelectorCard extends StatelessWidget {
               } else if (state is ProductionLinesError) {
                 return _buildErrorDropdown(context, state.message);
               } else if (state is ProductionLinesLoaded) {
-                if (state.productLines.isEmpty) {
-                  return _buildEmptyDropdown();
-                }
                 return _buildDropdown(state.productLines);
               }
               return _buildEmptyDropdown();
@@ -121,6 +124,20 @@ class ProductionLineSelectorCard extends StatelessWidget {
   }
 
   Widget _buildDropdown(List<ProductLine> productLines) {
+    final options = <ProductLine>[_allProductionLine, ...productLines]
+        .fold<List<ProductLine>>([], (acc, line) {
+          if (acc.any((item) => item.id == line.id)) {
+            return acc;
+          }
+          return [...acc, line];
+        });
+
+    final selectedId = selectedProductLine?.id;
+    final ProductLine effectiveValue = options.firstWhere(
+      (line) => line.id == selectedId,
+      orElse: () => _allProductionLine,
+    );
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: BoxDecoration(
@@ -143,16 +160,12 @@ class ProductionLineSelectorCard extends StatelessWidget {
             ),
           ),
           isExpanded: true,
-          value:
-              selectedProductLine != null &&
-                  productLines.any((p) => p.id == selectedProductLine!.id)
-              ? selectedProductLine
-              : null,
+          value: effectiveValue,
           hint: Text(
             "Select Production Line",
             style: AppTextStyles.urbanist16Regular(color: Colors.grey),
           ),
-          items: productLines.map((ProductLine line) {
+          items: options.map((ProductLine line) {
             return DropdownMenuItem<ProductLine>(
               value: line,
               child: Text(

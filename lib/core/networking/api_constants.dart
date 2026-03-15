@@ -31,7 +31,6 @@ class ApiConstants {
       "https://chainly.azurewebsites.net/video-reports";
   //================================Get Insights in home =============================//
   static const String getAllInsights = "Orders/summary";
-
   //================================Order Tracking =============================//
   static const String getOrderById =
       "Orders"; // Will be used as Orders/{orderId}
@@ -53,8 +52,8 @@ class ApiConstants {
   static const String getAllMaterials = "Materials";
   static const String getMaterialById = "Materials/";
   //================================Drawer Feature=============================//
-  static const String getReportSummary = "Reports/summary/";
   static const String getStatusOfScanner = "Orders/statuses";
+    static const String getInsightsForProductLine = "https://chainly.azurewebsites.net/video-reports/insights";
   static const String postScanner = "Orders/create-order-tracking";
   static const String chatbotTrackOrder = "Orders/:code/update";
   //================================Order Feature=============================//
@@ -68,5 +67,4 @@ class ApiConstants {
   static const String getAllSuppliers = "Suppliers";
   static const String getSupplierById = "Suppliers/"; //supplierId
   static const String importSuppliers = "Suppliers/import-suppliers";
-  //================================Users =============================//
 }

@@ -11,6 +11,7 @@ class ReportsListCard extends StatelessWidget {
   final List<Report> reports;
   final int currentPage;
   final int totalPages;
+  final int totalCount;
   final Function(int) onPageChanged;
 
   const ReportsListCard({
@@ -18,6 +19,7 @@ class ReportsListCard extends StatelessWidget {
     required this.reports,
     required this.currentPage,
     required this.totalPages,
+    required this.totalCount,
     required this.onPageChanged,
   });
 
@@ -65,7 +67,7 @@ class ReportsListCard extends StatelessWidget {
               currentPage: currentPage,
               totalPages: totalPages,
               onPageChanged: onPageChanged,
-              totalCount: 600,
+              totalCount: totalCount,
               pageSize: 10,
             ),
             verticalSpace(10),

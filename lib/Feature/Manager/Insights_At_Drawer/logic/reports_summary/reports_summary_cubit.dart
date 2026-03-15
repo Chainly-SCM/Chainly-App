@@ -13,7 +13,7 @@ class ReportSummaryCubit extends Cubit<ReportSummaryState> {
   ReportSummaryCubit(this.repo) : super(ReportSummaryInitial());
 
   Future<void> fetchReportSummary({
-    required int productionLineId,
+    int? productionLineId,
     required String startDate,
     required String endDate,
     int pageNumber = 1,

@@ -1,7 +1,6 @@
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
-import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
-import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/progress_indicators.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/reports_list_card.dart';
+import 'package:chainly/Feature/Shared/utils/insights_summary_card.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/error_handling/error_handling.dart';
@@ -10,7 +9,6 @@ import 'package:chainly/Feature/Manager/Insights_At_Drawer/data/models/report_su
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/reports_summary/reports_summary_cubit.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/screens/insights_filter_screen.dart';
-import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/defected_products_card.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/presentation/widgets/production_line_selector.dart';
 import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
@@ -27,11 +25,18 @@ class InsightsScreenAtDrawer extends StatefulWidget {
 }
 
 class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
+  static final ProductLine _allProductionLine = ProductLine(
+    id: -1,
+    lineName: 'All',
+    description: 'All production lines',
+  );
+
   DateTime? _startDate;
   DateTime? _endDate;
   String _startDateApi = '';
   String _endDateApi = '';
   ProductLine? _selectedProductLine;
+  int _currentPage = 1;
 
   @override
   void initState() {
@@ -56,24 +61,37 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
     context.read<ProductionLinesCubit>().fetchProductionLines();
   }
 
-  void _loadReportSummary() {
-    final productionLineId =
-        _selectedProductLine?.id ?? widget.productionLineId;
+  void _loadReportSummary({int? pageNumber}) {
+    final selectedId = _selectedProductLine?.id;
+    final int? productionLineId;
+    final bool isAllSelected;
 
-    if (productionLineId != null) {
-      context.read<ReportSummaryCubit>().fetchReportSummary(
-        productionLineId: productionLineId,
-        startDate: _startDateApi,
-        endDate: _endDateApi,
-      );
+    if (selectedId == null) {
+      productionLineId = widget.productionLineId;
+      isAllSelected = widget.productionLineId == null;
+    } else if (selectedId == -1) {
+      productionLineId = null;
+      isAllSelected = true;
+    } else {
+      productionLineId = selectedId;
+      isAllSelected = false;
     }
+
+    _currentPage = pageNumber ?? _currentPage;
+    context.read<ReportSummaryCubit>().fetchReportSummary(
+      productionLineId: productionLineId,
+      startDate: isAllSelected ? '' : _startDateApi,
+      endDate: isAllSelected ? '' : _endDateApi,
+      pageNumber: _currentPage,
+    );
   }
 
   void _onProductLineSelected(ProductLine? productLine) {
     setState(() {
       _selectedProductLine = productLine;
+      _currentPage = 1;
     });
-    _loadReportSummary();
+    _loadReportSummary(pageNumber: 1);
   }
 
   Future<void> _openFilterScreen() async {
@@ -93,8 +111,9 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
         _endDateApi = result['endDate'];
         _startDate = result['startDateDisplay'];
         _endDate = result['endDateDisplay'];
+        _currentPage = 1;
       });
-      _loadReportSummary();
+      _loadReportSummary(pageNumber: 1);
     }
   }
 
@@ -105,19 +124,18 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
         BlocListener<ProductionLinesCubit, ProductionLinesState>(
           listener: (context, state) {
             if (state is ProductionLinesLoaded) {
-              if (state.productLines.isNotEmpty) {
-                final initialLine = widget.productionLineId != null
-                    ? state.productLines.firstWhere(
-                        (line) => line.id == widget.productionLineId,
-                        orElse: () => state.productLines.first,
-                      )
-                    : state.productLines.first;
+              final initialLine = widget.productionLineId != null
+                  ? state.productLines.firstWhere(
+                      (line) => line.id == widget.productionLineId,
+                      orElse: () => _allProductionLine,
+                    )
+                  : _allProductionLine;
 
-                setState(() {
-                  _selectedProductLine = initialLine;
-                });
-                _loadReportSummary();
-              }
+              setState(() {
+                _selectedProductLine = initialLine;
+                _currentPage = 1;
+              });
+              _loadReportSummary(pageNumber: 1);
             }
           },
         ),
@@ -132,7 +150,7 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          verticalSpace(25),
+          verticalSpace(40),
           BackScreenHeader(
             context,
             text: "Insights",
@@ -172,6 +190,7 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
       },
     );
   }
+  //================== Used Widgets  ==========================
 
   Widget _buildPlaceholder() {
     return Container(
@@ -224,65 +243,22 @@ class _InsightsScreenAtDrawerState extends State<InsightsScreenAtDrawer> {
   }
 
   Widget _buildSummaryCards(ReportSummaryModel summary) {
-    // TODO: Remove dummy reports when backend is ready
-    final dummyReports = [
-      Report(
-        reportId: 1001,
-        videoName: 'Inspection_Video_001.mp4',
-        startedAt: '08 Mar. 2026 - 10:30AM',
-        productionLineId: _selectedProductLine?.id ?? 1,
-        productionLineName:
-            _selectedProductLine?.lineName ?? 'Production Line 1',
-        totalProducts: 120,
-        defectiveProducts: 8,
-        goodProducts: 112,
-      ),
-      Report(
-        reportId: 1002,
-        videoName: 'Inspection_Video_002.mp4',
-        startedAt: '07 Mar. 2026 - 02:15PM',
-        productionLineId: _selectedProductLine?.id ?? 1,
-        productionLineName:
-            _selectedProductLine?.lineName ?? 'Production Line 1',
-        totalProducts: 95,
-        defectiveProducts: 5,
-        goodProducts: 90,
-      ),
-      Report(
-        reportId: 1003,
-        videoName: 'Inspection_Video_003.mp4',
-        startedAt: '06 Mar. 2026 - 09:45AM',
-        productionLineId: _selectedProductLine?.id ?? 1,
-        productionLineName:
-            _selectedProductLine?.lineName ?? 'Production Line 1',
-        totalProducts: 150,
-        defectiveProducts: 12,
-        goodProducts: 138,
-      ),
-      Report(
-        reportId: 1004,
-        videoName: 'Inspection_Video_004.mp4',
-        startedAt: '05 Mar. 2026 - 04:20PM',
-        productionLineId: _selectedProductLine?.id ?? 1,
-        productionLineName:
-            _selectedProductLine?.lineName ?? 'Production Line 1',
-        totalProducts: 80,
-        defectiveProducts: 3,
-        goodProducts: 77,
-      ),
-    ];
-
     return Column(
       children: [
-        ProgressIndicators(summary: summary),
+        InsightsSummaryCard(
+          defectedCount: summary.defectiveProductsCount,
+          flawlessCount: summary.nonDefectiveProductsCount,
+          defectPercent: summary.defectRate,
+        ),
+
         verticalSpace(30),
-        DefectedProductsCard(summary: summary),
         ReportsListCard(
-          reports: dummyReports,
-          currentPage: 1,
-          totalPages: 10,
+          reports: summary.reports,
+          currentPage: summary.pageNumber,
+          totalPages: summary.totalPages,
+          totalCount: summary.totalCount,
           onPageChanged: (page) {
-            // TODO: Handle pagination logic when backend is ready
+            _loadReportSummary(pageNumber: page);
           },
         ),
       ],

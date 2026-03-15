@@ -1,4 +1,6 @@
 // repos/report_summary_repo.dart
+import 'dart:convert';
+
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/data/models/report_summary_model.dart';
@@ -10,25 +12,31 @@ class ReportSummaryRepo {
   ReportSummaryRepo(this.apiService);
 
   Future<ReportSummaryModel> getReportSummary({
-    required int productionLineId,
+    int? productionLineId,
     required String startDate,
     required String endDate,
     int pageNumber = 1,
     int pageSize = 10,
   }) async {
     try {
+      final Map<String, dynamic> queryParameters = {
+        'productionLineId': productionLineId?.toString() ?? '',
+        'startDate': startDate,
+        'endDate': endDate,
+        'pageNumber': pageNumber,
+        'pageSize': pageSize,
+      };
+
       final response = await apiService.get(
-        ApiConstants.getReportSummary,
-        queryParameters: {
-          'productionLineId': productionLineId,
-          'startDate': startDate,
-          'endDate': endDate,
-          'pageNumber': pageNumber,
-          'pageSize': pageSize,
-        },
+        ApiConstants.getInsightsForProductLine,
+        queryParameters: queryParameters,
       );
 
-      return ReportSummaryModel.fromJson(response.data);
+      final data = response.data is String
+          ? jsonDecode(response.data) as Map<String, dynamic>
+          : response.data as Map<String, dynamic>;
+
+      return ReportSummaryModel.fromJson(data);
     } on DioException {
       rethrow;
     }
