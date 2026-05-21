@@ -1,12 +1,12 @@
 import 'package:bloc/bloc.dart';
-import 'package:chainly/Config/token_storage.dart';
+import 'package:chainly/core/config/token_storage.dart';
 // removed unused imports: api_error and api_exceptions are not used here
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/login_repo.dart';
 import 'package:chainly/Feature/Shared/Auth/data/models/login/login_response_model.dart';
 import 'package:dio/dio.dart';
 import 'dart:async';
-import 'package:chainly/config/cache/cache_const.dart';
-import 'package:chainly/config/cache/cache_helper.dart';
+import 'package:chainly/core/config/cache/cache_const.dart';
+import 'package:chainly/core/config/cache/cache_helper.dart';
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/core/di/dependency_injection.dart';

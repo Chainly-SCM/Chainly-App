@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 
 class RecentInsightsHeader extends StatelessWidget {
   const RecentInsightsHeader({super.key});

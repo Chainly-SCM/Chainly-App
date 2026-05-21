@@ -2,7 +2,8 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ApiConstants {
   //Base URL
-  static final String apiBaseUrl = dotenv.env['apiBaseUrl']!;
+  static String get apiBaseUrl =>
+      dotenv.env['apiBaseUrl'] ?? 'https://dev-api.example.com';
   //================================Auth =============================//
   static const String login = "Authentication/login";
   static const String managerRegister = "Authentication/register";

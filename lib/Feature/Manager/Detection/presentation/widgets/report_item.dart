@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/Theme/app_images.dart';
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_model.dart';
 
 class ReportItem extends StatelessWidget {

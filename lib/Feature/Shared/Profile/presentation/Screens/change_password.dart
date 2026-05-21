@@ -1,4 +1,4 @@
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';

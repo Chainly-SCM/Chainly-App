@@ -1,5 +1,5 @@
-import 'package:chainly/Config/cache/cache_const.dart';
-import 'package:chainly/Config/cache/cache_helper.dart';
+import 'package:chainly/core/config/cache/cache_const.dart';
+import 'package:chainly/core/config/cache/cache_helper.dart';
 import 'package:chainly/Feature/Shared/Profile/data/models/profile_model.dart';
 
 class ProfileLocalDataSource {

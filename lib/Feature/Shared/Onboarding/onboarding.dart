@@ -1,5 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 
 class OnBoardingScreen extends StatefulWidget {

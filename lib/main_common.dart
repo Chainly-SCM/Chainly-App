@@ -11,28 +11,40 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 /// Common main function for all flavors
-Future<void> mainCommon(FlavorConfig flavorConfig) async {
+Future<void> mainCommon(AppFlavor flavor) async {
+  // Load environment-specific .env file BEFORE creating FlavorConfig
+  await _loadEnvironment(flavor);
+
+  // Create flavor configuration after loading environment variables
+  final flavorConfig = _createFlavorConfig(flavor);
+
   // Set flavor configuration
   FlavorConfig.setInstance(flavorConfig);
-
-  // Load environment-specific .env file
-  await _loadEnvironment(flavorConfig);
 
   // Initialize Sentry for error tracking
   await _initializeSentry(flavorConfig);
 }
 
 /// Load environment variables based on flavor
-Future<void> _loadEnvironment(FlavorConfig flavorConfig) async {
+Future<void> _loadEnvironment(AppFlavor flavor) async {
   try {
-    final envFile = flavorConfig.isDevelopment
+    final envFile = flavor == AppFlavor.development
         ? '.env.development'
         : '.env.production';
     await dotenv.load(fileName: envFile);
-    developer.log('Environment loaded: ${flavorConfig.environment}');
+    developer.log('Environment loaded: ${flavor.name}');
   } catch (e, stackTrace) {
     developer.log('Failed to load .env file: $e', stackTrace: stackTrace);
     // Continue anyway, some values might be set as defaults
+  }
+}
+
+/// Create FlavorConfig after environment is loaded
+FlavorConfig _createFlavorConfig(AppFlavor flavor) {
+  if (flavor == AppFlavor.development) {
+    return FlavorConfig.development();
+  } else {
+    return FlavorConfig.production();
   }
 }
 

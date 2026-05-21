@@ -1,8 +1,8 @@
-import 'package:chainly/Config/token_storage.dart';
+import 'package:chainly/core/config/token_storage.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/logout_repo.dart';
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:dio/dio.dart';
 

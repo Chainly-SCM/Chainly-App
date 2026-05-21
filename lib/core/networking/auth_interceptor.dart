@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:chainly/Config/token_storage.dart';
+import 'package:chainly/core/config/token_storage.dart';
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:dio/dio.dart';
