@@ -332,6 +332,12 @@
       "languageVersion": "2.14"
     },
     {
+      "name": "flutter_dotenv",
+      "rootUri": "file:///Users/salmaelmaghawry/.pub-cache/hosted/pub.dev/flutter_dotenv-6.0.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "flutter_launcher_icons",
       "rootUri": "file:///Users/salmaelmaghawry/.pub-cache/hosted/pub.dev/flutter_launcher_icons-0.14.4",
       "packageUri": "lib/",
@@ -674,6 +680,12 @@
       "languageVersion": "3.4"
     },
     {
+      "name": "jni",
+      "rootUri": "file:///Users/salmaelmaghawry/.pub-cache/hosted/pub.dev/jni-0.14.2",
+      "packageUri": "lib/",
+      "languageVersion": "3.3"
+    },
+    {
       "name": "js",
       "rootUri": "file:///Users/salmaelmaghawry/.pub-cache/hosted/pub.dev/js-0.6.7",
       "packageUri": "lib/",
@@ -948,6 +960,18 @@
       "rootUri": "file:///Users/salmaelmaghawry/.pub-cache/hosted/pub.dev/sanitize_html-2.1.0",
       "packageUri": "lib/",
       "languageVersion": "2.12"
+    },
+    {
+      "name": "sentry",
+      "rootUri": "file:///Users/salmaelmaghawry/.pub-cache/hosted/pub.dev/sentry-9.20.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.5"
+    },
+    {
+      "name": "sentry_flutter",
+      "rootUri": "file:///Users/salmaelmaghawry/.pub-cache/hosted/pub.dev/sentry_flutter-9.20.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.5"
     },
     {
       "name": "shared_preferences",
