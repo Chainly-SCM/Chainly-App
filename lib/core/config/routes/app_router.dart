@@ -1,7 +1,6 @@
-import 'package:chainly/Config/token_storage.dart';
+import 'package:chainly/core/config/token_storage.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Customer/Home/Presentation/Screens/home_screen.dart';
-import 'package:chainly/Feature/Customer/Notifications/presentation/screens/customer_notifications_screen.dart';
 import 'package:chainly/Feature/Customer/Notifications/presentation/screens/customer_notifications_screen.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/forget_password_repo.dart';
@@ -50,18 +49,19 @@ import 'package:chainly/Feature/Manager/Home/data/repos/insights_repo.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_cubit.dart';
 import 'package:chainly/Feature/Manager/Home/logic/insights_cubit.dart/insights_cubit.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/screens/all_rising_demands.dart';
-import 'package:chainly/Feature/Manager/Home/presentation/screens/home_screen.dart';
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/Feature/Shared/Onboarding/onboarding.dart';
 import 'package:chainly/Feature/Manager/Orders/data/repos/orders_repo.dart';
 import 'package:chainly/Feature/Manager/Orders/logic/cubit/orders_cubit.dart';
-import 'package:chainly/Feature/Shared/Orders/presentation/screens/orders_screen.dart';
 import 'package:chainly/Feature/Shared/utils/enums.dart';
 import 'package:chainly/Feature/Manager/Orders/presentation/widgets/add_order_button.dart';
+import 'package:chainly/Feature/splash/presentation/pages/splash_screen.dart';
 
 class AppRouter {
   Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.splash:
+        return MaterialPageRoute(builder: (_) => const SplashScreen());
       case Routes.onboarding:
         return MaterialPageRoute(builder: (_) => OnBoardingScreen());
       case Routes.welcomeScreen:
@@ -129,7 +129,7 @@ class AppRouter {
       case Routes.signUpPassword:
         final args = settings.arguments as Map<String, dynamic>?;
         // safe conversion helper for nullable numeric values
-        double? _toNullableDouble(dynamic value) {
+        double? toNullableDouble(dynamic value) {
           if (value == null) return null;
           if (value is double) return value;
           if (value is num) return value.toDouble();
@@ -148,10 +148,8 @@ class AppRouter {
                 email: args?['email']?.toString() ?? '',
                 fullName: args?['fullName']?.toString() ?? '',
                 companyName: args?['companyName']?.toString(),
-                locationLatitude: _toNullableDouble(args?['locationLatitude']),
-                locationLongitude: _toNullableDouble(
-                  args?['locationLongitude'],
-                ),
+                locationLatitude: toNullableDouble(args?['locationLatitude']),
+                locationLongitude: toNullableDouble(args?['locationLongitude']),
                 phone: args?['phone']?.toString(),
                 skipRoleStep: args is Map<String, dynamic>
                     ? (args['skipRoleStep'] == true)

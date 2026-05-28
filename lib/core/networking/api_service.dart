@@ -21,7 +21,7 @@ class ApiService {
         options: options,
       );
       return response;
-    } on DioException catch (e) {
+    } on DioException {
       rethrow;
     }
   }

@@ -147,9 +147,9 @@ class AppErrorWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
-        color: _backgroundColor.withOpacity(0.1),
+        color: _backgroundColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: _backgroundColor.withOpacity(0.3)),
+        border: Border.all(color: _backgroundColor.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -193,7 +193,7 @@ class AppErrorWidget extends StatelessWidget {
       width: size.w,
       height: size.w,
       decoration: BoxDecoration(
-        color: _backgroundColor.withOpacity(0.1),
+        color: _backgroundColor.withValues(alpha: 0.1),
         shape: BoxShape.circle,
       ),
       child: Icon(_icon, color: _iconColor, size: (size * 0.5).w),
@@ -234,7 +234,7 @@ class AppErrorWidget extends StatelessWidget {
       onPressed: onRetry,
       icon: Icon(Icons.refresh_rounded, color: AppColors.primary, size: 24.w),
       style: IconButton.styleFrom(
-        backgroundColor: AppColors.primary.withOpacity(0.1),
+        backgroundColor: AppColors.primary.withValues(alpha: 0.1),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
       ),
     );

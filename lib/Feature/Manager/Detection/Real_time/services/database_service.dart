@@ -3,7 +3,6 @@ import 'package:chainly/Feature/Manager/Detection/Real_time/services/models_cons
 import 'package:sqflite/sqflite.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as path;
-import 'dart:io';
 
 import '../models/product_track.dart';
 

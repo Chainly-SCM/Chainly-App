@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:developer' as developer;
 
 import 'package:camera/camera.dart';
-import 'package:chainly/Config/cache/cache_const.dart';
-import 'package:chainly/Config/cache/cache_helper.dart';
+import 'package:chainly/core/config/cache/cache_const.dart';
+import 'package:chainly/core/config/cache/cache_helper.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

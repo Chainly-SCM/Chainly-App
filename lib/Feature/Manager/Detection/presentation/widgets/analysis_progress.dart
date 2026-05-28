@@ -73,7 +73,7 @@ class AnalysisProgress extends StatelessWidget {
             //   Text(
             //     stage,
             //     style: AppTextStyles.urbanist12Regular(
-            //       color: AppColors.primary.withOpacity(0.7),
+            //       color: AppColors.primary.withValues(alpha: 0.7),
             //     ),
             //   ),
             // ],

@@ -1,10 +1,9 @@
 import 'dart:io';
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
-import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
@@ -12,8 +11,6 @@ import 'package:chainly/Feature/Manager/Detection/logic/cubit/video_analysis/vid
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/analysis_progress.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class VideoAnalysisScreen extends StatelessWidget {
   final int productionLineId;

@@ -50,7 +50,7 @@ class DetectionPainter extends CustomPainter {
 
       if (detection.status == 'defect') {
         final defectPaint = Paint()
-          ..color = Colors.red.withOpacity(0.35)
+          ..color = Colors.red.withValues(alpha: 0.35)
           ..style = PaintingStyle.fill;
 
         for (final db in detection.defectBoxes) {

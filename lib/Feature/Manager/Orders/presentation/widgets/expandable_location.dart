@@ -1,7 +1,6 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
-import 'package:flutter/material.dart';
 
 class ExpandableLocation extends StatelessWidget {
   final String title;
@@ -65,7 +64,7 @@ class ExpandableLocation extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.grey.withOpacity(0.1),
+                    color: Colors.grey.withValues(alpha: 0.1),
                     blurRadius: 4,
                     offset: const Offset(0, 2),
                   ),
@@ -101,20 +100,20 @@ class ExpandableLocation extends StatelessWidget {
     switch (status.toLowerCase()) {
       case 'completed':
       case 'delivered':
-        backgroundColor = Colors.green.withOpacity(0.1);
+        backgroundColor = Colors.green.withValues(alpha: 0.1);
         textColor = Colors.green;
         break;
       case 'pending':
       case 'processing':
-        backgroundColor = Colors.orange.withOpacity(0.1);
+        backgroundColor = Colors.orange.withValues(alpha: 0.1);
         textColor = Colors.orange;
         break;
       case 'cancelled':
-        backgroundColor = Colors.red.withOpacity(0.1);
+        backgroundColor = Colors.red.withValues(alpha: 0.1);
         textColor = Colors.red;
         break;
       default:
-        backgroundColor = Colors.blue.withOpacity(0.1);
+        backgroundColor = Colors.blue.withValues(alpha: 0.1);
         textColor = Colors.blue;
     }
 
@@ -123,7 +122,7 @@ class ExpandableLocation extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: textColor.withOpacity(0.2)),
+        border: Border.all(color: textColor.withValues(alpha: 0.2)),
       ),
       child: Text(status, style: AppTextStyles.body3(color: textColor)),
     );

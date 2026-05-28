@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/networking/api_service.dart';
-import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_mode.dart';
+import 'package:chainly/Feature/Manager/Detection/data/models/reports/report_model.dart';
 import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:dio/dio.dart';
 

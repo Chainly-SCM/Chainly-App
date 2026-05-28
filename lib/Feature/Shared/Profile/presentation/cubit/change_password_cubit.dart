@@ -46,8 +46,9 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
             // Fallback to first string value or nested message
             for (final v in d.values) {
               if (v is String && v.isNotEmpty) return v;
-              if (v is Map && v['message'] != null)
+              if (v is Map && v['message'] != null) {
                 return v['message'].toString();
+              }
             }
           }
           if (d is List && d.isNotEmpty) {
@@ -55,8 +56,9 @@ class ChangePasswordCubit extends Cubit<ChangePasswordState> {
             if (first is String) return first;
             if (first is Map) {
               // often [{"code":"...","description":"..."}]
-              if (first['description'] != null)
+              if (first['description'] != null) {
                 return first['description'].toString();
+              }
               if (first['message'] != null) return first['message'].toString();
               if (first['error'] != null) return first['error'].toString();
             }

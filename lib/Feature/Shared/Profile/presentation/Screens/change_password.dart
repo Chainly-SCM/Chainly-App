@@ -1,4 +1,4 @@
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
@@ -12,7 +12,6 @@ import 'package:chainly/Feature/Shared/Profile/data/repositories/profile_reposit
 import 'package:chainly/Feature/Shared/Profile/presentation/cubit/change_password_cubit.dart';
 import 'package:chainly/core/networking/api_service.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

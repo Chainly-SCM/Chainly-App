@@ -1,5 +1,4 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/core/Theme/app_images.dart';
 import 'package:flutter_svg/svg.dart';
 
 class ChatInputWidget extends StatelessWidget {
@@ -25,7 +24,7 @@ class ChatInputWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               spreadRadius: 1,
               blurRadius: 10,
               offset: const Offset(0, 2),

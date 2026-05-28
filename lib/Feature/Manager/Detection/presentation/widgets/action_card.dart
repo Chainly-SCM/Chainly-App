@@ -9,7 +9,7 @@ Widget actionCard({
   VoidCallback? onTap,
 }) {
   final delay = index != null
-      ? AppAnimations.gridStaggerDelay * index!
+      ? AppAnimations.gridStaggerDelay * index
       : Duration.zero;
 
   return AnimatedTap(

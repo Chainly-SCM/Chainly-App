@@ -1,5 +1,4 @@
 import 'package:chainly/core/helpers/spcaing.dart';
-import 'package:flutter/material.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -153,7 +152,7 @@ class AppPagination extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
           color: isActive
-              ? AppColors.primary.withOpacity(0.1)
+              ? AppColors.primary.withValues(alpha: 0.1)
               : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),

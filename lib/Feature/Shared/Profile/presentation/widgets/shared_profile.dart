@@ -46,8 +46,9 @@ class SharedProfile extends StatelessWidget {
 
         BlocBuilder<ProfileCubit, ProfileState>(
           builder: (context, state) {
-            if (state is ProfileLoading)
+            if (state is ProfileLoading) {
               return Center(child: CircularProgressIndicator());
+            }
 
             String name = '—';
             String companyOrPhone = '—';

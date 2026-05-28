@@ -43,3 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+.env.development
+.env.production
+
+/android/key.properties
+/android/app/upload-keystore.jks

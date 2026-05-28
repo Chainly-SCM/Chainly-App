@@ -1,5 +1,5 @@
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/forget_password/forget_password_cubit.dart';
 import 'package:flutter/material.dart';
 

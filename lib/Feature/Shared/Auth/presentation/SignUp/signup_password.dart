@@ -6,7 +6,7 @@ import 'package:chainly/Feature/Shared/Auth/data/models/Signup/sign_up_request_m
 import 'package:chainly/Feature/Shared/Auth/data/models/Signup/customer_sign_up_request.dart';
 import 'package:chainly/Feature/Shared/Auth/logic/cubits/Sign_up_cubit/sign_up_cubit.dart';
 import 'package:chainly/Feature/Shared/Auth/presentation/widgets/password_filelds.dart';
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 
 class SignUpPasswordScreen extends StatefulWidget {
   final String role;

@@ -1,6 +1,9 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 class ApiConstants {
   //Base URL
-  static const String apiBaseUrl = "https://chainly.azurewebsites.net/api/";
+  static String get apiBaseUrl =>
+      dotenv.env['apiBaseUrl'] ?? 'https://dev-api.example.com';
   //================================Auth =============================//
   static const String login = "Authentication/login";
   static const String managerRegister = "Authentication/register";
@@ -53,7 +56,8 @@ class ApiConstants {
   static const String getMaterialById = "Materials/";
   //================================Drawer Feature=============================//
   static const String getStatusOfScanner = "Orders/statuses";
-    static const String getInsightsForProductLine = "https://chainly.azurewebsites.net/video-reports/insights";
+  static const String getInsightsForProductLine =
+      "https://chainly.azurewebsites.net/video-reports/insights";
   static const String postScanner = "Orders/create-order-tracking";
   static const String chatbotTrackOrder = "Orders/:code/update";
   //================================Order Feature=============================//

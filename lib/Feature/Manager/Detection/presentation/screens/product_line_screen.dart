@@ -1,5 +1,5 @@
 import 'package:chainly/core/helpers/exports.dart';
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/Feature/Shared/utils/back_screen_header.dart';
 import 'package:chainly/Feature/Shared/utils/custom_text_field.dart';
@@ -7,7 +7,6 @@ import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Shared/Auth/auth_imports.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/product_line/product_line_cubit.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
-import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 
 // Choose production line, then go to video analysis (upload only)

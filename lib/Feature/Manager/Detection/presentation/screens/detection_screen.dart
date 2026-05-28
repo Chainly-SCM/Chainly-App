@@ -1,9 +1,7 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/report/report_cubit.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
-import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/detection_actions_row.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/recent_insights_header.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/report_item.dart';

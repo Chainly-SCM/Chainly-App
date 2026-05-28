@@ -195,7 +195,7 @@ extension AppAnimateExtensions on Widget {
   Widget shimmer({Duration? duration, Color? color}) {
     return animate(onPlay: (controller) => controller.repeat()).shimmer(
       duration: duration ?? const Duration(milliseconds: 1500),
-      color: color ?? Colors.white.withOpacity(0.3),
+      color: color ?? Colors.white.withValues(alpha: 0.3),
     );
   }
 

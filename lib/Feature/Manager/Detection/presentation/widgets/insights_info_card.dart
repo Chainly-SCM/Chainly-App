@@ -2,8 +2,6 @@ import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:chainly/Feature/Shared/utils/info_field.dart';
 import 'package:chainly/core/Theme/app_images.dart';
-import 'package:chainly/Feature/Shared/utils/app_info_card.dart';
-import 'package:chainly/Feature/Shared/utils/custom_tile.dart';
 import 'package:flutter/material.dart';
 
 class InsightsInfoCard extends StatelessWidget {
@@ -26,7 +24,7 @@ class InsightsInfoCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 4,
             offset: const Offset(0, 2),
           ),

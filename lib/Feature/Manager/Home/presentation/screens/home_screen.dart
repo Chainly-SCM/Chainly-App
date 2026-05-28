@@ -1,6 +1,7 @@
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
+import 'package:chainly/core/config/cache/cache_helper.dart';
 import 'package:chainly/core/helpers/exports.dart' hide CacheConstants;
-import 'package:chainly/config/cache/cache_const.dart';
+import 'package:chainly/core/config/cache/cache_const.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Manager/Home/logic/forecasting_cubit/forecasting_cubit.dart';
@@ -10,8 +11,6 @@ import 'package:chainly/Feature/Manager/Home/presentation/screens/customdrawer.d
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/home_header.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/insights_section.dart';
 import 'package:chainly/Feature/Manager/Home/presentation/widgets/demand_item.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

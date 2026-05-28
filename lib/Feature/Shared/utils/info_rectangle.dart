@@ -1,5 +1,4 @@
 import 'package:chainly/core/Theme/app_colors.dart';
-import 'package:chainly/core/Theme/app_images.dart';
 import 'package:chainly/core/Theme/app_text_styles.dart';
 import 'package:flutter/material.dart';
 
@@ -27,7 +26,7 @@ class InfoButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 4,
               offset: const Offset(0, 2),
             ),

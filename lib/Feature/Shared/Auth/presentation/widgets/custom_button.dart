@@ -113,13 +113,13 @@ class _CustomButtonState extends State<CustomButton>
             color: widget.isOutlined
                 ? Colors.transparent
                 : (_isPressed
-                      ? AppColors.primary.withOpacity(0.8)
+                      ? AppColors.primary.withValues(alpha: 0.8)
                       : AppColors.primary),
             borderRadius: BorderRadius.circular(20),
             border: widget.isOutlined
                 ? Border.all(
                     color: _isPressed
-                        ? AppColors.primary.withOpacity(0.7)
+                        ? AppColors.primary.withValues(alpha: 0.7)
                         : AppColors.primary,
                     width: 2,
                   )
@@ -127,7 +127,7 @@ class _CustomButtonState extends State<CustomButton>
             boxShadow: !widget.isOutlined && !_isPressed && !widget.isLoading
                 ? [
                     BoxShadow(
-                      color: AppColors.primary.withOpacity(0.3),
+                      color: AppColors.primary.withValues(alpha: 0.3),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),

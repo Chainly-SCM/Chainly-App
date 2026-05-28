@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:chainly/Config/token_storage.dart';
+import 'package:chainly/core/config/token_storage.dart';
 import 'package:chainly/core/networking/api_constants.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:dio/dio.dart';
@@ -42,7 +42,7 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
-  void onError(DioError err, ErrorInterceptorHandler handler) async {
+  void onError(DioException err, ErrorInterceptorHandler handler) async {
     final status = err.response?.statusCode;
     final resp = err.response?.data;
 

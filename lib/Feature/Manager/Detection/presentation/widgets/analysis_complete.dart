@@ -1,4 +1,4 @@
-import 'package:chainly/Config/routes/routes.dart';
+import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/Feature/Shared/utils/screen_header.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/video_player.dart';
@@ -58,12 +58,12 @@ class AnalysisComplete extends StatelessWidget {
                         debugPrint(
                           '🎯 View Insights clicked with sessionId: ${state?.sessionId ?? 'null'}',
                         );
-                        debugPrint('🎯 Report ID: ${reportId}');
+                        debugPrint('🎯 Report ID: $reportId');
                         debugPrint(
                           '🎯 State type: ${state?.runtimeType ?? 'null'}',
                         );
 
-                        debugPrint('🎯 Navigating with reportId: ${reportId}');
+                        debugPrint('🎯 Navigating with reportId: $reportId');
                         Navigator.pushNamed(
                           context,
                           Routes.oneInsightDetails,

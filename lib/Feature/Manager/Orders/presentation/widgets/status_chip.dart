@@ -24,10 +24,10 @@ class StatusChip extends StatelessWidget {
         curve: AppAnimations.defaultCurve,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? color.withOpacity(0.2) : Colors.grey.shade200,
+          color: selected ? color.withValues(alpha: 0.2) : Colors.grey.shade200,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: selected ? color.withOpacity(0.5) : Colors.transparent,
+            color: selected ? color.withValues(alpha: 0.5) : Colors.transparent,
             width: 1.5,
           ),
         ),

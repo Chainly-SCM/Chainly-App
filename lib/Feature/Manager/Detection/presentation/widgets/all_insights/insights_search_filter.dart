@@ -64,7 +64,7 @@ class InsightsSearchFilter extends StatelessWidget {
         width: 40,
         decoration: BoxDecoration(
           color: hasActiveFilter
-              ? AppColors.primary.withOpacity(0.1)
+              ? AppColors.primary.withValues(alpha: 0.1)
               : Colors.grey.shade200,
           borderRadius: BorderRadius.circular(12),
         ),
