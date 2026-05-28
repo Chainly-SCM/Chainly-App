@@ -19,7 +19,6 @@ dependencies:
   flutter_animate: ^4.5.0
   flutter_bloc: ^9.1.1
   flutter_dotenv: ^6.0.1
-  flutter_native_splash: ^2.4.7
   flutter_screenutil: ^5.9.3
   flutter_secure_storage: ^9.2.4
   flutter_svg: ^2.2.3
@@ -89,18 +88,3 @@ flutter:
           style: italic
         - asset: assets/fonts/Demo_Fonts/Fontspring-DEMO-lufga-medium.otf
           weight: 500
-
-#native splash configuration
-flutter_native_splash:
-  android: false
-  ios: false
-  fullscreen: true
-  web: false
-  color: "#FFFFFF"
-  image: assets/images/splash.png
-
-  android_12:
-    image: assets/images/splash.png
-    color: "#FFFFFF"
-    fullscreen: true
-    icon_background_color: "#FFFFFF"
