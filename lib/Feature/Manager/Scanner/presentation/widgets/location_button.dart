@@ -6,12 +6,14 @@ import 'package:flutter/material.dart';
 class LocationButton extends StatelessWidget {
   final double? latitude;
   final double? longitude;
-  final Function(double lat, double lng) onLocationPicked;
+  final String? address;
+  final Function(double lat, double lng, String address) onLocationPicked;
 
   const LocationButton({
     super.key,
     required this.latitude,
     required this.longitude,
+    this.address,
     required this.onLocationPicked,
   });
 
@@ -19,18 +21,22 @@ class LocationButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomButton(
       fontsize: 15,
-      text: latitude != null && longitude != null
-          ? 'Lat: $latitude, Lng: $longitude'
+      text: address != null && address!.isNotEmpty
+          ? address!
           : "Choose Location",
 
       imagePath: AppImages.location,
       onPressed: () async {
-        final result = await Navigator.push<Map<String, double>?>(
+        final result = await Navigator.push<Map<String, dynamic>?>(
           context,
           MaterialPageRoute(builder: (_) => const LocationPickerScreen()),
         );
         if (result != null) {
-          onLocationPicked(result['lat']!, result['lng']!);
+          onLocationPicked(
+            result['lat']!,
+            result['lng']!,
+            result['address'] ?? 'Unknown Location',
+          );
         }
       },
     );

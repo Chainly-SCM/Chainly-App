@@ -21,6 +21,7 @@ class ScannerScreen extends StatefulWidget {
 class _ScannerScreenState extends State<ScannerScreen> {
   double? latitude;
   double? longitude;
+  String? address;
   String notes = '';
   OrderStatus? selectedStatus;
 
@@ -45,10 +46,12 @@ class _ScannerScreenState extends State<ScannerScreen> {
             LocationButton(
               latitude: latitude,
               longitude: longitude,
-              onLocationPicked: (lat, lng) {
+              address: address,
+              onLocationPicked: (lat, lng, addr) {
                 setState(() {
                   latitude = lat;
                   longitude = lng;
+                  address = addr;
                 });
               },
             ),
