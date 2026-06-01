@@ -142,6 +142,9 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
                       Navigator.pop(context, {
                         'lat': currentPosition!.latitude,
                         'lng': currentPosition!.longitude,
+                        'address': _address.isNotEmpty
+                            ? _address
+                            : 'Unknown Location',
                       });
                     },
                   ),
