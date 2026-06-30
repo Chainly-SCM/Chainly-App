@@ -11,7 +11,9 @@ class ChatHeaderWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [_buildBackButton(context), _buildHistoryButton(context)],
+        children: [_buildBackButton(context), 
+        //_buildHistoryButton(context)
+        ],
       ),
     );
   }

@@ -50,7 +50,7 @@ class HomeHeader extends StatelessWidget {
             index: 0,
           ),
           const Spacer(),
-          _buildCircleIcon(AppImages.notification, index: 1),
+          //_buildCircleIcon(AppImages.notification, index: 1),
           const SizedBox(width: 8),
           _buildCircleIcon(
             AppImages.drawer,

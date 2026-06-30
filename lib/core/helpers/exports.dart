@@ -2,7 +2,7 @@ export 'package:flutter/material.dart';
 export 'package:chainly/chainly_app.dart';
 export 'package:chainly/core/Theme/app_colors.dart';
 export 'package:chainly/core/Theme/app_images.dart';
-export 'package:chainly/core/Theme/app_text_styles.dart';
+export 'package:chainly/core/utils/app_text_styles.dart';
 export 'package:flutter_bloc/flutter_bloc.dart';
 export 'package:chainly/core/di/dependency_injection.dart';
 export 'package:google_maps_flutter/google_maps_flutter.dart';

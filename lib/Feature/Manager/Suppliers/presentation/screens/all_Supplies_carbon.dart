@@ -1,4 +1,4 @@
-import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/utils/app_text_styles.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/error_handling/error_handling.dart';
 import 'package:chainly/Feature/Shared/utils/app_pagination_widget.dart';

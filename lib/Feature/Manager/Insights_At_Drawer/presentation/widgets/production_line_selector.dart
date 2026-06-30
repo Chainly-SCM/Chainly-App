@@ -1,7 +1,7 @@
 // widgets/production_line_selector.dart
 import 'package:chainly/core/Theme/app_colors.dart';
 import 'package:chainly/core/Theme/app_images.dart';
-import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/utils/app_text_styles.dart';
 import 'package:chainly/Feature/Manager/Detection/data/models/product_lines/product_line_model.dart';
 import 'package:chainly/Feature/Manager/Insights_At_Drawer/logic/production_line/production_line_cubit.dart';
 import 'package:chainly/core/helpers/spcaing.dart';

@@ -21,8 +21,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String? userName;
-  // Prevent automatic repeated loads when the screen becomes current multiple times
-  // (for example when switching tabs). We still allow manual refresh via Pull-to-Refresh.
   bool _hasAutoLoaded = false;
 
   @override
