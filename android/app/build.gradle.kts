@@ -24,7 +24,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.chainly.site"
+        // Ensure applicationId matches the app package (Play Console expects this)
+        applicationId = "com.chainlyapp.mobile"
     
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
