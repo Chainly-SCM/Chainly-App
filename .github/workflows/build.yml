@@ -1,0 +1,143 @@
+name: Build Release APK & AAB
+
+on:
+  push:
+    branches: [main, Final_refactor, develop]
+    paths:
+      - 'lib/**'
+      - 'pubspec.yaml'
+      - 'android/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type'
+        required: true
+        default: 'apk'
+        type: choice
+        options:
+          - apk
+          - aab
+          - both
+
+jobs:
+  build-apk:
+    if: github.event_name == 'workflow_dispatch' && (github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both') || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 'latest'
+          channel: 'stable'
+          cache: true
+
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '11'
+          cache: gradle
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Run Flutter analysis
+        run: flutter analyze --no-pub || true
+
+      - name: Build APK (split per ABI)
+        run: |
+          flutter build apk \
+            --release \
+            -t lib/main_production.dart \
+            --split-per-abi \
+            --verbose
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-apks
+          path: build/app/outputs/flutter-apk/app-release-*.apk
+          retention-days: 30
+
+      - name: Get APK size
+        run: |
+          echo "## APK Build Summary" >> $GITHUB_STEP_SUMMARY
+          for apk in build/app/outputs/flutter-apk/app-release-*.apk; do
+            SIZE=$(du -h "$apk" | cut -f1)
+            ARCH=$(basename "$apk" .apk | sed 's/.*-//g')
+            echo "- **$ARCH**: $SIZE" >> $GITHUB_STEP_SUMMARY
+          done
+
+      - name: Notify on success
+        if: success()
+        run: |
+          echo "✅ APK build successful!"
+          echo "📦 Artifacts available for download"
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "❌ APK build failed"
+
+  build-aab:
+    if: github.event_name == 'workflow_dispatch' && (github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 'latest'
+          channel: 'stable'
+          cache: true
+
+      - name: Set up Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '11'
+          cache: gradle
+
+      - name: Get Flutter dependencies
+        run: flutter pub get
+
+      - name: Run Flutter analysis
+        run: flutter analyze --no-pub || true
+
+      - name: Build AAB
+        run: |
+          flutter build appbundle \
+            --release \
+            -t lib/main_production.dart \
+            --verbose
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 30
+
+      - name: Get AAB size
+        run: |
+          echo "## AAB Build Summary" >> $GITHUB_STEP_SUMMARY
+          SIZE=$(du -h build/app/outputs/bundle/release/app-release.aab | cut -f1)
+          echo "- **Size**: $SIZE" >> $GITHUB_STEP_SUMMARY
+          echo "- **Ready for**: Google Play Console upload" >> $GITHUB_STEP_SUMMARY
+
+      - name: Notify on success
+        if: success()
+        run: echo "✅ AAB build successful! Ready for Play Store upload"
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "❌ AAB build failed"

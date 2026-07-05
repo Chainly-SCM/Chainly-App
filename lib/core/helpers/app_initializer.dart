@@ -4,6 +4,7 @@ import 'dart:developer' as developer;
 import 'package:camera/camera.dart';
 import 'package:chainly/core/config/cache/cache_const.dart';
 import 'package:chainly/core/config/cache/cache_helper.dart';
+import 'package:chainly/core/config/token_storage.dart';
 import 'package:chainly/core/di/dependency_injection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -55,13 +56,23 @@ class AppInitializer {
     }
   }
 
-  /// Check and set login status from cached token
+  /// Check and set login status from secure token storage
   static Future<void> _checkLoginStatus() async {
     try {
-      final token = await CacheHelper.getSecureData(
-        key: CacheConstants.userToken,
-      );
-      isLoggedIn = token != null && token.isNotEmpty;
+      // Read token and remember-me flag from secure TokenStorage so login
+      // survives app restarts when the user selected "remember me".
+      final tokenStorage = TokenStorage();
+      final token = await tokenStorage.getToken();
+      final expiry = await tokenStorage.getTokenExpiry();
+      final remember = await tokenStorage.getRememberMe();
+
+      final hasValidToken = token != null && token.isNotEmpty;
+      final notExpired = expiry == null || expiry.isAfter(DateTime.now());
+
+      // Consider user logged in if there is a token and either it's not expired
+      // or the user explicitly chose "remember me" at login.
+      isLoggedIn = hasValidToken && (notExpired || remember);
+
       developer.log('Login status checked successfully: $isLoggedIn');
     } catch (e) {
       developer.log('Login status check failed: $e');

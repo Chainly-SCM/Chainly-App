@@ -9,6 +9,7 @@ import 'package:chainly/Feature/Shared/Profile/presentation/Screens/change_passw
 import 'package:chainly/Feature/Shared/Profile/presentation/cubit/profile_cubit.dart';
 import 'package:chainly/Feature/Shared/Profile/presentation/widgets/personal_info.dart';
 import 'package:chainly/Feature/Shared/Auth/utils/logout_handler.dart';
+import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -47,7 +48,8 @@ class SharedProfile extends StatelessWidget {
         BlocBuilder<ProfileCubit, ProfileState>(
           builder: (context, state) {
             if (state is ProfileLoading) {
-              return Center(child: CircularProgressIndicator());
+              return centeredCupertinoLoader();
+              
             }
 
             String name = '—';

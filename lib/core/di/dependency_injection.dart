@@ -81,10 +81,7 @@ Future<void> setupGetIt() async {
     () => VideoAnalysisRepository(getIt<ApiService>()),
   );
   getIt.registerFactory(
-    () => VideoAnalysisCubit(
-      getIt<VideoAnalysisRepository>(),
-      getIt<ReportsRepository>(),
-    ),
+    () => VideoAnalysisCubit(getIt<VideoAnalysisRepository>(), getIt<ReportsRepository>()),
   );
 
   // Production line

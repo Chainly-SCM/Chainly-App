@@ -57,11 +57,7 @@ class _CameraPermissionScreenState extends State<CameraPermissionScreen> {
         context,
         MaterialPageRoute(
           builder: (context) => BlocProvider<VideoAnalysisCubit>(
-            create: (_) => VideoAnalysisCubit(
-              getIt<VideoAnalysisRepository>(),
-              getIt<ReportsRepository>(),
-              productionLineId: widget.productionLineId,
-            ),
+            create: (_) => VideoAnalysisCubit(getIt<VideoAnalysisRepository>(), getIt<ReportsRepository>()),
             child: VideoRecorderScreen(
               camera: cameras!.first,
               productionLineId: widget.productionLineId,

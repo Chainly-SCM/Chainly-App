@@ -14,7 +14,9 @@ class DetectionActionsRow extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Expanded(
-            child: GestureDetector(
+            child: actionCard(
+              image: AppImages.upload,
+              text: "Upload Video",
               onTap: () {
                 Navigator.push(
                   context,
@@ -24,12 +26,13 @@ class DetectionActionsRow extends StatelessWidget {
                   ),
                 );
               },
-              child: actionCard(image: AppImages.upload, text: "Upload Video"),
             ),
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: GestureDetector(
+            child: actionCard(
+              image: AppImages.record,
+              text: "Record Video",
               onTap: () {
                 Navigator.push(
                   context,
@@ -39,10 +42,8 @@ class DetectionActionsRow extends StatelessWidget {
                   ),
                 );
               },
-              child: actionCard(image: AppImages.record, text: "Record Video"),
             ),
           ),
-          
         ],
       ),
     );

@@ -176,7 +176,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                               ),
                               const SizedBox(height: 8),
                               InfoField(
-                                text: t.notes ?? 'No notes',
+                                text: t.notes.isEmpty ? 'No notes' : t.notes,
                                 image: AppImages.notes,
                               ),
                             ];

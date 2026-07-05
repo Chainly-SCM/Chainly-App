@@ -22,10 +22,29 @@ class VideoAnalysisScreen extends StatelessWidget {
   });
 
   Future<void> _pickAndUploadVideo(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(type: FileType.video);
-    if (result != null) {
-      final file = File(result.files.single.path!);
-      context.read<VideoAnalysisCubit>().analyzeVideo(file);
+    try {
+      final result = await FilePicker.platform.pickFiles(type: FileType.video);
+      if (result != null && result.files.isNotEmpty) {
+        final file = File(result.files.single.path!);
+        if (await file.exists()) {
+          if (context.mounted) {
+            context.read<VideoAnalysisCubit>().analyzeVideo(file);
+          }
+        } else {
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text("Video file not found")),
+            );
+          }
+        }
+      }
+    } catch (e) {
+      print('Error picking video: $e');
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text("Error: ${e.toString()}")));
+      }
     }
   }
 
@@ -99,10 +118,14 @@ class VideoAnalysisScreen extends StatelessWidget {
                   builder: (context, state) {
                     if (state is VideoAnalysisInitial) {
                       return Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          CustomButton(
-                            text: "Upload a video",
-                            onPressed: () => _pickAndUploadVideo(context),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: CustomButton(
+                              text: "Upload a video",
+                              onPressed: () => _pickAndUploadVideo(context),
+                            ),
                           ),
                         ],
                       );

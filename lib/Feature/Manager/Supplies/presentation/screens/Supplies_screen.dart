@@ -18,7 +18,7 @@ class _SuppliesScreenState extends State<SuppliesScreen> {
   int currentPage = 1;
   String searchQuery = '';
   final int pageSize = 10;
-  final TextEditingController _searchCtrl = TextEditingController();
+  // final TextEditingController _searchCtrl = TextEditingController();
 
   @override
   void initState() {

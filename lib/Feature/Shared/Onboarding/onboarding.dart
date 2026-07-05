@@ -1,6 +1,8 @@
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
+import 'package:chainly/core/config/cache/cache_helper.dart';
+import 'package:chainly/core/config/cache/cache_const.dart';
 
 class OnBoardingScreen extends StatefulWidget {
   const OnBoardingScreen({super.key});
@@ -216,7 +218,12 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     return Align(
       alignment: Alignment.centerRight,
       child: AnimatedTap(
-        onTap: () {
+        onTap: () async {
+          await CacheHelper.set(
+            key: CacheConstants.onboardingSeen,
+            value: true,
+          );
+          if (!mounted) return;
           Navigator.pushNamed(context, Routes.selectRole);
         },
         scaleDown: 0.95,
