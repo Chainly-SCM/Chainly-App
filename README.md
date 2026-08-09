@@ -6,7 +6,7 @@
 
 ---
 
-## 🌟 Overview
+##  Overview
 
 Chainly is a cutting-edge supply chain management application that leverages artificial intelligence and modern mobile technology to optimize business operations. Built with Flutter, it provides real-time insights, demand forecasting, quality control, and comprehensive tracking capabilities for modern businesses.
 
