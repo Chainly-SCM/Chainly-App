@@ -5,6 +5,7 @@ import 'package:chainly/Feature/Manager/Detection/data/repos/video_analysis_repo
 import 'package:chainly/Feature/Manager/Detection/data/repos/reports_repo.dart';
 import 'package:chainly/Feature/Manager/Detection/logic/cubit/video_analysis/video_analysis_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:dio/dio.dart';
 
 // Cubit
 class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
@@ -50,8 +51,6 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         return;
       }
 
-    
-
       // Step 2: Poll for processing status
       print(
         '🔄 Starting status polling with sessionId: "${uploadResponse.sessionId}"',
@@ -59,8 +58,42 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
       await _pollProcessingStatus(uploadResponse.sessionId);
     } catch (e) {
       print('💥 Error in analyzeVideo: $e');
-      emit(VideoAnalysisError('Failed to start analysis: ${e.toString()}'));
+      emit(VideoAnalysisError(_formatErrorMessage(e)));
     }
+  }
+
+  /// Format error messages for user-friendly display
+  String _formatErrorMessage(dynamic error) {
+    if (error is DioException) {
+      if (error.type == DioExceptionType.connectionTimeout) {
+        return 'Connection timed out. Please check your internet connection and try again.';
+      } else if (error.type == DioExceptionType.receiveTimeout) {
+        return 'Server took too long to respond. Please try again.';
+      } else if (error.type == DioExceptionType.sendTimeout) {
+        return 'Failed to send data. Please check your connection and try again.';
+      } else if (error.type == DioExceptionType.unknown) {
+        if (error.error is SocketException) {
+          return 'Network error: No internet connection. Please check your WiFi or mobile data.';
+        }
+        return 'Network error occurred. Please check your connection and try again.';
+      }
+      // Check for specific HTTP status codes
+      if (error.response?.statusCode == 500) {
+        return 'Server error occurred. The analysis service is temporarily unavailable. Please try again in a few moments.';
+      } else if (error.response?.statusCode == 503) {
+        return 'Service temporarily unavailable. Please try again later.';
+      } else if (error.response?.statusCode == 400) {
+        return 'Invalid video format or file. Please ensure your video is in a supported format (MP4, MOV, AVI, MKV, 3GP).';
+      } else if (error.response?.statusCode == 413) {
+        return 'Video file is too large. Please upload a smaller video (max 100MB).';
+      } else if (error.response?.statusCode == 401 ||
+          error.response?.statusCode == 403) {
+        return 'Authentication failed. Please log in again.';
+      }
+    } else if (error is SocketException) {
+      return 'Network connection failed. Please check your internet connection.';
+    }
+    return 'An unexpected error occurred. Please try again or contact support.';
   }
 
   /// Poll processing status until completion
@@ -97,7 +130,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
         await Future.delayed(const Duration(seconds: 3));
       }
     } catch (e) {
-      emit(VideoAnalysisError('Error during processing: ${e.toString()}'));
+      emit(VideoAnalysisError(_formatErrorMessage(e)));
     }
   }
 
@@ -153,11 +186,7 @@ class VideoAnalysisCubit extends Cubit<VideoAnalysisState> {
       );
     } catch (e) {
       print('💥 Error in _downloadProcessedVideo: $e');
-      emit(
-        VideoAnalysisError(
-          'Failed to download processed video: ${e.toString()}',
-        ),
-      );
+      emit(VideoAnalysisError(_formatErrorMessage(e)));
     }
   }
 

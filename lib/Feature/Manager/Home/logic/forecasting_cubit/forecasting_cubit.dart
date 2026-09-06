@@ -11,7 +11,6 @@ class ForecastingCubit extends Cubit<ForecastingState> {
 
   final ForecastingRepo repo;
   List<ProductModel> products = [];
-  ProductsResponse? _lastResponse;
   final Map<String, PredictionResponse> _predictions = {};
 
   Future<void> getTopProducts(int count) async {
@@ -42,7 +41,7 @@ class ForecastingCubit extends Cubit<ForecastingState> {
         search: search,
       );
 
-      _lastResponse = response;
+      // _lastResponse = response;
       products = response.items;
 
       emit(PaginatedProductsLoaded(response));

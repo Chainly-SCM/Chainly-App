@@ -26,9 +26,7 @@ class SupplierItemWidget extends StatelessWidget {
         children: [
           // Text("$index. "),
           Text(
-            (name ?? 'Unknown').length > 20
-                ? '${(name ?? 'Unknown').substring(0, 20)}...'
-                : (name ?? 'Unknown'),
+            name.length > 20 ? '${name.substring(0, 20)}...' : name,
             style: const TextStyle(fontSize: 14),
             overflow: TextOverflow.ellipsis,
           ),

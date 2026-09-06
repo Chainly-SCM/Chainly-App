@@ -62,6 +62,7 @@ Future<void> _initializeSentry(FlavorConfig flavorConfig) async {
   await SentryFlutter.init((options) {
     options.dsn = sentryDsn;
     options.tracesSampleRate = flavorConfig.sentryTraceSampleRate;
+    // ignore: deprecated_member_use,experimental_not_exported
     options.profilesSampleRate = flavorConfig.sentryProfileSampleRate;
     options.sendDefaultPii = flavorConfig.sendDefaultPii;
     options.environment = flavorConfig.environment;

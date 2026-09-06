@@ -20,7 +20,7 @@ class LocationViewerScreen extends StatefulWidget {
 }
 
 class _LocationViewerScreenState extends State<LocationViewerScreen> {
-  GoogleMapController? _mapController;
+  // GoogleMapController? _mapController;
   late LatLng position;
 
   @override
@@ -55,7 +55,7 @@ class _LocationViewerScreenState extends State<LocationViewerScreen> {
                   target: position,
                   zoom: 16,
                 ),
-                onMapCreated: (c) => _mapController = c,
+                onMapCreated: (c) {},
                 markers: {
                   Marker(markerId: const MarkerId('view'), position: position),
                 },

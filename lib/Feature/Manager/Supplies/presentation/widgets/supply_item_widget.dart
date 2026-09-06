@@ -9,7 +9,7 @@ class SupplyItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    // final textTheme = Theme.of(context).textTheme;
 
     return InkWell(
       borderRadius: BorderRadius.circular(8),
@@ -18,9 +18,9 @@ class SupplyItemWidget extends StatelessWidget {
           context,
           Routes.supplyInfo,
           arguments: {
-            'materialId': item.id ?? 0,
-            'name': item.name ?? 'Unknown',
-            'carbon': item.carbonFootprint ?? '—',
+            'materialId': item.id,
+            'name': item.name,
+            'carbon': item.carbonFootprint,
           },
         );
       },
@@ -33,9 +33,9 @@ class SupplyItemWidget extends StatelessWidget {
             // Name
             Expanded(
               child: Text(
-                (item.name ?? 'Unknown').length > 20
-                    ? '${(item.name ?? 'Unknown').substring(0, 20)}...'
-                    : (item.name ?? 'Unknown'),
+                item.name.length > 20
+                    ? '${item.name.substring(0, 20)}...'
+                    : item.name,
                 style: AppTextStyles.body1Medium(
                   color: AppColors.black500,
                   fontSize: 14,
@@ -58,7 +58,7 @@ class SupplyItemWidget extends StatelessWidget {
                   Image.asset(AppImages.eco, height: 14, width: 14),
                   const SizedBox(width: 4),
                   Text(
-                    item.carbonFootprint ?? '—',
+                    item.carbonFootprint,
                     style: AppTextStyles.body3Medium(
                       color: AppColors.turquoise500,
                       fontSize: 14,

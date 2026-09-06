@@ -4,7 +4,7 @@ import 'package:chainly/Feature/Manager/Detection/presentation/widgets/all_insig
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/all_insights/insights_search_filter.dart';
 import 'package:chainly/Feature/Manager/Detection/presentation/widgets/all_insights/insights_status_views.dart';
 import 'package:chainly/core/Theme/app_colors.dart';
-import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/utils/app_text_styles.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:chainly/Feature/Shared/utils/app_pagination_widget.dart';

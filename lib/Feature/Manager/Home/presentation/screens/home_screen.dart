@@ -1,6 +1,6 @@
 import 'package:chainly/core/config/routes/routes.dart';
 import 'package:chainly/core/config/cache/cache_helper.dart';
-import 'package:chainly/core/helpers/exports.dart' hide CacheConstants;
+import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/config/cache/cache_const.dart';
 import 'package:chainly/core/helpers/spcaing.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
@@ -21,8 +21,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String? userName;
-  // Prevent automatic repeated loads when the screen becomes current multiple times
-  // (for example when switching tabs). We still allow manual refresh via Pull-to-Refresh.
   bool _hasAutoLoaded = false;
 
   @override

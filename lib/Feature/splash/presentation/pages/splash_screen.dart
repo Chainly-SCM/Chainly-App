@@ -1,8 +1,10 @@
-import 'package:chainly/core/Theme/app_text_styles.dart';
+import 'package:chainly/core/utils/app_text_styles.dart';
 import 'package:chainly/core/helpers/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:chainly/core/config/routes/routes.dart';
+import 'package:chainly/core/config/cache/cache_helper.dart';
+import 'package:chainly/core/config/cache/cache_const.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -42,9 +44,28 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   void _navigateToNext() {
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
+    Future.delayed(const Duration(seconds: 3), () async {
+      if (!mounted) return;
+
+      final seen =
+          CacheHelper.getBool(key: CacheConstants.onboardingSeen) ?? false;
+
+      if (!seen) {
         Navigator.of(context).pushReplacementNamed(Routes.onboarding);
+        return;
+      }
+
+      // Onboarding already seen: navigate based on login status and role
+      final role = CacheHelper.getString(key: CacheConstants.userRole);
+
+      if (isLoggedIn) {
+        if (role != null && role.toLowerCase() == 'customer') {
+          Navigator.of(context).pushReplacementNamed(Routes.customerNavBar);
+        } else {
+          Navigator.of(context).pushReplacementNamed(Routes.managerNavBar);
+        }
+      } else {
+        Navigator.of(context).pushReplacementNamed(Routes.welcomeScreen);
       }
     });
   }
