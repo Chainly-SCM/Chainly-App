@@ -1,10 +1,23 @@
 import 'package:chainly/core/config/token_storage.dart';
+import 'package:chainly/core/config/cache/cache_const.dart';
+import 'package:chainly/core/config/cache/cache_helper.dart';
 import 'package:chainly/core/helpers/exports.dart';
 import 'package:chainly/core/helpers/show_custom_dialog.dart';
 import 'package:chainly/Feature/Shared/Auth/data/Repositiorys/logout_repo.dart';
 import 'package:chainly/core/config/routes/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:dio/dio.dart';
+
+/// Clears the locally cached role/user info so the next login flow asks
+/// the user to pick "Manager" or "Customer" again instead of silently
+/// reusing whatever was selected on a previous session.
+Future<void> _clearSessionCache() async {
+  try {
+    await CacheHelper.delete(key: CacheConstants.userRole);
+    await CacheHelper.delete(key: CacheConstants.userName);
+    await CacheHelper.delete(key: CacheConstants.userProfile);
+  } catch (_) {}
+}
 
 /// Performs a logout flow: asks for confirmation, shows a loading
 /// indicator, calls the logout repository, and shows errors when needed.
@@ -54,6 +67,7 @@ Future<void> handleLogout(BuildContext context) async {
 
   try {
     await logoutRepo.logout();
+    await _clearSessionCache();
 
     // close loading dialog
     try {
@@ -114,6 +128,7 @@ Future<void> handleLogout(BuildContext context) async {
       try {
         await getIt<TokenStorage>().clearToken();
       } catch (_) {}
+      await _clearSessionCache();
 
       Navigator.of(
         context,
