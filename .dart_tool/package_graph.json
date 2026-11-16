@@ -25,6 +25,7 @@
         "geocoding",
         "geolocator",
         "get_it",
+        "go_router",
         "google_fonts",
         "google_maps_flutter",
         "google_mlkit_barcode_scanning",
@@ -341,6 +342,19 @@
         "flutter",
         "http",
         "path_provider"
+      ]
+    },
+    {
+      "name": "go_router",
+      "version": "18.1.3",
+      "dependencies": [
+        "collection",
+        "cupertino_ui",
+        "flutter",
+        "flutter_web_plugins",
+        "logging",
+        "material_ui",
+        "meta"
       ]
     },
     {
@@ -1365,6 +1379,29 @@
       ]
     },
     {
+      "name": "material_ui",
+      "version": "1.2.0",
+      "dependencies": [
+        "collection",
+        "cupertino_ui",
+        "flutter",
+        "flutter_localizations",
+        "intl",
+        "material_color_utilities",
+        "vector_math"
+      ]
+    },
+    {
+      "name": "cupertino_ui",
+      "version": "1.0.2",
+      "dependencies": [
+        "collection",
+        "flutter",
+        "flutter_localizations",
+        "intl"
+      ]
+    },
+    {
       "name": "geolocator_linux",
       "version": "0.2.3",
       "dependencies": [
@@ -2005,6 +2042,24 @@
       "dependencies": [
         "flutter",
         "path_provider_platform_interface"
+      ]
+    },
+    {
+      "name": "intl",
+      "version": "0.20.2",
+      "dependencies": [
+        "clock",
+        "meta",
+        "path"
+      ]
+    },
+    {
+      "name": "flutter_localizations",
+      "version": "0.0.0",
+      "dependencies": [
+        "flutter",
+        "intl",
+        "path"
       ]
     },
     {
