@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/images/Chainly.png" alt="Chainly Logo" width="180"/>
+</p>
+
 # Chainly - Smart Supply Chain Management App
 
 <div align="center">
@@ -400,3 +404,6 @@ This project is private and proprietary. All rights reserved.
   <p>© 2026 SCM-DevIgnite. All rights reserved.</p>
 </div>
 
+<p align="center">
+  <img src="assets/images/Logo.png" alt="Chainly Logo" width="180"/>
+</p>
